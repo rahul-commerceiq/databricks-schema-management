@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.ms_consideration_set
+    alterationType: add_column
+    column:
+      name: POTENTIAL_RELEVANT
+      type: DECIMAL(38,0)
+      comment: "Set to 1 if the ASIN is potentially relevant otherwise set to 0" 

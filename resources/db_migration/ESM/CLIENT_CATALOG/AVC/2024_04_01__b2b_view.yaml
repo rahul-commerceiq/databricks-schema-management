@@ -1,0 +1,43 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.avc.business_sales_diagnostic_report_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      ASIN, 
+      ORDERED_REVENUE, 
+      SHIPPED_REVENUE, 
+      SHIPPED_COGS, 
+      ORDERED_UNITS, 
+      SHIPPED_UNITS, 
+      FEED_DATE, 
+      CREATION_TIME, 
+      CUSTOMER_RETURNS
+      from
+      (
+      select
+      absdr.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, absdr.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by absdr.asin,
+      absdr.feed_date,
+      absdr.creation_time
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.avc.business_sales_diagnostic_report absdr
+      inner join client_catalog.aramus.avc_client_parent_child_mapping acpcm on absdr.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      );

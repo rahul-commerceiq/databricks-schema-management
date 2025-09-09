@@ -1,0 +1,78 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.esm.kpi_indicators_newell
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: ASIN
+        type: STRING
+        comment: "Asin"
+      - name: TITLE
+        type: STRING
+        comment: "Title"
+      - name: PARENT_ASIN
+        type: STRING
+        comment: "Parent Asin"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: DIVISION
+        type: STRING
+        comment: "Division"
+      - name: PERCENT_OPS_LOSS_DUE_TO_OOS
+        type: DECIMAL(38, 4)
+        comment: "% OPS loss due to OOS"
+      - name: CURRENT_OFFER_PRICE
+        type: DECIMAL(12, 2)
+        comment: "Current Offer Price"
+      - name: LIST_PRICE
+        type: Decimal(38,4)
+        comment: "List Price"
+      - name: AVERAGE_SELLING_PRICE
+        type: DECIMAL(38, 2)
+        comment: "Average Selling Price"
+      - name: AVERAGE_DAILY_SALES
+        type: decimal(38,6)
+        comment: "Average Daily Sales"
+      - name: GLANCE_VIEWS
+        type: decimal(38,4)
+        comment: "Glance Views"
+      - name: OPS
+        type: DECIMAL(38, 2)
+        comment: "OPS ($)"
+      - name: REP_OOS_PERCENT
+        type: decimal(38,4)
+        comment: "Rep OOS %"
+      - name: REVENUE_LOST_DUE_TO_UNAVAILABILITY
+        type: DECIMAL(38, 2)
+        comment: "Revenue Lost due to Unavailability ($)"
+      - name: PERCENT_OPS_LOSS_DUE_TO_LBB
+        type: DECIMAL(38, 4)
+        comment: "% OPS loss due to LBB"
+      - name: LBB_PERCENT
+        type: DECIMAL(38, 2)
+        comment: "LBB %"
+      - name: MOST_FREQUENT_3P_SELLER_NAME
+        type: STRING
+        comment: "Most Frequent 3P seller name"
+      - name: REVENUE_LOST_DUE_TO_LBB
+        type: decimal(38,4)
+        comment: "Revenue Lost due to LBB"
+      - name: SELLER_NAME_FOR_LBB
+        type: STRING
+        comment: "Seller Name - for LBB"
+      - name: ON_HAND_INVENTORY
+        type: DECIMAL(38, 0)
+        comment: "On Hand Inventory"
+      - name: UNAVAILABILITY_PERCENT
+        type: DECIMAL(38, 2)
+        comment: "Unavailability%"
+      - name: DATE
+        type: DATE
+        comment: "Date"

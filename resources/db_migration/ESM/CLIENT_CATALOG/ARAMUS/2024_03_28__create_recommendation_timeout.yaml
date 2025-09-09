@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.recommendation_level_timeout_period
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ID
+        type: BIGINT
+        addNotNullConstraint: true
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        comment: "id"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: ALERT_NAME
+        type: string
+        comment: "alert name"
+      - name: ALERT_TYPE
+        type: string
+        comment: "alert type"
+      - name: VALUE
+        type: decimal(38,0)
+        comment: "value"
+      - name: ENABLED
+        type: boolean default true
+        comment: "enabled"
+      

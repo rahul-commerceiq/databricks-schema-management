@@ -1,0 +1,44 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.entity_taxonomy_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) not null
+        partitionColumn: true
+        comment: "client_id"
+      - name: retailer_id
+        type: DECIMAL(38, 0) not null
+        comment: "retailer_id"
+      - name: retailer
+        type: STRING
+        comment: "Only needed if global flag is false"
+      - name: entity_type
+        type: STRING
+        comment: "Only needed if global flag is false."
+      - name: entity_id
+        type: STRING
+        comment: "Unique ID for entity"
+      - name: row_id
+        type: BIGINT
+        comment: "Unique id for each row (for a retailer and entity_type) used to distinguish duplicate entities (Could be required in keywords)"
+      - name: dimension_column
+        type: STRING
+        comment: "Column in entity_taxonomy table for this dimension"
+      - name: override
+        type: BOOLEAN
+        comment: "flag to identify whether taxonomy can be overridden by rules or not"
+      - name: created_by
+        type: STRING
+        comment: "Name of the user who created taxonomy (default value system)"
+      - name: last_update_by
+        type: STRING
+        comment: "Name of the user who last updated the taxonomy"
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Creation timestamp"
+      - name: last_update_timestamp
+        type: TIMESTAMP
+        comment: "Last update timestamp"

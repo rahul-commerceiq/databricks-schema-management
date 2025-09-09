@@ -1,0 +1,6 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.product_catalogue.arla_dk_remove_products
+    forceDrop: true
+

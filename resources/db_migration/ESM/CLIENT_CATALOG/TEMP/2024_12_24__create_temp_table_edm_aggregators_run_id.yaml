@@ -1,0 +1,24 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.edm_aggregators_run_ids
+    tableMetaData:
+      team: "abc"
+    columns:
+      - name: run_id
+        type: varchar(50)
+        comment: "run_id for EDM workflows"
+      - name: retailer_id
+        type: INT
+        comment: "retailer_id"
+      - name: client_id
+        type: INT
+        comment: "client_id"
+      - name: created_at
+        type: TIMESTAMP
+        comment: "timestamp when the run_id was created"
+      
+      
+       
+      
+  

@@ -1,0 +1,95 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.sku_inference_incremental_base
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: ACCOUNT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "account Id"
+      - name: UNIVERSE
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "universe"
+      - name: CLIENT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client_id"        
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: RETAILER_CATEGORY_NODE
+        type: STRING
+        comment: "retailer node of the product"     
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: " run date"
+  - id: 2
+    tableName: common_catalog.sku_tagging.sku_inference_incremental_base_with_img_path
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: ACCOUNT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "account Id"
+      - name: UNIVERSE
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "universe"
+      - name: CLIENT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client_id"                
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: IMAGE_PATH
+        type: STRING
+        comment: "image path of the product"
+      - name: RETAILER_CATEGORY_NODE
+        type: STRING
+        comment: "retailer node of the product"             
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: " run date"

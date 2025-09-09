@@ -1,0 +1,7 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_view_catalog.citrus_adv.campaign_namespace_mapping as 
+        select *  from client_catalog.citrus_adv.campaign_namespace_mapping
+       

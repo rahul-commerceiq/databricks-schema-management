@@ -1,0 +1,35 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_RECOMMENDATIONS.CAMPAIGN_BUDGET_CHANGE_MESSAGE(daily_budget FLOAT, new_daily_budget FLOAT)
+      RETURNS string
+      LANGUAGE PYTHON
+      AS $$
+
+      if daily_budget is None or new_daily_budget is None:
+        return None
+      if new_daily_budget > daily_budget:
+        return "Increase daily budget to $" + str(round(new_daily_budget,2))
+      elif new_daily_budget < daily_budget:
+        return "Decrease daily budget to $" + str(round(new_daily_budget,2))
+      else:
+        return "No change required"
+      $$
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_RECOMMENDATIONS.BIDCHANGERECOMMENDATIONMESSAGE(CURRENTBID FLOAT, NEWBID FLOAT)
+      RETURNS string
+      LANGUAGE PYTHON
+      AS
+      $$
+
+      if CURRENTBID is None or NEWBID is None:
+        return None
+      if NEWBID > CURRENTBID:
+        return "Increase bid to $" + str(round(NEWBID,2))
+      elif NEWBID < CURRENTBID:
+        return "Decrease bid to $" + str(round(NEWBID,2))
+      else:
+        return "No change required"
+      $$

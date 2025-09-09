@@ -1,0 +1,134 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.purchase_orders_history_v2
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "Client ID"
+        addNotNullConstraint: true
+      - name: po
+        type: string
+        comment: "Purchase Order"
+        addNotNullConstraint: true
+      - name: vendor
+        type: string
+        comment: "Vendor"
+      - name: order_url
+        type: string
+        comment: "Order URL"
+      - name: ordered_on
+        type: date
+        comment: "Ordered On"
+      - name: ship_to_location
+        type: string
+        comment: "Ship To Location"
+      - name: ship_window_start
+        type: date
+        comment: "Ship Window Start"
+      - name: ship_window_end
+        type: date
+        comment: "Ship Window End"
+      - name: total_cases
+        type: decimal(38,0)
+        comment: "Total Cases"
+      - name: total_cost
+        type: decimal(38,4)
+        comment: "Total Cost"
+      - name: currency
+        type: string
+        comment: "Currency"
+      - name: year
+        type: decimal(38,0)
+        comment: "Year"
+      - name: creation_date
+        type: date
+        comment: "Creation Date"
+        addNotNullConstraint: true
+      - name: clientdetailsid
+        type: decimal(38,0)
+        comment: "Client Details ID"
+      - name: po_type
+        type: string
+        comment: "PO Type"
+      - name: month
+        type: decimal(38,0)
+        comment: "Month"
+
+  - id: 2
+    tableName: client_catalog.aramus.purchase_orders_sku_level_details_v2
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "Client ID"
+        addNotNullConstraint: true
+      - name: po
+        type: string
+        comment: "Purchase Order"
+        addNotNullConstraint: true
+      - name: model_number
+        type: string
+        comment: "Model Number"
+      - name: asin
+        type: string
+        comment: "ASIN"
+      - name: vendor_external_id
+        type: string
+        comment: "Vendor External ID"
+      - name: title
+        type: string
+        comment: "Product Title"
+      - name: expected_ship_date
+        type: date
+        comment: "Expected Ship Date"
+      - name: ship_date
+        type: date
+        comment: "Ship Date"
+      - name: case_size
+        type: decimal(38,0)
+        comment: "Case Size"
+      - name: submitted_cases
+        type: decimal(38,0)
+        comment: "Submitted Cases"
+      - name: accepted_cases
+        type: decimal(38,0)
+        comment: "Accepted Cases"
+      - name: expected_cases
+        type: decimal(38,0)
+        comment: "Expected Cases"
+      - name: recieved_cases
+        type: decimal(38,0)
+        comment: "Received Cases"
+      - name: outstanding_cases
+        type: decimal(38,0)
+        comment: "Outstanding Cases"
+      - name: case_cost
+        type: decimal(38,4)
+        comment: "Case Cost"
+      - name: total_cost
+        type: decimal(38,4)
+        comment: "Total Cost"
+      - name: case_cost_currency
+        type: string
+        comment: "Case Cost Currency"
+      - name: total_cost_currency
+        type: string
+        comment: "Total Cost Currency"
+      - name: external_id
+        type: string
+        comment: "External ID"
+      - name: is_backordered
+        type: boolean
+        comment: "Is Backordered"
+      - name: creation_date
+        type: date
+        comment: "Creation Date"
+        addNotNullConstraint: true
+      - name: clientdetailsid
+        type: decimal(38,0)
+        comment: "Client Details ID"
+

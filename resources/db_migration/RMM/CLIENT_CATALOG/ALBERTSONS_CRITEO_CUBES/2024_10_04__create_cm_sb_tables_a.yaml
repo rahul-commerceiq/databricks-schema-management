@@ -1,0 +1,351 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.albertsons_criteo_cubes.campaign_keyword_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword Id"
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: "Keyword Status"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: "Match Type"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: IS_DELETED
+        type: boolean
+        comment: "is deleted"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: 'Cpo 14D'
+      - name: ATTRIBUTED_UNITS_SOLD_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units Sold 14D'
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales 14D'
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units 14D'
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales 14D'
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders 14D'
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: 'Created At'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: 'Updated At'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sb Page 1 Count'
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: incremental_fraction
+        type: DECIMAL(18,2)
+        comment: "incremental fraction" 
+  - id: 2
+    tableName: client_catalog.albertsons_criteo_cubes.criteo_keywords_fact_table_custom_strategy_builder
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: CLIENTDETAILSID
+        type: decimal(38, 0)
+        comment: "clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword Id"
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: "Keyword Status"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: "Match Type"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: IS_DELETED
+        type: boolean
+        comment: "is deleted"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: 'Cpo 14D'
+      - name: ATTRIBUTED_UNITS_SOLD_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units Sold 14D'
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales 14D'
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units 14D'
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales 14D'
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders 14D'
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: 'Created At'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: 'Updated At'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sb Page 1 Count'
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: incremental_fraction
+        type: DECIMAL(18,2)
+        comment: "incremental fraction"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+  - id: 3
+    tableName: client_catalog.albertsons_criteo_cubes.criteo_search_terms_fact_table_custom_strategy_builder
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: CLIENTDETAILSID
+        type: decimal(38, 0)
+        comment: "clientdetailsid"
+      - name: SEARCH_TERM_STATUS
+        type: STRING
+        comment: 'Search Term Status'
+      - name: SEARCH_TERM_ID
+        type: STRING
+        comment: "Search Term Id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: KEYWORD_MATCH_TYPE
+        type: STRING
+        comment: "Keyword Match Type"
+      - name: SEARCH_TERM_TYPE
+        type: STRING
+        comment: 'Search Term Type'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: ASSISTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales'
+      - name: ASSISTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units'
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: 'Cpc'
+      - name: CPO
+        type: DECIMAL(38, 4)
+        comment: 'Cpo'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sb Page 1 Count'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"     
+  

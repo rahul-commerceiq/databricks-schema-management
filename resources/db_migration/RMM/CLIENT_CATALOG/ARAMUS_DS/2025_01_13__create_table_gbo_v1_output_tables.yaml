@@ -1,0 +1,368 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_change_actions_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retalier ID of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: RETAILER_SPECIFIC_COLS
+        type: MAP<STRING, STRING>
+        comment: "Retailer specific columns of the client. Example: ADVERTISER_ID"
+      - name: DS_ACTION_UNIQUE_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique ID generated for each action to be taken"
+      - name: PLAN_VERSION_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "plan version id"
+      - name: STRATEGY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "strategy id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Date of Recommendations"
+      - name: ACTION_REASON
+        type: STRING
+        comment: "Reason for changing budget"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique Budget Plan entity ID"
+      - name: BUDGET_PLAN_ENTITY_DETAILS
+        type: MAP<STRING,STRING>
+        comment: "Details of Budget Plan entity ID: LEVEL1_NAME, LEVEL1_VALUE....."
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: "Type of Entity: Campaign"
+      - name: ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Entity for which budget is being changed Example: Campaign ID"
+      - name: ENTITY_NAME
+        type: STRING
+        comment: "Name of Budget Entity: Campaign Name.."
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "BudgetChange Action"
+      - name: PREVIOUS_VALUE
+        type: DECIMAL(18, 2)
+        comment: "Previous Budget"
+      - name: NEW_VALUE
+        type: DECIMAL(18, 2)
+        comment: "New Budget"
+      - name: METADATA
+        type: MAP<STRING, STRING>
+        comment: "Entity Metadata (Campaign Type: , Targeting Type: .....)"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Time of creation"
+      - name: IS_AUTOMATED
+        type: BOOLEAN
+        comment: "False/True"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info about the entity ID, budget distribution steps"
+
+  - id: 2
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_change_actions_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retalier ID of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: RETAILER_SPECIFIC_COLS
+        type: MAP<STRING, STRING>
+        comment: "Retailer specific columns of the client. Example: ADVERTISER_ID"
+      - name: DS_ACTION_UNIQUE_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique ID generated for each action to be taken"
+      - name: PLAN_VERSION_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "plan version id"
+      - name: STRATEGY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "strategy id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed date for the actions"
+      - name: ACTION_REASON
+        type: STRING
+        comment: "Reason for the action"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique Budget Plan entity ID"
+      - name: BUDGET_PLAN_ENTITY_DETAILS
+        type: MAP<STRING,STRING>
+        comment: "Details of Budget Plan entity ID"
+      - name: BUDGET_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Budget entity ID mapped to the entity id"
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: "Type of entity ID: keyword id/ ad group content id"
+      - name: ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Entity ID at which bid action taken"
+      - name: ENTITY_NAME
+        type: STRING
+        comment: "Name of the entity"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "Type of action: bidChange"
+      - name: PREVIOUS_VALUE
+        type: DECIMAL(18, 2)
+        comment: "Previous value of the bid"
+      - name: NEW_VALUE
+        type: DECIMAL(18, 2)
+        comment: "New value of the bid"
+      - name: METADATA
+        type: MAP<STRING, STRING>
+        comment: "Metadata related to the entity: KEYWORD_TYPE, MATCH_TYPE...."
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Time of creation"
+      - name: IS_AUTOMATED
+        type: BOOLEAN
+        comment: "False/True"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"
+
+
+  - id: 3
+    tableName: client_catalog.aramus_ds.gbo_v1_spending_gap_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retalier ID of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Time of creation"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed date for the data"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Date till which spend, planned budget data used"
+      - name: RETAILER_SPECIFIC_COLS
+        type: MAP<STRING, STRING>
+        comment: "Retailer specific columns of the client. Example: ADVERTISER_ID"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique Budget Plan entity ID"
+      - name: BUDGET_PLAN_ENTITY_DETAILS
+        type: MAP<STRING,STRING>
+        comment: "Details of Budget Plan entity ID"
+      - name: BUDGET_START_DATE
+        type: DATE
+        comment: "Start date for the budget"
+      - name: BUDGET_END_DATE
+        type: DATE
+        comment: "End date for the budget"
+      - name: BUDGET_GRANULARITY
+        type: STRING
+        comment: "Granularity of Budget: Month, Quarter, Half Year, Year.."
+      - name: PLANNED_BUDGET_DURATION
+        type: DECIMAL(18, 2)
+        addNotNullConstraint: true
+        comment: "Planned Budget till REPORT_DATE"
+      - name: TOTAL_SPEND_DURATION
+        type: DECIMAL(18, 2)
+        addNotNullConstraint: true
+        comment: "Spend till REPORT_DATE"
+      - name: BUDGET_UTILISATION_DURATION
+        type: DECIMAL(18, 2)
+        comment: "Budget utilsation till REPORT_DATE"
+      - name: SPENDING_GAP
+        type: DECIMAL(18, 2)
+        comment: "Spending Gap till REPORT_DATE"
+      - name: SPENDING_GAP_TO_COVER_TODAY
+        type: DECIMAL(18, 2)
+        comment: "Spending Gap to cover today"
+      - name: PLANNED_BUDGET_TODAY
+        type: DECIMAL(18, 2)
+        comment: "Planned budget on FEED_DATE"
+      - name: ADJUSTED_BUDGET_TODAY
+        type: DECIMAL(18, 2)
+        comment: "Adjusted budget on FEED_DATE"
+      - name: SPENDING_GAP_LABEL
+        type: STRING
+        comment: "Spending gap label"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"
+
+  - id: 4
+    tableName: client_catalog.aramus_ds.gbo_v1_campaigns_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retalier ID of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: RETAILER_SPECIFIC_COLS
+        type: MAP<STRING, STRING>
+        comment: "Retailer specific columns of the client. Example: ADVERTISER_ID"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique Budget Plan entity ID"
+      - name: BUDGET_PLAN_ENTITY_DETAILS
+        type: MAP<STRING,STRING>
+        comment: "Details of Budget Plan entity ID"
+      - name: BUDGET_DISTRIBUTION_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Budget Distribution entity id. Example: Campaign ID"
+      - name: BUDGET_DISTRIBUTION_ENTITY_NAME
+        type: STRING
+        comment: "Name of the budget distribution entity id"
+      - name: BUDGET_ENTITY_DISPLAY_TYPE
+        type: STRING
+        comment: "Display type: SP/SB/SD/SV"
+      - name: BUDGET_ENTITY_TARGETING_MODE
+        type: STRING
+        comment: "Targeting Mode: Manual/Auto"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type: GENERIC/CLIENT BRANDED.."
+      - name: START_DATE
+        type: DATE
+        comment: "Start date of the campaign"
+      - name: END_DATE
+        type: DATE
+        comment: "End date for the campaign"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed date for the data"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "data as of date"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "status of campaign (Enabled/Disabled)"
+      - name: NEW_CAMPAIGN_FLAG
+        type: STRING
+        comment: "flag for new campaigns"
+      - name: SPEND_EXPECTED
+        type: STRING
+        comment: "spend expected flag for campaigns"
+      - name: SPEND
+        type: DECIMAL(18, 2)
+        comment: "spend for the campaign"
+      - name: ATTRIBUTEDSALES
+        type: DECIMAL(18, 2)
+        comment: "attributed sales for the campaign"
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: "roas of the campaign"
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: "iroas of the campaign"
+      - name: IMPUTED_IROAS
+        type: DECIMAL(18, 2)
+        comment: "imputed iroas of the campaign"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "clicks of the campaign"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "impressions"
+      - name: CAMPAIGN_POTENTIAL
+        type: DECIMAL(18, 2)
+        comment: "potential of the campaign"
+      - name: TOTAL_ASIN_COUNT
+        type: DECIMAL(38, 0)
+        comment: "total asin count of the campaign"
+      - name: ACTIVE_ASIN_COUNT
+        type: DECIMAL(38, 0)
+        comment: "active asin count of the campaign"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Time of creation"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"
+
+  - id: 5
+    tableName: client_catalog.aramus_ds.gbo_v1_campaign_potential_data
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retalier ID of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: RETAILER_SPECIFIC_COLS
+        type: MAP<STRING, STRING>
+        comment: "Retailer specific columns of the client. Example: ADVERTISER_ID"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique Budget Plan entity ID"
+      - name: BUDGET_PLAN_ENTITY_DETAILS
+        type: MAP<STRING,STRING>
+        comment: "Details of Budget Plan entity ID"
+      - name: BUDGET_DISTRIBUTION_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Budget Distribution entity id. Example: Campaign ID"
+      - name: BUDGET_DISTRIBUTION_ENTITY_NAME
+        type: STRING
+        comment: "Name of the budget distribution entity id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed date for the data"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "data as of date"
+      - name: CAMPAIGN_POTENTIAL
+        type: MAP<STRING, STRING>
+        comment: "Campaign potential dictionary"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Time of creation"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"
+
+

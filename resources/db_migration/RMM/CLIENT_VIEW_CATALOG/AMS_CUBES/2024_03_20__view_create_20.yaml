@@ -1,0 +1,187 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT as (
+        select
+          *
+        from
+          client_catalog.ams_cubes.ams_campaigns_asin_timeslice_py_data UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 2
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_QTR as (
+        select
+          *
+        from
+          client_catalog.ams_cubes.ams_campaigns_asin_py_data_qtr UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 3
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT as (
+        select
+          *
+        from
+          client_catalog.ams_cubes.ams_campaigns_asin_timeslice_data UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY timeperiod
+      )
+  - id: 4
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_MONTHLY as (
+        select
+          *
+        from
+          client_catalog.ams_cubes.ams_campaigns_asin_timeslice_data_monthly UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY timeperiod
+      )
+  - id: 5
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_QTR as (
+        select
+          *
+        from
+          client_catalog.ams_cubes.ams_campaigns_asin_timeslice_data_qtr UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY timeperiod
+      )
+  - id: 6
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_MONTHLY as (
+        select
+          *
+        from
+          client_catalog.ams_cubes.ams_campaigns_asin_py_data_monthly UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY timeperiod
+      )
+  - id: 7
+    viewStatement:
+      create or replace view client_view_catalog.ams_cubes.keywords_metadata_v2_view as 
+        select *  from client_catalog.ams_cubes.keywords_metadata_v2_view
+        where client_id in (
+        select distinct b.child_client_id 
+        from admin_catalog.ciq.access_control_table a 
+        inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user() 
+        )

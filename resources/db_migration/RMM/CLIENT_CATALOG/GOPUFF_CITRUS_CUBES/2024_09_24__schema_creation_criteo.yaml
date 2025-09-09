@@ -1,0 +1,14 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_catalog.target_rms_ds
+  - id: 2
+    schemaName: client_catalog.target_rms_cubes
+  - id: 3
+    schemaName: client_catalog.fresh_direct_criteo_ds
+  - id: 4
+    schemaName: client_catalog.fresh_direct_criteo_cubes
+  - id: 5
+    schemaName: client_catalog.ubereats_criteo_cubes
+  - id: 6
+    schemaName: client_catalog.ubereats_criteo_ds

@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.pim.content_optimisation_audit
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: client_id
+        type: STRING
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer
+        type: STRING
+        comment: "Retailer identifier"
+      - name: product_number
+        type: STRING
+        comment: "Product number on the retailer website"
+      - name: gtin
+        type: STRING
+        comment: "GTIN of the product"
+      - name: optimised_title
+        type: STRING
+        comment: "Optimised title for the product"
+      - name: timestamp
+        type: TIMESTAMP
+        partitionColumn: true
+        comment: "Timestamp when the record was created"
+      - name: pim_provider
+        type: STRING
+        comment: "PIM provider name"
+      - name: title_generation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the title was generated"
+      - name: pim_config_id
+        type: STRING
+        comment: "PIM configuration identifier"
+
+

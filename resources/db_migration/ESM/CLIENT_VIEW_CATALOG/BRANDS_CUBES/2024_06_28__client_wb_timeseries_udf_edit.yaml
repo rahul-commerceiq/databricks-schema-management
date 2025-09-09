@@ -1,0 +1,76 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.brands_cubes.v2_client_workbench_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        ASIN string, 
+        week_date date, 
+        week_no decimal(38, 0), 
+        Timeperiod string, 
+        UNITS_SHIPPED decimal(38, 4), 
+        SHIPPED_REVENUE decimal(38, 4), 
+        SHIPPED_COGS decimal(38, 4), 
+        CUSTOMER_RETURNS decimal(38, 4)
+      ) RETURN 
+      SELECT 
+        clientId, 
+        asin, 
+        `start`, 
+        one, 
+        `week_ID`, 
+        Units_SHIPPED, 
+        shipped_revenue, 
+        shipped_cogs, 
+        customer_returns 
+      FROM 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date ELSE DATE_SUB(
+              DATE_TRUNC('week', feed_date), 
+              1
+            ) END AS `start`, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two,
+            CONCAT(
+              'WEEK_MINUS_', 
+              (two - one)
+            ) AS `week_ID`, 
+            SUM(units_shipped) AS Units_SHIPPED, 
+            SUM(shipped_revenue) AS shipped_revenue, 
+            SUM(shipped_cogs) AS shipped_cogs, 
+            SUM(customer_returns) AS customer_returns, 
+            asin 
+          FROM 
+            (
+              SELECT 
+                DISTINCT asin, 
+                clientdetailsid, 
+                feed_date, 
+                units_shipped, 
+                shipped_revenue, 
+                shipped_cogs, 
+                customer_returns 
+              FROM 
+                client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data
+            ) 
+          WHERE 
+            feed_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            AND rundate 
+            AND (
+              (clientdetailsid = clientId)
+            ) 
+          GROUP BY 
+           `start`, 
+            one, 
+            two,
+            asin
+        );

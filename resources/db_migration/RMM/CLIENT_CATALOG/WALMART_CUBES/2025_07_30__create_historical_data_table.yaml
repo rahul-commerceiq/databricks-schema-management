@@ -1,0 +1,715 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.historical_constraintsPage_internal_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: dimension1
+        type: STRING
+        comment: 'Dimension 1'
+      - name: dimension2
+        type: STRING
+        comment: 'Dimension 2'
+      - name: dimension3
+        type: STRING
+        comment: 'Dimension 3'
+      - name: dimension4
+        type: STRING
+        comment: 'Dimension 4'
+      - name: dimension5
+        type: STRING
+        comment: 'Dimension 5'
+      - name: dimension6
+        type: STRING
+        comment: 'Dimension 6'
+      - name: dimension7
+        type: STRING
+        comment: 'Dimension 7'
+      - name: dimension8
+        type: STRING
+        comment: 'Dimension 8'
+      - name: dimension9
+        type: STRING
+        comment: 'Dimension 9'
+      - name: dimension10
+        type: STRING
+        comment: 'Dimension 10'
+      - name: dimension11
+        type: STRING
+        comment: 'Dimension 11'
+      - name: dimension12
+        type: STRING
+        comment: 'Dimension 12'
+      - name: dimension13
+        type: STRING
+        comment: 'Dimension 13'
+      - name: dimension14
+        type: STRING
+        comment: 'Dimension 14'
+      - name: dimension15
+        type: STRING
+        comment: 'Dimension 15'
+      - name: dimension16
+        type: STRING
+        comment: 'Dimension 16'
+      - name: dimension17
+        type: STRING
+        comment: 'Dimension 17'
+      - name: dimension18
+        type: STRING
+        comment: 'Dimension 18'
+      - name: dimension19
+        type: STRING
+        comment: 'Dimension 19'
+      - name: dimension20
+        type: STRING
+        comment: 'Dimension 20'
+      - name: dimension21
+        type: STRING
+        comment: 'Dimension 21'
+      - name: dimension22
+        type: STRING
+        comment: 'Dimension 22'
+      - name: dimension23
+        type: STRING
+        comment: 'Dimension 23'
+      - name: dimension24
+        type: STRING
+        comment: 'Dimension 24'
+      - name: dimension25
+        type: STRING
+        comment: 'Dimension 25'
+      - name: dimension26
+        type: STRING
+        comment: 'Dimension 26'
+      - name: dimension27
+        type: STRING
+        comment: 'Dimension 27'
+      - name: dimension28
+        type: STRING
+        comment: 'Dimension 28'
+      - name: dimension29
+        type: STRING
+        comment: 'Dimension 29'
+      - name: dimension30
+        type: STRING
+        comment: 'Dimension 30'
+      - name: dimension31
+        type: STRING
+        comment: 'Dimension 31'
+      - name: dimension32
+        type: STRING
+        comment: 'Dimension 32'
+      - name: dimension33
+        type: STRING
+        comment: 'Dimension 33'
+      - name: dimension34
+        type: STRING
+        comment: 'Dimension 34'
+      - name: dimension35
+        type: STRING
+        comment: 'Dimension 35'
+      - name: dimension36
+        type: STRING
+        comment: 'Dimension 36'
+      - name: dimension37
+        type: STRING
+        comment: 'Dimension 37'
+      - name: dimension38
+        type: STRING
+        comment: 'Dimension 38'
+      - name: dimension39
+        type: STRING
+        comment: 'Dimension 39'
+      - name: dimension40
+        type: STRING
+        comment: 'Dimension 40'
+      - name: dimension41
+        type: STRING
+        comment: 'Dimension 41'
+      - name: dimension42
+        type: STRING
+        comment: 'Dimension 42'
+      - name: dimension43
+        type: STRING
+        comment: 'Dimension 43'
+      - name: dimension44
+        type: STRING
+        comment: 'Dimension 44'
+      - name: dimension45
+        type: STRING
+        comment: 'Dimension 45'
+      - name: dimension46
+        type: STRING
+        comment: 'Dimension 46'
+      - name: dimension47
+        type: STRING
+        comment: 'Dimension 47'
+      - name: dimension48
+        type: STRING
+        comment: 'Dimension 48'
+      - name: dimension49
+        type: STRING
+        comment: 'Dimension 49'
+      - name: dimension50
+        type: STRING
+        comment: 'Dimension 50'
+      - name: dimension51
+        type: STRING
+        comment: 'Dimension 51'
+      - name: dimension52
+        type: STRING
+        comment: 'Dimension 52'
+      - name: dimension53
+        type: STRING
+        comment: 'Dimension 53'
+      - name: dimension54
+        type: STRING
+        comment: 'Dimension 54'
+      - name: dimension55
+        type: STRING
+        comment: 'Dimension 55'
+      - name: dimension56
+        type: STRING
+        comment: 'Dimension 56'
+      - name: dimension57
+        type: STRING
+        comment: 'Dimension 57'
+      - name: dimension58
+        type: STRING
+        comment: 'Dimension 58'
+      - name: dimension59
+        type: STRING
+        comment: 'Dimension 59'
+      - name: dimension60
+        type: STRING
+        comment: 'Dimension 60'
+      - name: dimension61
+        type: STRING
+        comment: 'Dimension 61'
+      - name: dimension62
+        type: STRING
+        comment: 'Dimension 62'
+      - name: dimension63
+        type: STRING
+        comment: 'Dimension 63'
+      - name: dimension64
+        type: STRING
+        comment: 'Dimension 64'
+      - name: dimension65
+        type: STRING
+        comment: 'Dimension 65'
+      - name: dimension66
+        type: STRING
+        comment: 'Dimension 66'
+      - name: dimension67
+        type: STRING
+        comment: 'Dimension 67'
+      - name: dimension68
+        type: STRING
+        comment: 'Dimension 68'
+      - name: dimension69
+        type: STRING
+        comment: 'Dimension 69'
+      - name: dimension70
+        type: STRING
+        comment: 'Dimension 70'
+      - name: dimension71
+        type: STRING
+        comment: 'Dimension 71'
+      - name: dimension72
+        type: STRING
+        comment: 'Dimension 72'
+      - name: dimension73
+        type: STRING
+        comment: 'Dimension 73'
+      - name: dimension74
+        type: STRING
+        comment: 'Dimension 74'
+      - name: dimension75
+        type: STRING
+        comment: 'Dimension 75'
+      - name: dimension76
+        type: STRING
+        comment: 'Dimension 76'
+      - name: dimension77
+        type: STRING
+        comment: 'Dimension 77'
+      - name: dimension78
+        type: STRING
+        comment: 'Dimension 78'
+      - name: dimension79
+        type: STRING
+        comment: 'Dimension 79'
+      - name: dimension80
+        type: STRING
+        comment: 'Dimension 80'
+      - name: dimension81
+        type: STRING
+        comment: 'Dimension 81'
+      - name: dimension82
+        type: STRING
+        comment: 'Dimension 82'
+      - name: dimension83
+        type: STRING
+        comment: 'Dimension 83'
+      - name: dimension84
+        type: STRING
+        comment: 'Dimension 84'
+      - name: dimension85
+        type: STRING
+        comment: 'Dimension 85'
+      - name: dimension86
+        type: STRING
+        comment: 'Dimension 86'
+      - name: dimension87
+        type: STRING
+        comment: 'Dimension 87'
+      - name: dimension88
+        type: STRING
+        comment: 'Dimension 88'
+      - name: dimension89
+        type: STRING
+        comment: 'Dimension 89'
+      - name: dimension90
+        type: STRING
+        comment: 'Dimension 90'
+      - name: dimension91
+        type: STRING
+        comment: 'Dimension 91'
+      - name: dimension92
+        type: STRING
+        comment: 'Dimension 92'
+      - name: dimension93
+        type: STRING
+        comment: 'Dimension 93'
+      - name: dimension94
+        type: STRING
+        comment: 'Dimension 94'
+      - name: dimension95
+        type: STRING
+        comment: 'Dimension 95'
+      - name: dimension96
+        type: STRING
+        comment: 'Dimension 96'
+      - name: dimension97
+        type: STRING
+        comment: 'Dimension 97'
+      - name: dimension98
+        type: STRING
+        comment: 'Dimension 98'
+      - name: dimension99
+        type: STRING
+        comment: 'Dimension 99'
+      - name: dimension100
+        type: STRING
+        comment: 'Dimension 100'
+      - name: client_id
+        type: INT
+        comment: 'Client ID'
+      - name: sp_campaign
+        type: DOUBLE
+        comment: 'Sponsored Products Campaign'
+      - name: sb_campaign
+        type: DOUBLE
+        comment: 'Sponsored Brands Campaign'
+      - name: sv_campaign
+        type: DOUBLE
+        comment: 'Sponsored Videos Campaign'
+      - name: generic_keywords
+        type: DOUBLE
+        comment: 'Generic Keywords'
+      - name: client_branded_keyword
+        type: DOUBLE
+        comment: 'Client Branded Keywords'
+      - name: competitor_branded_keyword
+        type: DOUBLE
+        comment: 'Competitor Branded Keywords'
+      - name: auto
+        type: DOUBLE
+        comment: 'Auto'
+
+  - id: 2
+    tableName: client_catalog.walmart_cubes.historical_goalsPage_internal_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: dimension1
+        type: STRING
+        comment: 'Dimension 1'
+      - name: dimension2
+        type: STRING
+        comment: 'Dimension 2'
+      - name: dimension3
+        type: STRING
+        comment: 'Dimension 3'
+      - name: dimension4
+        type: STRING
+        comment: 'Dimension 4'
+      - name: dimension5
+        type: STRING
+        comment: 'Dimension 5'
+      - name: dimension6
+        type: STRING
+        comment: 'Dimension 6'
+      - name: dimension7
+        type: STRING
+        comment: 'Dimension 7'
+      - name: dimension8
+        type: STRING
+        comment: 'Dimension 8'
+      - name: dimension9
+        type: STRING
+        comment: 'Dimension 9'
+      - name: dimension10
+        type: STRING
+        comment: 'Dimension 10'
+      - name: dimension11
+        type: STRING
+        comment: 'Dimension 11'
+      - name: dimension12
+        type: STRING
+        comment: 'Dimension 12'
+      - name: dimension13
+        type: STRING
+        comment: 'Dimension 13'
+      - name: dimension14
+        type: STRING
+        comment: 'Dimension 14'
+      - name: dimension15
+        type: STRING
+        comment: 'Dimension 15'
+      - name: dimension16
+        type: STRING
+        comment: 'Dimension 16'
+      - name: dimension17
+        type: STRING
+        comment: 'Dimension 17'
+      - name: dimension18
+        type: STRING
+        comment: 'Dimension 18'
+      - name: dimension19
+        type: STRING
+        comment: 'Dimension 19'
+      - name: dimension20
+        type: STRING
+        comment: 'Dimension 20'
+      - name: dimension21
+        type: STRING
+        comment: 'Dimension 21'
+      - name: dimension22
+        type: STRING
+        comment: 'Dimension 22'
+      - name: dimension23
+        type: STRING
+        comment: 'Dimension 23'
+      - name: dimension24
+        type: STRING
+        comment: 'Dimension 24'
+      - name: dimension25
+        type: STRING
+        comment: 'Dimension 25'
+      - name: dimension26
+        type: STRING
+        comment: 'Dimension 26'
+      - name: dimension27
+        type: STRING
+        comment: 'Dimension 27'
+      - name: dimension28
+        type: STRING
+        comment: 'Dimension 28'
+      - name: dimension29
+        type: STRING
+        comment: 'Dimension 29'
+      - name: dimension30
+        type: STRING
+        comment: 'Dimension 30'
+      - name: dimension31
+        type: STRING
+        comment: 'Dimension 31'
+      - name: dimension32
+        type: STRING
+        comment: 'Dimension 32'
+      - name: dimension33
+        type: STRING
+        comment: 'Dimension 33'
+      - name: dimension34
+        type: STRING
+        comment: 'Dimension 34'
+      - name: dimension35
+        type: STRING
+        comment: 'Dimension 35'
+      - name: dimension36
+        type: STRING
+        comment: 'Dimension 36'
+      - name: dimension37
+        type: STRING
+        comment: 'Dimension 37'
+      - name: dimension38
+        type: STRING
+        comment: 'Dimension 38'
+      - name: dimension39
+        type: STRING
+        comment: 'Dimension 39'
+      - name: dimension40
+        type: STRING
+        comment: 'Dimension 40'
+      - name: dimension41
+        type: STRING
+        comment: 'Dimension 41'
+      - name: dimension42
+        type: STRING
+        comment: 'Dimension 42'
+      - name: dimension43
+        type: STRING
+        comment: 'Dimension 43'
+      - name: dimension44
+        type: STRING
+        comment: 'Dimension 44'
+      - name: dimension45
+        type: STRING
+        comment: 'Dimension 45'
+      - name: dimension46
+        type: STRING
+        comment: 'Dimension 46'
+      - name: dimension47
+        type: STRING
+        comment: 'Dimension 47'
+      - name: dimension48
+        type: STRING
+        comment: 'Dimension 48'
+      - name: dimension49
+        type: STRING
+        comment: 'Dimension 49'
+      - name: dimension50
+        type: STRING
+        comment: 'Dimension 50'
+      - name: dimension51
+        type: STRING
+        comment: 'Dimension 51'
+      - name: dimension52
+        type: STRING
+        comment: 'Dimension 52'
+      - name: dimension53
+        type: STRING
+        comment: 'Dimension 53'
+      - name: dimension54
+        type: STRING
+        comment: 'Dimension 54'
+      - name: dimension55
+        type: STRING
+        comment: 'Dimension 55'
+      - name: dimension56
+        type: STRING
+        comment: 'Dimension 56'
+      - name: dimension57
+        type: STRING
+        comment: 'Dimension 57'
+      - name: dimension58
+        type: STRING
+        comment: 'Dimension 58'
+      - name: dimension59
+        type: STRING
+        comment: 'Dimension 59'
+      - name: dimension60
+        type: STRING
+        comment: 'Dimension 60'
+      - name: dimension61
+        type: STRING
+        comment: 'Dimension 61'
+      - name: dimension62
+        type: STRING
+        comment: 'Dimension 62'
+      - name: dimension63
+        type: STRING
+        comment: 'Dimension 63'
+      - name: dimension64
+        type: STRING
+        comment: 'Dimension 64'
+      - name: dimension65
+        type: STRING
+        comment: 'Dimension 65'
+      - name: dimension66
+        type: STRING
+        comment: 'Dimension 66'
+      - name: dimension67
+        type: STRING
+        comment: 'Dimension 67'
+      - name: dimension68
+        type: STRING
+        comment: 'Dimension 68'
+      - name: dimension69
+        type: STRING
+        comment: 'Dimension 69'
+      - name: dimension70
+        type: STRING
+        comment: 'Dimension 70'
+      - name: dimension71
+        type: STRING
+        comment: 'Dimension 71'
+      - name: dimension72
+        type: STRING
+        comment: 'Dimension 72'
+      - name: dimension73
+        type: STRING
+        comment: 'Dimension 73'
+      - name: dimension74
+        type: STRING
+        comment: 'Dimension 74'
+      - name: dimension75
+        type: STRING
+        comment: 'Dimension 75'
+      - name: dimension76
+        type: STRING
+        comment: 'Dimension 76'
+      - name: dimension77
+        type: STRING
+        comment: 'Dimension 77'
+      - name: dimension78
+        type: STRING
+        comment: 'Dimension 78'
+      - name: dimension79
+        type: STRING
+        comment: 'Dimension 79'
+      - name: dimension80
+        type: STRING
+        comment: 'Dimension 80'
+      - name: dimension81
+        type: STRING
+        comment: 'Dimension 81'
+      - name: dimension82
+        type: STRING
+        comment: 'Dimension 82'
+      - name: dimension83
+        type: STRING
+        comment: 'Dimension 83'
+      - name: dimension84
+        type: STRING
+        comment: 'Dimension 84'
+      - name: dimension85
+        type: STRING
+        comment: 'Dimension 85'
+      - name: dimension86
+        type: STRING
+        comment: 'Dimension 86'
+      - name: dimension87
+        type: STRING
+        comment: 'Dimension 87'
+      - name: dimension88
+        type: STRING
+        comment: 'Dimension 88'
+      - name: dimension89
+        type: STRING
+        comment: 'Dimension 89'
+      - name: dimension90
+        type: STRING
+        comment: 'Dimension 90'
+      - name: dimension91
+        type: STRING
+        comment: 'Dimension 91'
+      - name: dimension92
+        type: STRING
+        comment: 'Dimension 92'
+      - name: dimension93
+        type: STRING
+        comment: 'Dimension 93'
+      - name: dimension94
+        type: STRING
+        comment: 'Dimension 94'
+      - name: dimension95
+        type: STRING
+        comment: 'Dimension 95'
+      - name: dimension96
+        type: STRING
+        comment: 'Dimension 96'
+      - name: dimension97
+        type: STRING
+        comment: 'Dimension 97'
+      - name: dimension98
+        type: STRING
+        comment: 'Dimension 98'
+      - name: dimension99
+        type: STRING
+        comment: 'Dimension 99'
+      - name: dimension100
+        type: STRING
+        comment: 'Dimension 100'
+      - name: client_id
+        type: INT
+        comment: 'Client ID'
+      - name: total_attributed_sales
+        type: DOUBLE
+        comment: 'Total Attributed Sales'
+      - name: instore_attributed_sales
+        type: DOUBLE
+        comment: 'In-store Attributed Sales'
+      - name: ad_spend
+        type: DOUBLE
+        comment: 'Total Ad Spend'
+      - name: ad_spend_with_inc_fraction
+        type: DOUBLE
+        comment: 'Ad Spend with Incrementality Fraction'
+      - name: attributed_sales_with_inc_fraction
+        type: DOUBLE
+        comment: 'Attributed Sales with Incrementality Fraction'
+      - name: inc_fraction_weighted_sales
+        type: DOUBLE
+        comment: 'Incrementality-weighted Sales'
+      - name: inc_fraction_weighted_spend
+        type: DOUBLE
+        comment: 'Incrementality-weighted Spend'
+
+  - id: 3
+    tableName: client_catalog.walmart_cubes.historical_constraintsPage_retailer_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: INT
+        comment: 'Client ID'
+      - name: advertiser_name
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: sp_campaign
+        type: DOUBLE
+        comment: 'Sponsored Products Campaign'
+      - name: sb_campaign
+        type: DOUBLE
+        comment: 'Sponsored Brands Campaign'
+      - name: sv_campaign
+        type: DOUBLE
+        comment: 'Sponsored Videos Campaign'
+      - name: generic_keywords
+        type: DOUBLE
+        comment: 'Generic Keywords'
+      - name: client_branded_keyword
+        type: DOUBLE
+        comment: 'Client Branded Keywords'
+      - name: competitor_branded_keyword
+        type: DOUBLE
+        comment: 'Competitor Branded Keywords'
+      - name: auto
+        type: DOUBLE
+        comment: 'Auto'
+
+  - id: 4
+    tableName: client_catalog.walmart_cubes.historical_goalsPage_retailer_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: INT
+        comment: 'Client ID'
+      - name: advertiser_name
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: total_iroas
+        type: DOUBLE
+        comment: 'Total Incremental ROAS'
+      - name: total_roas
+        type: DOUBLE
+        comment: 'Total Return on Ad Spend'
+      - name: sov
+        type: DOUBLE
+        comment: 'Share of Voice'

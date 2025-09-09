@@ -1,0 +1,255 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.seller_cubes.common_filter_view AS (
+        WITH common_filter_fact_table AS (
+          SELECT
+            *
+          FROM
+            client_catalog.seller_cubes.common_filter_fact_table
+        ),
+        client_internal_catalog AS (
+          SELECT
+            *
+          FROM
+            client_catalog.seller_cubes.client_internal_catalog
+        ),
+        brands_common_filter_fact_table AS (
+          SELECT
+            cfilter.*
+          FROM
+            client_catalog.brands_cubes.common_filter_fact_table cfilter
+            JOIN client_catalog.asc.client_refresh_metadata meta ON cfilter.client_id = meta.client_id
+          WHERE
+            meta.account_type = 'UNIFIED'
+            AND meta.is_active = true
+        ),
+        campaigns_asin_workbench AS (
+          SELECT
+            DISTINCT a.asin,
+            a.profile_name,
+            a.profile_id,
+            a.campaign_id,
+            a.portfolio_id,
+            a.campaign_name,
+            b.campaign_type,
+            b.targeting_type,
+            a.portfolio_name,
+            a.client_id
+          FROM
+            (
+              SELECT
+                DISTINCT asin,
+                profile_name,
+                profile_id,
+                campaign_id,
+                FIRST_VALUE(portfolio_id) OVER (
+                  PARTITION BY campaign_id
+                  ORDER BY
+                    report_date DESC NULLS FIRST
+                ) AS portfolio_id,
+                FIRST_VALUE(campaign_name) OVER (
+                  PARTITION BY campaign_id
+                  ORDER BY
+                    report_date DESC NULLS FIRST
+                ) AS campaign_name,
+                FIRST_VALUE(portfolio_name) OVER (
+                  PARTITION BY campaign_id
+                  ORDER BY
+                    report_date DESC NULLS FIRST
+                ) AS portfolio_name,
+                client_id
+              from
+                client_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                not asin is null
+            ) AS a
+            LEFT JOIN (
+              SELECT
+                DISTINCT campaign_id,
+                campaign_type,
+                targeting_type,
+                client_id
+              FROM
+                (
+                  select
+                    *
+                  from
+                    client_catalog.ams_cubes.campaigns_campaign_workbench
+                )
+            ) AS b ON (
+              a.campaign_id = b.campaign_id
+              and a.client_id = b.client_id
+            )
+        )
+        SELECT
+          DISTINCT a.CLIENT_ID,
+          a.ASIN,
+          a.PARENT_ASIN,
+          a.SEARCH,
+          a.BRAND,
+          a.CATEGORY,
+          a.SUBCATEGORY,
+          a.PRODUCT_GROUP,
+          a.PARENT_MANUFACTURER_CODE,
+          a.MANUFACTURER_CODE,
+          COALESCE(
+            a.CAMPAIGN_ID, c.CAMPAIGN_ID, d.CAMPAIGN_ID
+          ) as CAMPAIGN_ID,
+          COALESCE(
+            a.CAMPAIGN_NAME, c.CAMPAIGN_NAME,
+            d.CAMPAIGN_NAME
+          ) as CAMPAIGN_NAME,
+          COALESCE(a.FEED_DATE, c.FEED_DATE) as FEED_DATE,
+          COALESCE(
+            a.CAMPAIGN_TYPE, c.CAMPAIGN_TYPE,
+            d.campaign_type
+          ) as CAMPAIGN_TYPE,
+          COALESCE(
+            a.TARGETING_TYPE, c.TARGETING_TYPE,
+            d.targeting_type
+          ) as TARGETING_TYPE,
+          COALESCE(
+            a.PROFILE_NAME, c.PROFILE_NAME, d.PROFILE_NAME
+          ) as PROFILE_NAME,
+          COALESCE(
+            a.PROFILE_ID, c.PROFILE_ID, d.profile_id
+          ) as PROFILE_ID,
+          COALESCE(
+            a.PORTFOLIO_ID, c.PORTFOLIO_ID, d.profile_id
+          ) as PORTFOLIO_ID,
+          COALESCE(a.MATCH_TYPE, c.MATCH_TYPE) as MATCH_TYPE,
+          COALESCE(a.KEYWORD_TYPE, c.KEYWORD_TYPE) as KEYWORD_TYPE,
+          COALESCE(
+            a.CLIENTDETAILSID, c.CLIENTDETAILSID
+          ) as CLIENTDETAILSID,
+          COALESCE(
+            a.PORTFOLIO_NAME, c.PORTFOLIO_NAME,
+            d.PORTFOLIO_NAME
+          ) as PORTFOLIO_NAME,
+          COALESCE(
+            a.CATEGORY_HIERARCHY, c.CATEGORY_HIERARCHY
+          ) as CATEGORY_HIERARCHY,
+          COALESCE(a.SNS, c.SNS) as SNS,
+          COALESCE(
+            a.SMARTFILTER_STATUS, c.SMARTFILTER_STATUS
+          ) as SMARTFILTER_STATUS,
+          COALESCE(
+            a.DISTRIBUTOR_TYPE, c.DISTRIBUTOR_TYPE
+          ) as DISTRIBUTOR_TYPE,
+          COALESCE(
+            a.REVENUE_TIER_2, c.REVENUE_TIER_2
+          ) as REVENUE_TIER_2,
+          COALESCE(a.PLATFORM, c.PLATFORM) as PLATFORM,
+          b.dimension1,
+          b.dimension2,
+          b.dimension3,
+          b.dimension4,
+          b.dimension5,
+          b.dimension6,
+          b.dimension7,
+          b.dimension8,
+          b.dimension9,
+          b.dimension10,
+          b.dimension11,
+          b.dimension12,
+          b.dimension13,
+          b.dimension14,
+          b.dimension15,
+          b.dimension16,
+          b.dimension17,
+          b.dimension18,
+          b.dimension19,
+          b.dimension20,
+          b.dimension21,
+          b.dimension22,
+          b.dimension23,
+          b.dimension24,
+          b.dimension25,
+          b.dimension26,
+          b.dimension27,
+          b.dimension28,
+          b.dimension29,
+          b.dimension30,
+          b.dimension31,
+          b.dimension32,
+          b.dimension33,
+          b.dimension34,
+          b.dimension35,
+          b.dimension36,
+          b.dimension37,
+          b.dimension38,
+          b.dimension39,
+          b.dimension40,
+          b.dimension41,
+          b.dimension42,
+          b.dimension43,
+          b.dimension44,
+          b.dimension45,
+          b.dimension46,
+          b.dimension47,
+          b.dimension48,
+          b.dimension49,
+          b.dimension50,
+          b.dimension51,
+          b.dimension52,
+          b.dimension53,
+          b.dimension54,
+          b.dimension55,
+          b.dimension56,
+          b.dimension57,
+          b.dimension58,
+          b.dimension59,
+          b.dimension60,
+          b.dimension61,
+          b.dimension62,
+          b.dimension63,
+          b.dimension64,
+          b.dimension65,
+          b.dimension66,
+          b.dimension67,
+          b.dimension68,
+          b.dimension69,
+          b.dimension70,
+          b.dimension71,
+          b.dimension72,
+          b.dimension73,
+          b.dimension74,
+          b.dimension75,
+          b.dimension76,
+          b.dimension77,
+          b.dimension78,
+          b.dimension79,
+          b.dimension80,
+          b.dimension81,
+          b.dimension82,
+          b.dimension83,
+          b.dimension84,
+          b.dimension85,
+          b.dimension86,
+          b.dimension87,
+          b.dimension88,
+          b.dimension89,
+          b.dimension90,
+          b.dimension91,
+          b.dimension92,
+          b.dimension93,
+          b.dimension94,
+          b.dimension95,
+          b.dimension96,
+          b.dimension97,
+          b.dimension98,
+          b.dimension99,
+          b.dimension100
+        FROM
+          common_filter_fact_table a
+          LEFT JOIN client_internal_catalog b ON a.ASIN = b.asin
+          and a.CLIENT_ID = b.CLIENT_ID
+          LEFT JOIN brands_common_filter_fact_table c ON c.ASIN = a.ASIN
+          and a.CLIENT_ID = c.CLIENT_ID
+          LEFT JOIN campaigns_asin_workbench d ON d.ASIN = a.ASIN
+          and a.CLIENT_ID = d.CLIENT_ID
+      );
+

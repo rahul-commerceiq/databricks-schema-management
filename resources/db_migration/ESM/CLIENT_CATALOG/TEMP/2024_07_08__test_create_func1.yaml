@@ -1,0 +1,4 @@
+DDLType: drop_function
+changeSets:
+  - id: 1
+    functionName: CLIENT_CATALOG.temp.abc

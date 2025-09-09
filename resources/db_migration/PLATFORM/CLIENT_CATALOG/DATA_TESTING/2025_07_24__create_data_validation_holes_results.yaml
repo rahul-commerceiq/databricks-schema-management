@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.data_testing.data_validation_results
+    tableMetaData:
+      team: PLATFORM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38, 0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: CLIENT_NAME
+        type: string
+        comment: "client name"
+      - name: ACCOUNT_ID
+        type: string
+        comment: "account id"
+      - name: TABLE_NAME
+        type: string
+        comment: "table name"
+        addNotNullConstraint: true
+      - name: HOLE_DATES
+        type: string
+        comment: "hole dates"
+      - name: REPORT_TYPE
+        type: string
+        comment: "report type"
+      - name: TEST_TYPE
+        type: string
+        comment: "test type"
+      - name: RETAILER
+        type: string
+        comment: "retailer"
+      - name: REPORT_DATE
+        type: string
+        comment: "report date"
+      - name: CREATION_TIME
+        type: timestamp default current_timestamp()
+        comment: "creation  time"
+

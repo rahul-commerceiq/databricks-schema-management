@@ -1,0 +1,95 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.walmart_cubes.campaigns_metadata_view (
+      campaign_id, campaign_name, status, client_id, daily_budget, total_budget
+      ) AS
+      select
+      distinct campaign_id,
+      first_value(campaign_name, true) ignore nulls over (
+      partition by campaign_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as campaign_name,
+      first_value(status, true) ignore nulls over (
+      partition by campaign_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as status,
+      first_value(client_id, true) ignore nulls over (
+      partition by campaign_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as client_id,
+      first_value(daily_budget, true) ignore nulls over (
+      partition by campaign_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as daily_budget,
+      first_value(total_budget, true) ignore nulls over (
+      partition by campaign_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as total_budget
+      from
+      client_catalog.walmart_cubes.campaigns_metadata
+  - id: 2
+    viewStatement:
+      create or replace view client_catalog.walmart_cubes.keywords_metadata_view (
+      keyword_id, client_id, bid, state_latest
+      ) AS
+      select
+      distinct keyword_id,
+      first_value(client_id, true) ignore nulls over (
+      partition by keyword_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as client_id,
+      first_value(bid, true) ignore nulls over (
+      partition by keyword_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as bid,
+      first_value(state_latest, true) ignore nulls over (
+      partition by keyword_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as state_latest
+      from
+      client_catalog.walmart_cubes.keywords_metadata
+  - id: 3
+    viewStatement:
+      create or replace view client_catalog.walmart_cubes.skus_metadata_view (
+      campaign_id, ad_group_id, item_id, ad_group_content_id, advertiser_id, client_id, bid, state_latest
+      ) AS
+      select
+      distinct campaign_id, ad_group_id, item_id, ad_group_content_id, advertiser_id,
+      first_value(client_id, true) ignore nulls over (
+      partition by campaign_id, ad_group_id, item_id, ad_group_content_id, advertiser_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as client_id,
+      first_value(bid, true) ignore nulls over (
+      partition by campaign_id, ad_group_id, item_id, ad_group_content_id, advertiser_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as bid,
+      first_value(state_latest, true) ignore nulls over (
+      partition by campaign_id, ad_group_id, item_id, ad_group_content_id, advertiser_id
+      order by
+      timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+      AND UNBOUNDED FOLLOWING
+      ) as state_latest
+      from
+      client_catalog.walmart_cubes.skus_metadata

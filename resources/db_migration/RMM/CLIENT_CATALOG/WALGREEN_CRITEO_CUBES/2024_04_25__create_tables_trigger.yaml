@@ -1,0 +1,954 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.shipt_criteo_cubes.line_items_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ENTITY_ID
+        type: DECIMAL(18, 0)
+        comment: "Entity Id"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_TYPE_NAME
+        type: STRING
+        comment: "Campaign Type Name"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: START_DATE
+        type: DATE
+        comment: "Start Date"
+      - name: END_DATE
+        type: DATE
+        comment: "End Date"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: "Target Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: BID_STRATEGY
+        type: STRING
+        comment: "Bid Strategy"
+      - name: DAILY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Daily Pacing"
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: "Budget"
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: "Budget Remaining"
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: "Budget Spent"
+      - name: MONTHLY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Monthly Pacing"
+      - name: IS_AUTO_DAILY_PACING
+        type: BOOLEAN
+        comment: "Is Auto Daily Pacing"
+      - name: LINE_ITEMS_PLACEMENT_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Line Items Placement Impressions 14D"
+      - name: CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Clicks 14D"
+      - name: SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Spend 14D"
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders 14D"
+      - name: ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units 14D"
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales 14D"
+      - name: LINE_ITEM_CTR_14D
+        type: DECIMAL(38, 4)
+        comment: "Line Item Ctr 14D"
+      - name: CPC_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpc 14D"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpo 14D"
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Assisted Sales 14D"
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Assisted Units 14D"
+      - name: SEARCH_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Impressions 14D"
+      - name: SEARCH_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Clicks 14D"
+      - name: SEARCH_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Spend 14D"
+      - name: SEARCH_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Attributed Orders 14D"
+      - name: SEARCH_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Attributed Units 14D"
+      - name: SEARCH_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Attributed Sales 14D"
+      - name: SEARCH_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Assisted Sales 14D"
+      - name: SEARCH_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Assisted Units 14D"
+      - name: CATEGORY_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Impressions 14D"
+      - name: CATEGORY_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Clicks 14D"
+      - name: CATEGORY_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Spend 14D"
+      - name: CATEGORY_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Attributed Orders 14D"
+      - name: CATEGORY_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Attributed Units 14D"
+      - name: CATEGORY_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Attributed Sales 14D"
+      - name: CATEGORY_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Assisted Sales 14D"
+      - name: CATEGORY_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Assisted Units 14D"
+      - name: PRODUCTDETAIL_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Impressions 14D"
+      - name: PRODUCTDETAIL_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Clicks 14D"
+      - name: PRODUCTDETAIL_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Spend 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Attributed Orders 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Attributed Units 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Attributed Sales 14D"
+      - name: PRODUCTDETAIL_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Assisted Sales 14D"
+      - name: PRODUCTDETAIL_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Assisted Units 14D"
+      - name: LAST_BID_CHANGE
+        type: DATE
+        comment: "Last Bid Change"
+      - name: LAST_MAX_BID_CHANGE
+        type: DATE
+        comment: "Last Max Bid Change"
+      - name: LAST_BUDGET_CHANGE
+        type: DATE
+        comment: "Last Budget Change"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: REPORT_PULLED_DATE
+        type: DATE
+        comment: "Report Pulled Date"
+  - id: 2
+    tableName: client_catalog.shipt_criteo_cubes.promoted_products_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ENTITY_ID
+        type: DECIMAL(18, 0)
+        comment: "Entity Id"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: PROMOTED_PRODUCT_ID
+        type: STRING
+        comment: "Promoted Product Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: "Target Bid"
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: "Product Name"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: BRAND_ID
+        type: STRING
+        comment: "Brand Id"
+      - name: BRAND_NAME
+        type: STRING
+        comment: "Brand Name"
+      - name: PRICE
+        type: DECIMAL(38, 2)
+        comment: "Price"
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: BID_OVERRIDE
+        type: DECIMAL(38, 8)
+        comment: "Bid Override"
+      - name: PROMOTED_PRODUCT_STATUS
+        type: STRING
+        comment: "Promoted Product Status"
+      - name: IS_IN_STOCK
+        type: BOOLEAN
+        comment: "Is In Stock"
+      - name: GTIN
+        type: STRING
+        comment: "Gtin"
+      - name: MPN
+        type: STRING
+        comment: "Mpn"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Clicks 14D"
+      - name: IMPRESSION_14D
+        type: DECIMAL(38, 0)
+        comment: "Impression 14D"
+      - name: SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Spend 14D"
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales 14D"
+      - name: ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units 14D"
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders 14D"
+      - name: CPC_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpc 14D"
+      - name: CTR_14D
+        type: DECIMAL(38, 4)
+        comment: "Ctr 14D"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpo 14D"
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: LAST_BID_CHANGE
+        type: DATE
+        comment: "Last Bid Change"
+      - name: SKU_PROFITABILITY_BAND
+        type: STRING
+        comment: "Sku Profitability Band"
+      - name: SKU_INVENTORY_FLAG
+        type: STRING
+        comment: "Sku Inventory Flag"
+      - name: SKU_SRI
+        type: STRING
+        comment: "Sku Sri"
+      - name: SKU_SRI_CHANGE
+        type: STRING
+        comment: "Sku Sri Change"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: REPORT_PULLED_DATE
+        type: DATE
+        comment: "Report Pulled Date"
+  - id: 3
+    tableName: client_catalog.walgreen_criteo_cubes.promoted_products_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ENTITY_ID
+        type: DECIMAL(18, 0)
+        comment: "Entity Id"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: PROMOTED_PRODUCT_ID
+        type: STRING
+        comment: "Promoted Product Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: "Target Bid"
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: "Product Name"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: BRAND_ID
+        type: STRING
+        comment: "Brand Id"
+      - name: BRAND_NAME
+        type: STRING
+        comment: "Brand Name"
+      - name: PRICE
+        type: DECIMAL(38, 2)
+        comment: "Price"
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: BID_OVERRIDE
+        type: DECIMAL(38, 8)
+        comment: "Bid Override"
+      - name: PROMOTED_PRODUCT_STATUS
+        type: STRING
+        comment: "Promoted Product Status"
+      - name: IS_IN_STOCK
+        type: BOOLEAN
+        comment: "Is In Stock"
+      - name: GTIN
+        type: STRING
+        comment: "Gtin"
+      - name: MPN
+        type: STRING
+        comment: "Mpn"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Clicks 14D"
+      - name: IMPRESSION_14D
+        type: DECIMAL(38, 0)
+        comment: "Impression 14D"
+      - name: SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Spend 14D"
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales 14D"
+      - name: ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units 14D"
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders 14D"
+      - name: CPC_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpc 14D"
+      - name: CTR_14D
+        type: DECIMAL(38, 4)
+        comment: "Ctr 14D"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpo 14D"
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: LAST_BID_CHANGE
+        type: DATE
+        comment: "Last Bid Change"
+      - name: SKU_PROFITABILITY_BAND
+        type: STRING
+        comment: "Sku Profitability Band"
+      - name: SKU_INVENTORY_FLAG
+        type: STRING
+        comment: "Sku Inventory Flag"
+      - name: SKU_SRI
+        type: STRING
+        comment: "Sku Sri"
+      - name: SKU_SRI_CHANGE
+        type: STRING
+        comment: "Sku Sri Change"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: REPORT_PULLED_DATE
+        type: DATE
+        comment: "Report Pulled Date"
+  - id: 4
+    tableName: client_catalog.walgreen_criteo_cubes.criteo_campaign_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: TYPE
+        type: STRING
+        comment: "Type"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: "Budget"
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: "Budget Spent"
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: "Budget Remaining"
+      - name: CLICK_ATTRIBUTION_WINDOW
+        type: STRING
+        comment: "Click Attribution Window"
+      - name: VIEW_ATTRIBUTION_WINDOW
+        type: STRING
+        comment: "View Attribution Window"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: "Spend"
+      - name: CAMPAIGN_PLACEMENT_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Campaign Placement Impressions"
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders"
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units"
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales"
+      - name: UNIQUE_VISTORS
+        type: DECIMAL(38, 0)
+        comment: "Unique Vistors"
+      - name: IMPRESSION_FREQUENCY
+        type: DECIMAL(38, 4)
+        comment: "Impression Frequency"
+      - name: BRANDS
+        type: STRING
+        comment: "Brands"
+      - name: CLICK_ATTRIBUTION_SCOPE
+        type: STRING
+        comment: "Click Attribution Scope"
+      - name: VIEW_ATTRIBUTION_SCOPE
+        type: STRING
+        comment: "View Attribution Scope"
+  - id: 5
+    tableName: client_catalog.walgreen_criteo_cubes.product_line_item_latest
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: PRODUCT_ID
+        type: STRING
+        comment: "Product Id"
+      - name: NAME
+        type: STRING
+        comment: "Name"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: BRAND_ID
+        type: STRING
+        comment: "Brand Id"
+      - name: BRAND_NAME
+        type: STRING
+        comment: "Brand Name"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: PRICE
+        type: DECIMAL(38, 2)
+        comment: "Price"
+      - name: IS_IN_STOCK
+        type: BOOLEAN
+        comment: "Is In Stock"
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: GTIN
+        type: STRING
+        comment: "Gtin"
+      - name: MPN
+        type: STRING
+        comment: "Mpn"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Updated At"
+      - name: CATALOG_ID
+        type: STRING
+        comment: "Catalog Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Creation Time"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: TYPE
+        type: STRING
+        comment: "Type"
+      - name: BID_OVERRIDE
+        type: DECIMAL(38, 8)
+        comment: "Bid Override"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: RN
+        type: DECIMAL(18, 0)
+        comment: "Rn"
+  - id: 6
+    tableName: client_catalog.walgreen_criteo_cubes.line_items_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ENTITY_ID
+        type: DECIMAL(18, 0)
+        comment: "Entity Id"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_TYPE_NAME
+        type: STRING
+        comment: "Campaign Type Name"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: START_DATE
+        type: DATE
+        comment: "Start Date"
+      - name: END_DATE
+        type: DATE
+        comment: "End Date"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: "Target Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: BID_STRATEGY
+        type: STRING
+        comment: "Bid Strategy"
+      - name: DAILY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Daily Pacing"
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: "Budget"
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: "Budget Remaining"
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: "Budget Spent"
+      - name: MONTHLY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Monthly Pacing"
+      - name: IS_AUTO_DAILY_PACING
+        type: BOOLEAN
+        comment: "Is Auto Daily Pacing"
+      - name: LINE_ITEMS_PLACEMENT_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Line Items Placement Impressions 14D"
+      - name: CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Clicks 14D"
+      - name: SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Spend 14D"
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders 14D"
+      - name: ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units 14D"
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales 14D"
+      - name: LINE_ITEM_CTR_14D
+        type: DECIMAL(38, 4)
+        comment: "Line Item Ctr 14D"
+      - name: CPC_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpc 14D"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpo 14D"
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Assisted Sales 14D"
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Assisted Units 14D"
+      - name: SEARCH_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Impressions 14D"
+      - name: SEARCH_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Clicks 14D"
+      - name: SEARCH_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Spend 14D"
+      - name: SEARCH_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Attributed Orders 14D"
+      - name: SEARCH_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Attributed Units 14D"
+      - name: SEARCH_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Attributed Sales 14D"
+      - name: SEARCH_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Assisted Sales 14D"
+      - name: SEARCH_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Assisted Units 14D"
+      - name: CATEGORY_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Impressions 14D"
+      - name: CATEGORY_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Clicks 14D"
+      - name: CATEGORY_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Spend 14D"
+      - name: CATEGORY_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Attributed Orders 14D"
+      - name: CATEGORY_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Attributed Units 14D"
+      - name: CATEGORY_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Attributed Sales 14D"
+      - name: CATEGORY_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Assisted Sales 14D"
+      - name: CATEGORY_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Assisted Units 14D"
+      - name: PRODUCTDETAIL_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Impressions 14D"
+      - name: PRODUCTDETAIL_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Clicks 14D"
+      - name: PRODUCTDETAIL_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Spend 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Attributed Orders 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Attributed Units 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Attributed Sales 14D"
+      - name: PRODUCTDETAIL_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Assisted Sales 14D"
+      - name: PRODUCTDETAIL_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Assisted Units 14D"
+      - name: LAST_BID_CHANGE
+        type: DATE
+        comment: "Last Bid Change"
+      - name: LAST_MAX_BID_CHANGE
+        type: DATE
+        comment: "Last Max Bid Change"
+      - name: LAST_BUDGET_CHANGE
+        type: DATE
+        comment: "Last Budget Change"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: REPORT_PULLED_DATE
+        type: DATE
+        comment: "Report Pulled Date"
+  - id: 7
+    tableName: client_catalog.walmart_criteo_cubes.product_line_item_latest
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: PRODUCT_ID
+        type: STRING
+        comment: "Product Id"
+      - name: NAME
+        type: STRING
+        comment: "Name"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: BRAND_ID
+        type: STRING
+        comment: "Brand Id"
+      - name: BRAND_NAME
+        type: STRING
+        comment: "Brand Name"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: PRICE
+        type: DECIMAL(38, 2)
+        comment: "Price"
+      - name: IS_IN_STOCK
+        type: BOOLEAN
+        comment: "Is In Stock"
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: GTIN
+        type: STRING
+        comment: "Gtin"
+      - name: MPN
+        type: STRING
+        comment: "Mpn"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Updated At"
+      - name: CATALOG_ID
+        type: STRING
+        comment: "Catalog Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Creation Time"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: TYPE
+        type: STRING
+        comment: "Type"
+      - name: BID_OVERRIDE
+        type: DECIMAL(38, 8)
+        comment: "Bid Override"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: RN
+        type: DECIMAL(18, 0)
+        comment: "Rn"
+  - id: 8
+    tableName: client_catalog.walmart_criteo_cubes.criteo_campaign_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: TYPE
+        type: STRING
+        comment: "Type"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: "Budget"
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: "Budget Spent"
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: "Budget Remaining"
+      - name: CLICK_ATTRIBUTION_WINDOW
+        type: STRING
+        comment: "Click Attribution Window"
+      - name: VIEW_ATTRIBUTION_WINDOW
+        type: STRING
+        comment: "View Attribution Window"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: "Spend"
+      - name: CAMPAIGN_PLACEMENT_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Campaign Placement Impressions"
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders"
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units"
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales"
+      - name: UNIQUE_VISTORS
+        type: DECIMAL(38, 0)
+        comment: "Unique Vistors"
+      - name: IMPRESSION_FREQUENCY
+        type: DECIMAL(38, 4)
+        comment: "Impression Frequency"
+      - name: BRANDS
+        type: STRING
+        comment: "Brands"
+      - name: CLICK_ATTRIBUTION_SCOPE
+        type: STRING
+        comment: "Click Attribution Scope"
+      - name: VIEW_ATTRIBUTION_SCOPE
+        type: STRING
+        comment: "View Attribution Scope"

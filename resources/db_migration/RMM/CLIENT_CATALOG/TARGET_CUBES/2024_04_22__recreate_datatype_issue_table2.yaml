@@ -1,0 +1,58 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_cubes.sov_sku_data_intraday_core_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 2 Listing Count"
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 3 Listing Count"
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 5 Listing Count"
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 10 Listing Count"
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Listing Count"
+      - name: LISTING_TYPE
+        type: STRING
+        comment: "Listing Type"
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: "Listing Page"
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: "Zipcode"
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: "Zipcode Region"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "Brand By Client Flag"
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: "Crawl Hour"

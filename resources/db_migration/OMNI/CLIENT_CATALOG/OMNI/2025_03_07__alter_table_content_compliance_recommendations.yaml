@@ -1,0 +1,95 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: retailer_title
+      type: STRING
+      comment: "Title of the product crawled from the retailer page"
+  - id: 2
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: pim_title
+      type: STRING
+      comment: "Title of the product from PIM"
+  - id: 3
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: retailer_images
+      type: ARRAY<STRING>
+      comment: "Images of the product crawled from the retailer page"
+  - id: 4
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: pim_images
+      type: ARRAY<STRING>
+      comment: "Images of the product from PIM"
+  - id: 5
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: retailer_description
+      type: STRING
+      comment: "Description of the product crawled from the retailer page"
+  - id: 6
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: pim_description
+      type: STRING
+      comment: "Description of the product from PIM"
+  - id: 7
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: retailer_bullet_points
+      type: ARRAY<STRING>
+      comment: "Bullet points of the product crawled from the retailer page"
+  - id: 8
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: pim_bullet_points
+      type: ARRAY<STRING>
+      comment: "Bullet points of the product from PIM"
+  - id: 9
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: metadata
+      type: STRUCT<
+          measure_groups ARRAY<
+              STRUCT<
+                  measure_group_name STRING,
+                  measure_details ARRAY<
+                      STRUCT<
+                          measure STRING,
+                          score DECIMAL(32,4),
+                          original_score DECIMAL(32,4),
+                          measure_target DECIMAL(32,4),
+                          measure_display STRING
+                      >
+                  >
+              >
+          >
+        >
+      comment: "Metadata for the content measure groups and measures"
+  - id: 10
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: retailer_product_url
+      type: STRING
+      comment: "URL of the product on the retailer's website"
+  - id: 11
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+      name: retailer_screenshot_url
+      type: STRING
+      comment: "URL of the screenshot of the product on the retailer's website"
+

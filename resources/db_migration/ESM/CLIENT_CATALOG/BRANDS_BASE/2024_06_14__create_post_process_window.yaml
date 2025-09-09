@@ -1,0 +1,27 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.post_processing_time_window
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: REQUEST_ID
+        type: BIGINT
+        addNotNullConstraint: true
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        comment: "request id"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: RETAILER
+        type: string
+        comment: "retailer"
+      - name: RUN_STATUS
+        type: string
+        comment: "run status"
+      - name: RUN_START_TIME
+        type: TIMESTAMP
+        comment: "run start time"

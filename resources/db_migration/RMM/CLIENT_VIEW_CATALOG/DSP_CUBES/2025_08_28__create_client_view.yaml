@@ -1,0 +1,15 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.dsp_cubes.dsp_taxonomy_filter_view AS
+      SELECT *
+      FROM client_catalog.dsp_cubes.dsp_taxonomy_filter_view t
+      WHERE EXISTS (
+      SELECT 1
+      FROM admin_catalog.ciq.access_control_table a
+      JOIN admin_catalog.ciq.parent_child_mapping b
+      ON a.client_id = b.parent_client_id
+      WHERE LOWER(a.user_id) = LOWER(current_user())
+      AND b.child_client_id = t.client_id
+      );

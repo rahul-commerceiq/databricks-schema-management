@@ -1,0 +1,636 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.unified_es_filter_data_amazon
+    tableMetaData:
+      team: 'ESM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ROW_NUMBER
+        type: DECIMAL(18, 0)
+        comment: 'Row Number'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+      - name: ES_DATA_SET_NAME
+        type: STRING
+        comment: 'Es Data Set Name'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+  - id: 2
+    tableName: client_catalog.brands_base.unified_es_filter_data_walmart
+    tableMetaData:
+      team: 'ESM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ROW_NUMBER
+        type: DECIMAL(18, 0)
+        comment: 'Row Number'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+      - name: ES_DATA_SET_NAME
+        type: STRING
+        comment: 'Es Data Set Name'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'

@@ -1,0 +1,46 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: >
+      CREATE OR REPLACE VIEW client_view_catalog.ams_cubes.budget_reporting_campaign_workbench (
+        TIME_FRAME,
+        CLIENT_ID,
+        LEVEL_1,
+        LEVEL_2,
+        LEVEL_3,
+        LEVEL_4,
+        LEVEL_5,
+        FEED_DATE,
+        PLANNED_BUDGET,
+        DAYS_LEFT_IN_PERIOD,
+        WEIGHTS,
+        SPENDS,
+        TOTAL_BUDGET,
+        AVG_SPENDS,
+        ATTRIBUTEDSALES1DSAMESKU,
+        ATTRIBUTEDUNITSORDERED14D,
+        ATTRIBUTEDSALESNEWTOBRAND14D,
+        COST,
+        ATTRIBUTEDSALES7DSAMESKU,
+        INCREMENTAL_FRACTION,
+        ATTRIBUTEDSALES14DSAMESKU,
+        ATTRIBUTEDSALES7D,
+        IMPRESSIONS,
+        ATTRIBUTEDSALES1D,
+        CLICKS,
+        ATTRIBUTEDORDERSNEWTOBRAND14D,
+        ATTRIBUTEDSALES14D,
+        ESTIMATED_MISSED_IMPRESSIONS_UPPER7D,
+        ATTRIBUTEDUNITSORDEREDNEWTOBRAND14D,
+        ATTRIBUTEDCONVERSIONS14D,
+        ESTIMATED_MISSED_CLICKS_UPPER7D,
+        PERCENT_TIME_IN_BUDGET,
+        SPENDS_AGGREGATE
+      )
+      WITH SCHEMA BINDING
+      AS SELECT *  FROM CLIENT_CATALOG.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_WORKBENCH 
+              WHERE CLIENT_ID IN (
+              SELECT DISTINCT b.child_client_id 
+              FROM admin_catalog.ciq.access_control_table a 
+              INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user() 
+              )

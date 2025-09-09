@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.chewy_promoteiq_cubes.sov_search_term_brand_mapping_core_output
+    forceDrop: true

@@ -1,0 +1,21 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.bf_pool
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: provider
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'IP Provider'
+      - name: name
+        type: STRING
+        comment: 'Name of the pool'
+      - name: exclusive
+        type: BOOLEAN
+        comment: 'If the pool is exclusive'
+      - name: type
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Type of the pool (Residential, Datacenter, Browser)'

@@ -1,0 +1,74 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.alert_type_alert_name_mapping_simulation
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38, 0)
+        comment: "client id"
+      - name: ID
+        type: decimal(38, 0)
+        comment: "id"
+      - name: ALERT_TYPE_ID
+        type: decimal(38, 0)
+        comment: "alert type id"
+      - name: ALERT_NAME
+        type: string
+        comment: "alert name"
+      - name: ALERT_NAME_LABEL
+        type: string
+        comment: "alert name label"
+      - name: CLIENTDETAILSID
+        type: decimal(38, 0)
+        comment: "clientdetailsid"
+      - name: DISPLAY_ORDER
+        type: decimal(38, 0)
+        comment: "display order"
+      - name: UI_DISPLAY
+        type: boolean
+        comment: "ui display"
+      - name: EMAIL_ENABLE
+        type: boolean
+        comment: "email enable"
+      - name: WORKFLOW_TRIGGER
+        type: boolean
+        comment: "workflow trigger"
+      - name: ESTIMATE_WORKFLOW_TRIGGER
+        type: boolean
+        comment: "estimate workflow trigger"
+  - id: 2
+    tableName: client_catalog.aramus.client_subscription_details
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: ID
+        type: BIGINT
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        comment: "id"
+      - name: CLIENT_ID
+        type: string
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: PRODUCT_LINE
+        type: string
+        comment: "product line"
+      - name: SUBSCRIPTION_STATUS
+        type: string
+        comment: "subscription status"
+      - name: CREATED_AT
+        type: timestamp default cast(current_timestamp() as timestamp)
+        comment: "client id"
+      - name: UPDATED_AT
+        type: timestamp default current_timestamp()
+        comment: "updated at"
+      - name: SUBSCRIPTION_START_DATE
+        type: date
+        comment: "subscription start date"
+      - name: SUBSCRIPTION_END_DATE
+        type: string
+        comment: "subscription end date"

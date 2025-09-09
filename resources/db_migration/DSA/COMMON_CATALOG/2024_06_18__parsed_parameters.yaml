@@ -1,0 +1,60 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION common_catalog.efundamentals.parse_parameters(arr1 ARRAY<STRING>, arr2 ARRAY<STRING>)
+        returns boolean
+        language python
+        AS $$
+        import json
+        from pyspark.sql.types import *
+        schema = StructType([
+            StructField('threshold', DoubleType(), True),
+            StructField('threshold2', DoubleType(), True),
+            StructField('retailer_threshold', ArrayType(
+                StructType([
+                    StructField('retailer', StringType(), True),
+                    StructField('threshold', DoubleType(), True),
+                    StructField('threshold2', DoubleType(), True),
+                ])
+            ), True),
+            StructField('targets', ArrayType(
+                StructType([
+                    StructField('category', StringType(), True),
+                    StructField('brand', StringType(), True),
+                    StructField('target_shelves', ArrayType(
+                        StructType([
+                            StructField('name', StringType(), True),
+                            StructField('retailer', StringType(), True),
+                        ])
+                    ), True),
+                    StructField('search_terms', ArrayType(StringType()), True),
+                ])
+            ), True)
+        ])
+        
+        def process_json(json_str):
+            # Parse the JSON string into a Python dictionary
+            obj = json.loads(json_str)
+            
+            # Process the targets field
+            if 'targets' in obj:
+                new_targets = []
+                for target in obj['targets']:
+                    parsed_shelves = None
+                    if target and 'target_shelves' in target:
+                        parsed_shelves = [json.loads(ts) for ts in target['target_shelves']]
+                    new_target = {
+                        **target,
+                        'target_shelves': parsed_shelves
+                    }
+                    new_targets.append(new_target)
+                obj['targets'] = new_targets
+            
+            # Process the retailer_threshold field
+            if 'retailer_threshold' in obj:
+                new_retailer_threshold = [rt.copy() for rt in obj['retailer_threshold']]
+                obj['retailer_threshold'] = new_retailer_threshold
+            
+            return obj
+        $$

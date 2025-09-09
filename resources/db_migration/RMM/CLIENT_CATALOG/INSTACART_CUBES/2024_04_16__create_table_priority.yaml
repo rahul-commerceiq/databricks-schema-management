@@ -1,0 +1,100 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_sku_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: UPC
+        type: STRING
+        comment: "Upc"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: SKU_ID
+        type: STRING
+        comment: "Sku Id"
+      - name: SKU_TITLE
+        type: STRING
+        comment: "Sku Title"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: "Ad Group Id"
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: "Ad Group Name"
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: "Ad Group Status"
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: "Ad Group Product Status"
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: "Spend"
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Attributed Sales"
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: "Attributed Quantities"
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: "Roas"
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: "Average Cpc"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: "Product Size"
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Ntb Attributed Sales"
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Percent Ntb Attributed Sales"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: "Sku Image Url"
+      - name: SKU_URL
+        type: STRING
+        comment: "Sku Url"
+      - name: BRAND_NAME
+        type: STRING
+        comment: "Brand Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Linear Attributed Sales"
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: "Linear Attributed Quantities"
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Linear Ntb Attributed Sales"
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Linear Percent Ntb Attributed Sales"

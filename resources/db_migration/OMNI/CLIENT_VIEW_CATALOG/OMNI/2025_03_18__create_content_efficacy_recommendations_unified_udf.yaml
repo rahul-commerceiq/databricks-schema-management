@@ -1,0 +1,70 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.content_efficacy_recommendations_unified(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        client_id DECIMAL(38,0),
+        retailer_id DECIMAL(38,0),
+        product_id STRING,
+        current_title STRING,
+        all_trends STRING,
+        relevant_trends STRING,
+        enhanced_title STRING,
+        is_recommended BOOLEAN,
+        created_timestamp TIMESTAMP,
+        plan DECIMAL(32,4),
+        actuals DECIMAL(32,4),
+        forecast DECIMAL(32,4),
+        projected DECIMAL(32,4),
+        gap_to_plan DECIMAL(32,4),
+        period STRING,
+        retailer_gap_to_plan_contribution DECIMAL(32,4),
+        plan_start_date DATE,
+        plan_end_date DATE,
+        actuals_start_date DATE,
+        actuals_end_date DATE,
+        forecast_start_date DATE,
+        forecast_end_date DATE
+      )
+      RETURN 
+      WITH Filtered_CE AS (
+          SELECT *
+          FROM client_view_catalog.omni.content_efficacy_recommendations
+          WHERE client_id = c_id
+      ), Filtered_PGS AS (
+          SELECT *
+          FROM client_view_catalog.omni.plan_gap_summary
+          WHERE client_id = c_id
+      )
+      SELECT 
+        CE.client_id,
+        CE.retailer_id,
+        CE.product_id,
+        CE.current_title,
+        CE.all_trends,
+        CE.relevant_trends,
+        CE.enhanced_title,
+        CE.is_recommended,
+        CE.created_timestamp,
+        PGS.plan,
+        PGS.actuals,
+        PGS.forecast,
+        PGS.projected,
+        PGS.gap_to_plan,
+        PGS.period,
+        PGS.retailer_gap_to_plan_contribution,
+        PGS.plan_start_date,
+        PGS.plan_end_date,
+        PGS.actuals_start_date,
+        PGS.actuals_end_date,
+        PGS.forecast_start_date,
+        PGS.forecast_end_date
+      FROM 
+          Filtered_CE CE
+      INNER JOIN 
+          Filtered_PGS PGS
+      ON 
+          CE.product_id = PGS.product_id AND CE.retailer_id = PGS.retailer_id;

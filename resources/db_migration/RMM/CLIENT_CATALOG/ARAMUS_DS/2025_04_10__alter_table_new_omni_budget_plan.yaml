@@ -1,0 +1,44 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.omni_budget_plan
+    alterationType: add_column
+    column:
+      name: GOAL_TYPE
+      type: STRING
+      comment: "GOAL_TYPE"
+  - id: 2
+    tableName: client_catalog.brands_cubes.omni_budget_plan
+    alterationType: add_column
+    column:
+      name: GOAL_VALUE
+      type: DECIMAL(38, 4)
+      comment: "GOAL_VALUE"
+  - id: 3
+    tableName: client_catalog.brands_cubes.omni_budget_plan
+    alterationType: add_column
+    column:
+      name: BID_OPTIMIZATION_TYPE
+      type: STRING
+      comment: "BID_OPTIMIZATION_TYPE"
+  - id: 4
+    tableName: client_catalog.brands_cubes.omni_budget_plan
+    alterationType: add_column
+    column:
+      name: BUDGET_OPTIMIZATION_TYPE
+      type: STRING
+      comment: "BUDGET_OPTIMIZATION_TYPE"      
+  - id: 5
+    tableName: client_catalog.brands_cubes.omni_budget_plan
+    alterationType: add_column
+    column:
+      name: BID_OPTIMIZATION_PACE
+      type: STRING
+      comment: "BID_OPTIMIZATION_PACE"
+  - id: 6
+    tableName: client_catalog.brands_cubes.omni_budget_plan
+    alterationType: add_column
+    column:
+      name: BUDGET_OPTIMIZATION_PACE
+      type: STRING
+      comment: "BUDGET_OPTIMIZATION_PACE"

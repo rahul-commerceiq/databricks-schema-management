@@ -1,0 +1,37 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.efundamentals.products_graph_esm
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: product_id
+        type: STRING
+        comment: "product_id"
+      - name: retailer_id
+        type: STRING
+        comment: "retailer id"
+      - name: retailer_name
+        type: STRING
+        comment: "retailer name"
+      - name: retailer_iso_code
+        type: STRING
+        comment: "retailer iso code"
+      - name: category
+        type: STRING
+        comment: "category"
+      - name: sub_category
+        type: STRING
+        comment: "sub category"
+      - name: manufacturer_name
+        type: STRING
+        comment: "manufacturer name"
+      - name: brand_name
+        type: STRING
+        comment: "brand name"
+      - name: sub_brand_name
+        type: STRING
+        comment: "sub brand name"
+      - name: user
+        type: STRING
+        comment: "user"

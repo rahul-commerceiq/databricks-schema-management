@@ -1,0 +1,101 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_unpivot as (
+      select
+      *
+      from
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_data UNPIVOT(
+      metric_value FOR metric IN (
+      page_views,
+      units_ordered,
+      unit_conversion,
+      ordered_product_sales,
+      asp
+      )
+      )
+      ORDER BY
+      timeperiod
+      );
+  - id: 2
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_py_unpivot_qtr as (
+      select
+      *
+      from
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_py_data_qtr UNPIVOT(
+      metric_value FOR metric IN (
+      page_views, units_ordered, unit_conversion, ordered_product_sales, asp
+      )
+      )
+      ORDER BY
+      timeperiod
+      );
+  - id: 3
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_unpivot_qtr as (
+      SELECT
+      *
+      FROM
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_data_qtr UNPIVOT (
+      metric_value FOR metric IN ( page_views, units_ordered, unit_conversion, ordered_product_sales, asp
+      )
+      ) ORDER BY
+      timeperiod
+      );
+  - id: 4
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_py_unpivot_monthly as
+      (
+      select
+      *
+      from
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_py_data_monthly UNPIVOT(
+      metric_value FOR metric IN (
+      page_views,
+      units_ordered,
+      unit_conversion,
+      ordered_product_sales,
+      asp
+      )
+      )
+      ORDER BY
+      timeperiod
+      );
+  - id: 5
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_unpivot_monthly as (
+      select
+      *
+      from
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_data_monthly UNPIVOT(
+      metric_value FOR metric IN (
+      page_views,
+      units_ordered,
+      unit_conversion,
+      ordered_product_sales,
+      asp
+      )
+      )
+      ORDER BY
+      timeperiod
+      );
+  - id: 6
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_py_unpivot as (
+      select
+      *
+      from
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_py_data UNPIVOT(
+      metric_value FOR metric IN (
+      page_views,
+      units_ordered,
+      unit_conversion,
+      ordered_product_sales,
+      asp
+      )
+      )
+      ORDER BY
+      timeperiod
+      );

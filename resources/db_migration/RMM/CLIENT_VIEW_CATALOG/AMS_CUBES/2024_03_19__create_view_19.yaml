@@ -1,0 +1,39 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT
+      AS ( select * from client_catalog.ams_cubes.budget_reporting_campaign_timeslice_py_data 
+      UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+      ORDER BY timeperiod )
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT_MONTHLY
+        AS ( select * from client_catalog.ams_cubes.budget_reporting_campaign_py_data_monthly 
+        UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+        ORDER BY timeperiod )
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT_QTR as
+        ( select * from client_catalog.ams_cubes.budget_reporting_campaign_py_data_qtr 
+        UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+        ORDER BY timeperiod )
+  - id: 4
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT as 
+        ( select * from client_catalog.ams_cubes.budget_reporting_campaign_timeslice_data 
+        UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+        ORDER BY timeperiod )
+  - id: 5
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT_MONTHLY as 
+       ( select * from client_catalog.ams_cubes.budget_reporting_campaign_timeslice_data_monthly 
+       UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+       ORDER BY timeperiod )
+  - id: 6
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT_QTR as 
+          ( select * from client_catalog.ams_cubes.budget_reporting_campaign_timeslice_data_qtr 
+          UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+          ORDER BY timeperiod )
+

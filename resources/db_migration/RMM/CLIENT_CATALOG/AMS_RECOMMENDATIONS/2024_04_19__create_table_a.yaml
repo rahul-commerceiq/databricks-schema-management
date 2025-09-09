@@ -1,0 +1,215 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_recommendations.campaigns_out_of_budget
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PROFILE_ID
+        type: STRING
+        comment: 'Profile Id'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38, 2)
+        comment: 'Daily Budget'
+      - name: COST
+        type: DECIMAL(38, 2)
+        comment: 'Cost'
+      - name: SALES
+        type: DECIMAL(38, 2)
+        comment: 'Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: ACOS
+        type: DECIMAL(38, 2)
+        comment: 'Acos'
+      - name: DAYS_OOB_IN_LAST_30_DAYS
+        type: DECIMAL(38, 0)
+        comment: 'Days Oob In Last 30 Days'
+  - id: 2
+    tableName: client_catalog.ams_recommendations.important_keywords_new_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: CATEGORY_ID
+        type: DECIMAL(38, 0)
+        comment: 'Category Id'
+      - name: CATEGORY_NAME
+        type: STRING
+        comment: 'Category Name'
+      - name: CATEGORY_TYPE
+        type: STRING
+        comment: 'Category Type'
+      - name: HARVEST_SEARCH_TERM
+        type: STRING
+        comment: 'Harvest Search Term'
+      - name: CLASSIFICATION
+        type: STRING
+        comment: 'Classification'
+      - name: RECOMMENDATION
+        type: STRING
+        comment: 'Recommendation'
+      - name: PRIORITY_NO
+        type: DECIMAL(38, 0)
+        comment: 'Priority No'
+      - name: HARVEST_SEARCH_TERM_RANK
+        type: DECIMAL(38,4)
+        comment: 'Harvest Search Term Rank'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: COST_SUM
+        type: DECIMAL(38, 2)
+        comment: 'Cost Sum'
+      - name: IMPRESSIONS_SUM
+        type: DECIMAL(38, 0)
+        comment: 'Impressions Sum'
+      - name: CLICKS_SUM
+        type: DECIMAL(38, 0)
+        comment: 'Clicks Sum'
+      - name: ORDERS_SUM
+        type: DECIMAL(38, 2)
+        comment: 'Orders Sum'
+      - name: UNITS_SUM
+        type: DECIMAL(38, 2)
+        comment: 'Units Sum'
+      - name: SALES_SUM
+        type: DECIMAL(38, 2)
+        comment: 'Sales Sum'
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: 'Campaign List'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+  - id: 3
+    tableName: client_catalog.ams_recommendations.low_conversion_search_terms_modulus
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: CLIENT
+        type: STRING
+        comment: 'Client'
+      - name: PROFILE_ID
+        type: STRING
+        comment: 'Profile Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: STATE
+        type: STRING
+        comment: 'State'
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: 'Keyword Text'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: IS_BRANDED
+        type: DECIMAL(1, 0)
+        comment: 'Is Branded'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38, 2)
+        comment: 'Daily Budget'
+      - name: BID
+        type: DECIMAL(38, 2)
+        comment: 'Bid'
+      - name: DATEOFBIDCHANGE
+        type: DATE
+        comment: 'Dateofbidchange'
+      - name: DAYSSINCELASTBIDCHANGE
+        type: DECIMAL(9, 0)
+        comment: 'Dayssincelastbidchange'
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Spend'
+      - name: SALES1D
+        type: DECIMAL(38, 2)
+        comment: 'Sales1D'
+      - name: SALES7D
+        type: DECIMAL(38, 2)
+        comment: 'Sales7D'
+      - name: SALES14D
+        type: DECIMAL(38, 2)
+        comment: 'Sales14D'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: DAILYAVGIMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Dailyavgimpressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: UNITSORDERED1D
+        type: DECIMAL(38, 2)
+        comment: 'Unitsordered1D'
+      - name: UNITSORDERED7D
+        type: DECIMAL(38, 2)
+        comment: 'Unitsordered7D'
+      - name: UNITSORDERED14D
+        type: DECIMAL(38, 2)
+        comment: 'Unitsordered14D'
+      - name: ORDERS1D
+        type: DECIMAL(38, 2)
+        comment: 'Orders1D'
+      - name: ORDERS7D
+        type: DECIMAL(38, 2)
+        comment: 'Orders7D'
+      - name: ORDERS14D
+        type: DECIMAL(38, 2)
+        comment: 'Orders14D'
+      - name: '`ACOS%`'
+        type: DECIMAL(38, 2)
+        comment: 'ACOS%'
+      - name: '`CTR%`'
+        type: DECIMAL(38, 2)
+        comment: 'CTR%'
+      - name: ACPC
+        type: DECIMAL(38, 2)
+        comment: 'Acpc'
+      - name: '`CONVERSION%`'
+        type: DECIMAL(38, 2)
+        comment: 'CONVERSION%'
+      - name: RECOMMENDEDBID
+        type: DECIMAL(38, 7)
+        comment: 'Recommendedbid'
+      - name: FEED_DATE
+        type: TIMESTAMP_LTZ
+        comment: 'Feed Date'

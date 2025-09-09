@@ -1,0 +1,282 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.chewy.advertisers
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: ADVERTISER
+        type: STRING
+        comment: "Advertiser"
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: "Advertiser Name"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        comment: "Is Active"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Creation Timestamp"
+      - name: UPDATED_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Updated Timestamp"
+  - id: 2
+    tableName: client_catalog.chewy.sp_campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: ID
+        type: STRING
+        comment: "ID"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_START_DATE
+        type: TIMESTAMP
+        comment: "Campaign Start Date"
+      - name: CAMPAIGN_END_DATE
+        type: TIMESTAMP
+        comment: "Campaign End Date"
+      - name: BUDGET
+        type: DECIMAL(38, 0)
+        comment: "Budget"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: ADVERTISER
+        type: STRING
+        comment: "Advertiser"
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: "Budget Type"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: CREATED_ON
+        type: TIMESTAMP
+        comment: "Created On"
+      - name: UPDATED_ON
+        type: TIMESTAMP
+        comment: "Updated On"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: PRODUCT_BIDS
+        type: ARRAY<STRING>
+        comment: "Product Bids"
+      - name: BID_MODIFIERS
+        type: ARRAY<STRING>
+        comment: "Bid Modifiers"
+      - name: PRODUCTS
+        type: ARRAY<STRING>
+        comment: "Products"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Creation Timestamp"
+  - id: 3
+    tableName: client_catalog.chewy.sb_campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: ID
+        type: STRING
+        comment: "ID"
+      - name: ASSET_ID
+        type: STRING
+        comment: "Asset ID"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_START_DATE
+        type: TIMESTAMP
+        comment: "Campaign Start Date"
+      - name: CAMPAIGN_END_DATE
+        type: TIMESTAMP
+        comment: "Campaign End Date"
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: "CPC"
+      - name: BUDGET
+        type: DECIMAL(38, 0)
+        comment: "Budget"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: ADVERTISER
+        type: STRING
+        comment: "Advertiser"
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: "Budget Type"
+      - name: AD_FORMAT
+        type: STRING
+        comment: "Ad Format"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: CLICKURL
+        type: STRING
+        comment: "Clickurl"
+      - name: CREATED_ON
+        type: TIMESTAMP
+        comment: "Created On"
+      - name: UPDATED_ON
+        type: TIMESTAMP
+        comment: "Updated On"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: BID_MODIFIERS
+        type: ARRAY<STRING>
+        comment: "Bid Modifiers"
+      - name: PRODUCTS
+        type: ARRAY<STRING>
+        comment: "Products"
+      - name: MASTER_CAT1
+        type: STRING
+        comment: "Master Cat1"
+      - name: MASTER_CAT2
+        type: STRING
+        comment: "Master Cat2"
+      - name: MASTER_CAT3
+        type: STRING
+        comment: "Master Cat3"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Creation Timestamp"
+  - id: 4
+    tableName: client_catalog.chewy.sp_products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: PRODUCT_ID
+        type: STRING
+        comment: "Product ID"
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: "Product Name"
+      - name: BRAND_ID
+        type: STRING
+        comment: "Brand ID"
+      - name: BRAND_NAME
+        type: STRING
+        comment: "Brand Name"
+      - name: CATEGORY_IDS
+        type: ARRAY<STRING>
+        comment: "Category IDs"
+      - name: PARENT_PART_NUMBER
+        type: STRING
+        comment: "Parent Part Number"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image URL"
+      - name: IS_AVAILABLE
+        type: BOOLEAN
+        comment: "Is Available"
+      - name: BID_RECOMMENDED_PRICES
+        type: STRING
+        comment: "Bid Recommended Prices"
+      - name: RATING
+        type: STRING
+        comment: "Rating"
+      - name: IS_RX
+        type: BOOLEAN
+        comment: "Is RX"
+      - name: FACET_TOKENS
+        type: ARRAY<STRING>
+        comment: "Facet Tokens"
+      - name: BRAND_IDENTIFIER
+        type: STRING
+        comment: "Brand Identifier"
+      - name: LANDING_PAGE_URL
+        type: STRING
+        comment: "Landing Page URL"
+      - name: PRICE
+        type: DECIMAL(38, 4)
+        comment: "Price"
+      - name: IN_STOCK
+        type: BOOLEAN
+        comment: "In Stock"
+      - name: TOTAL_REVIEW_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Review Count"
+      - name: ACTIVE
+        type: BOOLEAN
+        comment: "Active"
+      - name: MASTER_CAT1
+        type: STRING
+        comment: "Master Cat1"
+      - name: MASTER_CAT2
+        type: STRING
+        comment: "Master Cat2"
+      - name: MASTER_CAT3
+        type: STRING
+        comment: "Master Cat3"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Creation Timestamp"
+  - id: 5
+    tableName: client_catalog.chewy.client_credentials
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: REGION
+        type: STRING
+        comment: "Region"
+      - name: SYSTEM
+        type: STRING
+        comment: "System"
+      - name: EMAIL
+        type: STRING
+        comment: "Email"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        comment: "Is Active"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Creation Timestamp"
+      - name: UPDATED_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Updated Timestamp"

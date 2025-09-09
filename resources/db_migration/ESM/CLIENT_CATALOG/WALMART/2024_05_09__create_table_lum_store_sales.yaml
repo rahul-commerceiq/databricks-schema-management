@@ -1,0 +1,539 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: INTEGER
+        addNotNullConstraint: true
+        comment: "Walmart vendor client id"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "report_date audit column"
+      - name: creation_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "creation time audit column"
+      - name: business_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "walmart luminate  business date"
+      - name: base_unit_retail_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The default selling price of an item and not the actual selling price."
+      - name: brand_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A unique numeric identifier for the primary description of the product, for example, a patent or trademark. The brand refers to the largest text found on the front of the pack, in a prominent position but may require some additional information to make it a meaningful and unique identifier."
+      - name: brand_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The brand name of an item supplied by the supplier during the item setup process. It is the name that the product is known, is displayed on the walmart.com website and is a necessary component of the search functionality. It is not the same as the Brand code/name that Walmart Stores use."
+      - name: consumer_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "It is a unique identifier that allows systems to recognize items having different item numbers, as one product"
+      - name: consumer_item_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A Consumer Item is an item that can be sold at the retail level as a single unit to the consumer. It specifically addresses those instances where there are multiple item numbers created for a single Consumer Item. This occurs when there are different replenishment methods, vendors, costs and when the same merchandise is sold in multiple departments. Any one of the item numbers may be used to replenish the Consumer Item. Once it is sent to the store it will become the number that will always serve as the store reference. This is the new number that will be printed on shelf labels. This column is optional and not part of any hierarchy."
+      - name: estimated_out_of_stock_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "An estimated out of stock date is an estimated date when the warehouse will be out of stock of the deleted item."
+      - name: item_expiry_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "The date this item number will go into Inactive status and begin the purge process. Non-replenishable item types should be set with a reasonable expiration date allowing time for the product to sell through. "
+      - name: item_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The product long name, if available. If not, it takes the default short desc1. Also, it is the essential product attribute for reporting."
+      - name: item_order_effective_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "This is the Date that an item becomes orderable at the store."
+      - name: item_replenishment_indicator
+        type: STRING
+        addNotNullConstraint: false
+        comment: "An item is replenishable if the item type is replenishable (33, 37, 11, 20, 22, 40 42 and 50) and the Item Replenishment Indicator is a “1”. If the indicator is set to a “0”, the stores will not be able to order this item."
+      - name: item_start_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "The date when the item is created. Since it is usually the supplier who creates the item, it is the least sensitive attribute."
+      - name: store_item_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The 6-, 7-, or 9-character number assigned to an item of merchandise that Walmart buys from a supplier, to sell in the stores. Items that are 9 digits are REACT numbers and are considered Softlines."
+      - name: unit_cost_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Cost of the item from vendor. It is calculated as Warehouse Pack Unit cost / warehouse pack qty."
+      - name: walmart_item_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Walmart-assigned number to a specific piece of merchandise. It is the number that will be used on any purchase orders because its vendor specific. There may be multiple Item Numbers (ITEM_NBR) created for a single UPC."
+      - name: walmart_upc_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The Universal Product Code (UPC) number that is used to create a base item, and the base item is used to group all variant items. If the item is a base, then UPC and Base UPC will be the same. If the item is a variant, then UPC will be different from Base UPC."
+      - name: currency_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "ISO 4217 ALPHA3 CODE for the identification of currency. Hardcode USD"
+      - name: vendor_stock_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The vendors item number or a Walmart generated Vendor Stock ID."
+      - name: vendor_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Name of the supplier. It is an important product attribute for reporting."
+      - name: vendor_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A unique number identifying the vendor or supplier of this item. It is an essential product attribute for reporting."
+      - name: item_end_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Date an item no longer scans at store level. O in the item flag column indicates the item is obsolete. Obsolete means it does not scan in any store and Home Office associates cannot access it on HOST system."
+      - name: item_status_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The status of an item. Valid values are A=Active, I=Inactive, or D=Delete."
+      - name: item_type_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The type of replenishment the item will typically use."
+      - name: vendor_number_9_digit
+        type: STRING
+        addNotNullConstraint: false
+        comment: "9-digit Vendor Number is made up of: 6-digit Vendor Number, 2-digit Vendor Department Number, and 1-digit Vendor Sequence Number."
+      - name: consumer_item_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the description provided for a consumer item number."
+      - name: sell_unit_of_measure_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The Unit of Measure (UOM) of the Sell Qty."
+      - name: sell_unit_of_measure_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The Unit of Measure (UOM) description of the Sell Qty."
+      - name: brand_family_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A unique identifier for Brand Family that is used to provide additional grouping of products across product areas."
+      - name: brand_family_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name of a brand family that provides additional grouping of products across product areas."
+      - name: brand_owner_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A unique identifier for the company that owns the Brand or Trademark for the product as indicated on the products packaging. This may also be the Manufacturer, Distiller, Brewer, Distributor, Retailer, or Bottler."
+      - name: brand_owner_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name of the company that owns the Brand or Trademark for the product as indicated on the products packaging. This may also be the Manufacturer, Distiller, Brewer, Distributor, Retailer or Bottler."
+      - name: buyer_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the system assigned unique ID of the Buyer who is responsible for buying most of the items in a Fineline."
+      - name: buyer_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the Name of the Buyer who is responsible for buying most of the items in a Fineline."
+      - name: buying_region_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Used for items that belong in one Buying Region. Examples: 1 - Puerto Rico, 2 - Hawaii, or 3 - Alaska."
+      - name: buying_region_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Used for items that belong in one Buying Region. Examples: 1 - Puerto Rico, 2 - Hawaii, or 3 - Alaska."
+      - name: color_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Color Description also called as Shelf Label 1 Desc is a 6-character description that is transmitted to the store and printed on the shelf label."
+      - name: geo_region_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A code that represents an operational geographic region. This can be a country, a group of countries, or all countries."
+      - name: item_status_change_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "This is the date the item’s status changed."
+      - name: item_type_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Item Type determines the type of replenishment: Non-Replenishable Item Types can only be ordered through the following: buyer, vendor manager and sales representative. Non-Replenishable item types cannot be ordered by the store."
+      - name: omni_category_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The department category group description."
+      - name: omni_category_group_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The department category group description."
+      - name: omni_category_group_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The department category group number."
+      - name: omni_category_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The department category number for stores."
+      - name: omni_department_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the description for the Omni department. Stores - department name and eComm - super department name."
+      - name: omni_department_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the number for the Omni department. Stores - department number and eComm - super department number."
+      - name: omni_subcategory_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate  omni subcategory description"
+      - name: omni_subcategory_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The department sub-category group number."
+      - name: product_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Internationalized text descriptions of the product."
+      - name: sell_quantity
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Short for Selling Quantity of an item. This is used in unit price calculations for Price Comparisons."
+      - name: walmart_upc_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The Universal Product Code (UPC) number that is used to create a base item, and the base item is used to group all variant items. If the item is a base, then UPC and Base UPC will be the same. If the item is a variant, then UPC will be different from Base UPC."
+      - name: max_shelf_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the minimum amount of the item that is desired to be in inventory at the store. It represents the safety stock amount of the item."
+      - name: max_shelf_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the minimum amount of the item that is desired to be in inventory at the store. It represents the safety stock amount of the item."
+      - name: dollar_per_store_with_sales_per_week_or_per_day_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average of total net sales, per stores with sales, over the number of weeks (or days if its not a complete week) during the selected Walmart week for the included stores."
+      - name: dollar_per_store_per_week_or_per_day_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Previously known as Dollar/Store/Week (Day). Years average of the total net sales, per distinct valid store, over the number of weeks (or days, if its not complete week) during the selected Walmart week/day for the included stores."
+      - name: units_per_store_with_sales_per_week_or_per_day_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "This years average of total units, per stores with sales, over the number of weeks (or days if its not a complete week) during the selected Walmart week for the included stores."
+      - name: units_per_store_per_week_or_per_day_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Previously known as Units/Store/Week (Day). The average of the total units, per distinct valid store, over the number of weeks (or days, if it is not complete week) during the selected Walmart week/day for the included stores."
+      - name: gross_receipt_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of sellable units received at the store. These can also be weighable units and can hold decimal values."
+      - name: net_receipt_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Retail value of the receipt. Gross Receipts $ - Store Return $. "
+      - name: total_store_customer_returns_amount_defective_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The store return amount of Defective or Overstock merchandise to a Return Center, Vendor."
+      - name: total_store_customer_returns_quantity_defective_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The unit weight of measurable items which are returned as item is Defective."
+      - name: total_store_customer_returns_amount_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total retail amount charged of each distinct item in a register transaction. This amount is in Dollars."
+      - name: total_store_customer_returns_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The unit weight sold of measurable items."
+      - name: instock_percentage_this_year
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Instock % is percentage of stores with on hands. It is calculated by stores with on hands / total valid stores count."
+      - name: inventory_adjustment_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The adjusted quantity recorded."
+      - name: repl_instock_percentage_this_year
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "It is a measurement on the percentage of the inventory that is getting replenished that becomes in stock inventory."
+      - name: store_in_transit_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of units invoiced by the DC to the store but not yet received and finalized. "
+      - name: store_in_transit_retail_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The Retail value of the units invoiced by the DC to the store but not yet received and finalized. "
+      - name: store_in_warehouse_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of units received by the DC which are allocated specifically to a store but not yet shipped (invoiced). "
+      - name: store_in_warehouse_retail_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The Retail value of units received by the DC which are allocated specifically to a store but not yet shipped (invoiced). "
+      - name: store_on_hand_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The quantity of an item which is on hand at this store. "
+      - name: store_on_hand_retail_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total positive on-hand for that item in Retail Dollars $ "
+      - name: store_on_order_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of units on a purchase order allocated specifically to the store."
+      - name: store_on_order_retail_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The retail value of units on a purchase order allocated specifically to the store"
+      - name: tab_receiving_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the number of tab item eaches that has been received at the store on a tab invoice since the last tab date. It is also called the Tab."
+      - name: target_shelf_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the targeted number of eaches that should be stocked on the shelf. A shelf should be stocked based upon the sales volume."
+      - name: traited_item_count_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Store count of all the items with the replenishment status as Active, Inactive and New."
+      - name: traited_store_count_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store count of all the items with the replenishment status as Active, Inactive and New. If the value of this metric is 1 it’s traited; if 0 it’s not traited."
+      - name: valid_store_count_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Therefore Repl_Instock % can be defined as: When ty_repl_ind=1 THEN SUM(ty_frac_instk_val)/SUM(ty_repl_ind) * 100"
+      - name: store_returns_quantity_defective_and_overstock_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of Defective or Overstock merchandise to a Return Center, Vendor."
+      - name: store_returns_quantity_recall_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of Recall merchandise to a Return Center, Vendor."
+      - name: store_returns_quantity_to_dc_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of merchandise to a Distribution Center (DC)."
+      - name: store_returns_quantity_to_return_center_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the store return quantity of merchandise to a Return Center."
+      - name: store_returns_quantity_to_vendor_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of merchandise to a Vendor via Return Center."
+      - name: home_office_recommended_retail_price_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "This is the retail price for the item at the store that was set at the home office. This amount is shown in dollars."
+      - name: home_office_recommended_retail_price_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "This is the retail price for the item at the store that was set at the home office. This amount is shown in dollars."
+      - name: pos_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Point of Sales quantity on previous year date from different fulfilment channels, such as online grocery and pick-up, pick up today, and ship from store. Point of Sale (POS) Quantity is the quantity of items sold of a specific item number that is scanned at a store level register. It includes all returns (total store returns) at the store level. If there are no sales on any item but there are returns, then this value shows up as a negative sales amount."
+      - name: pos_sales_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Point of Sale (POS) Sales is the dollar amount of sales for a specific item number that is scanned at a store level register. Corresponds to POS quantity; includes all returns (total store returns) at store level. If there are no sales on an item but there are returns, then this value shows up as a negative sales amount."
+      - name: pos_store_count_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of stores that have sold the item over the specific time requested in the report."
+      - name: scan_count_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Note that this does not always reflect the number sold of that item because if a cashier uses the registers quantity key to enter the number of a given item being bought and then just scans one of them, scan_cnt will equal 1 on that item. Use unit_qty to get actual number of items sold."
+      - name: pos_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Point of Sales quantity on previous year date from different fulfilment channels, such as online grocery and pick-up, pick up today, and ship from store. Point of Sale (POS) Quantity is the quantity of items sold of a specific item number that is scanned at a store level register. It includes all returns (total store returns) at the store level. If there are no sales on any item but there are returns, then this value shows up as a negative sales amount."
+      - name: pos_sales_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Realigns last year’s sales to the current 4-5-4 date (necessary for comp queries)."
+      - name: pos_store_count_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of stores that have sold the item over the specific time requested in the report."
+      - name: scan_count_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Note that this does not always reflect the number sold of that item because if a cashier uses the registers quantity key to enter the number of a given item being bought and then just scans one of them, scan_cnt will equal 1 on that item. Use unit_qty to get actual number of items sold."
+      - name: store_returns_quantity_defective_and_overstock_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of Defective or Overstock merchandise to a Return Center, Vendor."
+      - name: store_returns_quantity_recall_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of Recall merchandise to a Return Center, Vendor."
+      - name: store_returns_quantity_to_dc_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of merchandise to a Distribution Center (DC)."
+      - name: store_returns_quantity_to_return_center_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the store return quantity of merchandise to a Return Center."
+      - name: store_returns_quantity_to_vendor_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store return quantity of merchandise to a Vendor via Return Center."
+      - name: total_store_customer_returns_amount_defective_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The store return amount of Defective or Overstock merchandise to a Return Center, Vendor."
+      - name: total_store_customer_returns_quantity_defective_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The unit weight of measurable items which are returned as item is Defective."
+      - name: total_store_customer_returns_amount_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total retail amount charged of each distinct item in a register transaction. This amount is in Dollars."
+      - name: total_store_customer_returns_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The unit weight sold of measurable items."
+      - name: instock_percentage_last_year
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Instock % is percentage of stores with on hands. It is calculated by stores with on hands / total valid stores count."
+      - name: inventory_adjustment_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The adjusted quantity recorded."
+      - name: repl_instock_percentage_last_year
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "It is a measurement on the percentage of the inventory that is getting replenished that becomes in stock inventory."
+      - name: store_in_transit_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of units invoiced by the DC to the store but not yet received and finalized. "
+      - name: store_in_transit_retail_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The Retail value of the units invoiced by the DC to the store but not yet received and finalized. "
+      - name: store_in_warehouse_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of units received by the DC which are allocated specifically to a store but not yet shipped (invoiced). "
+      - name: store_in_warehouse_retail_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The Retail value of units received by the DC which are allocated specifically to a store but not yet shipped (invoiced). "
+      - name: store_on_hand_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The quantity of an item which is on hand at this store. "
+      - name: store_on_hand_retail_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total positive on-hand for that item in Retail Dollars $ "
+      - name: store_on_order_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of units on a purchase order allocated specifically to the store."
+      - name: store_on_order_retail_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The retail value of units on a purchase order allocated specifically to the store"
+      - name: tab_receiving_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the number of tab item eaches that has been received at the store on a tab invoice since the last tab date. It is also called the Tab."
+      - name: target_shelf_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "This is the targeted number of eaches that should be stocked on the shelf. A shelf should be stocked based upon the sales volume."
+      - name: traited_item_count_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Store count of all the items with the replenishment status as Active, Inactive and New."
+      - name: traited_store_count_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The store count of all the items with the replenishment status as Active, Inactive and New. If the value of this metric is 1 it’s traited; if 0 it’s not traited."
+      - name: valid_store_count_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Therefore Repl_Instock % can be defined as: When ty_repl_ind=1 THEN SUM(ty_frac_instk_val)/SUM(ty_repl_ind) * 100"
+      - name: gross_receipt_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of sellable units received at the store. These can also be weighable units and can hold decimal values."
+      - name: net_receipt_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Difference between Ships and Store Returns. Calculated as Gross Receipts # - Store Return #. "
+      - name: dollar_per_store_with_sales_per_week_or_per_day_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average of total net sales, per stores with sales, over the number of weeks (or days if its not a complete week) during the selected Walmart week for the included stores."
+      - name: dollar_per_store_per_week_or_per_day_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Previously known as Dollar/Store/Week (Day). Years average of the total net sales, per distinct valid store, over the number of weeks (or days, if its not complete week) during the selected Walmart week/day for the included stores."
+      - name: units_per_store_with_sales_per_week_or_per_day_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Last years average of total units, per stores with sales, over the number of weeks (or days if its not a complete week) during the selected Walmart week for the included stores."
+      - name: units_per_store_per_week_or_per_day_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Previously known as Units/Store/Week (Day). The average of the total units, per distinct valid store, over the number of weeks (or days, if it is not complete week) during the selected Walmart week/day for the included stores."
+      - name: repl_instock_percentage_last_year_eop
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "It is a measurement on the percentage of the inventory that is getting replenished that becomes in stock inventory."
+      - name: repl_instock_percentage_this_year_eop
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "It is a measurement on the percentage of the inventory that is getting replenished that becomes in stock inventory."
+      - name: store_on_hand_quantity_last_year_eop
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The quantity of an item which is on hand at this store. "
+      - name: store_on_hand_quantity_this_year_eop
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The quantity of an item which is on hand at this store. "
+      - name: store_on_hand_retail_last_year_eop
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total positive on-hand for that item in Retail Dollars $ "
+      - name: store_on_hand_retail_this_year_eop
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total positive on-hand for that item in Retail Dollars $ "

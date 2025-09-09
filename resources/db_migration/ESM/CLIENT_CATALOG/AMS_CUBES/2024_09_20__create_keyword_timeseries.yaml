@@ -1,0 +1,263 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeseries
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: keyword_id
+        type: DECIMAL(38,0)
+        comment: "keyword id"
+      - name: feed_date
+        type: DATE
+        comment: "Feed date"
+      - name: METRIC_NAME
+        type: STRING
+        comment: "Name of the metric"
+      - name: LAST_WEEK
+        type: STRING
+        comment: "Metric for last week"
+      - name: LAST_2_WEEK
+        type: STRING
+        comment: "Metric for the last two weeks"
+      - name: LAST_30_DAYS
+        type: STRING
+        comment: "Metric for the last 30 days"
+      - name: LAST_MONTH
+        type: STRING
+        comment: "Metric for the last month"
+      - name: MONTH_TO_DATE
+        type: STRING
+        comment: "Metric for the month to date"
+      - name: LAST_QUARTER
+        type: STRING
+        comment: "Metric for the last quarter"
+      - name: QUARTER_TO_DATE
+        type: STRING
+        comment: "Metric for the quarter to date"
+      - name: WEEK_MINUS_1
+        type: STRING
+        comment: "Metric for the previous week"
+      - name: WEEK_MINUS_2
+        type: STRING
+        comment: "Metric for two weeks ago"
+      - name: WEEK_MINUS_3
+        type: STRING
+        comment: "Metric for three weeks ago"
+      - name: WEEK_MINUS_4
+        type: STRING
+        comment: "Metric for four weeks ago"
+      - name: WEEK_MINUS_5
+        type: STRING
+        comment: "Metric for five weeks ago"
+      - name: WEEK_MINUS_6
+        type: STRING
+        comment: "Metric for six weeks ago"
+      - name: WEEK_MINUS_7
+        type: STRING
+        comment: "Metric for seven weeks ago"
+      - name: WEEK_MINUS_8
+        type: STRING
+        comment: "Metric for eight weeks ago"
+      - name: WEEK_MINUS_9
+        type: STRING
+        comment: "Metric for nine weeks ago"
+      - name: WEEK_MINUS_10
+        type: STRING
+        comment: "Metric for ten weeks ago"
+      - name: WEEK_MINUS_11
+        type: STRING
+        comment: "Metric for eleven weeks ago"
+      - name: WEEK_MINUS_12
+        type: STRING
+        comment: "Metric for twelve weeks ago"
+      - name: WEEK_MINUS_13
+        type: STRING
+        comment: "Metric for thirteen weeks ago"
+      - name: WEEK_MINUS_14
+        type: STRING
+        comment: "Metric for fourteen weeks ago"
+      - name: WEEK_MINUS_15
+        type: STRING
+        comment: "Metric for fifteen weeks ago"
+      - name: WEEK_MINUS_16
+        type: STRING
+        comment: "Metric for sixteen weeks ago"
+      - name: WEEK_MINUS_17
+        type: STRING
+        comment: "Metric for seventeen weeks ago"
+      - name: WEEK_MINUS_18
+        type: STRING
+        comment: "Metric for eighteen weeks ago"
+      - name: WEEK_MINUS_19
+        type: STRING
+        comment: "Metric for nineteen weeks ago"
+      - name: WEEK_MINUS_20
+        type: STRING
+        comment: "Metric for twenty weeks ago"
+      - name: WEEK_MINUS_21
+        type: STRING
+        comment: "Metric for twenty-one weeks ago"
+      - name: WEEK_MINUS_22
+        type: STRING
+        comment: "Metric for twenty-two weeks ago"
+      - name: WEEK_MINUS_23
+        type: STRING
+        comment: "Metric for twenty-three weeks ago"
+      - name: WEEK_MINUS_24
+        type: STRING
+        comment: "Metric for twenty-four weeks ago"
+      - name: WEEK_MINUS_25
+        type: STRING
+        comment: "Metric for twenty-five weeks ago"
+      - name: WEEK_MINUS_26
+        type: STRING
+        comment: "Metric for twenty-six weeks ago"
+      - name: WEEK_MINUS_27
+        type: STRING
+        comment: "Metric for twenty-seven weeks ago"
+      - name: WEEK_MINUS_28
+        type: STRING
+        comment: "Metric for twenty-eight weeks ago"
+      - name: WEEK_MINUS_29
+        type: STRING
+        comment: "Metric for twenty-nine weeks ago"
+      - name: WEEK_MINUS_30
+        type: STRING
+        comment: "Metric for thirty weeks ago"
+      - name: WEEK_MINUS_31
+        type: STRING
+        comment: "Metric for thirty-one weeks ago"
+      - name: WEEK_MINUS_32
+        type: STRING
+        comment: "Metric for thirty-two weeks ago"
+      - name: WEEK_MINUS_33
+        type: STRING
+        comment: "Metric for thirty-three weeks ago"
+      - name: WEEK_MINUS_34
+        type: STRING
+        comment: "Metric for thirty-four weeks ago"
+      - name: WEEK_MINUS_35
+        type: STRING
+        comment: "Metric for thirty-five weeks ago"
+      - name: WEEK_MINUS_36
+        type: STRING
+        comment: "Metric for thirty-six weeks ago"
+      - name: WEEK_MINUS_37
+        type: STRING
+        comment: "Metric for thirty-seven weeks ago"
+      - name: WEEK_MINUS_38
+        type: STRING
+        comment: "Metric for thirty-eight weeks ago"
+      - name: WEEK_MINUS_39
+        type: STRING
+        comment: "Metric for thirty-nine weeks ago"
+      - name: WEEK_MINUS_40
+        type: STRING
+        comment: "Metric for forty weeks ago"
+      - name: WEEK_MINUS_41
+        type: STRING
+        comment: "Metric for forty-one weeks ago"
+      - name: WEEK_MINUS_42
+        type: STRING
+        comment: "Metric for forty-two weeks ago"
+      - name: WEEK_MINUS_43
+        type: STRING
+        comment: "Metric for forty-three weeks ago"
+      - name: WEEK_MINUS_44
+        type: STRING
+        comment: "Metric for forty-four weeks ago"
+      - name: WEEK_MINUS_45
+        type: STRING
+        comment: "Metric for forty-five weeks ago"
+      - name: WEEK_MINUS_46
+        type: STRING
+        comment: "Metric for forty-six weeks ago"
+      - name: WEEK_MINUS_47
+        type: STRING
+        comment: "Metric for forty-seven weeks ago"
+      - name: WEEK_MINUS_48
+        type: STRING
+        comment: "Metric for forty-eight weeks ago"
+      - name: WEEK_MINUS_49
+        type: STRING
+        comment: "Metric for forty-nine weeks ago"
+      - name: WEEK_MINUS_50
+        type: STRING
+        comment: "Metric for fifty weeks ago"
+      - name: WEEK_MINUS_51
+        type: STRING
+        comment: "Metric for fifty-one weeks ago"
+      - name: WEEK_MINUS_52
+        type: STRING
+        comment: "Metric for fifty-two weeks ago"
+      - name: MONTH_MINUS_1
+        type: STRING
+        comment: "Metric for the previous month"
+      - name: MONTH_MINUS_2
+        type: STRING
+        comment: "Metric for two months ago"
+      - name: MONTH_MINUS_3
+        type: STRING
+        comment: "Metric for three months ago"
+      - name: MONTH_MINUS_4
+        type: STRING
+        comment: "Metric for four months ago"
+      - name: MONTH_MINUS_5
+        type: STRING
+        comment: "Metric for five months ago"
+      - name: MONTH_MINUS_6
+        type: STRING
+        comment: "Metric for six months ago"
+      - name: MONTH_MINUS_7
+        type: STRING
+        comment: "Metric for seven months ago"
+      - name: MONTH_MINUS_8
+        type: STRING
+        comment: "Metric for eight months ago"
+      - name: MONTH_MINUS_9
+        type: STRING
+        comment: "Metric for nine months ago"
+      - name: MONTH_MINUS_10
+        type: STRING
+        comment: "Metric for ten months ago"
+      - name: MONTH_MINUS_11
+        type: STRING
+        comment: "Metric for eleven months ago"
+      - name: MONTH_MINUS_12
+        type: STRING
+        comment: "Metric for twelve months ago"
+      - name: QUARTER_MINUS_1
+        type: STRING
+        comment: "Metric for the previous quarter"
+      - name: QUARTER_MINUS_2
+        type: STRING
+        comment: "Metric for two quarters ago"
+      - name: QUARTER_MINUS_3
+        type: STRING
+        comment: "Metric for three quarters ago"
+      - name: QUARTER_MINUS_4
+        type: STRING
+        comment: "Metric for four quarters ago"
+      - name: LAST_4_WEEK
+        type: STRING
+        comment: "Metric for the last 4 weeks"
+      - name: YEAR_TO_DATE
+        type: STRING
+        comment: "Metric for the year to date"
+      - name: WEEK_TO_DATE
+        type: STRING
+        comment: "Metric for the week to date"
+      - name: LAST_13_WEEKS
+        type: STRING
+        comment: "Metric for the last 13 weeks"
+      - name: LAST_26_WEEKS
+        type: STRING
+        comment: "Metric for the last 26 weeks"
+      - name: LAST_52_WEEKS
+        type: STRING
+        comment: "Metric for the last 52 weeks"

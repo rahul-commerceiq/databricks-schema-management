@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.champion_pet_foods_data_integration.champion_pet_foods_availability_v60
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: run_date
+        type: DATE
+        comment:  "run date"
+      - name: gather_timestamp
+        type: TIMESTAMP
+        comment:  "gather timestamp"
+      - name: status
+        type: STRING
+        comment:  "status of the product"
+      - name: retailer
+        type: STRING
+        comment:  "retailer id"
+      - name: retailer_product_id
+        type: STRING
+        comment:  "retailer product id"
+      - name: retailer_group_id
+        type: STRING
+        comment:  "retailer group id"
+      - name: seller_type
+        type: STRING
+        comment:  "seller type"
+      - name: last_observed
+        type: TIMESTAMP
+        comment:  "last observed"
+      - name: row_num
+        type: INT
+        comment:  "row number"

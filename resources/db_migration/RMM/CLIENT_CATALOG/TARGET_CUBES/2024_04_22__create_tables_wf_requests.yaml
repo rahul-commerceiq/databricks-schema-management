@@ -1,0 +1,337 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: 
+      client_catalog.target_cubes.sov_search_term_level_performance_intraday_core_output_v1
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: "Crawl Hour"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Page 1 Count"
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 2 Count"
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 2 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 3 Count"
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 5 Count"
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 5 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 10 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Page 1 Count"
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 2 Count"
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 2 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 3 Count"
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 5 Count"
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 5 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Page 1 Count"
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 2 Count"
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 2 Count"
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 3 Count"
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 3 Count"
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 5 Count"
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 5 Count"
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 10 Count"
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Page 1 Count"
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 2 Count"
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 2 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 3 Count"
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 5 Count"
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 5 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 10 Count"
+  - id: 2
+    tableName: client_catalog.target_cubes.line_items_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ENTITY_ID
+        type: DECIMAL(18, 0)
+        comment: "Entity Id"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_TYPE_NAME
+        type: STRING
+        comment: "Campaign Type Name"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "Retailer Id"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Retailer Name"
+      - name: START_DATE
+        type: DATE
+        comment: "Start Date"
+      - name: END_DATE
+        type: DATE
+        comment: "End Date"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: "Target Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: BID_STRATEGY
+        type: STRING
+        comment: "Bid Strategy"
+      - name: DAILY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Daily Pacing"
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: "Budget"
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: "Budget Remaining"
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: "Budget Spent"
+      - name: MONTHLY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Monthly Pacing"
+      - name: IS_AUTO_DAILY_PACING
+        type: BOOLEAN
+        comment: "Is Auto Daily Pacing"
+      - name: LINE_ITEMS_PLACEMENT_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Line Items Placement Impressions 14D"
+      - name: CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Clicks 14D"
+      - name: SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Spend 14D"
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Orders 14D"
+      - name: ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Attributed Units 14D"
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Attributed Sales 14D"
+      - name: LINE_ITEM_CTR_14D
+        type: DECIMAL(38, 4)
+        comment: "Line Item Ctr 14D"
+      - name: CPC_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpc 14D"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: "Cpo 14D"
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Assisted Sales 14D"
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Assisted Units 14D"
+      - name: SEARCH_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Impressions 14D"
+      - name: SEARCH_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Clicks 14D"
+      - name: SEARCH_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Spend 14D"
+      - name: SEARCH_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Attributed Orders 14D"
+      - name: SEARCH_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Attributed Units 14D"
+      - name: SEARCH_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Attributed Sales 14D"
+      - name: SEARCH_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Search Assisted Sales 14D"
+      - name: SEARCH_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Search Assisted Units 14D"
+      - name: CATEGORY_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Impressions 14D"
+      - name: CATEGORY_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Clicks 14D"
+      - name: CATEGORY_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Spend 14D"
+      - name: CATEGORY_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Attributed Orders 14D"
+      - name: CATEGORY_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Attributed Units 14D"
+      - name: CATEGORY_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Attributed Sales 14D"
+      - name: CATEGORY_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Category Assisted Sales 14D"
+      - name: CATEGORY_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Category Assisted Units 14D"
+      - name: PRODUCTDETAIL_IMPRESSIONS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Impressions 14D"
+      - name: PRODUCTDETAIL_CLICKS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Clicks 14D"
+      - name: PRODUCTDETAIL_SPEND_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Spend 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Attributed Orders 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Attributed Units 14D"
+      - name: PRODUCTDETAIL_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Attributed Sales 14D"
+      - name: PRODUCTDETAIL_ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: "Productdetail Assisted Sales 14D"
+      - name: PRODUCTDETAIL_ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: "Productdetail Assisted Units 14D"
+      - name: LAST_BID_CHANGE
+        type: DATE
+        comment: "Last Bid Change"
+      - name: LAST_MAX_BID_CHANGE
+        type: DATE
+        comment: "Last Max Bid Change"
+      - name: LAST_BUDGET_CHANGE
+        type: DATE
+        comment: "Last Budget Change"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: REPORT_PULLED_DATE
+        type: DATE
+        comment: "Report Pulled Date"

@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.lowes_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: SKU
+        type: STRING
+        comment: "Sku"

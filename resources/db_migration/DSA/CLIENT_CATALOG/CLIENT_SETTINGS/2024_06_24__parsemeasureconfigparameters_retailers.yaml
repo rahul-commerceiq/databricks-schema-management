@@ -1,0 +1,33 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_catalog.client_settings.parsemeasureconfigparameters_retailers(JSON_STR STRING)
+        returns STRUCT<INCLUDE3P: BOOLEAN, THRESHOLD: FLOAT, THRESHOLD2: FLOAT, RETAILERTHRESHOLDS: ARRAY<STRUCT<RETAILER: STRING, THRESHOLD: FLOAT, THRESHOLD2: FLOAT>>, TARGETS: ARRAY<STRUCT<CATEGORY: STRING, BRAND: STRING, TARGETSHELVES: ARRAY<STRUCT<NAME: STRING, RETAILER: STRING>>, SEARCHTERMS: ARRAY<STRING>>>>
+        language python
+        AS $$
+        import json
+        def parsemeasureconfigparameters_retailers(json_str):
+            obj = json.loads(json_str)
+
+            if "TARGETS" in obj:
+                targets = obj["TARGETS"]
+                if targets:
+                    for target in targets:
+                        if "TARGET_SHELVES" in target:
+                            target["TARGETSHELVES"] = target.pop("TARGET_SHELVES")
+                            for shelf in target["TARGETSHELVES"]:
+                                shelf["RETAILERS"] = json.loads(shelf["RETAILERS"])
+                        if "SEARCH_TERMS" in target:
+                            target["SEARCHTERMS"] = target.pop("SEARCH_TERMS")
+                            target["SEARCHTERMS"] = json.loads(json.dumps(target["SEARCHTERMS"]))
+            
+            if "RETAILER_THRESHOLD" in obj:
+                obj["RETAILERTHRESHOLDS"] = obj.pop("RETAILER_THRESHOLD")
+                for threshold in obj["RETAILERTHRESHOLDS"]:
+                    threshold["RETAILERS"] = json.loads(threshold["RETAILERS"])
+            
+            return obj
+
+        return parsemeasureconfigparameters_retailers(JSON_STR)
+        $$

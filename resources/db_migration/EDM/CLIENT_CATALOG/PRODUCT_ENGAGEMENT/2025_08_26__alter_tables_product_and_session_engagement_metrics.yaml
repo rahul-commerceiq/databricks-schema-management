@@ -1,0 +1,85 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_engagement_metrics
+    alterationType: rename_column
+    column:
+      name: pdp_visits_count
+      newName: pdp_views_count
+  - id: 2
+    tableName: client_catalog.edm.product_engagement_metrics
+    alterationType: rename_column
+    column:
+      name: pdp_checkout_visits_count
+      newName: pdp_checkout_events_count
+  - id: 3
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: has_search_visit
+      type: BOOLEAN
+      comment: "Indicates whether the session included a search visit"
+  - id: 4
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: has_browse_visit
+      type: BOOLEAN
+      comment: "Indicates whether the session included a browse visit"
+  - id: 5
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: is_pdp_entry_only_visit
+      type: BOOLEAN
+      comment: "Indicates whether the session is a PDP entry only visit"
+  - id: 6
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: drop_column
+    column:
+      name: visit_type
+  - id: 7
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: brand
+      type: STRING
+      comment: "Brand"
+  - id: 8
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: category
+      type: STRING
+      comment: "Category"
+  - id: 9
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: class
+      type: STRING
+      comment: "Class"
+  - id: 10
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: sub_class
+      type: STRING
+      comment: "Sub Class"
+  - id: 11
+    tableName: client_catalog.edm.product_engagement_metrics
+    alterationType: add_column
+    column:
+      name: marketing_channel_group
+      type: STRING
+      comment: "The grouping of marketing channels"
+  - id: 12
+    tableName: client_catalog.edm.session_engagement_metrics
+    alterationType: add_column
+    column:
+      name: entry_marketing_channel_group
+      type: STRING
+      comment: "The marketing channel group through which the user arrived"
+  
+  
+

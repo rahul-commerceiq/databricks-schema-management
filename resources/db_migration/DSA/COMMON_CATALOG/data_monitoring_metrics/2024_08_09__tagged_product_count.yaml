@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.data_monitoring_metrics.tagged_product_count
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: clientID
+        type: STRING
+        comment: "clientID"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: metricName
+        type: STRING
+        comment: "metricName"
+      - name: metricValue
+        type: INT
+        comment: "metricValue"
+      - name: gatherTimestamp
+        type: TIMESTAMP
+        comment: "gatherTimestamp"
+      - name: sourceTableOwner
+        type: STRING
+        comment: "sourceTableOwner"
+      - name: metricType
+        type: STRING
+        comment: "metricType"
+      - name: insertTimestamp
+        type: TIMESTAMP
+        comment: "insertTimestamp"

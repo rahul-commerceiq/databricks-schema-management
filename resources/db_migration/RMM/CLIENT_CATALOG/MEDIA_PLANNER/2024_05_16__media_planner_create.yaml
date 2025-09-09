@@ -1,0 +1,108 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: CLIENT_CATALOG.ams_cubes.media_planner_retailer_level_forecast_ic
+    tableMetaData:
+      team: "Media Planner"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Client ID"
+      - name: MEDIA_PLAN_ID
+        type: DECIMAL(38,0)
+        comment: "Media Plan ID"
+      - name: MODULUS_TRIGGER_TIME
+        type: TIMESTAMP
+        comment: "Modulus Trigger Time"
+      - name: IDENTIFIER
+        type: STRING
+        comment: "Identifier"
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer"
+      - name: BUDGET_REQUIRED
+        type: DECIMAL(38,4)
+        comment: "Budget Required"
+      - name: PERCENTAGE_CHANGE
+        type: DECIMAL(38,4)
+        comment: "Percentage Change"
+      - name: PERCENTAGE_OPS_GOAL
+        type: DECIMAL(38,4)
+        comment: "Percentage Ops Goal"
+      - name: OPS
+        type: DECIMAL(38,4)
+        comment: "Ops"
+      - name: PERCENTAGE_YOY_ORGANIC_SALES_GROWTH
+        type: DECIMAL(38,0)
+        comment: "Percentage YoY Organic Sales Growth"
+      - name: ORGANIC_SALES
+        type: DECIMAL(38,4)
+        comment: "Organic Sales"
+      - name: AD_SALES
+        type: DECIMAL(38,4)
+        comment: "Ad Sales"
+      - name: SHIPPED_COGS
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs"
+      - name: PERCENTAGE_YOY_ROAS_GROWTH
+        type: DECIMAL(38,4)
+        comment: "Percentage YoY ROAS Growth"
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: "ROAS"
+      - name: SCENARIO
+        type: STRING
+        comment: "Scenario"
+  - id: 2
+    tableName: CLIENT_CATALOG.ams_cubes.media_planner_retailer_level_forecast
+    tableMetaData:
+      team: "Media Planner"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Client ID"
+      - name: MEDIA_PLAN_ID
+        type: DECIMAL(38,0)
+        comment: "Media Plan ID"
+      - name: MODULUS_TRIGGER_TIME
+        type: TIMESTAMP
+        comment: "Modulus Trigger Time"
+      - name: IDENTIFIER
+        type: STRING
+        comment: "Identifier"
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer"
+      - name: BUDGET_REQUIRED
+        type: DECIMAL(38,4)
+        comment: "Budget Required"
+      - name: PERCENTAGE_CHANGE
+        type: DECIMAL(38,4)
+        comment: "Percentage Change"
+      - name: PERCENTAGE_OPS_GOAL
+        type: DECIMAL(38,4)
+        comment: "Percentage Ops Goal"
+      - name: OPS
+        type: DECIMAL(38,4)
+        comment: "Ops"
+      - name: PERCENTAGE_YOY_ORGANIC_SALES_GROWTH
+        type: DECIMAL(38,0)
+        comment: "Percentage YoY Organic Sales Growth"
+      - name: ORGANIC_SALES
+        type: DECIMAL(38,4)
+        comment: "Organic Sales"
+      - name: AD_SALES
+        type: DECIMAL(38,4)
+        comment: "Ad Sales"
+      - name: SHIPPED_COGS
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs"
+      - name: PERCENTAGE_YOY_ROAS_GROWTH
+        type: DECIMAL(38,4)
+        comment: "Percentage YoY ROAS Growth"
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: "ROAS"
+      - name: SCENARIO
+        type: STRING
+        comment: "Scenario"

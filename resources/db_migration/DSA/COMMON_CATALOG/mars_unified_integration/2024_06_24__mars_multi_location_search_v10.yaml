@@ -1,0 +1,61 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.mars_unified_integration.mars_multi_location_search_v10
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment:  "client id"
+      - name: day
+        type: DATE
+        comment: "day"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: store_id
+        type: STRING
+        comment: "store id"
+      - name: store_name
+        type: STRING
+        comment: "store name"
+      - name: post_code
+        type: STRING
+        comment: "post code"
+      - name: search_term
+        type: STRING
+        comment: "search term"
+      - name: retailer_product_name
+        type: STRING
+        comment: "retailer product name"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer product id"
+      - name: rank
+        type: INT
+        comment: "rank"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "sponsored"
+      - name: price
+        type: STRING
+        comment: "price"
+      - name: brand
+        type: STRING
+        comment: "brand"
+      - name: country
+        type: STRING
+        comment: "country"
+      - name: client_product
+        type: BOOLEAN
+        comment: "client product"
+      - name: key_competitor_product
+        type: BOOLEAN
+        comment: "key competitor product"
+      - name: availability
+        type: STRING
+        comment: "availability"
+      - name: row_number
+        type: INT
+        comment: "row number"

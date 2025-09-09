@@ -1,0 +1,16 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.linked_accounts
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: AGGREGATED_ACCOUNT_ID
+        type: BIGINT
+        comment: "AGGREGATED ACCOUNT ID"
+      - name: LINKED_ACCOUNT_ID
+        type: BIGINT
+        comment: "LINKED ACCOUNT ID"
+      - name: CREATION_TIME
+        type: timestamp default current_timestamp()
+        comment: "CREATION TIME"

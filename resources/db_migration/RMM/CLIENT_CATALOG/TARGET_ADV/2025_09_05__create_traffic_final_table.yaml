@@ -1,0 +1,111 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.traffic
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: EXPERIENCE_N
+        type: STRING
+        comment: "Experience name or code"
+      - name: GUEST_TARGET_ID
+        type: STRING
+        comment: "Guest target identifier"
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: MARKETING_CHANNEL_SEVEN_DAY_EXPIRY_N
+        type: STRING
+        comment: "Marketing channel with seven day expiry"
+      - name: VISIT_HIT_ID
+        type: DECIMAL(38,0)
+        comment: "Unique visit hit identifier"
+      - name: SESSION_ID
+        type: STRING
+        comment: "Session identifier"
+      - name: PURCHASE_ID
+        type: STRING
+        comment: "Purchase identifier"
+      - name: TOTAL_A
+        type: DECIMAL(38,10)
+        comment: "Total amount"
+      - name: UNIT_Q
+        type: DECIMAL(38,10)
+        comment: "Unit quantity"
+      - name: EVENT_TYPE_N
+        type: STRING
+        comment: "Event type name"
+      - name: PAGE_ID
+        type: STRING
+        comment: "Page identifier"
+      - name: PAGE_TYPE_N
+        type: STRING
+        comment: "Page type name"
+      - name: SEARCH_KEYWORD_N
+        type: STRING
+        comment: "Search keyword"
+      - name: AUTO_CORRECTED_SEARCH_KEY_WORD_N
+        type: STRING
+        comment: "Auto-corrected search keyword"
+      - name: FULFILLMENT_METHOD_N
+        type: STRING
+        comment: "Fulfillment method name"
+      - name: ENTRY_PAGE_TYPE_N
+        type: STRING
+        comment: "Entry page type name"
+      - name: BRAND_N
+        type: STRING
+        comment: "Brand name"
+      - name: BRAND_TYPE_N
+        type: STRING
+        comment: "Brand type name"
+      - name: UNPURCHASABLE_D
+        type: DATE
+        comment: "Date when item became unpurchasable"
+      - name: UNPURCHASABLE_DAYS
+        type: DECIMAL(38,0)
+        comment: "Number of unpurchasable days"
+      - name: NEW_PURCHASABILITY_STATUS
+        type: STRING
+        comment: "New purchasability status"
+      - name: NETWORK_EOH
+        type: DECIMAL(38,10)
+        comment: "Network end of hold quantity"
+      - name: INR_STORE_ON_Q
+        type: DECIMAL(38,0)
+        comment: "In-store on quantity"
+      - name: FC_OH_Q
+        type: DECIMAL(38,0)
+        comment: "Fulfillment center on hand quantity"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Partition date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: GUEST_VISITOR_ID
+        type: STRING
+        comment: "guest visitor identifier"
+      - name: FEATURE_TYPE_T
+        type: STRING
+        comment: "feature type"
+      - name: CLICK_TYPE_T
+        type: STRING
+        comment: "click type"
+      - name: CURRENT_PAGE_ID
+        type: DECIMAL(38,0)
+        comment: "current page identifier"
+      - name: GUEST_HIT_TIME_CT_TS
+        type: TIMESTAMP
+        comment: "guest hit time"
+      - name: PRODUCT_POSITION
+        type: STRING
+        comment: "product position on the page"

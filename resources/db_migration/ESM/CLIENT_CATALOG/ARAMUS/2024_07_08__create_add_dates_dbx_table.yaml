@@ -1,0 +1,10 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.all_dates_2010_2050_dbx
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: DATE
+        type: TIMESTAMP
+        comment: "date values"

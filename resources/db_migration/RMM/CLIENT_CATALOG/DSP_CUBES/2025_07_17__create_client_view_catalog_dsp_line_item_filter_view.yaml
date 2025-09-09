@@ -1,0 +1,12 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.dsp_cubes.dsp_line_item_filter_view AS
+      SELECT * FROM client_catalog.dsp_cubes.dsp_line_item_filter_view
+      WHERE CLIENT_ID IN ( SELECT DISTINCT b.child_client_id
+      FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b
+      ON a.client_id = b.parent_client_id AND USER_ID = current_user())
+
+
+

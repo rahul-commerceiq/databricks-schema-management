@@ -1,0 +1,43 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.NEGATIVE_KEYWORD_MESSAGE(KEYWORD_TEXT STRING,MATCH_TYPE STRING)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+
+        if KEYWORD_TEXT is None or MATCH_TYPE is None :
+          return None
+
+        return f"Add keyword '{KEYWORD_TEXT}'as a negative keyword in the recommended campaign(s) with the match type '{MATCH_TYPE}'"
+      $$
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.CREATE_KEYWORD_AS_EXACT_MATCH_MESSAGE(search_term STRING,bid FLOAT)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+
+        if search_term is None or bid is None :
+          return None
+
+        return f"Add keyword '{search_term}' as an exact match in the recommended campaign(s) with recommended bid $ {bid}"
+      $$
+  - id: 3
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.CREATE_KEYWORD_IN_ANY_CAMPAIGNS_MESSAGE(search_term STRING,bid FLOAT)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+
+        if search_term is None or bid is None:
+          return None
+          
+        return f"""Add keyword '{search_term}' as an exact/phrase match in any of the available campaign(s) with recommended bid $ {bid}"""
+      $$
+
+

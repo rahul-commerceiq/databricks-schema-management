@@ -1,0 +1,55 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_poc_criteo_line_item_hourly_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account ID'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item_ID'
+      - name: RETAILER_ID
+        type: DECIMAL(18,0)
+        comment: 'Retailer ID'
+      - name: DATE
+        type: DATE
+        comment: 'Date'
+      - name: HOUR
+        type: DECIMAL(18,2)
+        comment: 'Hour'
+      - name: IMPRESSIONS
+        type: DECIMAL(18,2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(18,2)
+        comment: 'Clicks'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(18,2)
+        comment: 'Attributed Orders'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(18,2)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(18,2)
+        comment: 'Attributed Sales'
+      - name: SPEND
+        type: DECIMAL(18,2)
+        comment: 'Spend'
+      - name: CPC
+        type: DECIMAL(18,2)
+        comment: 'Cost Per Click'
+      - name: ROAS
+        type: DECIMAL(18,2)
+        comment: 'Return on Ad Spend'
+      - name: UNIQUE_VISITORS
+        type: DECIMAL(18,2)
+        comment: 'Unique Visitors'
+      - name: CLIENT_ID
+        type: DECIMAL(18,0)
+        comment: 'Client ID'

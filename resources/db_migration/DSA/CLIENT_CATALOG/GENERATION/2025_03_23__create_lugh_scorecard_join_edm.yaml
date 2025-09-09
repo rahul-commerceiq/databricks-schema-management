@@ -1,0 +1,147 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.edm_derived.lughViewScorecard(startDate Date, endDate Date)
+      RETURNS TABLE
+      (
+          client_dsa STRING,
+          client_id decimal(38,0),
+          gather_date DATE,      
+          gather_timestamp TIMESTAMP,
+          extract_product_name STRING,
+          extract_description STRING,
+          extract_product_id STRING,
+          extract_group_id STRING,
+          gather_product_url STRING,
+          extract_image_url STRING,
+          extract_bullet_points STRING,
+          extract_video STRING,
+          extract_out_of_stock STRING,
+          seller_type STRING,
+          extract_has_rich_content BOOLEAN,
+          extract_subscription STRING,
+          metadata_journey STRING,
+          metadata_retailer STRING,
+          retailer_id decimal(38,0),
+          image_match_percentage DOUBLE,
+          tests STRUCT<
+              BULLETPOINTSCORE ARRAY<STRUCT<SCORE DOUBLE, POSITION BIGINT, GOLDBULLETPOINT STRING>>,
+              KEYWORDSMATCHINTITLE STRUCT<SCORE DOUBLE, REASON STRING, FAILURE STRING>,
+              PREFERREDPRODUCTFEATURE ARRAY<STRUCT<SCORE DOUBLE, REASON STRING>>,
+              PREFERREDPRODUCTIMAGEINCAROUSEL STRUCT<SCORE DOUBLE, RETAILERIMAGE STRING, GSI STRING, REASON STRING>,
+              KEYWORDSPERCENTAGEINTITLE STRUCT<SCORE DOUBLE, REASON STRING, FAILURE STRING>,
+              PREFERREDSECONDARYIMAGES STRUCT<MISMATCHPERCENTAGE DOUBLE, RETAILERIMAGE STRING, RETAILERIMAGEPOSITION BIGINT, GOLDIMAGE STRING, GOLDIMAGEPOSITION BIGINT>,
+              PREFERREDSECONDARYIMAGES_V2 ARRAY<STRUCT<MISMATCHPERCENTAGE DOUBLE, RETAILERIMAGE STRING, RETAILERIMAGEPOSITION BIGINT, GOLDIMAGE STRING, GOLDIMAGEPOSITION BIGINT>>,
+              GSNKEYWORDSINTITLE STRUCT<SCORE DOUBLE, REASON STRING, FAILURE STRING>
+          >,
+          compliance STRUCT<
+              BASICS BIGINT,
+              COMPLIANCE BIGINT,
+              SCHEMA STRING,
+              FIELDS STRUCT<
+                  NAME BIGINT,
+                  PRICE BIGINT,
+                  DESCRIPTION BIGINT,
+                  IMAGEURL BIGINT,
+                  NETQUANTITY BIGINT,
+                  INGREDIENTS BIGINT,
+                  ALLERGENS BIGINT,
+                  NUTRITION BIGINT,
+                  INSTRUCTIONS BIGINT,
+                  MANUFACTURER BIGINT,
+                  COUNTRY BIGINT,
+                  STORAGE BIGINT,
+                  ABV BIGINT,
+                  COFFEETYPE BIGINT,
+                  COLOUR BIGINT,
+                  DIGITALDISPLAY BIGINT,
+                  DRINKTYPE BIGINT,
+                  PODTYPE BIGINT,
+                  POWER BIGINT,
+                  SYSTEM BIGINT,
+                  WATERTANKCAPACITY BIGINT,
+                  POR BIGINT,
+                  RSP BIGINT,
+                  VAT BIGINT,
+                  WSPINCVAT BIGINT,
+                  AVAILABILITY BIGINT,
+                  PREFERREDPRODUCTIMAGE BIGINT
+              >,
+              TESTS ARRAY<STRUCT<NAME STRING, VALUE BIGINT, TEXT STRING>>
+          >
+      )
+      RETURN
+      (
+        WITH lugh_detail AS (
+          SELECT
+            DATE(s.timestamp) AS gather_date,
+            s.timestamp AS gather_timestamp,
+            s.extract.name AS extract_product_name,
+            s.extract.description AS extract_description,
+            s.extract.productNo AS extract_product_id,
+            s.extract.groupId AS extract_group_id,
+            s.gather.url AS gather_product_url,
+            s.extract.imageURL AS extract_image_url,
+            s.extract.bulletPoints AS extract_bullet_points,
+            s.extract.video AS extract_video,
+            s.extract.outOfStock AS extract_out_of_stock,
+            s.extract.sellerType AS seller_type,
+            s.extract.hasRichContent AS extract_has_rich_content,
+            s.extract.subscription AS extract_subscription,
+            s.metadata.journey AS metadata_journey,
+            s.metadata.retailer AS metadata_retailer,
+            CASE
+                WHEN (s.tests.preferredProductImageInCarousel.score IS NULL OR s.tests.preferredProductImageInCarousel.score <= 0)
+              THEN NULL
+                ELSE 100.0 - s.tests.preferredProductImageInCarousel.score
+              END 
+            AS image_match_percentage,
+            s.tests AS tests,
+            s.compliance AS compliance,
+            ROW_NUMBER() OVER (
+              PARTITION BY 
+                s.extract.productNo, 
+                s.metadata.retailer, 
+                DATE(s.timestamp)
+              ORDER BY
+                s._insertTimestamp DESC
+            ) AS rowNumber
+          FROM common_catalog.efundamentals.sku_detail_v2 AS s
+          WHERE (s.duplicate IS NULL OR s.duplicate = FALSE) 
+            AND DATE(s.timestamp) between startDate and endDate
+          QUALIFY rowNumber = 1
+        ),
+        final AS (
+          SELECT *
+          FROM client_catalog.edm_derived.dsa_scorecard_final_display
+          WHERE date between startDate and endDate
+        )
+        SELECT 
+          final.client_dsa,
+          final.client_id,
+          lugh_detail.gather_date,
+          lugh_detail.gather_timestamp,
+          lugh_detail.extract_product_name,
+          lugh_detail.extract_description,
+          lugh_detail.extract_product_id,
+          lugh_detail.extract_group_id,
+          lugh_detail.gather_product_url,
+          lugh_detail.extract_image_url,
+          lugh_detail.extract_bullet_points,
+          lugh_detail.extract_video,
+          lugh_detail.extract_out_of_stock,
+          lugh_detail.seller_type,
+          lugh_detail.extract_has_rich_content,
+          lugh_detail.extract_subscription,
+          lugh_detail.metadata_journey,
+          lugh_detail.metadata_retailer as retailer_dsa,
+          lugh_detail.image_match_percentage,
+          final.retailer_id,
+          lugh_detail.tests,
+          lugh_detail.compliance
+        FROM lugh_detail
+        INNER JOIN final 
+          ON lugh_detail.extract_product_id = final.product_id
+          AND lugh_detail.metadata_retailer = final.retailer_dsa
+      ); 

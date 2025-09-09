@@ -1,0 +1,58 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.actions.strategy_action_report
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: REPORT_ID
+        type: STRING NOT NULL
+        comment: "Primary key for the report"
+      - name: STRATEGY_NAME
+        type: STRING
+        comment: "Strategy Name"
+      - name: STRATEGY_ID
+        type: STRING
+        comment: "Strategy Id"
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SUCCESS_COUNT
+        type: INT
+        comment: "Success Count"
+      - name: FAILURE_COUNT
+        type: INT
+        comment: "Failure Count"
+      - name: REPORT_DATE
+        type: STRING
+        comment: "Report Date"
+
+  - id: 2
+    tableName: client_catalog.actions.strategy_action_entity_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SUMMARY_ID
+        type: STRING NOT NULL
+        comment: "Primary key for the summary"
+      - name: REPORT_ID
+        type: STRING NOT NULL
+        comment: "Foreign key to strategy_action_report"
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: "Entity Type"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "Action Type"
+      - name: SUCCESS_COUNT
+        type: INT
+        comment: "Success Count"
+      - name: FAILURE_COUNT
+        type: INT
+        comment: "Failure Count"

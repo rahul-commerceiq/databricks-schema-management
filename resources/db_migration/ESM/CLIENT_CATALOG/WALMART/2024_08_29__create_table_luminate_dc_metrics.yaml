@@ -1,0 +1,171 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "report_date"
+      - name: creation_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "audit column"
+      - name: client_id
+        type: INTEGER
+        addNotNullConstraint: true
+        comment: "client id"
+      - name: inventory_date
+        type: DATE 
+        addNotNullConstraint: false
+        comment: "The date to which the inventory quantity metrics apply"
+      - name: inventory_required_indicator
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Indicates if the Inventory is required or not in the DC"
+      - name: base_unit_retail_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The default selling price of an item and not the actual selling price"
+      - name: case_upc_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the standardized shipping container code (SCC-14 universal code for shipping containers). It identifies vendor cases of merchandise."
+      - name: catalog_item_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Catalog Item ID is pack specific ( 1 and 6 pack will have different IDs)."
+      - name: replenishment_group_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "It is a unique identifier that allows systems to recognize items having different item numbers, as one product"
+      - name: consumer_item_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the description provided for a consumer item number."
+      - name: consumer_item_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A Consumer Item is an item that can be sold at the retail level as a single unit to the consumer."
+      - name: item_description_2
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Secondary written description of an item for internal use only. Item Desc 2 prints on the customers receipt at store level for Softline items"
+      - name: item_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The product long name, if available. If not, it takes the default short desc1."
+      - name: item_status_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The status of an item. Valid values are A=Active, I=Inactive, or D=Delete."
+      - name: item_type_code
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The type of replenishment the item will typically use."
+      - name: item_type_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Item type description determines the type of replenishment"
+      - name: store_item_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The 6-, 7-, or 9-character number assigned to an item of merchandise that Walmart buys from a supplier, to sell in the stores"
+      - name: unit_cost_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Cost of the item from vendor. It is calculated as Warehouse Pack Unit cost / warehouse pack qty."
+      - name: walmart_item_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Walmart-assigned number to a specific merchandise. It is the number that will be used on any purchase orders because its vendor specific."
+      - name: walmart_upc_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The Universal Product Code (UPC) number that is used to create a base item, and the base item is used to group all variant items"
+      - name: vendor_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Name of the supplier"
+      - name: vendor_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The unique Walmart-generated number assigned to a supplier or vendor"
+      - name: vendor_number_9_digit
+        type: STRING
+        addNotNullConstraint: false
+        comment: "9-digit Vendor Number is made up of: 6-digit Vendor Number, 2-digit Vendor Department Number, and 1-digit Vendor Sequence Number."
+      - name: vendor_stock_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "This is the vendors item number or a Walmart generated Vendor Stock I"
+      - name: vendor_pack_cost_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "This is the base cost of the vendor pack case of an item"
+      - name: on_hand_warehouse_packs_in_inventory_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The  number of Warehouse packs in inventory (on-hand) at this DC last year"
+      - name: on_hand_warehouse_packs_in_inventory_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of Warehouse packs in inventory (on-hand) at this DC in current year"
+      - name: reserved_warehouse_pack_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Last years number of warehouse packs set back as reserved . Example is reserving the certain amount of stock for promotion"
+      - name: reserved_warehouse_pack_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Current years number of warehouse packs set back as reserved . Example is reserving the certain amount of stock for promotion"
+      - name: ship_each_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total individual selling units shipped by the DC to stores in the last year. DCs also consider this as sales. This quantity is shown in eaches"
+      - name: ship_each_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total individual selling units shipped by the DC to stores in the current year. DCs also consider this as sales. This quantity is shown in eaches"
+      - name: warehouse_pack_quantity_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Number of units or eaches in a warehouse pack case in the last year"
+      - name: warehouse_pack_quantity_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Number of units or eaches in a warehouse pack case in the current year"
+      - name: warehouse_pack_sell_amount_last_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "It is the sale amount what a store pays the DC to purchase a warehouse pack of the item in the last year. This does not include inbound freight cost and any additional DC charges"
+      - name: warehouse_pack_sell_amount_this_year
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "It is the sale amount what a store pays the DC to purchase a warehouse pack of this item in current year. This does not include inbound freight cost and any additional DC charges"
+      - name: warehouse_packs_eaches_received_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Warehouse quantity received in eaches in last year"
+      - name: warehouse_packs_eaches_received_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Warehouse quantity received in eaches in current year"
+      - name: warehouse_packs_shipped_to_store_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total of warehouse packs shipped by the DC (distribution center) to stores in the last year. DC also considers this as sales"
+      - name: warehouse_packs_shipped_to_store_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total of warehouse packs shipped by the DC (distribution center) to stores in the current year DC also considers this as sales"
+      - name: warehouse_packs_on_order_last_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of warehouse packs ordered in the last year"
+      - name: warehouse_packs_on_order_this_year
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of warehouse packs ordered in the curret year"

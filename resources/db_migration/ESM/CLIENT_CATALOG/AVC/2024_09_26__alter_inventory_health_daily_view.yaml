@@ -1,0 +1,28 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.avc.vendor_inventory_health_report_daily_view as (
+      select
+      ASIN, START_DATE, END_DATE, PROCURABLE_PRODUCT_OUT_OF_STOCK_RATE, OPEN_PURCHASE_ORDER_QUANTITY, RECEIVE_FILL_RATE, AVERAGE_VENDOR_LEAD_TIME_DAYS, SELL_THROUGH_RATE, UNFILLED_CUSTOMER_ORDERED_UNITS, VENDOR_CONFIRMATION_RATE, NET_RECEIVED, NET_RECEIVED_UNITS, SELLABLE_ON_HAND_INVENTORY, SELLABLE_ON_HAND_UNITS, UNSELLABLE_ON_HAND_INVENTORY, UNSELLABLE_ON_HAND_UNITS, AGED_90_PLUS_DAYS_SELLABLE_INVENTORY, AGED_90_PLUS_DAYS_SELLABLE_UNITS, UNHEALTHY_INVENTORY, UNHEALTHY_UNITS, CREATION_TIME,PARENT_CLIENT_ID as  CLIENT_ID, FEED_DATE, SOURCEABLE_PRODUCT_OUT_OF_STOCK_RATE
+      from
+      (
+      select
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin,
+      vdfrv.FEED_DATE
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.avc.vendor_inventory_health_report_daily vdfrv
+      left join client_catalog.avc.avc_client_parent_child_mapping acpcm on vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+
+      where
+      row_number = 1
+      );
+

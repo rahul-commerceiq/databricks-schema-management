@@ -1,0 +1,197 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.keyword_multi_time_frame_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: keyword_id
+        type: DECIMAL(38,0)
+        comment: "keyword Id"
+      - name: feed_date
+        type: DATE
+        comment: "Feed date"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: duration_type
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Type of duration e.g., Last_Week, Last_2_Weeks etc."
+      - name: time_frame
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Type of time frames, possible values are CURRENT, PRIOR, and LAST_YEAR"
+      - name: report_date
+        type: STRING
+        comment: "Date of the report"
+      - name: spend
+        type: STRING
+        comment: "Total spend amount"
+      - name: attributedsales14d
+        type: STRING
+        comment: "Attributed sales over 14 days"
+      - name: attributedsales14dsamesku
+        type: STRING
+        comment: "Attributed sales over 14 days"    
+      - name: attributedunitsorderednewtobrand14d
+        type: STRING
+        comment: "Attributed sales over 14 days new to brand"        
+      - name: attributedsalesnewtobrand14d
+        type: STRING
+        comment: "Attributed sales over 14 days new to brand"    
+      - name: total_sales
+        type: STRING
+        comment: "Total sales amount"
+      - name: organic_sales
+        type: STRING
+        comment: "Organic sales amount"
+      - name: total_impressions
+        type: STRING
+        comment: "Total number of impressions"
+      - name: total_clicks
+        type: STRING
+        comment: "Total number of clicks"
+      - name: bid
+        type: STRING
+        comment: "Current bid amount"
+      - name: base_bid
+        type: STRING
+        comment: "Base bid amount"
+      - name: bid_suggested
+        type: STRING
+        comment: "Suggested bid amount"
+      - name: bid_range_start
+        type: STRING
+        comment: "Start of bid range"
+      - name: bid_range_end
+        type: STRING
+        comment: "End of bid range"
+      - name: attributedunitsordered1d_keyword
+        type: STRING
+        comment: "Attributed units ordered within 1 day for the keyword"
+      - name: attributedunitsordered7d_keyword
+        type: STRING
+        comment: "Attributed units ordered within 7 days for the keyword"
+      - name: attributedunitsordered14d_keyword
+        type: STRING
+        comment: "Attributed units ordered within 14 days for the keyword"
+      - name: attributedunitsordered30d_keyword
+        type: STRING
+        comment: "Attributed units ordered within 30 days for the keyword"
+      - name: attributedorders1d
+        type: STRING
+        comment: "Attributed orders within 1 day"
+      - name: attributedordersnewtobrand14d
+        type: STRING
+        comment: "Attributed orders new to brand in 14days"
+      - name: attributedorders7d
+        type: STRING
+        comment: "Attributed orders within 7 days"
+      - name: attributedorders14d
+        type: STRING
+        comment: "Attributed orders within 14 days"
+      - name: attributedorders30d
+        type: STRING
+        comment: "Attributed orders within 30 days"
+      - name: attributedsales1dsamesku
+        type: STRING
+        comment: "Attributed sales within 1 day for same sku"
+      - name: attributedsales1d
+        type: STRING
+        comment: "Attributed sales within 1 day"       
+      - name: attributedsales7d
+        type: STRING
+        comment: "Attributed sales within 7 days"
+      - name: attributedsales30d
+        type: STRING
+        comment: "Attributed sales within 30 days"
+      - name: kw_impressions
+        type: STRING
+        comment: "Keyword impressions"
+      - name: kw_clicks
+        type: STRING
+        comment: "Keyword clicks"
+      - name: orders_1d
+        type: STRING
+        comment: "Orders within 1 day"
+      - name: orders_7d
+        type: STRING
+        comment: "Orders within 7 days"
+      - name: orders_14d
+        type: STRING
+        comment: "Orders within 14 days"
+      - name: orders_30d
+        type: STRING
+        comment: "Orders within 30 days"
+      - name: paid_sales_1d
+        type: STRING
+        comment: "Paid sales within 1 day"
+      - name: paid_sales_7d
+        type: STRING
+        comment: "Paid sales within 7 days"
+      - name: paid_sales_30d
+        type: STRING
+        comment: "Paid sales within 30 days"
+      - name: total_organic_page_1_count
+        type: STRING
+        comment: "Total count of organic results on page 1"
+      - name: kw_spend
+        type: STRING
+        comment: "Spend for the keyword"
+      - name: kw_paid_sales_14d
+        type: STRING
+        comment: "Paid sales within 14 days for the keyword"
+      - name: organic_page_1_count
+        type: STRING
+        comment: "Count of organic results on page 1"
+      - name: sp_page_1_count
+        type: STRING
+        comment: "Count of sponsored products on page 1"
+      - name: sb_page_1_count
+        type: STRING
+        comment: "Count of sponsored products on page 1"
+      - name: total_sp_page_1_count
+        type: STRING
+        comment: "Total count of sponsored products on page 1"
+      - name: total_sb_page_1_count
+        type: STRING
+        comment: "Total count of sb on page 1"  
+      - name: total_sponsored_search_count
+        type: STRING
+        comment: "Total count of sponsored search results"
+      - name: sponsored_search_count
+        type: STRING
+        comment: "Count of sponsored search results"
+      - name: keyword_volume
+        type: STRING
+        comment: "Volume of keyword searches"
+      - name: UNIT_COGS
+        type: STRING
+        comment: "Cost of Goods Sold per unit"
+      - name: CUSTOMER_ORDERS
+        type: STRING
+        comment: "Customer orders"
+      - name: incremental_fraction
+        type: STRING
+        comment: "Incremental fraction"
+      - name: incrementality_spend
+        type: STRING
+        comment: "Spend due to incrementality"
+      - name: incrementality_paid_sales_14d
+        type: STRING
+        comment: "Paid sales due to incrementality over 14 days"
+      - name: incremental_fraction_attributedsales14d
+        type: STRING
+        comment: "Incremental fraction of attributed sales over 14 days"
+      - name: incrementality_fraction_spend
+        type: STRING
+        comment: "Fraction of spend due to incrementality"
+      - name: tactic
+        type: STRING
+        comment: "Tactic used in the campaign"

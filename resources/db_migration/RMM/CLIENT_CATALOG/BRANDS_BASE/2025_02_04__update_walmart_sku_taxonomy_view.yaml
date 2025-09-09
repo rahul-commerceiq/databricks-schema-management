@@ -1,0 +1,51 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.walmart_cubes.walmart_taxonomy_source_view AS
+        SELECT
+            client_id,
+            sku_id,
+            max(sku_name) as sku_name,
+            max(image_url) as image_url,
+            max(brand) as brand,
+            current_date() as report_date
+        FROM
+            (
+                SELECT
+                    distinct client_id,
+                    sku as sku_id,
+                    sku_name,
+                    image_url,
+                    brand
+                FROM
+                    client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+                WHERE
+                    report_date > date_add(current_date(), -90)
+                UNION
+                SELECT
+                    distinct client_id,
+                    item_id as sku_id,
+                    item_name as sku_name,
+                    null as image_url,
+                    brand
+                FROM
+                    client_catalog.walmart_cubes.product_catalog
+                UNION   
+                (SELECT 
+                    distinct a.client_id,
+                    a.product_id as sku_id,
+                    b.product_title as sku_name,
+                    b.image_url,
+                    b.retailer_brand as brand
+                FROM client_catalog.edm.product_metrics a
+                LEFT JOIN client_catalog.edm.product_metadata_pit b
+                    ON a.client_id = b.client_id
+                    AND a.retailer_id = 38
+                    AND a.retailer_id = b.retailer_id
+                    AND b.product_id = a.product_id
+                )
+            )
+        GROUP BY
+            client_id,
+            sku_id;

@@ -1,0 +1,514 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.ams_cubes.budget_planner_dashboard_v2_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID int,
+        FEED_DATE Date,
+        LEVEL_ID String,
+        LEVEL1_NAME String,
+        LEVEL2_NAME String,
+        LEVEL3_NAME String,
+        LEVEL4_NAME String,
+        LEVEL5_NAME String,
+        LEVEL_TYPE String,
+        LEVEL_NUMBER String,
+        ACTUAL_SPEND decimal(38,12),
+        PLANNED_BUDGET decimal(38,10),
+        PCOGS decimal(38,12),
+        MONTH String,
+        MONTH_NUMBER int,
+        YEAR int,
+        WEEK_NUMBER int,
+        WEEK String,
+        MAX_REPORT_DATE date,
+        PLANNED_BUDGET_TILL_DATE decimal(38,10)
+      )
+      RETURN WITH 
+        view_data AS (
+        SELECT /*+ SHUFFLE_HASH(bp)  SHUFFLE_HASH(bosp) */
+          level_data.client_id,
+          level_data.level_number,
+          level_data.level_type,
+          bp.feed_date AS FEED_DATE,
+          bp.level_1 AS LEVEL1_NAME,
+          bp.level_2 AS LEVEL2_NAME,
+          bp.level_3 AS LEVEL3_NAME,
+          bp.level_4 AS LEVEL4_NAME,
+          bp.level_5 AS LEVEL5_NAME,
+          bp.level_key AS LEVEL_ID,
+          sum(bosp.spends) AS ACTUAL_SPEND,
+          sum(bp.planned_budget) AS PLANNED_BUDGET,
+          sum(bosp.pcogs) AS PCOGS,
+          any_value(DATE_FORMAT(DATE_TRUNC('MONTH', bp.feed_date), 'MM/dd/yyyy')) AS MONTH,
+          any_value(EXTRACT(
+              MONTH
+              FROM
+                  bp.feed_date
+          )) AS MONTH_NUMBER,
+          any_value(EXTRACT(
+              YEAR
+              FROM
+                  bp.feed_date
+          )) AS YEAR,
+          any_value(EXTRACT(
+              WEEK
+              FROM
+                  bp.feed_date
+          )) AS WEEK_NUMBER,
+          any_value(DATE_FORMAT(date_trunc('week', bp.feed_date),'MM/dd/yyyy')) week,
+          any_value(page_wise_min_max.min_Feed_Date) AS MAX_REPORT_DATE,
+          sum(CASE
+              WHEN bp.feed_date > page_wise_min_max.max_feed_date THEN NULL
+              ELSE bp.planned_budget
+          END) AS PLANNED_BUDGET_TILL_DATE
+        FROM
+          (SELECT client_id, level_number, LEVEL_NAME AS level_type FROM client_catalog.ams_cubes.level_config where client_id=c_id order by level_number desc limit 1) level_data
+          left join (SELECT client_id,MAX(MAX_FEED_DATE) max_feed_date, min(max_feed_date)  min_Feed_Date FROM client_catalog.brands_cubes.page_wise_min_max_feed_dates  WHERE  client_id=c_id and page = 'budget_planner_dashboard' group by client_id) page_wise_min_max on level_data.client_id = page_wise_min_max.client_id
+          INNER JOIN 
+          (select * from client_catalog.aramus_ds.omni_budget_plan where client_id=c_id ) AS bp ON level_data.CLIENT_ID = bp.client_id
+          LEFT JOIN 
+          (select * from client_catalog.aramus_ds.budget_optimizer_level_spend_weights where client_id=c_id)  AS bosp ON bosp.client_id = level_data.CLIENT_ID
+          AND bosp.level_key = bp.level_key
+          AND bosp.feed_date = bp.feed_date
+          where
+          level_type is not null
+          and level_number is not null
+          group by
+          level_data.client_id,
+          level_data.level_number,
+          level_data.level_type,
+          bp.feed_date,
+          bp.level_1 ,
+          bp.level_2 ,
+          bp.level_3 ,
+          bp.level_4 ,
+          bp.level_5 ,
+          bp.level_key 
+        )
+          SELECT
+          CLIENT_ID :: integer AS CLIENT_ID,
+          FEED_DATE,
+          LEVEL_ID,
+          LEVEL1_NAME,
+          LEVEL2_NAME,
+          LEVEL3_NAME,
+          LEVEL4_NAME,
+          LEVEL5_NAME,
+          LEVEL_TYPE,
+          LEVEL_NUMBER,
+          ACTUAL_SPEND,
+          PLANNED_BUDGET,
+          PCOGS,
+          MONTH,
+          MONTH_NUMBER,
+          YEAR,
+          WEEK_NUMBER,
+          WEEK,
+          MAX_REPORT_DATE,
+          PLANNED_BUDGET_TILL_DATE
+          FROM
+          view_data;
+
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.ams_cubes.budget_planner_summary_consolidation_v2_udf(
+      c_id decimal(38,0)
+      ) RETURNS TABLE (
+      CLIENT_ID int,
+      LEVEL_ID string,
+      LEVEL1_NAME string,
+      LEVEL2_NAME string,
+      LEVEL3_NAME string,
+      LEVEL4_NAME string,
+      LEVEL5_NAME string,
+      LEVEL_TYPE string,
+      level_number decimal(10,0),
+      PLANNED_BUDGET decimal(38,10),
+      ACTUAL_SPEND decimal(38,12),
+      PCOGS decimal(38,12),
+      PLANNED_BUDGET_YEAR_TO_DATE decimal(38,10),
+      ACTUAL_SPEND_YEAR_TO_DATE decimal(38,12),
+      PLANNED_BUDGET_QUARTER_TO_DATE decimal(38,10),
+      ACTUAL_SPEND_QUARTER_TO_DATE decimal(38,12),
+      PLANNED_BUDGET_MONTH_TO_DATE decimal(38,10),
+      ACTUAL_SPEND_MONTH_TO_DATE decimal(38,12),
+      FEED_DATE date
+      )
+        RETURN WITH 
+        view_data AS (
+        SELECT /*+ SHUFFLE_HASH(bp)  SHUFFLE_HASH(bosp) */
+          level_data.client_id,
+          level_data.level_number,
+          level_data.level_type,
+          bp.feed_date AS FEED_DATE,
+          bp.level_1 AS LEVEL1_NAME,
+          bp.level_2 AS LEVEL2_NAME,
+          bp.level_3 AS LEVEL3_NAME,
+          bp.level_4 AS LEVEL4_NAME,
+          bp.level_5 AS LEVEL5_NAME,
+          bp.level_key AS LEVEL_ID,
+          sum(bosp.spends) AS ACTUAL_SPEND,
+          sum(bp.planned_budget) AS PLANNED_BUDGET,
+          sum(bosp.pcogs) AS PCOGS,
+          any_value(DATE_FORMAT(DATE_TRUNC('MONTH', bp.feed_date), 'MM/dd/yyyy')) AS MONTH,
+          any_value(EXTRACT(
+              MONTH
+              FROM
+                  bp.feed_date
+          )) AS MONTH_NUMBER,
+          any_value(EXTRACT(
+              YEAR
+              FROM
+                  bp.feed_date
+          )) AS YEAR,
+          any_value(EXTRACT(
+              WEEK
+              FROM
+                  bp.feed_date
+          )) AS WEEK_NUMBER,
+          any_value(DATE_FORMAT(date_trunc('week', bp.feed_date),'MM/dd/yyyy')) week,
+          any_value(page_wise_min_max.min_Feed_Date) AS MAX_REPORT_DATE,
+          sum(CASE
+              WHEN bp.feed_date > page_wise_min_max.max_feed_date THEN NULL
+              ELSE bp.planned_budget
+          END) AS PLANNED_BUDGET_TILL_DATE
+        FROM
+          (SELECT client_id, level_number, LEVEL_NAME AS level_type FROM client_catalog.ams_cubes.level_config where client_id=c_id order by level_number desc limit 1) level_data
+          left join (SELECT client_id,MAX(MAX_FEED_DATE) max_feed_date, min(max_feed_date)  min_Feed_Date FROM client_catalog.brands_cubes.page_wise_min_max_feed_dates  WHERE  client_id=c_id and page = 'budget_planner_dashboard' group by client_id) page_wise_min_max on level_data.client_id = page_wise_min_max.client_id
+          INNER JOIN 
+          (select * from client_catalog.aramus_ds.omni_budget_plan where client_id=c_id ) AS bp ON level_data.CLIENT_ID = bp.client_id
+          LEFT JOIN 
+          (select * from client_catalog.aramus_ds.budget_optimizer_level_spend_weights where client_id=c_id)  AS bosp ON bosp.client_id = level_data.CLIENT_ID
+          AND bosp.level_key = bp.level_key
+          AND bosp.feed_date = bp.feed_date
+          where
+          level_type is not null
+          and level_number is not null
+          group by
+          level_data.client_id,
+          level_data.level_number,
+          level_data.level_type,
+          bp.feed_date,
+          bp.level_1 ,
+          bp.level_2 ,
+          bp.level_3 ,
+          bp.level_4 ,
+          bp.level_5 ,
+          bp.level_key 
+        ),
+        level_type_data as (
+          select
+                      first(level_name) level_name
+                    from
+                      client_catalog.ams_cubes.level_config
+                    where 
+                      client_id=c_id and
+                      level_number = 1
+        ),
+        raw_data as (
+                  SELECT
+              CLIENT_ID :: integer AS CLIENT_ID,
+              FEED_DATE,
+              LEVEL_ID,
+              LEVEL1_NAME,
+              LEVEL2_NAME,
+              LEVEL3_NAME,
+              LEVEL4_NAME,
+              LEVEL5_NAME,
+              LEVEL_TYPE,
+              LEVEL_NUMBER,
+              ACTUAL_SPEND,
+              PLANNED_BUDGET,
+              PCOGS,
+              MONTH,
+              MONTH_NUMBER,
+              YEAR,
+              WEEK_NUMBER,
+              WEEK,
+              MAX_REPORT_DATE,
+              PLANNED_BUDGET_TILL_DATE
+              FROM
+                view_data 
+              ),
+              combined_data as (
+                select
+                  client_id :: integer AS CLIENT_ID,
+                  feed_date,
+                  1 as level_number,
+                  first(level_type_data.level_name) AS level_type,
+                  level1_name,
+                  null as level2_name,
+                  null as level3_name,
+                  null as level4_name,
+                  null as level5_name,
+                  get(split(level_id, ':'),0) as level_id,
+                  sum(actual_spend) as ACTUAL_SPEND,
+                  sum(planned_budget) as planned_budget,
+                  sum(pcogs) as pcogs,
+                  max_report_date
+                from
+                  raw_data left join level_type_data on 1=1
+                where
+                  level_type is not null
+                  and level_number is not null
+                group by
+                  client_id,
+                  feed_date,
+                  level_number,
+                  level_type,
+                  level1_name,
+                  level_id,
+                  max_report_date
+                UNION ALL
+                select
+                  client_id :: integer AS CLIENT_ID,
+                  feed_date,
+                  level_number,
+                  level_type,
+                  level1_name,
+                  level2_name,
+                  null as level3_name,
+                  null as level4_name,
+                  null as level5_name,
+                  get(SPLIT(LEVEL_ID, ':'),0) || ':' || get(SPLIT(LEVEL_ID, ':'),1) as level_id,
+                  sum(ACTUAL_SPEND) as ACTUAL_SPEND,
+                  sum(planned_budget) as planned_budget,
+                  sum(pcogs) as pcogs,
+                  max_report_date
+                from
+                  raw_data
+                where
+                  level2_name is not null
+                group by
+                  client_id,
+                  feed_date,
+                  level_number,
+                  level_type,
+                  level1_name,
+                  level2_name,
+                  level_id,
+                  max_report_date
+                UNION ALL
+                select
+                  client_id,
+                  feed_date,
+                  level_number,
+                  level_type,
+                  level1_name,
+                  level2_name,
+                  level3_name,
+                  null as level4_name,
+                  null as level5_name,
+                  get(SPLIT(LEVEL_ID, ':'),0) || ':' || get(SPLIT(LEVEL_ID, ':'),1) || ':' || get(SPLIT(LEVEL_ID, ':'),2) as level_id,
+                  sum(ACTUAL_SPEND) as ACTUAL_SPEND,
+                  sum(planned_budget) as planned_budget,
+                  sum(pcogs) as pcogs,
+                  max_report_date
+                from
+                  raw_data
+                where
+                  level3_name is not null
+                group by
+                  client_id,
+                  feed_date,
+                  level_number,
+                  level_type,
+                  level1_name,
+                  level2_name,
+                  level3_name,
+                  level_id,
+                  max_report_date
+              ), budget_planner_summary as (
+                select
+                  *
+                from
+                  (
+                    SELECT /*+ BROADCAST(a)  BROADCAST(b)  BROADCAST(c)  BROADCAST(d) */
+                      a.client_id,
+                      a.level_number :: decimal as level_number,
+                      a.level_type,
+                      a.level1_name,
+                      a.level2_name,
+                      a.level3_name,
+                      a.level4_name,
+                      a.level5_name,
+                      a.level_id,
+                      b.planned_budget_year_to_date as planned_budget_year_to_date,
+                      b.actual_spend_year_to_date as actual_spend_year_to_date,
+                      b.planned_budget_quarter_to_date as planned_budget_quarter_to_date,
+                      b.actual_spend_quarter_to_date as actual_spend_quarter_to_date,
+                      b.planned_budget_month_to_date as planned_budget_month_to_date,
+                      b.actual_spend_month_to_date as actual_spend_month_to_date
+                    FROM
+                      (
+                        SELECT
+                          DISTINCT client_id,
+                          level_number,
+                          level_type,
+                          level1_name,
+                          level2_name,
+                          level3_name,
+                          level4_name,
+                          level5_name,
+                          level_id
+                        from
+                          combined_data
+                      ) a
+                      LEFT JOIN (
+                        SELECT
+                          client_id,
+                          level_number,
+                          level_id,
+                          sum(CASE WHEN feed_date BETWEEN dateadd( day, - DAYOFYEAR(max_report_date :: date) + 1, max_report_date :: date ) AND max_report_date THEN planned_budget ELSE 0 end) AS planned_budget_year_to_date,
+                          sum(CASE WHEN feed_date BETWEEN dateadd( day, - DAYOFYEAR(max_report_date :: date) + 1, max_report_date :: date ) AND max_report_date THEN actual_spend else 0 end) AS actual_spend_year_to_date,
+                          sum(CASE WHEN feed_date BETWEEN dateadd( day, - DAYOFMONTH(max_report_date :: date) + 1, max_report_date :: date ) AND max_report_date THEN planned_budget else 0 end) AS planned_budget_month_to_date,
+                          sum(CASE WHEN feed_date BETWEEN dateadd( day, - DAYOFMONTH(max_report_date :: date) + 1, max_report_date :: date ) AND max_report_date THEN actual_spend else 0 end) AS actual_spend_month_to_date,
+                          sum(CASE WHEN feed_date BETWEEN dateadd( day, - datediff( day, date_trunc('quarter', max_report_date :: date), max_report_date :: date ), max_report_date :: date ) AND max_report_date THEN planned_budget ELSE 0 end) AS planned_budget_quarter_to_date,
+                          sum(CASE WHEN feed_date BETWEEN dateadd( day, - datediff( day, date_trunc('quarter', max_report_date :: date), max_report_date :: date ), max_report_date :: date ) AND max_report_date THEN  actual_spend ELSE 0 end) AS actual_spend_quarter_to_date
+                        FROM
+                          combined_data
+                        WHERE
+                          feed_date BETWEEN dateadd( day, - DAYOFYEAR(max_report_date :: date) + 1, max_report_date :: date ) AND max_report_date
+                        GROUP BY
+                          1,
+                          2,
+                          3
+                      ) b ON (
+                        a.client_id = b.client_id
+                        AND a.level_id = b.level_id
+                        AND a.level_number = b.level_number
+                      )
+                      
+                  )
+              ), budget_summary_consolidation AS (
+                select
+                  *
+                from
+                  (
+                    SELECT
+                      a.client_id,
+                      null AS level_id,
+                      'ENTIRE_BUSINESS' AS level1_name,
+                      'ENTIRE_BUSINESS' AS level2_name,
+                      'ENTIRE_BUSINESS' AS level3_name,
+                      'ENTIRE_BUSINESS' AS level4_name,
+                      'ENTIRE_BUSINESS' AS level5_name,
+                      'ENTIRE_BUSINESS' as level_type,
+                      null as level_number,
+                      b.planned_budget,
+                      b.actual_spend,
+                      b.pcogs,
+                      a.planned_budget_year_to_date,
+                      a.actual_spend_year_to_date,
+                      a.planned_budget_quarter_to_date,
+                      a.actual_spend_quarter_to_date,
+                      a.planned_budget_month_to_date,
+                      a.actual_spend_month_to_date,
+                      b.feed_date
+                    FROM
+                      (
+                        SELECT
+                          client_id,
+                          sum(planned_budget_year_to_date) AS planned_budget_year_to_date,
+                          sum(actual_spend_year_to_date) AS actual_spend_year_to_date,
+                          sum(planned_budget_quarter_to_date) AS planned_budget_quarter_to_date,
+                          sum(actual_spend_quarter_to_date) AS actual_spend_quarter_to_date,
+                          sum(planned_budget_month_to_date) AS planned_budget_month_to_date,
+                          sum(actual_spend_month_to_date) AS actual_spend_month_to_date
+                        FROM
+                          budget_planner_summary
+                        where
+                          level_number = 1
+                        GROUP BY
+                          1
+                      ) a
+                      LEFT JOIN (
+                        SELECT
+                          client_id,
+                          feed_date,
+                          sum(actual_spend) AS actual_spend,
+                          sum(planned_budget) AS planned_budget,
+                          sum(pcogs) AS pcogs
+                        FROM
+                          combined_data
+                        where
+                          level_number = 1
+                        GROUP BY
+                          1,
+                          2
+                      ) b on (a.client_id = b.client_id)
+
+                  )
+                union all
+                  (
+                    SELECT
+                      a.client_id,
+                      a.level_id,
+                      a.level1_name,
+                      a.level2_name,
+                      a.level3_name,
+                      a.level4_name,
+                      a.level5_name,
+                      a.level_type,
+                      a.level_number,
+                      b.planned_budget,
+                      b.actual_spend,
+                      b.pcogs,
+                      a.planned_budget_year_to_date,
+                      a.actual_spend_year_to_date,
+                      a.planned_budget_quarter_to_date,
+                      a.actual_spend_quarter_to_date,
+                      a.planned_budget_month_to_date,
+                      a.actual_spend_month_to_date,
+                      b.feed_date
+                    FROM
+                      (
+                        SELECT
+                          *
+                        FROM
+                          budget_planner_summary
+                      ) a
+                      LEFT JOIN (
+                        SELECT
+                          level_id,
+                          level_number,
+                          feed_date,
+                          sum(actual_spend) AS actual_spend,
+                          sum(planned_budget) AS planned_budget,
+                          sum(pcogs) AS pcogs
+                        FROM
+                          combined_data
+                        GROUP BY
+                          1,
+                          2,
+                          3
+                      ) b ON (
+                        a.level_id = b.level_id
+                        and a.level_number = b.level_number
+                      )
+                  )
+              ) SELECT
+                CLIENT_ID,
+                LEVEL_ID,
+                LEVEL1_NAME,
+                LEVEL2_NAME,
+                LEVEL3_NAME,
+                LEVEL4_NAME,
+                LEVEL5_NAME,
+                LEVEL_TYPE,
+                level_number,
+                PLANNED_BUDGET,
+                ACTUAL_SPEND,
+                PCOGS,
+                PLANNED_BUDGET_YEAR_TO_DATE,
+                ACTUAL_SPEND_YEAR_TO_DATE,
+                PLANNED_BUDGET_QUARTER_TO_DATE,
+                ACTUAL_SPEND_QUARTER_TO_DATE,
+                PLANNED_BUDGET_MONTH_TO_DATE,
+                ACTUAL_SPEND_MONTH_TO_DATE,
+                FEED_DATE
+              FROM
+                budget_summary_consolidation;

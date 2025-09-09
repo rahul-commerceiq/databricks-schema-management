@@ -1,0 +1,5 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: >
+      create view client_catalog.temp.temp_view as select * from client_catalog.temp.qa_tempTable__3;

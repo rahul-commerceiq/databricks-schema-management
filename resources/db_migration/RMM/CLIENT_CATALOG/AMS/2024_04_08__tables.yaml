@@ -1,0 +1,643 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.homedepot_cubes.sov_keyword_importance_post_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: AMAZON_SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: "Amazon Search Frequency Rank"
+      - name: KEYWORD_IMPORTANCE
+        type: DECIMAL(38, 2)
+        comment: "Keyword Importance"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+  - id: 2
+    tableName: client_catalog.homedepot_cubes.sov_sku_data_core_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: "No Of Crawls"
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 2 Listing Count"
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 3 Listing Count"
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 5 Listing Count"
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 10 Listing Count"
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Listing Count"
+      - name: LISTING_TYPE
+        type: STRING
+        comment: "Listing Type"
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: "Listing Page"
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: "Zipcode"
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: "Zipcode Region"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "Brand By Client Flag"
+  - id: 3
+    tableName: client_catalog.homedepot_cubes.sov_sku_data_post_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 2 Listing Count"
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 3 Listing Count"
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 5 Listing Count"
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Top 10 Listing Count"
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Listing Count"
+      - name: LISTING_TYPE
+        type: STRING
+        comment: "Listing Type"
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: "Listing Page"
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: "Zipcode"
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: "Zipcode Region"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "Brand By Client Flag"
+  - id: 4
+    tableName: client_catalog.homedepot_cubes.sov_search_term_level_performance_post_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: "No Of Crawls"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Page 1 Count"
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 2 Count"
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 2 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 3 Count"
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 5 Count"
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 5 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 10 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Page 1 Count"
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 2 Count"
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 2 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 3 Count"
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 5 Count"
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 5 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Page 1 Count"
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 2 Count"
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 2 Count"
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 3 Count"
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 3 Count"
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 5 Count"
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 5 Count"
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 10 Count"
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Page 1 Count"
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 2 Count"
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 2 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 3 Count"
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 5 Count"
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 5 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 10 Count"
+  - id: 5
+    tableName: client_catalog.homedepot_cubes.sov_cm_search_term_metadata_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: "Digital Shelf L1"
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: "Digital Shelf L2"
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: "Digital Shelf L3"
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: "Digital Shelf L4"
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: "Digital Shelf L5"
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: "Digital Shelf L6"
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: "Digital Shelf L7"
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: "Digital Shelf L8"
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: "Digital Shelf L9"
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: "Digital Shelf L10"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: TAG_TYPE
+        type: STRING
+        comment: "Tag Type"
+      - name: IS_SOV
+        type: STRING
+        comment: "Is Sov"
+  - id: 6
+    tableName: client_catalog.homedepot_cubes.sov_client_skus_list_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+  - id: 7
+    tableName: client_catalog.homedepot_cubes.sov_search_term_sku_mapping_core_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: "Listing Rank"
+      - name: LISTING_TYPE
+        type: STRING
+        comment: "Listing Type"
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: "Listing Page"
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: "Crawl Hour"
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: "Zipcode"
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: "Zipcode Region"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: TITLE
+        type: STRING
+        comment: "Title"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: "Product Page Url"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "Brand By Client Flag"
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: "Overall Listing Rank"
+  - id: 8
+    tableName: client_catalog.homedepot_cubes.sov_search_term_metadata_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: "Digital Shelf L1"
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: "Digital Shelf L2"
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: "Digital Shelf L3"
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: "Digital Shelf L4"
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: "Digital Shelf L5"
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: "Digital Shelf L6"
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: "Digital Shelf L7"
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: "Digital Shelf L8"
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: "Digital Shelf L9"
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: "Digital Shelf L10"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: TAG_TYPE
+        type: STRING
+        comment: "Tag Type"
+  - id: 9
+    tableName: client_catalog.homedepot_cubes.sov_search_term_level_performance_core_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: "No Of Crawls"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Page 1 Count"
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 2 Count"
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 2 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 3 Count"
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 5 Count"
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 5 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 10 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Page 1 Count"
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 2 Count"
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 2 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 3 Count"
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 5 Count"
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 5 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Page 1 Count"
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 2 Count"
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 2 Count"
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 3 Count"
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 3 Count"
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 5 Count"
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 5 Count"
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 10 Count"
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Page 1 Count"
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 2 Count"
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 2 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 3 Count"
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 5 Count"
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 5 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 10 Count"
+  - id: 10
+    tableName: client_catalog.homedepot_cubes.sov_search_term_sku_mapping_post_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: "Listing Rank"
+      - name: LISTING_TYPE
+        type: STRING
+        comment: "Listing Type"
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: "Listing Page"
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: "Crawl Hour"
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: "Zipcode"
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: "Zipcode Region"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: TITLE
+        type: STRING
+        comment: "Title"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: "Product Page Url"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "Brand By Client Flag"
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: "Overall Listing Rank"

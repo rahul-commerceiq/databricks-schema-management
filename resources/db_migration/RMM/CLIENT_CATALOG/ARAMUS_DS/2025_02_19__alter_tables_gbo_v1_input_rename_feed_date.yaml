@@ -1,0 +1,51 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_daily_budget_plan_entity_table
+    alterationType: add_column
+    column:
+      name: RUN_DATE
+      type: DATE
+      comment: "run date"
+  - id: 2
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_daily_spend_data
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE
+  - id: 3
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_to_distribution_entity_mapping
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE
+  - id: 4
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_constraint_to_distribution_entity_mapping
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE
+  - id: 5
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE
+  - id: 6
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_metadata
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE
+  - id: 7
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE
+  - id: 8
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_metadata
+    alterationType: rename_column
+    column:
+      name: FEED_DATE
+      newName: RUN_DATE

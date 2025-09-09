@@ -1,0 +1,49 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_api.out_of_budget_recommendations_7days
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: START_DATE
+        type: DATE
+        comment: 'Start Date'
+      - name: END_DATE
+        type: DATE
+        comment: 'End Date'
+      - name: MISSED_IMPRESSIONS_LOWER
+        type: DECIMAL(38, 0)
+        comment: 'Missed Impressions Lower'
+      - name: MISSED_IMPRESSIONS_UPPER
+        type: DECIMAL(38, 0)
+        comment: 'Missed Impressions Upper'
+      - name: MISSED_CLICKS_LOWER
+        type: DECIMAL(38, 0)
+        comment: 'Missed Clicks Lower'
+      - name: MISSED_CLICKS_UPPER
+        type: DECIMAL(38, 0)
+        comment: 'Missed Clicks Upper'
+      - name: AVG_CAP_OUT_TIME
+        type: DECIMAL(38, 0)
+        comment: 'Average Cap Out Time'
+      - name: SUGGESTED_LATEST_DAILY_BUDGET
+        type: DECIMAL(38, 4)
+        comment: 'Suggested Latest Daily Budget'
+      - name: SUGGESTED_LATEST_TOTAL_BUDGET
+        type: DECIMAL(38, 4)
+        comment: 'Suggested Latest Total Budget'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'

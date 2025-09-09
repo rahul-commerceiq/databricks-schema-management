@@ -1,0 +1,49 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ahold_citrus_cubes.citrus_campaign_namespace_mapping
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: ENDPOINTS
+        type: STRING
+        comment: 'Endpoints'
+      - name: NAMESPACE_MIN_BID
+        type: DECIMAL(38,4)
+        comment: 'Namespace Min Bid'
+      - name: CAMPAIGN_APPROVAL_STATE_SETTING
+        type: STRING
+        comment: 'Campaign Approval State Setting'
+      - name: PHRASE_MATCH_ENABLE
+        type: STRING
+        comment: 'Phrase Match Enable'
+      - name: PLACEMENT_ID
+        type: STRING
+        comment: 'Placement Id'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_TARGETING
+        type: STRING
+        comment: 'Placement Targeting'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CATALOG_MIN_BID
+        type: DECIMAL(38,4)
+        comment: 'Catalog Min Bid'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Creation Timestamp'
+      - name: UPDATED_TIME
+        type: TIMESTAMP
+        comment: 'Updated Time'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0) NOT NULL
+        comment: 'Client Id'

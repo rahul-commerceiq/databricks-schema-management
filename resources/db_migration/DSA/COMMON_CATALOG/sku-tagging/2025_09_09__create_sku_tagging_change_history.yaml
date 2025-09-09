@@ -1,0 +1,28 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.sku_category_change_history
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_UUID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Unique Identifier for category in CIQ"
+      - name: INGESTION_PIPELINE_RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "Date when ingestion pipeline was run"
+      - name: CATEGORY_SIZE
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total SKUs in category as of INGESTION_PIPELINE_RUN_DATE"
+      - name: DELTA_CATEGORY_SIZE
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Category size change between last and current INGESTION_PIPELINE_RUN_DATE"
+      - name: CHANGE_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Type of change within the category"
+      

@@ -1,0 +1,142 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.instacart_cubes.campaigns_base_budget AS
+      WITH campaigns_data AS (
+        SELECT
+          client_id,
+          entity_id AS entity_id,
+          action_type,
+          source,
+          CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+          CASE
+            WHEN source = 'day_parting' THEN prev_value
+            ELSE new_value
+          END AS base_budget,
+          ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+        FROM client_catalog.brands_base.entity_base_values_omni
+        WHERE retailer = 'instacart'
+          AND entity_type = 'CAMPAIGN'
+          AND action_type = 'instacartCampaignBudgetChange'
+      ),
+      workbench_data AS (
+        SELECT
+          client_id,
+          campaign_id AS entity_id,
+          'workbench_default_campaign' AS action_type,
+          NULL AS source,
+          report_date AS action_timestamp,
+          daily_budget AS base_budget,
+          ROW_NUMBER() OVER (PARTITION BY campaign_id ORDER BY report_date DESC) AS wb_rank
+        FROM client_catalog.instacart_adv.campaigns_metadata
+      )
+      SELECT DISTINCT
+        COALESCE(cb.client_id, wb.client_id) AS client_id,
+        COALESCE(cb.entity_id, wb.entity_id) AS entity_id,
+        COALESCE(cb.action_type, wb.action_type) AS action_type,
+        COALESCE(cb.source, 'default') AS source,
+        COALESCE(cb.action_timestamp, wb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp,
+        COALESCE(cb.base_budget, wb.base_budget) AS base_budget
+      FROM
+        (SELECT * FROM campaigns_data WHERE rank = 1) cb
+        FULL OUTER JOIN
+        (SELECT * FROM workbench_data WHERE wb_rank = 1) wb
+        ON cb.entity_id = wb.entity_id;
+
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.instacart_cubes.keywords_base_bid AS
+      WITH keywords_data AS (
+        SELECT
+          client_id,
+          entity_id AS entity_id,
+          action_type,
+          source,
+          CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+          CASE
+            WHEN source = 'day_parting' THEN prev_value
+            ELSE new_value
+          END AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+        FROM client_catalog.brands_base.entity_base_values_omni
+        WHERE retailer = 'instacart'
+          AND entity_type = 'KEYWORD'
+          AND action_type = 'instacartKeywordCpcBidChange'
+      ),
+      workbench_data AS (
+        SELECT
+          b.client_id,
+          b.keyword_id AS entity_id,
+          'workbench_default_keyword' AS action_type,
+          NULL AS source,
+          a.report_date AS action_timestamp,
+          a.current_cpc_bid AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY b.keyword_id ORDER BY a.report_date DESC) AS wb_rank
+        FROM (
+          SELECT * FROM client_catalog.instacart_adv.keywords_metadata
+        ) AS b
+        LEFT JOIN (
+          SELECT * FROM client_catalog.instacart_adv.keywords
+        ) AS a
+        ON a.campaign_id = b.campaign_id
+          AND a.ad_group_id = b.ad_group_id
+          AND a.keyword = b.keyword
+          AND a.report_date = b.report_date
+      )
+      SELECT DISTINCT
+        COALESCE(kb.client_id, wb.client_id) AS client_id,
+        COALESCE(kb.entity_id, wb.entity_id) AS entity_id,
+        COALESCE(kb.action_type, wb.action_type) AS action_type,
+        COALESCE(kb.source, 'default') AS source,
+        COALESCE(kb.action_timestamp, wb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp,
+        COALESCE(kb.base_bid, wb.base_bid) AS base_bid
+      FROM
+        (SELECT * FROM keywords_data WHERE rank = 1) kb
+        FULL OUTER JOIN
+        (SELECT * FROM workbench_data WHERE wb_rank = 1) wb
+        ON kb.entity_id = wb.entity_id;
+
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.instacart_cubes.adgroups_base_bid AS
+      WITH adgroups_data AS (
+        SELECT
+          client_id,
+          entity_id,
+          action_type,
+          source,
+          CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+          CASE
+            WHEN source = 'day_parting' THEN prev_value
+            ELSE new_value
+          END AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+        FROM client_catalog.brands_base.entity_base_values_omni
+        WHERE retailer = 'instacart'
+          AND entity_type = 'ADGROUP'
+          AND action_type = 'instacartAdGroupDefaultBidChange'
+      ),
+      workbench_data AS (
+        SELECT
+          client_id,
+          ad_group_id AS entity_id,
+          'workbench_default_adgroup_id' AS action_type,
+          NULL AS source,
+          report_date AS action_timestamp,
+          DEFAULT_BID AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY ad_group_id ORDER BY report_date DESC) AS wb_rank
+        FROM client_catalog.instacart_adv.ad_groups_metadata
+      )
+      SELECT DISTINCT
+        COALESCE(kb.client_id, wb.client_id) AS client_id,
+        COALESCE(kb.entity_id, wb.entity_id) AS entity_id,
+        COALESCE(kb.action_type, wb.action_type) AS action_type,
+        COALESCE(kb.source, 'default') AS source,
+        COALESCE(kb.action_timestamp, wb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp,
+        COALESCE(kb.base_bid, wb.base_bid) AS base_bid
+      FROM
+        (SELECT * FROM adgroups_data WHERE rank = 1) kb
+        FULL OUTER JOIN
+        (SELECT * FROM workbench_data WHERE wb_rank = 1) wb
+        ON kb.entity_id = wb.entity_id;

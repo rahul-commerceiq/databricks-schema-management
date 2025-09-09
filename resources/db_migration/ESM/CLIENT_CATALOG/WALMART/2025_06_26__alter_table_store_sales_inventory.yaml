@@ -1,0 +1,34 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: first_time_pick_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint:  false
+      comment: "First Time Pick Rate"
+  - id: 2
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: nil_pick_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Nil Pick Rate"
+  - id: 3
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pre_substitute_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Pre Substitute Rate"
+  - id: 4
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: post_substitute_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Post Substitute Rate" 

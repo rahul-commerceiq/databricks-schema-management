@@ -1,0 +1,52 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp_cubes.dsp_recommendation_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: REC_KEY
+        type: STRING
+        comment: "Rec Key"
+      - name: REC_LABEL
+        type: STRING
+        comment: "Rec Label"
+      - name: REC_DESC
+        type: STRING
+        comment: "Rec Desc"
+      - name: REC_WORKFLOW
+        type: STRING
+        comment: "Rec Workflow"
+      - name: REC_TABLE
+        type: STRING
+        comment: "Rec Table"
+      - name: ENTITY_COLUMN_MAP
+        type: STRING
+        comment: "Entity Column Map"
+      - name: REC_ACTION_DESC
+        type: STRING
+        comment: "Rec Action Desc"
+  - id: 2
+    tableName: client_catalog.samsclub_cubes.sov_sku_latest_metadata_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: TITLE
+        type: STRING
+        comment: "Title"
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: "Product Page Url"
+

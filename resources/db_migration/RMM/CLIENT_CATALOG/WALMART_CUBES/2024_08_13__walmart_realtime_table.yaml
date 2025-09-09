@@ -1,0 +1,89 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.campaigns_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,10)
+        comment: 'Daily Budget'
+      - name: TOTAL_BUDGET
+        type: DECIMAL(38,10)
+        comment: 'Total Budget'
+      - name: SOURCE
+        type: STRING
+        comment: 'Source'
+      - name: TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Timestamp'
+  - id: 2
+    tableName: client_catalog.walmart_cubes.keywords_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: STATE_LATEST
+        type: STRING
+        comment: 'Status'
+      - name: BID
+        type: DECIMAL(38,10)
+        comment: 'Bid'
+      - name: SOURCE
+        type: STRING
+        comment: 'Source'
+      - name: TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Timestamp'
+  - id: 3
+    tableName: client_catalog.walmart_cubes.skus_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Id'
+      - name: ITEM_ID
+        type: STRING
+        comment: 'Item Id'
+      - name: AD_GROUP_CONTENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Content Id'
+      - name: STATE_LATEST
+        type: STRING
+        comment: 'Status'
+      - name: BID
+        type: DECIMAL(38,10)
+        comment: 'Bid'
+      - name: SOURCE
+        type: STRING
+        comment: 'Source'
+      - name: TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Timestamp'

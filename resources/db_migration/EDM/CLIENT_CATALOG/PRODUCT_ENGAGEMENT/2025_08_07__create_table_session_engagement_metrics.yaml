@@ -1,0 +1,75 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.session_engagement_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: retailer_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Retailer website unique identifier used with in CommerceIQ"
+      - name: client_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the data as provided by data source"
+      - name: session_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Session ID"
+      - name: user_agent_type
+        type: STRING
+        comment: "Type of user agent (e.g., web/app)"      
+      - name: entry_marketing_channel
+        type: STRING
+        comment: "Marketing channel through which the user arrived"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Record last modified timestamp"
+      - name: visit_type
+        type: STRING
+        comment: "Type of visit (Browse/Search/Shrowse)"
+      - name: entry_page_type
+        type: STRING
+        comment: "First page type visited during the session"      
+      - name: pages_viewed_count
+        type: INT
+        comment: "Total number of page views in the session"
+      - name: search_queries_made_count
+        type: INT
+        comment: "Number of search queries made in the session"      
+      - name: pdp_page_viewed_count
+        type: INT
+        comment: "Number Product Detail Pages viewed"
+      - name: is_pdp_page_visited
+        type: BOOLEAN
+        comment: "Pdp is visited or not"
+      - name: add_to_cart_event_count
+        type: INT
+        comment: "Number of add-to-cart actions in session"
+      - name: checkout_event_count
+        type: INT
+        comment: "Number of checkout page visits in session"
+      - name: purchase_made
+        type: BOOLEAN
+        comment: "Indicates if a purchase was made in the session"
+      - name: ordered_revenue
+        type: DECIMAL(32,4)
+        comment: "Total revenue generated in the session"
+      - name: ordered_units
+        type: INT
+        comment: "Number of units bought in session"
+      - name: orders
+        type: INT
+        comment: "Number of unique purchases made in the session"
+
+
+
+

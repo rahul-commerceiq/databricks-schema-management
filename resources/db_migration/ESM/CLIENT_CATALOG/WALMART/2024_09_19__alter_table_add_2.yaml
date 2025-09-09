@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: item_description_2
+      type: varchar(100)
+      addNotNullConstraint: false

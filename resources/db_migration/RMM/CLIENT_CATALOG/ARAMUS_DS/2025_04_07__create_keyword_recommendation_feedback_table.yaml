@@ -1,0 +1,45 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.keyword_recommendation_feedback
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: retailer_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "retailer_id"
+      - name: client_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "client_id"
+      - name: feed_date
+        type: DATE
+        comment: "Feed Date"
+      - name: campaign_id
+        type: STRING
+        comment: "campaign id"
+      - name: campaign_name
+        type: STRING
+        comment: "campaign name"
+      - name: adgroup_id
+        type: STRING
+        comment: "adgroup id"
+      - name: campaign_type
+        type: STRING
+        comment: "campaign type"
+      - name: keyword
+        type: STRING
+        comment: "keyword"
+      - name: keyword_type
+        type: STRING
+        comment: "keyword type"
+      - name: recommended_bid
+        type: DECIMAL(18, 2)
+        comment: 'bid recommended by ds'
+      - name: is_rejected
+        type: STRING
+        comment: "if a keyword is rejected or not, by the user"
+      - name: additional_info
+        type: MAP<STRING,STRING>
+        comment: "additional.. info column for storing other info in JSON format."

@@ -1,0 +1,53 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_native_adv.accounts
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 2
+    tableName: client_catalog.kroger_native_adv.adgroup_entity
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 3
+    tableName: client_catalog.kroger_native_adv.adgroup_targets
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 4
+    tableName: client_catalog.kroger_native_adv.campaigns
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 5
+    tableName: client_catalog.kroger_native_adv.divisions
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 6
+    tableName: client_catalog.kroger_native_adv.placements
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 7
+    tableName: client_catalog.kroger_native_adv.products
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 8
+    tableName: client_catalog.kroger_native_adv.report_download_details
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 9
+    tableName: client_catalog.kroger_native_adv.targets
+    alterationType: drop_column
+    column:
+      name: AS
+  - id: 10
+    tableName: client_catalog.ams.adgroups_sponsored_display_remarketing_report_history
+    alterationType: drop_column
+    column:
+      name: AS
+

@@ -1,0 +1,227 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+      create or replace view client_catalog.ams_cubes.keywords_metadata_v2_view (
+          KEYWORD_ID, ADGROUP_ID, CAMPAIGN_NAME, 
+          CAMPAIGN_TYPE, CLIENT_ID, CLIENTDETAILSID, 
+          BID, BID_RANGE_START, BID_RANGE_END, 
+          BID_SUGGESTED, START_DATE, END_DATE, 
+          PREMIUM_BID_ADJUSTMENT, CAMPAIGN_LAST_UPDATED_DATE, 
+          SEARCH_TEXT_ID, KEYWORD_TEXT, MATCH_TYPE, 
+          TACTIC, TARGETING_TYPE, KEYWORD_TYPE, 
+          PROFILE_NAME, CLIENT_FLAG, CREATIVE_TYPE, 
+          PORTFOLIO_ID, STATE_LATEST, KEYWORD_SERVING_STATUS_LATEST, 
+          PORTFOLIO_NAME, PORTFOLIO_STATE, 
+          BUDGET_AMOUNT, BASE_BUDGET, BASE_BID, 
+          IS_VALUE_FROM_BASE_LOGGER, ADGROUP_NAME, 
+          LAST_BID_CHANGE_DATE, CURRENT_BID
+        ) AS 
+        select 
+          distinct keyword_id, 
+          first_value(adgroup_id) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as adgroup_id, 
+          first_value(campaign_name) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as campaign_name, 
+          first_value(campaign_type) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as campaign_type, 
+          first_value(client_id) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as client_id, 
+          first_value(clientdetailsid) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as clientdetailsid, 
+          first_value(bid) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as bid, 
+          first_value(bid_range_start) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as bid_range_start, 
+          first_value(bid_range_end) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as bid_range_end, 
+          first_value(bid_suggested) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as bid_suggested, 
+          first_value(start_date) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as start_date, 
+          first_value(end_date) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as end_date, 
+          first_value(premium_bid_adjustment) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as premium_bid_adjustment, 
+          first_value(campaign_last_updated_date) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as campaign_last_updated_date, 
+          first_value(search_text_id) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as search_text_id, 
+          first_value(keyword_text) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as keyword_text, 
+          first_value(match_type) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as match_type, 
+          first_value(tactic) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as tactic, 
+          first_value(targeting_type) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as targeting_type, 
+          first_value(keyword_type) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as keyword_type, 
+          first_value(profile_name) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as profile_name, 
+          first_value(client_flag) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as client_flag, 
+          first_value(creative_type) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as creative_type, 
+          first_value(portfolio_id) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as portfolio_id, 
+          first_value(state_latest) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as state_latest, 
+          first_value(keyword_serving_status_latest) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as keyword_serving_status_latest, 
+          first_value(portfolio_name) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as portfolio_name, 
+          first_value(portfolio_state) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as portfolio_state, 
+          first_value(budget_amount) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as budget_amount, 
+          first_value(base_budget) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as base_budget, 
+          first_value(base_bid) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as base_bid, 
+          first_value(is_value_from_base_logger) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as is_value_from_base_logger, 
+          first_value(adgroup_name) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as adgroup_name, 
+          first_value(last_bid_change_date) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as last_bid_change_date, 
+          first_value(current_bid) ignore nulls over (
+            partition by keyword_id 
+            order by 
+              timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+              AND UNBOUNDED FOLLOWING
+          ) as current_bid 
+        from 
+          client_catalog.ams_cubes.keywords_metadata_v2

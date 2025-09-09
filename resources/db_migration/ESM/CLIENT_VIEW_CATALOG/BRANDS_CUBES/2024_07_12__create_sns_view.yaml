@@ -1,0 +1,68 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE or replace VIEW client_view_catalog.brands_cubes.subscribe_and_save_avg_revenue_loss_report (
+      CLIENT_ID,
+      ASIN,
+      CLIENTDETAILSID,
+      SUBSCRIBER_AVERAGE_REVENUE,
+      NON_SUBSCRIBER_AVERAGE_REVENUE,
+      START_DATE,
+      END_DATE,
+      FEED_DATE,
+      REGION)
+      AS SELECT * FROM CLIENT_CATALOG.BRANDS_CUBES.SUBSCRIBE_AND_SAVE_AVG_REVENUE_LOSS_REPORT
+      WHERE CLIENT_ID IN (
+      SELECT DISTINCT b.child_client_id
+      FROM admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user()
+      );
+  - id: 2
+    viewStatement:
+      CREATE or replace VIEW  client_view_catalog.brands_cubes.subscribe_and_save_monthly_report (
+      CLIENT_ID,
+      CLIENTDETAILSID,
+      ASIN,
+      NOT_DELIVERED_DUE_TO_OOS,
+      SHIPPED_SUBSCRIPTION_UNITY,
+      TOTAL_SUBSCRIPTIONS_REVENUE,
+      REVENUE_PENETRATION,
+      ACTIVE_SUBSCRIPTIONS,
+      START_DATE,
+      END_DATE,
+      CHILD_CLIENT_ID,
+      ORDERED_REVENUE,
+      REGION)
+      AS SELECT * FROM client_catalog.brands_cubes.subscribe_and_save_monthly_report
+      WHERE CLIENT_ID IN (
+      SELECT DISTINCT b.child_client_id
+      FROM admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user()
+      )
+  - id: 3
+    viewStatement:
+      CREATE or replace VIEW  client_view_catalog.brands_cubes.subscribe_and_save_weekly_report (
+      CLIENT_ID,
+      CLIENTDETAILSID,
+      ASIN,
+      NOT_DELIVERED_DUE_TO_OOS,
+      SHIPPED_SUBSCRIPTION_UNITY,
+      TOTAL_SUBSCRIPTIONS_REVENUE,
+      REVENUE_PENETRATION,
+      ACTIVE_SUBSCRIPTIONS,
+      START_DATE,
+      END_DATE,
+      SELLING_PARTNER_FUNDED_BASE_DISCOUNT_PERCENTAGE,
+      SELLING_PARTNER_FUNDED_TIERED_DISCOUNT_PERCENTAGE,
+      AMAZON_FUNDED_BASE_DISCOUNT_PERCENTAGE,
+      AMAZON_FUNDED_TIERED_DISCOUNT_PERCENTAGE,
+      CHILD_CLIENT_ID,
+      ORDERED_REVENUE,
+      REGION)
+      AS SELECT * FROM client_catalog.brands_cubes.subscribe_and_save_weekly_report
+      WHERE CLIENT_ID IN (
+      SELECT DISTINCT b.child_client_id
+      FROM admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user()
+      )

@@ -1,0 +1,168 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.dsa_competitor_scorecard
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: gtin_zero_padded
+        type: STRING
+        comment: "Zero-padded GTIN"
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer product identifier"
+      - name: product_image
+        type: STRING
+        comment: "Product image URL"
+      - name: department
+        type: STRING
+        comment: "Department information"
+      - name: sub_department
+        type: STRING
+        comment: "Sub-department information"
+      - name: product_category
+        type: STRING
+        comment: "Product category"
+      - name: product_sub_category
+        type: STRING
+        comment: "Product sub-category"
+      - name: navigation_category
+        type: STRING
+        comment: "Navigation category"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer information"
+      - name: weight
+        type: STRING
+        comment: "Weight of the product"
+      - name: brand
+        type: STRING
+        comment: "Brand of the product"
+      - name: sub_brand
+        type: STRING
+        comment: "Sub-brand of the product"
+      - name: measure_group
+        type: STRING
+        comment: "Measure group information"
+      - name: measure_display
+        type: STRING
+        comment: "Measure display information"
+      - name: order
+        type: INTEGER
+        comment: "Order number"
+      - name: measure
+        type: STRING
+        comment: "Measure name"
+      - name: client_dsa
+        type: STRING
+        comment: "Client identifier"
+      - name: client_id
+        type: INTEGER
+        comment: "Client identifier"
+        partitionColumn: true
+      - name: maximum_score
+        type: FLOAT
+        comment: "Maximum score"
+      - name: score
+        type: FLOAT
+        comment: "Score value"
+      - name: retailer
+        type: INTEGER
+        comment: "Retailer information"
+      - name: retailer_dsa
+        type: STRING
+        comment: "Retailer information"
+      - name: product_name
+        type: STRING
+        comment: "Product name"
+      - name: extract_product_name
+        type: STRING
+        comment: "Extracted product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Is the product sponsored?"
+      - name: scorecard_date
+        type: DATE
+        comment: "Scorecard date"
+        partitionColumn: true
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: sku_group
+        type: STRING
+        comment: "SKU group"
+      - name: dedupe_key
+        type: STRING
+        comment: "De-duplication key"
+      - name: data_resolution
+        type: STRING
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of data"
+      - name: aggregation
+        type: STRING
+        comment: "Aggregation details"
+      - name: score_measure_type
+        type: STRING
+        comment: "Score measure type"
+      - name: search_term
+        type: STRING
+        comment: "Search term"
+      - name: category_page
+        type: STRING
+        comment: "Category page information"
+      - name: category
+        type: STRING
+        comment: "Category information"
+      - name: retailer_weighting
+        type: NUMERIC
+        comment: "Retailer weighting"
+      - name: measure_weighting
+        type: NUMERIC
+        comment: "Measure weighting"
+      - name: retailer_brand_weight
+        type: NUMERIC
+        comment: "Retailer brand weight"
+      - name: retailer_target
+        type: NUMERIC
+        comment: "Retailer target"
+      - name: measure_target
+        type: NUMERIC
+        comment: "Measure target"
+      - name: brand_measure_target
+        type: NUMERIC
+        comment: "Brand measure target"
+      - name: retailer_measure_target
+        type: NUMERIC
+        comment: "Retailer measure target"
+      - name: search_term_weight
+        type: NUMERIC
+        comment: "Search term weight"
+      - name: score_pct
+        type: FLOAT
+        comment: "Score percentage"
+      - name: organisation_id
+        type: STRING
+        comment: "Organisation identifier"
+      - name: retailer_iso_code
+        type: STRING
+        comment: "Retailer ISO code"
+      - name: assortment
+        type: STRING
+        comment: "Assortment list"
+      - name: mybrand
+        type: INTEGER
+        comment: "MyBrand identifier"
+      - name: expected_seller_type
+        type: STRING
+        comment: "Expected seller type"
+      - name: scorecard_insert_timestamp
+        type: TIMESTAMP
+        comment: "Scorecard insert timestamp"
+      - name: measure_type
+        type: STRING
+        comment: "Measure type"

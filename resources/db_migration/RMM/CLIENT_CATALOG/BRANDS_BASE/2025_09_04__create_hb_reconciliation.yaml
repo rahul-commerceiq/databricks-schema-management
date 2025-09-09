@@ -1,0 +1,49 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.hb_reconciliation
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client_id"
+        partitionColumn: true
+      - name: retailer
+        type: VARCHAR(255)
+        comment: "Retailer"
+        partitionColumn: true
+      - name: entity_id
+        type: VARCHAR(255)
+        comment: "Unique identifier for the entity"
+      - name: entity_type
+        type: VARCHAR(255)
+        comment: "Type of entity (e.g., campaign, keyword, etc.)"
+      - name: expected_value
+        type: DECIMAL(38,10)
+        comment: "The value that was expected"
+      - name: actual_value
+        type: DECIMAL(38,10)
+        comment: "The value that was actually found"
+      - name: timezone
+        type: VARCHAR(255)
+        comment: "Timezone"
+      - name: run_time
+        type: TIMESTAMP
+        comment: "Time at which the reconciliation was run"
+      - name: feed_time
+        type: TIMESTAMP
+        comment: "Time at which record was inserted"
+      - name: hb_responsible
+        type: BOOLEAN
+        comment: "Is the mismatch because of HB?"
+      - name: is_corrected
+        type: BOOLEAN DEFAULT FALSE
+        comment: "Is the mismatch corrected?"
+      - name: correction_time
+        type: TIMESTAMP
+        comment: "Time when the mismatch was corrected"
+
+
+
+

@@ -1,0 +1,51 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.fba_parameters_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      ASIN,
+      WIDTH,
+      HEIGHT,
+      LENGTH,
+      WEIGHT,
+      WEIGHT_UNIT,
+      DIMENSION_UNIT,
+      STORAGE_FEE_PER_UNIT,
+      FULFILLMENT_FEE,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME,
+      DOWNLOAD_DATE,
+      FEE_STORAGE_PER_UNIT_WHEN_PEAK
+      FROM
+      (
+      SELECT
+      fba.*,
+      COALESCE(
+      acpcm.PARENT_CLIENT_ID, fba.CLIENT_ID
+      ) as PARENT_CLIENT_ID,
+      ACPCM.PRIORITY,
+      ROW_NUMBER() OVER (
+      PARTITION BY COALESCE(
+      acpcm.PARENT_CLIENT_ID, fba.CLIENT_ID
+      ),
+      fba.ASIN,
+      fba.CREATION_DATE
+      ORDER BY
+      ACPCM.PRIORITY
+      ) AS ROW_NUMBER
+      FROM
+      client_catalog.ARAMUS.fba_parameters fba
+      LEFT JOIN client_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING ACPCM ON fba.client_id = ACPCM.CHILD_CLIENT_ID
+      )
+      WHERE
+      ROW_NUMBER = 1
+      )
+      );

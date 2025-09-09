@@ -1,0 +1,67 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.question_data_archive
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0) not null
+        comment: "client id"
+      - name: COMP_SKU
+        type: string
+        comment: "comp sku"
+      - name: COMP_NAME
+        type: string
+        comment: "comp name"
+      - name: QUESTION_KEY
+        type: string
+        comment: "question key"
+      - name: PRODUCT_URL
+        type: string
+        comment: "product url"
+      - name: PAGE_NUMBER
+        type: decimal(38,0)
+        comment: "page number"
+      - name: CRAWLED_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "crawled page count"
+      - name: TOTAL_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "total page count"
+      - name: MAX_PAGES
+        type: decimal(38,0)
+        comment: "max pages"
+      - name: ERROR_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "error page count"
+      - name: QUEUED_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "queued page count"
+      - name: QUESTION
+        type: string
+        comment: "question"
+      - name: ANSWER
+        type: string
+        comment: "answer"
+      - name: ANSWER_DATE
+        type: timestamp
+        comment: "answer date"
+      - name: VOTE_COUNT
+        type: decimal(38,0)
+        comment: "vote count"
+      - name: ANSWERS_COUNT
+        type: decimal(38,0)
+        comment: "answers count"
+      - name: SCRAPE_DATE
+        type: timestamp
+        comment: "scrape date"
+      - name: SCRAPER_STATUS
+        type: string
+        comment: "scrape status"
+      - name: FEED_DATE
+        type: timestamp not null default current_timestamp()
+        comment: "feed date"
+      - name: QUESTION_LINK
+        type: string
+        comment: "question link"

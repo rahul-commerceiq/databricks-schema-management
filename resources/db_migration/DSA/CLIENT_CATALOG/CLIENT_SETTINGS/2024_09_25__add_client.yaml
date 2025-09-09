@@ -1,0 +1,64 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.client_settings.clients
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: ID
+        type: BIGINT
+        comment: "Unique identifier"
+      - name: SLUG
+        type: STRING
+        comment: "Slug for the retailer"
+      - name: NAME
+        type: STRING
+        comment: "Name of the retailer"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Record update timestamp"
+      - name: PIM_SYNCHRONISATION
+        type: BIGINT
+        comment: "PIM synchronization identifier"
+      - name: ACCOUNT_TYPE
+        type: STRING
+        comment: "Type of account"
+      - name: IMAGE
+        type: STRING
+        comment: "Image URL"
+      - name: USE_GRAPH
+        type: BIGINT
+        comment: "Indicator for using graph"
+      - name: CLIENT_TYPE
+        type: STRING
+        comment: "Type of client"
+      - name: COUNTRY
+        type: STRING
+        comment: "Country identifier"
+      - name: ORGANISATION_ID
+        type: STRING
+        comment: "Identifier for the organization"
+      - name: MULTI_CONFIG_LABEL
+        type: STRING
+        comment: "Label for multi-configuration"
+      - name: IDENTITY_PROVIDER
+        type: STRING
+        comment: "Identity provider information"
+      - name: FIRST_PARTY_ONLY
+        type: BIGINT
+        comment: "Indicator for first-party only"
+      - name: LIMIT_PORTAL_ASSORTMENT
+        type: BIGINT
+        comment: "Limit for portal assortment"
+      - name: ALLOW_DS_TAGGED_PRODUCT
+        type: BIGINT
+        comment: "Allow DS tagged products"
+      - name: ACCOUNT
+        type: STRING
+        comment: "Account information"
+      - name: UNIVERSES
+        type: STRING
+        comment: "Universes related to the retailer"

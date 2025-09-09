@@ -1,0 +1,73 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.mars_unified_integration.mars_search_ranking_v40
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment:  "retailer id"
+      - name: manufacturer
+        type: STRING
+        comment:  "manufacturer id"
+      - name: brand
+        type: STRING
+        comment:  "brand"
+      - name: sub_brand
+        type: STRING
+        comment:  "sub brand"
+      - name: category
+        type: STRING
+        comment:  "category"
+      - name: retailer_product_id
+        type: STRING
+        comment:  "retailer product id"
+      - name: retailer_group_id
+        type: STRING
+        comment:  "retailer group id"
+      - name: gtin
+        type: STRING
+        comment:  "gtin"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment:  "gathered timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment:  "insert timestamp"
+      - name: retailer_product_name
+        type: STRING
+        comment:  "retailer product name"
+      - name: net_quantity
+        type: STRING
+        comment:  "net quantity"
+      - name: price
+        type: STRING
+        comment:  "price"
+      - name: price_per_unit
+        type: STRING
+        comment:  "price per unit"
+      - name: sponsored
+        type: BOOLEAN
+        comment:  "sponsored"
+      - name: promotion_text
+        type: STRING
+        comment:  "promotion text"
+      - name: parsed_price
+        type: DOUBLE
+        comment:  "parsed price"
+      - name: promotion_type
+        type: STRING
+        comment:  "promotion type"
+      - name: search_term
+        type: STRING
+        comment:  "search term"
+      - name: rank
+        type: INT
+        comment:  "rank"
+      - name: country
+        type: STRING
+        comment:  "country"
+      - name: gather_screenshot
+        type: STRING
+        comment:  "gather screenshot"

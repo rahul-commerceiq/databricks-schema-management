@@ -1,0 +1,58 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.taxonomy_uuid
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_UUID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node uuid"
+      - name: ID
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "base ID"
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Node ID"
+      - name: TOTAL_NODES
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "total nodes in node path"
+      - name: NODE_PATH
+        type: STRING
+        comment: "node path"
+      - name: NODE_LEAF
+        type: STRING
+        comment: "last node of node path"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "retailer id"
+      - name: OPTIONAL
+        type: STRING
+        comment: "optional flag"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "time of creation"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "time of updation"
+      - name: PARENT_NODE_ID
+        type: STRING
+        comment: "parent node of the node"
+      - name: NODE_TYPE
+        type: STRING
+        comment: "type of node"
+      - name: URL
+        type: STRING
+        comment: "url of node"
+      - name: ALIAS_NAME
+        type: STRING
+        comment: "alias of the node"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        comment: "node active flag"
+
+

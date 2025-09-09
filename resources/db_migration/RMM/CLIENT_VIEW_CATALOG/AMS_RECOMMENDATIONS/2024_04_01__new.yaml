@@ -1,0 +1,66 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.ams_campaigns_workbench_monthly_timeslice_udf  (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID  DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, MONTH_DATE TIMESTAMP_NTZ, MONTH_NO  DECIMAL(38,0), TIMEPERIOD STRING, ATTRIBUTEDSALES14D  DECIMAL(38,0), COST  DECIMAL(38,0), INCREMENTAL_FRACTION  DECIMAL(38,0), CLICKS  DECIMAL(38,0), PERCENT_TIME_IN_BUDGET  DECIMAL(38,0), IMPRESSIONS  DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D  DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D  DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        level_1,
+        level_2,
+        `start`,
+        one,
+        `month_ID`,
+        attributedsales14d,
+        cost,
+        incremental_fraction,
+        clicks,
+        percent_time_in_budget,
+        impressions,
+        attributedconversions14d,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            level_1,
+            level_2,
+            date_trunc('MONTH', report_date) AS `start`,
+            MONTH(`start`) as one,
+            MONTH(rundate) as two,
+            concat('MONTH_MINUS_', (two - one)) as `month_ID`,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(cost) as cost,
+            sum(incremental_fraction) as incremental_fraction,
+            sum(clicks) as clicks,
+            sum(percent_time_in_budget) as percent_time_in_budget,
+            sum(impressions) as impressions,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT level1 as level_1,
+                level2 as level_2,
+                report_date,
+                attributedsales14d,
+                cost,
+                incremental_fraction,
+                clicks,
+                percent_time_in_budget,
+                impressions,
+                attributedconversions14d,
+                attributedunitsordered14d
+              FROM
+                client_catalog.ams_cubes.CAMPAIGN_DATA_AT_LEVEL_CONFIG
+              where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(MONTH, -13, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            level_1,
+            level_2
+        )

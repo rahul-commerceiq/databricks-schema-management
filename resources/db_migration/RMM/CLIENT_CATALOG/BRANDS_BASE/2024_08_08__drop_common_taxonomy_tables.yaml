@@ -1,0 +1,8 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.taxonomy_metadata
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.brands_base.entity_taxonomy
+    forceDrop: true

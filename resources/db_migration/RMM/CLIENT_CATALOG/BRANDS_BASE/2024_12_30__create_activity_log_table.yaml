@@ -1,0 +1,62 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.activity_log
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: retailer
+        type: STRING
+        partitionColumn: true
+        comment: "Retailer"
+      - name: client_id
+        type: STRING
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: user
+        type: STRING
+        comment: "User performing the action"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "UTC Timestamp"
+      - name: action
+        type: STRING
+        comment: "Action (e.g., Update, Delete)"
+      - name: action_type
+        type: STRING
+        comment: "Type of action"
+      - name: previous_value
+        type: STRING
+        comment: "Previous value before the action"
+      - name: new_value
+        type: STRING
+        comment: "New value after the action"
+      - name: event_type
+        type: STRING
+        comment: "Event type (e.g., Bid change, Budget Change)"
+      - name: parent_entity_id
+        type: STRING
+        comment: "Parent Entity ID"
+      - name: child_entity_id
+        type: STRING
+        comment: "Child Entity ID"
+      - name: parent_entity_name
+        type: STRING
+        comment: "Parent Entity Name"
+      - name: child_entity_name
+        type: STRING
+        comment: "Child Entity Name"
+      - name: detail_message
+        type: STRING
+        comment: "Detailed message describing the activity"
+      - name: extra_details
+        type: STRING
+        comment: "Any extra details or context for the activity"
+      - name: created_at
+        type: TIMESTAMP
+        defaultValue: CURRENT_TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: updated_at
+        type: TIMESTAMP
+        defaultValue: CURRENT_TIMESTAMP
+        comment: "Timestamp when the record was last updated"

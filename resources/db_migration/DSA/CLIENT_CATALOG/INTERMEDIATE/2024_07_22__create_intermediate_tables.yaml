@@ -1,0 +1,275 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.intermediate.product_graph
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: clientJourneys
+        type: ARRAY<STRING>
+        comment: "Client journeys associated with the product"
+      - name: clientRetailers
+        type: ARRAY<STRING>
+        comment: "Client retailers associated with the product"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group for the product"
+      - name: id
+        type: BIGINT
+        comment: "Unique identifier for the product"
+      - name: productId
+        type: STRING
+        comment: "Product ID"
+      - name: groupId
+        type: STRING
+        comment: "Group ID for the product"
+      - name: productName
+        type: STRING
+        comment: "Name of the product"
+      - name: productImage
+        type: STRING
+        comment: "URL for the product image"
+      - name: weight
+        type: STRING
+        comment: "Weight of the product"
+      - name: weightValue
+        type: DOUBLE
+        comment: "Numeric value of the product weight"
+      - name: weightUnit
+        type: STRING
+        comment: "Unit of the product weight"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number for the product"
+      - name: retailerId
+        type: STRING
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: departmentId
+        type: BIGINT
+        comment: "Department ID"
+      - name: department
+        type: STRING
+        comment: "Department name"
+      - name: subDepartmentId
+        type: STRING
+        comment: "Sub-department ID"
+      - name: subDepartment
+        type: STRING
+        comment: "Sub-department name"
+      - name: categoryId
+        type: STRING
+        comment: "Category ID"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: subCategoryId
+        type: STRING
+        comment: "Sub-category ID"
+      - name: subCategory
+        type: STRING
+        comment: "Sub-category name"
+      - name: categorisation
+        type: STRING
+        comment: "Categorisation details"
+      - name: manufacturerId
+        type: STRING
+        comment: "Manufacturer ID"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer name"
+      - name: brandId
+        type: STRING
+        comment: "Brand ID"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: subBrandId
+        type: STRING
+        comment: "Sub-brand ID"
+      - name: subBrand
+        type: STRING
+        comment: "Sub-brand name"
+      - name: zrep
+        type: STRING
+        comment: "Zrep code"
+      - name: imap
+        type: STRING
+        comment: "IMAP code"
+      - name: distributor
+        type: STRING
+        comment: "Distributor name"
+      - name: packSize
+        type: STRING
+        comment: "Pack size of the product"
+      - name: valueType
+        type: STRING
+        comment: "Type of value"
+      - name: lastChange
+        type: STRING
+        comment: "Last change date"
+      - name: retailerIsoCode
+        type: STRING
+        comment: "Retailer ISO code"
+      - name: username
+        type: STRING
+        comment: "Username of the person making the entry"
+      - name: listedStatus
+        type: BIGINT
+        comment: "Listed status of the product"
+      - name: rowNumber
+        type: BIGINT
+        comment: "Row number"
+  - id: 2
+    tableName: client_catalog.intermediate.product_groups
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: groupId
+        type: STRING
+        comment: "Group ID for the product"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+  - id: 3
+    tableName: client_catalog.intermediate.product_pdb
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: clientJourneys
+        type: ARRAY<STRING>
+        comment: "Client journeys associated with the product"
+      - name: clientRetailers
+        type: ARRAY<STRING>
+        comment: "Client retailers associated with the product"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group for the product"
+      - name: id
+        type: BIGINT
+        comment: "Unique identifier for the product"
+      - name: productId
+        type: STRING
+        comment: "Product ID"
+      - name: groupId
+        type: STRING
+        comment: "Group ID for the product"
+      - name: productName
+        type: STRING
+        comment: "Name of the product"
+      - name: productImage
+        type: STRING
+        comment: "URL for the product image"
+      - name: weight
+        type: STRING
+        comment: "Weight of the product"
+      - name: weightValue
+        type: DOUBLE
+        comment: "Numeric value of the product weight"
+      - name: weightUnit
+        type: STRING
+        comment: "Unit of the product weight"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number for the product"
+      - name: retailerId
+        type: STRING
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: departmentId
+        type: BIGINT
+        comment: "Department ID"
+      - name: department
+        type: STRING
+        comment: "Department name"
+      - name: subDepartmentId
+        type: STRING
+        comment: "Sub-department ID"
+      - name: subDepartment
+        type: STRING
+        comment: "Sub-department name"
+      - name: categoryId
+        type: STRING
+        comment: "Category ID"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: subCategoryId
+        type: STRING
+        comment: "Sub-category ID"
+      - name: subCategory
+        type: STRING
+        comment: "Sub-category name"
+      - name: categorisation
+        type: STRING
+        comment: "Categorisation details"
+      - name: manufacturerId
+        type: STRING
+        comment: "Manufacturer ID"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer name"
+      - name: brandId
+        type: STRING
+        comment: "Brand ID"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: subBrandId
+        type: STRING
+        comment: "Sub-brand ID"
+      - name: subBrand
+        type: STRING
+        comment: "Sub-brand name"
+      - name: zrep
+        type: STRING
+        comment: "Zrep code"
+      - name: imap
+        type: STRING
+        comment: "IMAP code"
+      - name: distributor
+        type: STRING
+        comment: "Distributor name"
+      - name: packSize
+        type: STRING
+        comment: "Pack size of the product"
+      - name: valueType
+        type: STRING
+        comment: "Type of value"
+      - name: lastChange
+        type: STRING
+        comment: "Last change date"
+      - name: retailerIsoCode
+        type: STRING
+        comment: "Retailer ISO code"
+      - name: username
+        type: STRING
+        comment: "Username of the person making the entry"
+      - name: listedStatus
+        type: BIGINT
+        comment: "Listed status of the product"
+      - name: rowNumber
+        type: BIGINT
+        comment: "Row number"

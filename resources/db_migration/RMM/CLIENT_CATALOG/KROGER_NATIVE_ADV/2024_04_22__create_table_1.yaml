@@ -1,0 +1,143 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.bestbuy_cubes.sov_sku_data_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Listing Rank'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: 'Crawl Hour'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Overall Listing Rank'
+  - id: 2
+    tableName: client_catalog.kroger_native_adv.performance_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Adgroup Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: PURCHASED_ENTITY_ID
+        type: STRING
+        comment: 'Purchased Entity Id'
+      - name: PURCHASED_ENTITY_NAME
+        type: STRING
+        comment: 'Purchased Entity Name'
+      - name: PLACEMENT
+        type: STRING
+        comment: 'Placement'
+      - name: CLICK_THROUGH_RATE
+        type: DECIMAL(38,4)
+        comment: 'Click Through Rate'
+      - name: CLICKED_CONVERSION_RATE
+        type: DECIMAL(38,4)
+        comment: 'Clicked Conversion Rate'
+      - name: CLICKED_ORDER_VALUE_AVG
+        type: DECIMAL(38,4)
+        comment: 'Clicked Order Value Avg'
+      - name: CLICKED_UNIT_PRICE_AVG
+        type: DECIMAL(38,4)
+        comment: 'Clicked Unit Price Avg'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(38,4)
+        comment: 'Cost'
+      - name: COST_PER_CLICK
+        type: DECIMAL(38,4)
+        comment: 'Cost Per Click'
+      - name: HALO_TRANSACTIONS
+        type: DECIMAL(38, 0)
+        comment: 'Halo Transactions'
+      - name: HALO_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Halo Units'
+      - name: HALO_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Halo Revenue'
+      - name: HALO_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Halo Roas'
+      - name: HALO_EXPOSED_TRANSACTIONS
+        type: DECIMAL(38, 0)
+        comment: 'Halo Exposed Transactions'
+      - name: HALO_EXPOSED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Halo Exposed Units'
+      - name: HALO_EXPOSED_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Halo Exposed Revenue'
+      - name: HALO_EXPOSED_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Halo Exposed Roas'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP DEFAULT CAST(CURRENT_TIMESTAMP() AS TIMESTAMP)
+        comment: 'Creation Timestamp'
+      - name: CONVERSION_SOURCE
+        type: STRING
+        comment: 'Conversion Source'
+
+

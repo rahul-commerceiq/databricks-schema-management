@@ -1,0 +1,298 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.ds_unified_taxonomy_dump
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "amazon node id"    
+      - name: TOTAL_NODES
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: "total nodes in node path"
+      - name: NODE_PATH
+        type: STRING
+        addNotNullConstraint: false
+        comment: "breadcrumb node path"
+      - name: NODE_LEAF
+        type: STRING
+        addNotNullConstraint: false
+        comment: "last node in node path"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: "retailer id"
+      - name: OPTIONAL
+        type: STRING
+        addNotNullConstraint: false
+        comment: "optional"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "creation date for amazon node"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "updation time for amazon node"
+      - name: PARENT_NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "node id of parent node"
+      - name: NODE_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "bsr type or breadcrumb type node"
+      - name: URL
+        type: STRING
+        addNotNullConstraint: false
+        comment: "url"
+      - name: ALIAS_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "descriptive name for breadcrumb"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        addNotNullConstraint: false
+        comment: "is node active"
+      - name: FEED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "date of insertion of row into table"
+      
+  - id: 2
+    tableName: common_catalog.sku_tagging.ds_final_taxonomy_raw_dump
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "amazon node id"    
+      - name: TOTAL_NODES
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: "total nodes in node path"
+      - name: NODE_PATH
+        type: STRING
+        addNotNullConstraint: false
+        comment: "breadcrumb node path"
+      - name: NODE_LEAF
+        type: STRING
+        addNotNullConstraint: false
+        comment: "last node in node path"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: "retailer id"
+      - name: OPTIONAL
+        type: STRING
+        addNotNullConstraint: false
+        comment: "optional"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "creation date for amazon node"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "updation time for amazon node"
+      - name: PARENT_NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "node id of parent node"
+      - name: NODE_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "bsr type or breadcrumb type node"
+      - name: URL
+        type: STRING
+        addNotNullConstraint: false
+        comment: "url"
+      - name: ALIAS_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "descriptive name for breadcrumb"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        addNotNullConstraint: false
+        comment: "is node active"
+      - name: FEED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "date of insertion of row into table"
+      - name: FLAG_1
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "flag to indicate whether entry selected is from oldest date in table"
+      - name: FLAG_2
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "flag to indicate whether node id exists in the latest batch of ca_taxonomy.taxonomy table"
+
+  - id: 3
+    tableName: common_catalog.sku_tagging.ds_product_tagging_feedback_cleaned
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: false
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'retailer id'
+      - name: CURRENT_BREADCRUMB
+        type: STRING
+        addNotNullConstraint: false
+        comment: "breadcrumb node after feedback"
+      - name: CURRENT_BREADCRUMB_FEEDBACK_TIME
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "time when latest feedback was provided"
+      - name: CURRENT_REVIWER_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "reviewer name who gave feedback"
+      - name: PREVIOUS_BREADCRUMB
+        type: STRING
+        addNotNullConstraint: false
+        comment: "breadcrumb node after second last feedback"
+      - name: PREVIOUS_BREADCRUMB_FEEDBACK_TIME
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "time when latest feedback was provided"
+      - name: PREVIOUS_REVIWER_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "reviewer name who gave feedback"
+  
+  - id: 4
+    tableName: common_catalog.sku_tagging.aggregated_product_tagging_feedback_table
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: false
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "retailer id"
+      - name: BREADCRUMB
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'final breadcrumb'
+      - name: UPDATE_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: 'date when review was provided'
+      - name: REVIEWER_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'reviewer naem who gave feedback'
+      - name: PROJECT_SOURCE
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'project from which feedback was given'
+  
+  - id: 5
+    tableName: common_catalog.sku_tagging.taxonomy_uuid_history
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_UUID
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'unique id for node in ciq'
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'amazon unique node id'
+      - name: TOTAL_NODES
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: 'total nodes in path'
+      - name: NODE_PATH
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'breadcrumb node'
+      - name: NODE_LEAF
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'last node in breadcrumb'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: 'retailer id'
+      - name: OPTIONAL
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'optional'
+      - name: CREATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: 'creation date of node'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: 'updation date of node'
+      - name: PARENT_NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'amazon node id of parent'
+      - name: NODE_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'bsr node or breadcrumb node'
+      - name: URL
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'url'
+      - name: ALIAS_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'descriptive name for breadcrumb'
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        addNotNullConstraint: false
+        comment: 'is node active or not'
+      - name: SOURCE
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'source of node - ca_taxonomy.taxonomy or ds_node_gather.taxonomy'
+      - name: FEED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: 'date of insertion of node in table'
+  
+  - id: 6
+    tableName: common_catalog.sku_tagging.node_id_to_node_path_history
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'amazon unique id for breadcrumb'
+      - name: NODE_UUID
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'unique id for node in ciq'
+      - name: NODE_PATH_CORRECTED
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'breadcrumb node after applying rules'
+      - name: ALIAS_NAME_CORRECTED
+        type: STRING
+        addNotNullConstraint: false
+        comment: 'descriptive name for breadcrumb after applying rules'
+      - name: CREATED_AT
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: 'creation date for node'
+      

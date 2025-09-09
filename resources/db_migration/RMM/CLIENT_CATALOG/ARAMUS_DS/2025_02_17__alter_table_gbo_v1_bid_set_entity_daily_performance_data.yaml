@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: FEED_DATE
+      type: DATE
+      comment: "Run date"

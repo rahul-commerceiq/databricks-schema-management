@@ -1,0 +1,10 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW CLIENT_VIEW_CATALOG.CLIENT_SETTINGS.SCORECARDS AS (
+      SELECT 
+      * 
+      FROM 
+      client_catalog.client_settings.scorecards 
+      )

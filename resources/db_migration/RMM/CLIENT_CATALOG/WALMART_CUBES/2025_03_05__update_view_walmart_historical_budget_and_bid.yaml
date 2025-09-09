@@ -1,0 +1,126 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW CLIENT_CATALOG.WALMART_CUBES.BASE_BUDGET_ARCHIVE AS
+      WITH campaigns_data AS (
+      SELECT
+      client_id,
+      entity_id AS entity_id,
+      action_type,
+      source,
+      CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+      CASE
+      WHEN source = 'day_parting' THEN prev_value
+      ELSE new_value
+      END AS base_budget,
+      ROW_NUMBER() OVER (PARTITION BY entity_id, TO_DATE(action_timestamp) ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'walmart'
+      AND entity_type = 'CAMPAIGN'
+      AND action_type = 'walmartCampaignBudgetChange'
+      ),
+      workbench_data AS (
+      SELECT
+      client_id,
+      campaign_id AS entity_id,
+      'workbench_default_campaign' AS action_type,
+      NULL AS source,
+      report_date AS action_timestamp,
+      DAILY_BUDGET AS base_budget,
+      ROW_NUMBER() OVER (PARTITION BY campaign_id, report_date ORDER BY report_date DESC) AS wb_rank
+      FROM client_catalog.walmart_cubes.walmart_campaigns_campaign_workbench
+      )
+      SELECT
+      COALESCE(cb.client_id, wb.client_id) AS client_id,
+      COALESCE(cb.entity_id, wb.entity_id) AS entity_id,
+      COALESCE(cb.action_type, wb.action_type) AS action_type,
+      COALESCE(cb.source, 'default') AS source,
+      COALESCE(cb.action_timestamp, wb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp,
+      COALESCE(cb.base_budget, wb.base_budget) AS base_budget
+      FROM campaigns_data cb
+      FULL OUTER JOIN workbench_data wb
+      ON cb.entity_id = wb.entity_id AND TO_DATE(cb.action_timestamp) = wb.action_timestamp
+      WHERE COALESCE(cb.rank, 1) = 1;
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW CLIENT_CATALOG.WALMART_CUBES.KEYWORD_BASE_BID_ARCHIVE AS
+      WITH keywords_data AS (
+      SELECT
+      client_id,
+      entity_id AS entity_id,
+      action_type,
+      source,
+      CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+      CASE
+      WHEN source = 'day_parting' THEN prev_value
+      ELSE new_value
+      END AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY entity_id, to_date(action_timestamp) ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'walmart'
+      AND entity_type = 'KEYWORD'
+      AND action_type IN ('walmartKeywordBidChange', 'walmartAddKeywordBulk')
+      ),
+      workbench_data AS (
+      SELECT
+      client_id,
+      keyword_id AS entity_id,
+      report_date,
+      bid AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY keyword_id, report_date ORDER BY report_date DESC) AS wb_rank
+      FROM client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+      )
+      SELECT
+      COALESCE(kb.client_id, wb.client_id) AS client_id,
+      COALESCE(kb.entity_id, wb.entity_id) AS entity_id,
+      COALESCE(kb.base_bid, wb.base_bid) AS base_bid,
+      COALESCE(kb.action_type, 'workbench_default_keyword') AS action_type,
+      COALESCE(kb.source, 'default') AS source,
+      COALESCE(kb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp
+      FROM keywords_data kb
+      FULL OUTER JOIN workbench_data wb
+      ON kb.entity_id = wb.entity_id AND to_date(kb.action_timestamp) = wb.report_date
+      WHERE COALESCE(kb.rank, 1) = 1;
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW CLIENT_CATALOG.WALMART_CUBES.SKU_BASE_BID_ARCHIVE AS
+      WITH product_ads_data AS (
+      SELECT
+      client_id,
+      entity_id AS entity_id,
+      action_type,
+      source,
+      CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+      CASE
+      WHEN source = 'day_parting' THEN prev_value
+      ELSE new_value
+      END AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY entity_id, TO_DATE(action_timestamp) ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'walmart'
+      AND entity_type = 'PRODUCTADS'
+      AND action_type IN ('walmartProductAdBidChange', 'walmartAddSkuToCampaigns')
+      ),
+      workbench_data AS (
+      SELECT
+      client_id,
+      sku AS entity_id,
+      'workbench_default_product_ad' AS action_type,
+      NULL AS source,
+      report_date AS action_timestamp,
+      bid AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY sku, report_date ORDER BY report_date DESC) AS wb_rank
+      FROM client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+      )
+      SELECT
+      COALESCE(pb.client_id, wb.client_id) AS client_id,
+      COALESCE(pb.entity_id, wb.entity_id) AS entity_id,
+      COALESCE(pb.action_type, wb.action_type) AS action_type,
+      COALESCE(pb.source, 'default') AS source,
+      COALESCE(pb.action_timestamp, wb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp,
+      COALESCE(pb.base_bid, wb.base_bid) AS base_bid
+      FROM product_ads_data pb
+      FULL OUTER JOIN workbench_data wb
+      ON pb.entity_id = wb.entity_id AND TO_DATE(pb.action_timestamp) = wb.action_timestamp
+      WHERE COALESCE(pb.rank, 1) = 1;

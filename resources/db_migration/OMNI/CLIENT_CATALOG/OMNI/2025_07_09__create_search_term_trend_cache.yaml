@@ -1,0 +1,24 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.occ_search_term_trend_cache
+    tableMetaData:
+      team: "OMNI"
+    columns:
+      - name: PRIMARY_KEY
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Primary key (sha-256) hashed"
+      - name: MODEL_NAME
+        type: STRING
+        comment: "LLM model used to generate the reponse"
+      - name: RESPONSE
+        type: STRING
+        comment: "Response for the LLM call. Either the cluster name or correct word combination"
+      - name: RECORD_TYPE
+        type: STRING
+        comment: "Indicates the type of LLM call. Values can be either cluster_name or word_combination"
+      - name: TIMESTAMP
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Timestamp of cache generation."

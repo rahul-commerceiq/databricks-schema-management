@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_cubes.sov_sku_data_intraday_post_output
+    forceDrop: true

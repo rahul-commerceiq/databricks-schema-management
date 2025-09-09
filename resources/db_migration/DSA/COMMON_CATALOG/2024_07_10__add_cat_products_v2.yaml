@@ -1,0 +1,218 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view common_catalog.efundamentals.products_v2 AS
+      WITH final_query AS (
+      WITH pdb AS (
+          SELECT
+          p.*,
+          FALSE AS ds_tagged,
+          CAST(NULL AS TIMESTAMP) AS discovered_date,
+          CAST(NULL AS TIMESTAMP) AS approved_date
+        FROM
+          common_catalog.efundamentals.products_pdb_client_view AS p
+        LEFT JOIN
+          common_catalog.efundamentals.products_graph AS g
+        ON
+          p.id = TRY_CAST(g.link_id AS BIGINT)
+          AND NOT g.client_id IS NULL
+      ),
+      graph AS (
+        SELECT
+          *
+        FROM
+          common_catalog.efundamentals.products_graph AS g
+        WHERE
+          NOT g.client_id IS NULL
+          AND NOT g.link_id IS NULL
+      ),
+      client_data AS (
+        SELECT
+          id AS client_id,
+          config.allowDsTaggedProduct
+        FROM
+          common_catalog.efundamentals.client
+      ),
+      products_graph_client_view AS (
+        SELECT
+          *
+        FROM
+          common_catalog.efundamentals.products_graph_client_view
+        WHERE
+          NOT client_id IS NULL
+          AND NOT link_id IS NULL
+      )
+      SELECT
+        DISTINCT *
+      FROM
+        (
+          SELECT
+            p.id AS id,
+            TRY_CAST(p.id AS STRING) AS link_id,
+            product_id,
+            group_id,
+            product_name,
+            product_image,
+            weight,
+            p.weight_value,
+            p.weight_unit,
+            p.gtin,
+            TRY_CAST(p.retailer_id AS STRING) AS retailer_id,
+            p.retailer,
+            department_id,
+            department,
+            TRY_CAST(sub_department_id AS STRING) AS sub_department_id,
+            sub_department,
+            TRY_CAST(category_id AS STRING) AS category_id,
+            category,
+            TRY_CAST(sub_category_id AS STRING) AS sub_category_id,
+            sub_category,
+            categorisation,
+            TRY_CAST(p.manufacturer_id AS STRING) AS manufacturer_id,
+            manufacturer,
+            TRY_CAST(p.brand_id AS STRING) AS brand_id,
+            brand,
+            TRY_CAST(p.sub_brand_id AS STRING) AS sub_brand_id,
+            sub_brand,
+            p.imap,
+            p.zrep,
+            distributor,
+            pack_size,
+            value_type,
+            TIMESTAMP(p.last_change) AS last_change,
+            p.retailer_iso_code,
+            username,
+            listed_status,
+            COALESCE(p.ds_tagged, FALSE) AS ds_tagged,
+            COALESCE(p.discovered_date, NULL) AS discovered_date
+          FROM
+            pdb AS p
+            LEFT JOIN client_data AS c ON p.categorisation = c.client_id
+          WHERE
+            p.ds_tagged IS NULL
+            OR p.ds_tagged = FALSE
+            OR (
+              p.ds_tagged = TRUE
+              AND c.allowDsTaggedProduct = TRUE
+            )
+          UNION ALL
+          SELECT
+            TRY_CAST(link_id AS INT) AS id,
+            link_id AS link_id,
+            retailer_product_id AS product_id,
+            retailer_group_id AS group_id,
+            name AS product_name,
+            image AS product_image,
+            weight_label AS weight,
+            weight_value,
+            weight_unit,
+            gtin,
+            retailer_id,
+            retailer_name AS retailer,
+            NULL AS department_id,
+            NULL AS department,
+            NULL AS sub_department_id,
+            NULL AS sub_department,
+            LOWER(collection_label) AS category_id,
+            collection_label AS category,
+            collection_id AS sub_category_id,
+            collection_name AS sub_category,
+            g.client_id AS categorisation,
+            manufacturer_id,
+            manufacturer_name AS manufacturer,
+            brand_id AS brand_id,
+            brand_name AS brand,
+            sub_brand_id,
+            sub_brand_name AS sub_brand,
+            TRY_CAST(imap AS STRING) AS imap,
+            TRY_CAST(zrep AS STRING) AS zrep,
+            distributor_name AS distributor,
+            NULL AS pack_size,
+            NULL AS value_type,
+            last_change,
+            retailer_iso_code,
+            user AS username,
+            CASE
+              WHEN listed THEN 1
+              ELSE 0
+            END AS listed_status,
+            ds_tagged,
+            discovered_date
+          FROM
+            graph AS g
+            LEFT JOIN client_data AS c ON g.client_id = c.client_id
+          WHERE
+            g.ds_tagged IS NULL
+            OR g.ds_tagged = FALSE
+            OR (
+              g.ds_tagged = TRUE
+              AND c.allowDsTaggedProduct = TRUE
+            )
+          UNION ALL
+          SELECT
+            TRY_CAST(link_id AS INT) AS id,
+            link_id AS link_id,
+            retailer_product_id AS product_id,
+            retailer_group_id AS group_id,
+            name AS product_name,
+            image AS product_image,
+            weight_label AS weight,
+            weight_value,
+            weight_unit,
+            gtin,
+            retailer_id,
+            retailer_name AS retailer,
+            NULL AS department_id,
+            NULL AS department,
+            NULL AS sub_department_id,
+            NULL AS sub_department,
+            LOWER(collection_label) AS category_id,
+            collection_label AS category,
+            collection_id AS sub_category_id,
+            collection_name AS sub_category,
+            d.client_id AS categorisation,
+            manufacturer_id,
+            manufacturer_name AS manufacturer,
+            brand_id AS brand_id,
+            brand_name AS brand,
+            sub_brand_id,
+            sub_brand_name AS sub_brand,
+            TRY_CAST(imap AS STRING) AS imap,
+            TRY_CAST(zrep AS STRING) AS zrep,
+            distributor_name AS distributor,
+            NULL AS pack_size,
+            NULL AS value_type,
+            last_change,
+            retailer_iso_code,
+            user AS username,
+            CASE
+              WHEN listed THEN 1
+              ELSE 0
+            END AS listed_status,
+            ds_tagged,
+            discovered_date
+          FROM
+            products_graph_client_view AS d
+            LEFT JOIN client_data AS c ON d.client_id = c.client_id
+          WHERE
+            d.ds_tagged IS NULL
+            OR d.ds_tagged = FALSE
+            OR (
+              d.ds_tagged = TRUE
+              AND c.allowDsTaggedProduct = TRUE
+            )
+        )
+      )
+      SELECT
+        f.*
+      FROM
+        final_query f
+      LEFT JOIN
+        common_catalog.product_catalogue.arla_dk_remove_products  del
+      ON
+        f.product_id = del.product_id
+        AND f.retailer = del.retailer
+      WHERE
+        del.product_id IS NULL
+        AND del.retailer IS NULL

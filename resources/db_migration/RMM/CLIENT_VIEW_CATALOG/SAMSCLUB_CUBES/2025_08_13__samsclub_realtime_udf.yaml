@@ -1,0 +1,142 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      create or replace function client_view_catalog.samsclub_cubes.campaigns_metadata_udf
+      (c_id decimal(38, 0)) RETURNS TABLE (
+      CAMPAIGN_ID String,
+      CAMPAIGN_NAME String,
+      STATUS String,
+      CLIENT_ID decimal(38, 0),
+      DAILY_BUDGET decimal(38, 10),
+      TOTAL_BUDGET decimal(38, 10)
+      ) Return
+      select
+        distinct campaign_id,
+        first_value(campaign_name, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as campaign_name,
+        first_value(status, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as status,
+        first_value(client_id, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as client_id,
+        first_value(daily_budget, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as daily_budget,
+          first_value(total_budget, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as total_budget
+      from
+        client_view_catalog.samsclub_cubes.campaigns_realtime_metadata where
+        client_id = c_id;
+
+  - id: 2
+    functionDefinition: >
+      create 
+      or replace function client_view_catalog.samsclub_cubes.keywords_metadata_udf(
+        c_id decimal(38, 0)
+      ) RETURNS TABLE (
+        KEYWORD_ID decimal(38, 0), 
+        CLIENT_ID decimal(38, 0), 
+        BID decimal(38, 10), 
+        STATE String
+      ) Return 
+      select 
+        distinct keyword_id, 
+        first_value(client_id, true) over (
+          partition by keyword_id 
+          order by 
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+            AND UNBOUNDED FOLLOWING
+        ) as client_id, 
+        first_value(bid, true) over (
+          partition by keyword_id 
+          order by 
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+            AND UNBOUNDED FOLLOWING
+        ) as bid, 
+        first_value(state, true) over (
+          partition by keyword_id 
+          order by 
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+            AND UNBOUNDED FOLLOWING
+        ) as state 
+      from 
+        client_view_catalog.samsclub_cubes.keywords_realtime_metadata 
+      where 
+        client_id = c_id;
+
+
+
+  - id: 3
+    functionDefinition: >
+      create 
+      or replace function client_view_catalog.samsclub_cubes.skus_metadata_udf(
+        c_id decimal(38, 0)
+      ) RETURNS TABLE(
+        CAMPAIGN_ID String, 
+        ADGROUP_ID String, 
+        ITEM_ID String, 
+        ADITEM_ID String, 
+        ADVERTISER_ID String, 
+        CLIENT_ID decimal(38, 0), 
+        BID decimal(38, 10), 
+        STATUS String
+      ) Return 
+      select 
+        distinct campaign_id, 
+        adgroup_id,
+        item_id, 
+        aditem_id, 
+        advertiser_id, 
+        first_value(client_id, true) over (
+          partition by campaign_id, 
+          adgroup_id, 
+          item_id, 
+          aditem_id, 
+          advertiser_id 
+          order by 
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+            AND UNBOUNDED FOLLOWING
+        ) as client_id, 
+        first_value(bid, true) over (
+          partition by campaign_id, 
+          adgroup_id, 
+          item_id, 
+          aditem_id, 
+          advertiser_id 
+          order by 
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+            AND UNBOUNDED FOLLOWING
+        ) as bid, 
+        first_value(status, true) over (
+          partition by campaign_id, 
+          adgroup_id, 
+          item_id, 
+          aditem_id, 
+          advertiser_id 
+          order by 
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING 
+            AND UNBOUNDED FOLLOWING
+        ) as status 
+      from 
+        client_view_catalog.samsclub_cubes.aditems_realtime_metadata 
+      where 
+        client_id = c_id;

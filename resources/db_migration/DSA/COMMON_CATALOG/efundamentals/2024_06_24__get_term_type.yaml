@@ -1,0 +1,29 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION common_catalog.efundamentals.getTermType(journey string, brands array<string>, sub_brands array<string>, branded_overrides array<string>, generic_overrides array<string>)
+      returns string
+      language python as 
+      $$
+      import re
+      def get_term_type(journey, brands, sub_brands, branded_overrides, generic_overrides):
+          strip_chars = re.compile(r"[\\s']", re.IGNORECASE)
+          j = re.sub(strip_chars, "", journey).lower()
+          bs = [re.sub(strip_chars, "", brand).lower() for brand in brands]
+          sbs = [re.sub(strip_chars, "", sb).lower() for sb in sub_brands]
+          bos = [re.sub(strip_chars, "", bo).lower() for bo in branded_overrides]
+          gos = [re.sub(strip_chars, "", go).lower() for go in generic_overrides]
+
+          # check if generic has been hardcoded
+          if any(j == go for go in gos):
+              return "generic"
+          
+          if any(j == bo for bo in bos):
+              return "branded"
+          
+          # otherwise determine if it is branded
+          is_branded = any(j in brand or brand.startswith(j) for brand in bs) or any(j in sb or sb.startswith(j) for sb in sbs)
+          return "branded" if is_branded else "generic"
+      return get_term_type(journey, brands, sub_brands, branded_overrides, generic_overrides)
+      $$

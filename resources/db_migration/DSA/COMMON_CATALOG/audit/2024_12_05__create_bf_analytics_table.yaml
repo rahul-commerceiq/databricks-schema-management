@@ -1,0 +1,66 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.bf_analytics
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: id
+        type: string
+        addNotNullConstraint: true
+        comment: "unique id (primary key)"
+      - name: seed_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "seed id - unique to a seed"
+      - name: attempt_id
+        type: string
+        addNotNullConstraint: true
+        comment: "attempt id - unique for every attempt or retry for a seed id"
+      - name: domain
+        type: STRING
+        addNotNullConstraint: true
+        comment: "domain or retailer name"
+      - name: country
+        type: string
+        addNotNullConstraint: true
+        comment: "country the domain belongs"
+      - name: ip_address
+        type: STRING
+        addNotNullConstraint: true
+        comment: "unique address of proxy used for crawling the seed"
+      - name: block_type
+        type: STRING
+        comment: "type of blocking"
+      - name: successful_runs_before_block
+        type: decimal(38,0)
+        comment: "number of successful runs before getting blocked"
+      - name: cs_analytics
+        type: STRING
+        comment: "captcha solver analytics json"
+      - name: login_status
+        type: STRING
+        comment: "login status"
+      - name: chrome_version
+        type: STRING
+        addNotNullConstraint: true
+        comment: "version of chrome used"
+      - name: lat_long
+        type: STRUCT<lat STRING, long STRING>
+        addNotNullConstraint: true
+        comment: "latitude and longitude location of ip proxy used"
+      - name: evasion_analytics
+        type: STRUCT<lat STRING, long STRING>
+        comment: "evasion analytics json"
+      - name: version
+        type: STRING
+        addNotNullConstraint: true
+        comment: "schema version"
+      - name: created_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "timestamp of analytics object creation"
+      - name: ingested_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "timestamp of analytics object insertion into the table"

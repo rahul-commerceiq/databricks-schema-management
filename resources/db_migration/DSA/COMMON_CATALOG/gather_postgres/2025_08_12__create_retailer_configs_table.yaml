@@ -1,0 +1,70 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.gather_postgres.retailers_config
+    tableMetaData:
+      team: 'DSA'
+    columns:
+      - name: client_id
+        type: STRING
+        comment: 'ID of the client'
+      - name: retailer_id
+        type: STRING
+        comment: 'ID of the retailer'
+      - name: enable_multistore
+        type: BOOLEAN
+        comment: 'Flag to indicate if multistore is enabled or not'
+      - name: brand_type
+        type: STRING
+        comment: 'Type of brand'
+      - name: operation
+        type: STRING
+        comment: 'Type of operation'
+      - name: store_id
+        type: STRING
+        comment: 'ID of the store'
+      - name: address
+        type: STRING
+        comment: 'Address of the store'
+      - name: latitude
+        type: DOUBLE
+        comment: 'Latitude of the store location'
+      - name: longitude
+        type: DOUBLE
+        comment: 'Longitude of the store location'
+      - name: state
+        type: STRING
+        comment: 'State where the store is located'
+      - name: city
+        type: STRING
+        comment: 'City where the store is located'
+      - name: country
+        type: STRING
+        comment: 'Country where the store is located'
+      - name: shop_name
+        type: STRING
+        comment: 'Name of the shop'
+      - name: shop_id
+        type: STRING
+        comment: 'ID of the shop'
+      - name: store_name
+        type: STRING
+        comment: 'Name of the store'
+      - name: post_code
+        type: STRING
+        comment: 'Post code of the store location'
+      - name: range_in_days
+        type: INTEGER
+        comment: 'Range in days for the data'
+      - name: frequency_in_days
+        type: INTEGER
+        comment: 'Frequency in days for the data collection'
+      - name: label
+        type: STRING
+        comment: 'Label for the configuration'
+      - name: created_at
+        type: TIMESTAMP
+        comment: 'Record creation timestamp'
+      - name: updated_at
+        type: TIMESTAMP
+        comment: 'Record last update timestamp'

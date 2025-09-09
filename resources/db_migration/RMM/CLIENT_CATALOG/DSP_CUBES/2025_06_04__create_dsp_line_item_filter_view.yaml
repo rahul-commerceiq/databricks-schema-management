@@ -1,0 +1,20 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    # Ensure all reports use this view directly to always reflect latest changes
+    viewStatement:
+      CREATE VIEW 
+      client_catalog.dsp_cubes.dsp_line_item_filter_view AS
+      SELECT
+      a.* EXCEPT (order_name),
+      b.segment AS audience_name,
+      o.order_name AS order_name,
+      d.device_type AS device_type,
+      CASE WHEN o.order_name IS NOT NULL THEN 'All' ELSE f.portfolio END AS portfolio,
+      CASE WHEN o.order_name IS NOT NULL THEN 'All' ELSE f.solution END AS solution,
+      CASE WHEN o.order_name IS NOT NULL THEN 'All' ELSE f.creative_type END AS creative_type
+      FROM client_catalog.dsp_cubes.line_items_workbench a
+      LEFT JOIN client_catalog.dsp_cubes.dsp_line_items_with_order_workbench o ON a.order_id = o.order_id
+      LEFT JOIN client_catalog.dsp_cubes.dsp_audience_workbench_v4 b ON a.order_id = b.order_id
+      LEFT JOIN client_catalog.dsp_cubes.dsp_devices_workbench_v4 d ON a.order_id = d.order_id
+      LEFT JOIN client_catalog.brands_analytics.dsp_order_mapping_manual f ON o.order_name = f.order_name

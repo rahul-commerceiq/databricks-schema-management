@@ -1,0 +1,123 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.intermediate.detail_spark
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of the record"
+      - name: date
+        type: DATE
+        comment: "Date of the record"
+        partitionColumn: true
+      - name: client_id
+        type: STRING
+        comment: "Client identifier Column (modified to client_id from clientId)"
+        partitionColumn: true
+      - name: extractName
+        type: STRING
+        comment: "Extract name"
+      - name: extractDescription
+        type: STRING
+        comment: "Extract description"
+      - name: extractProductNo
+        type: STRING
+        comment: "Extract product number"
+      - name: gatherProductURL
+        type: STRING
+        comment: "Gather product URL"
+      - name: extractGroupId
+        type: STRING
+        comment: "Extract group ID"
+      - name: extractImageURL
+        type: ARRAY<STRING>
+        comment: "Extract image URLs"
+      - name: extractBulletPoints
+        type: ARRAY<STRING>
+        comment: "Extract bullet points"
+      - name: extractVideo
+        type: STRING
+        comment: "Extract video"
+      - name: extractOutOfStock
+        type: STRING
+        comment: "Extract out of stock status"
+      - name: extractHasRichContent
+        type: BOOLEAN
+        comment: "Indicates if extract has rich content"
+      - name: extractSubscription
+        type: STRING
+        comment: "Extract subscription"
+      - name: metadataJourney
+        type: STRING
+        comment: "Metadata journey"
+      - name: metadataRetailer
+        type: STRING
+        comment: "Metadata retailer"
+      - name: complianceScore
+        type: INTEGER
+        comment: "Compliance score"
+      - name: imageTest
+        type: INTEGER
+        comment: "Image test"
+      - name: descriptionTest
+        type: INTEGER
+        comment: "Description test"
+      - name: bulletPointScore
+        type: ARRAY<STRUCT<score FLOAT, position INTEGER, goldBulletPoint STRING>>
+        comment: "Bullet point scores"
+      - name: imageMatchPercentage
+        type: FLOAT
+        comment: "Image match percentage"
+      - name: compliancePreferredProductImage
+        type: INTEGER
+        comment: "Compliance preferred product image"
+      - name: compliancePreferredProductName
+        type: INTEGER
+        comment: "Compliance preferred product name"
+      - name: complianceInstructionsNotEmpty
+        type: INTEGER
+        comment: "Compliance instructions not empty"
+      - name: complianceIngredientsNotEmpty
+        type: INTEGER
+        comment: "Compliance ingredients not empty"
+      - name: preferredSecondaryImages
+        type: ARRAY<STRUCT<mismatchPercentage FLOAT, retailerImage STRING, retailerImagePosition INTEGER, goldImage STRING, goldImagePosition INTEGER>>
+        comment: "Preferred secondary images"
+      - name: feedbackCommentCount
+        type: INTEGER
+        comment: "Feedback comment count"
+      - name: feedbackAvgRating
+        type: FLOAT
+        comment: "Feedback average rating"
+      - name: id
+        type: INTEGER
+        comment: "Identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer"
+      - name: brand
+        type: STRING
+        comment: "Brand"
+      - name: category
+        type: STRING
+        comment: "Category"
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: gtin
+        type: STRING
+        comment: "GTIN"
+      - name: keywordsPercentageInTitleScore
+        type: FLOAT
+        comment: "Keywords percentage in title score"
+      - name: gsnKeywordsInTitleScore
+        type: FLOAT
+        comment: "GSN keywords in title score"

@@ -1,0 +1,49 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.llm_service.insights_historical
+    tableMetaData:
+      team: "LLM_SERVICE"
+    columns:
+      - name: request_id
+        type: string
+        comment: "Request id for each generate insights request"
+      - name: prompt_id
+        type: string
+        comment: "Prompt id for each generate insights request"
+      - name: widget_id
+        type: INT
+        comment: "Widget id for which insights are generated"
+      - name: client_id
+        type: INT
+        comment: "Client id for which insights are generated"
+      - name: client
+        type: string
+        comment: "Client name"
+      - name: prompt
+        type: string
+        comment: "Instruction and data used to prompt LLMs"
+      - name: insights
+        type: string
+        comment: "Generated insights"
+      - name: source
+        type: string
+        comment: "Source of insights request"
+      - name: prompt_tokens
+        type: INT
+        comment: "Number of input tokens"
+      - name: completion_tokens
+        type: INT
+        comment: "Number of tokens consumed for generating insights"
+      - name: latency
+        type: INT
+        comment: "Time taken to generate insights in ms"
+      - name: llm_model
+        type: string
+        comment: "LLM model used to generate insights"
+      - name: feedback
+        type: string
+        comment: "Feedback on generated insights"
+      - name: created_at
+        type: timestamp
+        comment: "Time at which insights are generated"

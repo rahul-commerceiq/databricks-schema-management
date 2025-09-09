@@ -1,0 +1,47 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.filter_configuration_table
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "client id"
+      - name: FILTER_ID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "filter id"
+      - name: FILTER_NAME
+        type: string
+        addNotNullConstraint: false
+        comment: "filter name"
+      - name: FILTER_LABEL
+        type: string
+        addNotNullConstraint: false
+        comment: "filter label"
+      - name: SOURCE
+        type: string
+        addNotNullConstraint: false
+        comment: "source"
+      - name: SOURCE_CUBE
+        type: string
+        addNotNullConstraint: false
+        comment: "source cube"
+      - name: CLIENTDETAILSID
+        type: string
+        addNotNullConstraint: false
+        comment: "clientdetailsid"
+      - name: FILTER_GROUP
+        type: string
+        addNotNullConstraint: false
+        comment: "filter group"
+      - name: FILTER_GROUP_LABEL
+        type: string
+        addNotNullConstraint: false
+        comment: "filter group label"
+      - name: FILTER_GROUP_SOURCE
+        type: string
+        addNotNullConstraint: false
+        comment: "filter group source"

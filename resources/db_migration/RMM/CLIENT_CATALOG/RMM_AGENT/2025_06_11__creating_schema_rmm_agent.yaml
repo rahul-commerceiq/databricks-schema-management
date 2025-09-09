@@ -1,0 +1,6 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_catalog.rmm_agent
+  - id : 2
+    schemaName: client_view_catalog.rmm_agent

@@ -1,0 +1,317 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.dsa_scorecard_final_display_temp
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupe_key
+        type: STRING
+        comment: "Dedupe key"
+        partitionColumn: false
+
+      - name: scorecard_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of the scorecard"
+        partitionColumn: false
+
+      - name: date
+        type: DATE
+        comment: "Date of the record"
+        partitionColumn: false
+
+      - name: organisation_id
+        type: STRING
+        comment: "ID of the organisation"
+        partitionColumn: false
+
+      - name: region_name
+        type: STRING
+        comment: "Region name"
+        partitionColumn: false
+
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client ID"
+        partitionColumn: true
+
+      - name: client_dsa
+        type: STRING
+        comment: "Client DSA"
+        partitionColumn: false
+
+      - name: client_name
+        type: STRING
+        comment: "Client name"
+        partitionColumn: false
+
+      - name: retailer_iso_code
+        type: STRING
+        comment: "Retailer ISO code"
+        partitionColumn: false
+
+      - name: retailer_group_name
+        type: STRING
+        comment: "Retailer group name"
+        partitionColumn: false
+
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        comment: "Retailer ID"
+        partitionColumn: false
+
+      - name: retailer_dsa
+        type: STRING
+        comment: "Retailer DSA"
+        partitionColumn: false
+
+      - name: measure_group
+        type: STRING
+        comment: "Measure group"
+        partitionColumn: false
+
+      - name: measure_group_order
+        type: INT
+        comment: "Measure group order"
+        partitionColumn: false
+
+      - name: measure
+        type: STRING
+        comment: "Measure"
+        partitionColumn: false
+
+      - name: measure_type
+        type: STRING
+        comment: "Type of the measure"
+        partitionColumn: false
+
+      - name: measure_display
+        type: STRING
+        comment: "Display version of the measure"
+        partitionColumn: false
+
+      - name: measure_target
+        type: DECIMAL(38,2)
+        comment: "Target value of the measure"
+        partitionColumn: false
+
+      - name: score
+        type: DECIMAL(38,2)
+        comment: "Score value"
+        partitionColumn: false
+
+      - name: score_pct
+        type: DECIMAL(38,2)
+        comment: "Score percentage"
+        partitionColumn: false
+
+      - name: maximum_score
+        type: DECIMAL(38,2)
+        comment: "Maximum possible score"
+        partitionColumn: false
+
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+        partitionColumn: false
+
+      - name: product_id
+        type: STRING
+        comment: "Product ID"
+        partitionColumn: false
+
+      - name: product_name
+        type: STRING
+        comment: "Name of the product"
+        partitionColumn: false
+
+      - name: pdb_name
+        type: STRING
+        comment: "PDB name"
+        partitionColumn: false
+
+      - name: product_image
+        type: STRING
+        comment: "Image URL of the product"
+        partitionColumn: false
+
+      - name: product_url
+        type: STRING
+        comment: "Product URL"
+        partitionColumn: false
+
+      - name: market_weight
+        type: DECIMAL(38,2)
+        comment: "Market weight"
+        partitionColumn: false
+
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer name"
+        partitionColumn: false
+
+      - name: brand_group_name
+        type: STRING
+        comment: "Brand group name"
+        partitionColumn: false
+
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+        partitionColumn: false
+
+      - name: sub_brand
+        type: STRING
+        comment: "Sub-brand name"
+        partitionColumn: false
+
+      - name: brand_measure_target
+        type: DECIMAL(38,2)
+        comment: "Brand measure target value"
+        partitionColumn: false
+
+      - name: weight
+        type: STRING
+        comment: "Weight of the product"
+        partitionColumn: false
+
+      - name: id
+        type: INT
+        comment: "Internal ID"
+        partitionColumn: false
+
+      - name: order
+        type: INT
+        comment: "Order value"
+        partitionColumn: false
+
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Is sponsored"
+        partitionColumn: false
+
+      - name: journey
+        type: STRING
+        comment: "Customer journey"
+        partitionColumn: false
+
+      - name: sku_group
+        type: STRING
+        comment: "SKU group"
+        partitionColumn: false
+
+      - name: department
+        type: STRING
+        comment: "Department name"
+        partitionColumn: false
+
+      - name: sub_department
+        type: STRING
+        comment: "Sub-department name"
+        partitionColumn: false
+
+      - name: category
+        type: STRING
+        comment: "Category name"
+        partitionColumn: false
+
+      - name: sub_category
+        type: STRING
+        comment: "Sub-category name"
+        partitionColumn: false
+
+      - name: category_page
+        type: STRING
+        comment: "Category page"
+        partitionColumn: false
+
+      - name: search_term
+        type: STRING
+        comment: "Search term"
+        partitionColumn: false
+
+      - name: use_search_term_weight
+        type: INT
+        comment: "Use search term weight flag"
+        partitionColumn: false
+
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer product ID"
+        partitionColumn: false
+
+      - name: retailer_target
+        type: DECIMAL(38,2)
+        comment: "Retailer level target"
+        partitionColumn: false
+
+      - name: retailer_measure_target
+        type: DECIMAL(38,2)
+        comment: "Retailer measure target"
+        partitionColumn: false
+
+      - name: use_retailer_measure_weight
+        type: INT
+        comment: "Use retailer measure weight flag"
+        partitionColumn: false
+
+      - name: aggregation
+        type: STRING
+        comment: "Aggregation method"
+        partitionColumn: false
+
+      - name: data_resolution
+        type: STRING
+        comment: "Data resolution level"
+        partitionColumn: false
+
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+        partitionColumn: false
+
+      - name: assortment
+        type: ARRAY<STRING>
+        comment: "Assortment list"
+        partitionColumn: false
+
+      - name: scorecard_id
+        type: INT
+        comment: "Scorecard ID"
+        partitionColumn: false
+
+      - name: scorecard_type
+        type: STRING
+        comment: "Scorecard type"
+        partitionColumn: true
+
+      - name: seller_type
+        type: STRING
+        comment: "Seller Type of product"
+        partitionColumn: false
+
+      - name: measure_weighting
+        type: FLOAT
+        comment: "Measure weighting factor"
+        partitionColumn: false
+
+      - name: search_term_weight
+        type: FLOAT
+        comment: "Weight of the search term"
+        partitionColumn: false
+
+      - name: retailer_weighting
+        type: FLOAT
+        comment: "Retailer weighting factor"
+        partitionColumn: false
+
+      - name: retailer_brand_weight
+        type: FLOAT
+        comment: "Retailer brand weighting"
+        partitionColumn: false
+
+      - name: retailer_measure_weight
+        type: FLOAT
+        comment: "Retailer measure weighting"
+        partitionColumn: false
+

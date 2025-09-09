@@ -1,0 +1,59 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.keyword_engagement_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: retailer_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Retailer website unique identifier used with in CommerceIQ"
+      - name: client_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the data as provided by data source"
+      - name: SEARCH_TERM
+        type: STRING
+        addNotNullConstraint: true
+        comment: "SEARCH_TERM"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword type (branded, generic, comp, etc)"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Record last modified timestamp"
+      - name: visits_count
+        type: decimal(38,0)
+        comment: "Total number of visits for the keyword"
+      - name: pdp_visits_count
+        type: decimal(38,0)
+        comment: "Number of product detail page visits in sessions where the keyword was used"
+      - name: add_to_cart_count
+        type: decimal(38,0)
+        comment: "Number of times product was added to cart in sessions where the keyword was used"
+      - name: pdp_checkout_visits_count
+        type: decimal(38,0)
+        comment: "Number of checkout visits from product detail page in sessions where the keyword was used"
+      - name: orders_count
+        type: decimal(38,0)
+        comment: "Number of orders placed in sessions where the keyword was used"
+      - name: ordered_value
+        type: DECIMAL(32,4)
+        comment: "Total value of ordered units in sessions where the keyword was used"
+      - name: ordered_units
+        type: decimal(38,0)
+        comment: "Number of units ordered in sessions where the keyword was used"
+
+
+        
+
+
+

@@ -1,0 +1,99 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.omni_budget_plan_archive
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "RETAILER ID"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "CLIENT ID"
+      - name: PLAN_VERSION_ID
+        type: STRING
+        comment: "Plan version id to maintain different plans"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "CREATION TIME"
+      - name: LEVEL_1
+        type: STRING
+        comment: "LEVEL_1"
+      - name: LEVEL_2
+        type: STRING
+        comment: "LEVEL_2"
+      - name: LEVEL_3
+        type: STRING
+        comment: "LEVEL_3"
+      - name: LEVEL_4
+        type: STRING
+        comment: "LEVEL_4"
+      - name: LEVEL_5
+        type: STRING
+        comment: "LEVEL_5"
+      - name: LEVEL_KEY
+        type: STRING
+        comment: "LEVEL KEY"
+      - name: FEED_DATE
+        type: DATE
+        comment: "FEED DATE"
+      - name: PLANNED_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "PLANNED BUDGET"
+      - name: GOAL
+        type: STRING
+        comment: "GOAL"
+      - name: WEEK_NUMBER
+        type: DECIMAL(38, 0)
+        comment: "WEEK NUMBER"
+      - name: MONTH_NUMBER
+        type: DECIMAL(38, 0)
+        comment: "MONTH NUMBER"
+      - name: QUARTER_NUMBER
+        type: DECIMAL(38, 0)
+        comment: "QUARTER NUMBER"
+      - name: IS_USER_DEFINED
+        type: BOOLEAN DEFAULT FALSE
+        comment: "IS USER DEFINED"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "ADDITIONAL INFO"
+      - name: ARCHIVE_TIME
+        type: TIMESTAMP
+        comment: "ARCHIVE TIME"
+  - id: 2
+    tableName: client_catalog.brands_cubes.level_config_archive
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "RETAILER ID"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "CLIENT ID"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "CREATION TIME"
+      - name: LEVEL_NUMBER
+        type: STRING
+        comment: "LEVEL NUMBER"
+      - name: LEVEL_NAME
+        type: STRING
+        comment: "LEVEL NAME"
+      - name: DIMENSION_ID
+        type: STRING
+        comment: "DIMENSION ID"
+      - name: DIMENSION_NAME
+        type: STRING
+        comment: "DIMENSION NAME"
+      - name: CATEGORIZATION
+        type: STRING
+        comment: "CATEGORIZATION"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "ADDITIONAL INFO"
+      - name: ARCHIVE_TIME
+        type: TIMESTAMP
+        comment: "ARCHIVE TIME"

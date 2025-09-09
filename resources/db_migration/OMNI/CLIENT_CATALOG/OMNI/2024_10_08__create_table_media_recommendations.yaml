@@ -1,0 +1,48 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.media_recommendations
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: plan_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the plan"
+      - name: average_roas
+        type: DECIMAL(32,4)
+        comment: "Average ROAS value for the product"
+      - name: redistributed_g2p
+        type: DECIMAL(32,4)
+        comment: "Redistributed Gap to Plan for recommending budget"
+      - name: recommended_budget
+        type: DECIMAL(32,4)
+        comment: "Budget calculated based on redistributed_g2p and average_roas"
+      - name: interval_type
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of the interval between start_date and end_date - month / quarter"
+      - name: start_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Targeted starting date for the recommendation"
+      - name: end_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Targeted end date for the recommendation"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"

@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.gather_stats
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: gather_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date for which stats are generated"
+      - name: metric
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the metric"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: operation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of operation (e.g., \"PDP\", \"Search\", \"Category\", \"Store\")"
+      - name: count
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Count of the metric for the operation"
+      - name: source
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Source of the metric data (e.g., \"web\", \"api\", \"3p\", \"mi\")"
+      - name: platform
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Platform from which the metric is gathered (e.g., \"aws\", \"gcp\")"
+      - name: created_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Metric creation timestamp"
+ 

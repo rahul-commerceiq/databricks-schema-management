@@ -1,0 +1,1045 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.shoprite_citrus_cubes.citrus_campaigns_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: AVAILABLE_BALANCE
+        type: STRING
+        comment: 'Available Balance'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_ID
+        type: STRING
+        comment: 'Placement Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: MAX_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Bid'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: WALLET_NAME
+        type: STRING
+        comment: 'Wallet Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: IS_RECENTLY_FAILED
+        type: STRING
+        comment: 'Is Recently Failed'
+  - id: 2
+    tableName: client_catalog.hyvee_citrus_cubes.citrus_campaigns_keyword_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: 'Keyword Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: STRING
+        comment: 'Impressions'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+  - id: 3
+    tableName: client_catalog.hyvee_citrus_cubes.citrus_campaigns_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: AVAILABLE_BALANCE
+        type: STRING
+        comment: 'Available Balance'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_ID
+        type: STRING
+        comment: 'Placement Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: MAX_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Bid'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: WALLET_NAME
+        type: STRING
+        comment: 'Wallet Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: IS_RECENTLY_FAILED
+        type: STRING
+        comment: 'Is Recently Failed'
+  - id: 4
+    tableName: client_catalog.albertsons_citrus_cubes.citrus_product_catalog
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: PRODUCT_CODE
+        type: STRING
+        comment: 'Product Code'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'Sku Image Url'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 5
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 6
+    tableName: client_catalog.hyvee_citrus_cubes.citrus_product_catalog
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: PRODUCT_CODE
+        type: STRING
+        comment: 'Product Code'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'Sku Image Url'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 7
+    tableName: client_catalog.shoprite_citrus_cubes.citrus_product_catalog
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: PRODUCT_CODE
+        type: STRING
+        comment: 'Product Code'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'Sku Image Url'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 8
+    tableName: client_catalog.albertsons_citrus_cubes.citrus_campaigns_keyword_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: 'Keyword Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: STRING
+        comment: 'Impressions'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+  - id: 9
+    tableName: client_catalog.shoprite_citrus_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 10
+    tableName: client_catalog.target_citrus_cubes.citrus_campaigns_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: AVAILABLE_BALANCE
+        type: STRING
+        comment: 'Available Balance'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_ID
+        type: STRING
+        comment: 'Placement Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: MAX_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Bid'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: WALLET_NAME
+        type: STRING
+        comment: 'Wallet Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: IS_RECENTLY_FAILED
+        type: STRING
+        comment: 'Is Recently Failed'
+  - id: 11
+    tableName: client_catalog.target_citrus_cubes.citrus_product_catalog
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: PRODUCT_CODE
+        type: STRING
+        comment: 'Product Code'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'Sku Image Url'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 12
+    tableName: client_catalog.target_citrus_cubes.citrus_campaigns_keyword_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: 'Keyword Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: STRING
+        comment: 'Impressions'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+  - id: 13
+    tableName: client_catalog.target_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 14
+    tableName: client_catalog.albertsons_citrus_cubes.citrus_campaigns_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: AVAILABLE_BALANCE
+        type: STRING
+        comment: 'Available Balance'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_ID
+        type: STRING
+        comment: 'Placement Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: MAX_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Bid'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: WALLET_NAME
+        type: STRING
+        comment: 'Wallet Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: IS_RECENTLY_FAILED
+        type: STRING
+        comment: 'Is Recently Failed'
+  - id: 15
+    tableName: client_catalog.kroger_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 16
+    tableName: client_catalog.shoprite_citrus_cubes.citrus_campaigns_keyword_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: 'Keyword Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: IMPRESSION_SPEND
+        type: DECIMAL(38, 0)
+        comment: 'Impression Spend'
+      - name: CLICKS_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Clicks Spend'
+      - name: PAID_SALES
+        type: DECIMAL(38,4)
+        comment: 'Paid Sales'
+      - name: SALES
+        type: DECIMAL(38, 0)
+        comment: 'Sales'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: STRING
+        comment: 'Impressions'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+  - id: 17
+    tableName: client_catalog.meijer_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 18
+    tableName: client_catalog.ams.adgroups_sponsored_display_remarketing_report_history
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: PROFILE_ID
+        type: STRING
+        comment: 'Profile Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: COST
+        type: DECIMAL(38, 10)
+        comment: 'Cost'
+      - name: CURRENCY
+        type: STRING
+        comment: 'Currency'
+      - name: ATTRIBUTEDCONVERSIONS1D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions1D'
+      - name: ATTRIBUTEDCONVERSIONS7D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions7D'
+      - name: ATTRIBUTEDCONVERSIONS14D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions14D'
+      - name: ATTRIBUTEDCONVERSIONS30D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions30D'
+      - name: ATTRIBUTEDCONVERSIONS1DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions1Dsamesku'
+      - name: ATTRIBUTEDCONVERSIONS7DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions7Dsamesku'
+      - name: ATTRIBUTEDCONVERSIONS14DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions14Dsamesku'
+      - name: ATTRIBUTEDCONVERSIONS30DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedconversions30Dsamesku'
+      - name: ATTRIBUTEDUNITSORDERED1D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedunitsordered1D'
+      - name: ATTRIBUTEDUNITSORDERED7D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedunitsordered7D'
+      - name: ATTRIBUTEDUNITSORDERED14D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedunitsordered14D'
+      - name: ATTRIBUTEDUNITSORDERED30D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedunitsordered30D'
+      - name: ATTRIBUTEDSALES1D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales1D'
+      - name: ATTRIBUTEDSALES7D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales7D'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales14D'
+      - name: ATTRIBUTEDSALES30D
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales30D'
+      - name: ATTRIBUTEDSALES1DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales1Dsamesku'
+      - name: ATTRIBUTEDSALES7DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales7Dsamesku'
+      - name: ATTRIBUTEDSALES14DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales14Dsamesku'
+      - name: ATTRIBUTEDSALES30DSAMESKU
+        type: DECIMAL(38, 10)
+        comment: 'Attributedsales30Dsamesku'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: TACTIC
+        type: STRING
+        comment: 'Tactic'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP DEFAULT CAST(CURRENT_TIMESTAMP() AS TIMESTAMP)
+        comment: 'Creation Timestamp'
+      - name: AS
+        type: TIMESTAMP
+        comment: 'As'
+      - name: VIEWIMPRESSIONS
+        type: DECIMAL(38, 10)
+        comment: 'Viewimpressions'
+      - name: VIEWATTRIBUTEDCONVERSIONS14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributedconversions14D'
+      - name: VIEWATTRIBUTEDSALES14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributedsales14D'
+      - name: VIEWATTRIBUTEDUNITSORDERED14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributedunitsordered14D'
+      - name: VIEWATTRIBUTEDDETAILPAGEVIEW14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributeddetailpageview14D'
+      - name: ATTRIBUTEDDETAILPAGEVIEW14D
+        type: DECIMAL(38, 10)
+        comment: 'Attributeddetailpageview14D'
+      - name: VIEWATTRIBUTEDORDERSNEWTOBRAND14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributedordersnewtobrand14D'
+      - name: VIEWATTRIBUTEDSALESNEWTOBRAND14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributedsalesnewtobrand14D'
+      - name: VIEWATTRIBUTEDUNITSORDEREDNEWTOBRAND14D
+        type: DECIMAL(38, 10)
+        comment: 'Viewattributedunitsorderednewtobrand14D'
+  - id: 19
+    tableName: client_catalog.costco_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'

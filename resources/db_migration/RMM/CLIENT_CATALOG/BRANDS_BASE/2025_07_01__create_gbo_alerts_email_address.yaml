@@ -1,0 +1,32 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.gbopz_alerts_email_address
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Retailer"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "CLIENT_NAME"
+      - name: EMAIL_ADDRESS
+        type: ARRAY<STRING>
+        comment: "EMAIL_ADDRESS"
+      - name: USERNAME
+        type: ARRAY<STRING>
+        comment: "USERNAME"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "ADDITIONAL_INFO"
+      - name: EMAIL_TRIGGER
+        type: BOOLEAN
+        comment: "Timestamp of action taken"

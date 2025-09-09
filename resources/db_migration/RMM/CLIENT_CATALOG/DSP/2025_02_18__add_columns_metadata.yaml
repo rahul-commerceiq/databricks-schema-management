@@ -1,0 +1,72 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.dspadgroupslist_v3
+    alterationType: add_column
+    column:
+      name: bid
+      type: STRUCT<base_bid DECIMAL(38, 10), max_average_cpm DECIMAL(38, 10), currency_code STRING>
+      comment: "Bid settings"
+  - id: 2
+    tableName: client_catalog.dsp.dspadgroupslist_v3
+    alterationType: add_column
+    column:
+      name: budget_caps
+      type: ARRAY<STRUCT<amount DECIMAL(38, 10), recurrence_time_period STRING, currency_code STRING>>
+      comment: "Budget caps for the Ad Group"
+  - id: 3
+    tableName: client_catalog.dsp.dspadgroupslist_v3
+    alterationType: add_column
+    column:
+      name: budget_amount
+      type: DECIMAL(38, 10)
+      comment: "Budget Amount"
+  - id: 4
+    tableName: client_catalog.dsp.dspadgroupslist_v3
+    alterationType: add_column
+    column:
+      name: fees
+      type: ARRAY<STRUCT<third_party_provider STRING, add_to_budget_spent_amount BOOLEAN, fee_type STRING, fee_value DECIMAL(38, 10), fee_value_type STRING, currency_code STRING>>
+      comment: "Fees associated with the Ad Group"
+  - id: 5
+    tableName: client_catalog.dsp.dspadgroupslist_v3
+    alterationType: add_column
+    column:
+      name: frequencies
+      type: ARRAY<STRUCT<max_impressions DECIMAL(38, 10), level_type STRING, time_unit_count DECIMAL(38, 10), time_unit STRING, frequency_type STRING>>
+      comment: "Frequency settings"
+  - id: 6
+    tableName: client_catalog.dsp.dspadgroupslist_v3
+    alterationType: add_column
+    column:
+      name: pacing
+      type: STRUCT<catch_up_boost_percentage DECIMAL(38,10), delivery_profile STRING>
+      comment: "Pacing settings"
+  - id: 7
+    tableName: client_catalog.dsp.dspInventorySourceDealsList_v3
+    alterationType: add_column
+    column:
+      name: deal_price
+      type: STRUCT<amount DECIMAL(38, 10), currency STRING, price_type STRING>
+      comment: "Deal Price Details"
+  - id: 8
+    tableName: client_catalog.dsp.dspInventorySourceDealsList_v3
+    alterationType: add_column
+    column:
+      name: deal_budget
+      type: STRUCT<amount DECIMAL(38, 10), currency STRING>
+      comment: "Deal budget Details"
+  - id: 9
+    tableName: client_catalog.dsp.dspCreativeAssociationsList_v3
+    alterationType: add_column
+    column:
+      name: weight
+      type: DECIMAL(38, 10)
+      comment: "Weight of the association"
+  - id: 10
+    tableName: client_catalog.dsp.dspAudienceSegmentList_v3
+    alterationType: add_column
+    column:
+      name: fees
+      type: ARRAY<STRUCT<amount DECIMAL(38, 10), currency STRING, scale DECIMAL(38, 10), fee_calculation_type STRING, impression_supply_type STRING>>
+      comment: "Fees associated with the audience segment"

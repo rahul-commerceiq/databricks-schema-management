@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.baseline_data
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "ASIN or Product ID or SKU for the product"
+      - name: baseline_price
+        type: DECIMAL(38,8)
+        comment: "Baseline price for the SKU"
+      - name: baseline_cvr
+        type: DECIMAL(38,8)
+        comment: "Baseline CVR for the SKU"
+      - name: created_time
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date when the data was ingested"

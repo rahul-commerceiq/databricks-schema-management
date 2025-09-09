@@ -1,0 +1,39 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.perf_vs_plan_walmart_campaigns_keyword_workbench
+      WITH SCHEMA COMPENSATION AS 
+      WITH walmart_campaigns_keyword_workbench AS (
+      SELECT
+      *
+      FROM
+      client_view_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+      ),
+      walmart_benchmark AS (
+      select
+      *
+      from
+      client_catalog.omni.product_metrics_benchmark bm
+      where exists (
+            select
+              1
+            from
+              client_catalog.udap.retailer_attributes ra
+            where
+              ra.retailer_name = "walmart"
+              and ra.retailer_id = bm.retailer_id
+        )
+      )
+      SELECT
+      pm.*,
+      bm.content_score_benchmark,
+      bm.dsh_benchmark,
+      bm.availability_benchmark,
+      bm.reviews_ratings_benchmark,
+      bm.sov_benchmark,
+      bm.roas_benchmark,
+      bm.iroas_benchmark
+      FROM
+      walmart_campaigns_keyword_workbench pm
+      LEFT JOIN walmart_benchmark bm ON bm.client_id = pm.client_id;

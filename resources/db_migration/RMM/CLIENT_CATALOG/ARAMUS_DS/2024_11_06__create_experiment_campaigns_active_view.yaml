@@ -1,0 +1,8 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.aramus_ds.experiment_campaigns_active_view (
+      campaign_id) 
+      AS select distinct campaign_id from client_catalog.aramus_ds.campaign_experiment_ds  
+      where lower(status) ='active' and current_date() between start_date and end_date

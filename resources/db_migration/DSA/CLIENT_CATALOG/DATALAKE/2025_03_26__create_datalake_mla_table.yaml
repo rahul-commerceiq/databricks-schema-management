@@ -1,0 +1,341 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.datalake.spark_scorecard
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site 
+        partitionColumn: true
+      - name: dedupe_key
+        type: STRING
+        comment: A key used for deduplication of records
+      - name: scorecard_timestamp
+        type: TIMESTAMP
+        comment: The timestamp when the scorecard was generated 
+      - name: organisation_id
+        type: STRING
+        comment: The unique identifier for the organization
+      - name: region_name
+        type: STRING
+        comment: The name of the region associated with the data
+      - name: client_name
+        type: STRING
+        comment: The name of the client
+      - name: retailer_iso_code
+        type: STRING
+        comment: The ISO code representing the retailer 
+      - name: retailer
+        type: STRING
+        comment: The name of the retailer
+        partitionColumn: true
+      - name: measure_group
+        type: STRING
+        comment: The group to which the measure belongs
+      - name: measure_group_order
+        type: INTEGER
+        comment: The order of the measure group
+      - name: measure
+        type: STRING
+        comment: The name of the measure
+      - name: measure_display
+        type: STRING
+        comment: The display name for the measure
+      - name: measure_target
+        type: decimal(38,2)
+        comment: The target value for the measure
+      - name: measure_weighting
+        type: decimal(38,2)
+        comment: The weighting applied to the measure
+      - name: score
+        type: decimal(38,2)
+        comment: The calculated score for the measure
+      - name: score_pct
+        type: decimal(38,2)
+        comment: The percentage score for the measure
+      - name: maximum_score
+        type: decimal(38,2)
+        comment: The maximum possible score for the measure
+      - name: gtin
+        type: STRING
+        comment: The Global Trade Item Number for the product
+      - name: product_id
+        type: STRING
+        comment: The unique identifier for the product
+      - name: product_name
+        type: STRING
+        comment: The name of the product
+      - name: pdb_name
+        type: STRING
+        comment: The name of the product in the product database
+      - name: product_image
+        type: STRING
+        comment: The URL of the product image
+      - name: product_url
+        type: STRING
+        comment: The URL of the product page
+      - name: manufacturer
+        type: STRING
+        comment: The name of the product manufacturer
+      - name: brand
+        type: STRING
+        comment: The brand of the product
+      - name: sub_brand
+        type: STRING
+        comment: The sub-brand of the product
+      - name: brand_measure_target
+        type: decimal(38,2)
+        comment: The target value for the brand measure
+      - name: weight
+        type: STRING
+        comment: The weight of the product
+      - name: id
+        type: INTEGER
+        comment: The unique identifier for the record
+      - name: order
+        type: INTEGER
+        comment: The order of the record
+      - name: sponsored
+        type: BOOLEAN
+        comment: Indicates whether the product is sponsored
+      - name: journey
+        type: STRING
+        comment: Information about the customer journey
+      - name: sku_group
+        type: STRING
+        comment: The SKU group associated with the product
+      - name: department
+        type: STRING
+        comment: The department associated with the product
+      - name: sub_department
+        type: STRING
+        comment: The sub-department associated with the product
+      - name: category
+        type: STRING
+        comment: The category of the product
+      - name: sub_category
+        type: STRING
+        comment: The sub-category of the product
+      - name: category_page
+        type: STRING
+        comment: The category page associated with the product
+      - name: search_term
+        type: STRING
+        comment: The search term used to find the product
+      - name: search_term_weight
+        type: decimal(38,2)
+        comment: The weight assigned to the search term
+      - name: use_search_term_weight
+        type: INTEGER
+        comment: Indicates whether the search term weight is used
+      - name: retailer_product_id
+        type: STRING
+        comment: The product ID specific to the retailer
+      - name: retailer_weighting
+        type: decimal(38,2)
+        comment: The weighting specific to the retailer
+      - name: retailer_brand_weight
+        type: decimal(38,2)
+        comment: The brand weight specific to the retailer
+      - name: retailer_target
+        type: decimal(38,2)
+        comment: The target value specific to the retailer
+      - name: retailer_measure_target
+        type: decimal(38,2)
+        comment: The measure target specific to the retailer
+      - name: retailer_measure_weight
+        type: decimal(38,2)
+        comment: The measure weight specific to the retailer
+      - name: use_retailer_measure_weight
+        type: INTEGER
+        comment: Indicates whether the retailer measure weight is used
+      - name: aggregation
+        type: STRING
+        comment: The aggregation method applied to the data
+      - name: data_resolution
+        type: STRING
+        comment: The resolution of the data (e.g., daily, weekly)
+      - name: source
+        type: STRING
+        comment: The source of the data
+      - name: assortment
+        type: STRING
+        comment: The assortment information for the product
+      - name: scorecard_id
+        type: INTEGER
+        comment: The unique identifier for the scorecard
+      - name: scorecard_type
+        type: STRING
+        comment: The type of the scorecard
+  - id: 2
+    tableName: client_catalog.datalake.store_availability
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: store_id
+        type: STRING
+        comment: Unique identifier for a retailer store
+      - name: store_name
+        type: STRING
+        comment: The name of the store
+      - name: retailer_product_id
+        type: STRING
+        comment: A unique identifier for an SKU in a retailer
+      - name: retailer_group_id
+        type: STRING
+        comment: An identifier for a family/group of SKUs
+      - name: last_seen
+        type: DATE
+        comment: The date at which the product was last seen in the store
+      - name: days_since_last_gather
+        type: INTEGER
+        comment: The number of days since it was last gathered
+      - name: status
+        type: STRING
+        comment: The state of the product at the time
+      - name: seller_name
+        type: STRING
+        comment: The name of the seller
+      - name: seller_type
+        type: STRING
+        comment: The type of seller
+      - name: row_number
+        type: INTEGER
+        comment: The row number of the record
+  - id: 3
+    tableName: client_catalog.datalake.store_gather_stats
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: store_id
+        type: STRING
+        comment: Unique identifier for a retailer store
+      - name: success_percentage
+        type: decimal(38,2)
+        comment: The percentage of successful gathers
+  - id: 4
+    tableName: client_catalog.datalake.store_metadata
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: store_id
+        type: STRING
+        comment: Unique identifier for a retailer store
+      - name: store_name
+        type: STRING
+        comment: The name of the store
+      - name: latitude
+        type: FLOAT
+        comment: The latitude of the store
+      - name: longitude
+        type: FLOAT
+        comment: The longitude of the store
+      - name: location
+        type: STRING
+        comment: The location of the store
+      - name: post_code
+        type: STRING
+        comment: The postal code of the store
+      - name: country
+        type: STRING
+        comment: The country of the store
+  - id: 5
+    tableName: client_catalog.datalake.store_pricing
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: store_id
+        type: STRING
+        comment: Unique identifier for a retailer store
+      - name: retailer_product_id
+        type: STRING
+        comment: A unique identifier for an SKU in a retailer
+      - name: retailer_group_id
+        type: STRING
+        comment: An identifier for a family/group of SKUs
+      - name: promotion_text
+        type: STRING
+        comment: The raw text of a promotion found on the retailer page for this product
+      - name: promotion_type
+        type: STRING
+        comment: The type of promotion found on the retailer page for this product
+      - name: promotion_price
+        type: decimal(38,2)
+        comment: The promotional price of the product
+      - name: price
+        type: decimal(38,2)
+        comment: The numerical value of the product price
+      - name: price_per_unit
+        type: decimal(38,2)
+        comment: The unit price of the product as observed on the retailer site
+      - name: per_unit
+        type: STRING
+        comment: The unit name
+      - name: net_quantity
+        type: decimal(38,2)
+        comment: The net quantity/weight of the product
+      - name: currency
+        type: STRING
+        comment: The currency identified in the product price
+      - name: original_price
+        type: decimal(38,2)
+        comment: The original price of a product found on the retailer page
+      - name: seller_name
+        type: STRING
+        comment: The name of the 1st/3rd party seller within the retailer that is selling the product
+      - name: seller_type
+        type: STRING
+        comment:  Whether or not the seller is 1st party (e.g. Amazon) or 3rd party (e.g. Seller Of Products, Inc)
+      - name: row_number
+        type: INTEGER
+        comment: The row number of the record

@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.pim.extract_custom_fields
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: pim_config
+        type: STRING
+        comment: "PIM configuration identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: custom_fields
+        type: STRING
+        comment: "Custom fields extracted from PIM in JSON format"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the data was extracted"

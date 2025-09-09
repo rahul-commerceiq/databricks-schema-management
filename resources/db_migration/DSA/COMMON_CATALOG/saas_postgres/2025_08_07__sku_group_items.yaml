@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.saas_postgres.sku_group_items
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: data
+        type: STRING
+        comment: Raw data or metadata associated with the SKU item.
+      - name: user_email
+        type: STRING
+        comment: The email of the user who created or last modified the record.
+      - name: client_id
+        type: STRING
+        comment: The unique identifier for the client associated with this item.
+      - name: gtin
+        type: STRING
+        comment: The Global Trade Item Number for the product.
+      - name: product_id
+        type: STRING
+        comment: The retailer-specific product identifier.
+      - name: retailer
+        type: STRING
+        comment: The retailer associated with this SKU item.
+      - name: id
+        type: STRING
+        comment: The unique identifier for the SKU group item.
+      - name: sku_group_id
+        type: STRING
+        comment: The foreign key linking to the sku_groups table.

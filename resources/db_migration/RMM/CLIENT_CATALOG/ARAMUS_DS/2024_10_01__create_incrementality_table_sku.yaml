@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.sku_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: SKU
+        type: STRING
+        comment: 'SKU'

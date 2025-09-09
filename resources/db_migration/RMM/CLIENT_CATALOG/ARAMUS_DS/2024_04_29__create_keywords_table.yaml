@@ -1,0 +1,87 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.keywords_weight
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SEARCH_FREQUENCY_RANK
+        type: FLOAT
+        comment: "Search Frequency Rank"
+      - name: WEIGHT
+        type: DECIMAL(38,4)
+        comment: "Weight"
+      - name: VOLUME_SHARE
+        type: FLOAT
+        comment: "Volume Share"
+      - name: CUMULATIVE_SHARE
+        type: DECIMAL(38,4)
+        comment: "Cumulative Share"
+      - name: UI_FACING_VALUE
+        type: DECIMAL(38,4)
+        comment: "Ui Facing Value"
+  - id: 2
+    tableName: client_catalog.aramus.search_keyword_report
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client_id"
+      - name: DEPARTMENT
+        type: STRING
+        comment: "Department"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: SEARCH_FREQUENCY_RANK
+        type: FLOAT
+        comment: "Search Frequency Rank"
+      - name: N1_CLICKED_ASIN
+        type: STRING
+        comment: "N1 Clicked Asin"
+      - name: N1_PRODUCT_TITLE
+        type: STRING
+        comment: "N1 Product Title"
+      - name: N1_CLICK_SHARE
+        type: DECIMAL(38,4)
+        comment: "N1 Click Share"
+      - name: N1_CONVERSION_SHARE
+        type: DECIMAL(38,4)
+        comment: "N1 Conversion Share"
+      - name: N2_CLICKED_ASIN
+        type: STRING
+        comment: "N2 Clicked Asin"
+      - name: N2_PRODUCT_TITLE
+        type: STRING
+        comment: "N2 Product Title"
+      - name: N2_CLICK_SHARE
+        type: DECIMAL(38,4)
+        comment: "N2 Click Share"
+      - name: N2_CONVERSION_SHARE
+        type: DECIMAL(38,4)
+        comment: "N2 Conversion Share"
+      - name: N3_CLICKED_ASIN
+        type: STRING
+        comment: "N3 Clicked Asin"
+      - name: N3_PRODUCT_TITLE
+        type: STRING
+        comment: "N3 Product Title"
+      - name: N3_CLICK_SHARE
+        type: DECIMAL(38,4)
+        comment: "N3 Click Share"
+      - name: N3_CONVERSION_SHARE
+        type: DECIMAL(38,4)
+        comment: "N3 Conversion Share"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CREATION_DATE
+        type: DATE
+        comment: "Creation Date"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: RETAILER_ATTRIBUTES_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Attributes Id"

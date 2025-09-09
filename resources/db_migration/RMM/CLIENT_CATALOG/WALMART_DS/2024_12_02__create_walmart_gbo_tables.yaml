@@ -1,0 +1,422 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_ds.realtime_campaign_stats
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(2, 0)
+        comment: 'Retailer Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: TODAY_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Today Ad Spend'
+      - name: AS_OF
+        type: STRING
+        comment: 'As Of Timestamp'
+      - name: DAILY_OUT_OF_BUDGET_DATETIME
+        type: STRING
+        comment: 'Daily Out of Budget Datetime'
+      - name: DAILY_REMAINING_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Remaining Budget'
+      - name: TODAY_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Today Impressions'
+      - name: TODAY_CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Today Clicks'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+  - id: 2
+    tableName: client_catalog.walmart_ds.gbo_spending_gap_table_poc
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(2, 0)
+        comment: 'Retailer Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: 'Level 1 Name'
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: 'Level 1 Value'
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: 'Level 1 Key'
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: 'Level 2 Name'
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: 'Level 2 Value'
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: 'Level 2 Key'
+      - name: PLANNED_BUDGET
+        type: DECIMAL(18, 2)
+        comment: 'Planned Budget'
+      - name: BUDGET_START_DATE
+        type: DATE
+        comment: 'Budget Start Date'
+      - name: BUDGET_END_DATE
+        type: DATE
+        comment: 'Budget End Date'
+      - name: PLANNED_BUDGET_TILL_DATE
+        type: DECIMAL(18, 2)
+        comment: 'Planned Budget Duration'
+      - name: TOTAL_SPEND_TILL_DATE
+        type: DECIMAL(18, 2)
+        comment: 'Total Spend Duration'
+      - name: BUDGET_UTILISATION_TILL_DATE
+        type: DECIMAL(18, 2)
+        comment: 'Budget Utilisation Duration'
+      - name: SPENDING_GAP
+        type: DECIMAL(18, 2)
+        comment: 'Spending Gap'
+      - name: SPENDING_GAP_TO_COVER_TODAY
+        type: DECIMAL(18, 2)
+        comment: 'Spending Gap to Cover Today'
+      - name: PLANNED_BUDGET_TODAY
+        type: DECIMAL(18, 2)
+        comment: 'Planned Budget Today'
+      - name: ADJUSTED_BUDGET_TODAY
+        type: DECIMAL(18, 2)
+        comment: 'Adjusted Budget Today'
+      - name: SPENDING_GAP_LABEL
+        type: STRING
+        comment: 'Spending Gap Label'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: 'Additional Information'
+  - id: 3
+    tableName: client_catalog.walmart_ds.gbo_budget_and_constraints_poc
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(2, 0)
+        comment: 'Retailer Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Creation Timestamp'
+      - name: CATEGORIZATION
+        type: STRING
+        comment: 'Categorization Internal/Retailer'
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: 'Level 1 Name'
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: 'Level 1 Value'
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: 'Level 1 Key'
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: 'Level 2 Name'
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: 'Level 2 Value'
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: 'Level 2 Key'
+      - name: BUDGET_START_DATE
+        type: DATE
+        comment: 'Budget Start Date'
+      - name: BUDGET_END_DATE
+        type: DATE
+        comment: 'Budget End Date'
+      - name: PLANNED_BUDGET
+        type: DECIMAL(18, 2)
+        comment: 'Planned Budget'
+      - name: GOAL_INFO
+        type: STRING
+        comment: 'Goal Information'
+      - name: CONSTRAINTS_INFO
+        type: STRING
+        comment: 'Constraints Information'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: 'Additional Information'
+  - id: 4
+    tableName: client_catalog.walmart_ds.gbo_budget_change_actions_table_poc
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: DS_ACTION_UNIQUE_ID
+        type: STRING
+        comment: 'DS Action Unique Id'
+      - name: PLAN_VERSION_ID
+        type: STRING
+        comment: 'Plan Version Id'
+      - name: STRATEGY_ID
+        type: STRING
+        comment: 'Strategy Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: ACTION_REASON
+        type: STRING
+        comment: 'Action Reason'
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: 'Level 1 Name'
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: 'Level 1 Value'
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: 'Level 1 Key'
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: 'Level 2 Name'
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: 'Level 2 Value'
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: 'Level 2 Key'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: ENTITY_ID
+        type: STRING
+        comment: 'Entity Id'
+      - name: ENTITY_NAME
+        type: STRING
+        comment: 'Entity Name'
+      - name: ACTION_TYPE
+        type: STRING
+        comment: 'Action Type'
+      - name: PREVIOUS_VALUE
+        type: DECIMAL(18, 2)
+        comment: 'Previous Value'
+      - name: NEW_VALUE
+        type: DECIMAL(18, 2)
+        comment: 'New Value'
+      - name: METADATA
+        type: MAP<STRING, STRING>
+        comment: 'Metadata'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: IS_AUTOMATED
+        type: BOOLEAN
+        comment: 'Is Automated'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: 'Additional Information'
+  - id: 5
+    tableName: client_catalog.walmart_ds.gbo_campaigns_metadata_poc
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: 'Level 1 Name'
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: 'Level 1 Value'
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: 'Level 1 Key'
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: 'Level 2 Name'
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: 'Level 2 Value'
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: 'Level 2 Key'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: START_DATE
+        type: DATE
+        comment: 'Start Date'
+      - name: END_DATE
+        type: DATE
+        comment: 'End Date'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: NEW_CAMPAIGN_FLAG
+        type: STRING
+        comment: 'New Campaign Flag'
+      - name: SPEND_EXPECTED
+        type: STRING
+        comment: 'Spend Expected'
+      - name: SPEND
+        type: DECIMAL(18, 2)
+        comment: 'Spend'
+      - name: ATTRIBUTEDSALES
+        type: DECIMAL(18, 2)
+        comment: 'Attributed Sales'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'ROAS'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'IROAS'
+      - name: IMPUTED_IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Imputed IROAS'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CAMPAIGN_POTENTIAL
+        type: DECIMAL(18, 2)
+        comment: 'Campaign Potential'
+      - name: TOTAL_ASIN_COUNT
+        type: DECIMAL(38, 0)
+        comment: 'Total ASIN Count'
+      - name: ACTIVE_ASIN_COUNT
+        type: DECIMAL(38, 0)
+        comment: 'Active ASIN Count'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: 'Additional Information'
+  - id: 6
+    tableName: client_catalog.walmart_ds.gbo_bid_change_actions_table_poc
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: DS_ACTION_UNIQUE_ID
+        type: STRING
+        comment: 'DS Action Unique Id'
+      - name: PLAN_VERSION_ID
+        type: STRING
+        comment: 'Plan Version Id'
+      - name: STRATEGY_ID
+        type: STRING
+        comment: 'Strategy Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: ACTION_REASON
+        type: STRING
+        comment: 'Action Reason'
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: 'Level 1 Name'
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: 'Level 1 Value'
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: 'Level 1 Key'
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: 'Level 2 Name'
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: 'Level 2 Value'
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: 'Level 2 Key'
+      - name: BUDGET_ENTITY_ID
+        type: STRING
+        comment: 'Budget Entity Id'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: ENTITY_ID
+        type: STRING
+        comment: 'Entity Id'
+      - name: ENTITY_NAME
+        type: STRING
+        comment: 'Entity Name'
+      - name: ACTION_TYPE
+        type: STRING
+        comment: 'Action Type'
+      - name: PREVIOUS_VALUE
+        type: DECIMAL(18, 2)
+        comment: 'Previous Value'
+      - name: NEW_VALUE
+        type: DECIMAL(18, 2)
+        comment: 'New Value'
+      - name: METADATA
+        type: MAP<STRING, STRING>
+        comment: 'Metadata'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: IS_AUTOMATED
+        type: BOOLEAN
+        comment: 'Is Automated'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: 'Additional Information'

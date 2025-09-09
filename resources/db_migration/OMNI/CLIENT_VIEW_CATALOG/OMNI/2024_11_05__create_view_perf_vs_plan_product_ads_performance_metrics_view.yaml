@@ -1,0 +1,27 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.perf_vs_plan_product_ads_performance_metrics_view as
+      WITH product_ads_performance_metrics AS (
+      SELECT
+      *
+      FROM client_catalog.edm_derived.product_ads_performance_metrics
+      ),
+      benchmark AS (
+      select * from client_catalog.omni.product_metrics_benchmark
+      )
+      SELECT
+      pm.*,
+      bm.content_score_benchmark,
+      bm.dsh_benchmark,
+      bm.availability_benchmark,
+      bm.reviews_ratings_benchmark,
+      bm.sov_benchmark,
+      bm.roas_benchmark,
+      bm.iroas_benchmark
+      FROM product_ads_performance_metrics pm
+      LEFT JOIN benchmark bm
+      ON bm.client_id = pm.client_id
+      AND bm.retailer_id = pm.retailer_id;
+

@@ -1,0 +1,84 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.sov_sku_level_performance_post_output
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for retailer"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The feed date"
+      - name: search_term
+        type: STRING
+        comment: "Search term"
+      - name: product_id
+        type: STRING
+        comment: "The name of the SKU / product"
+      - name: brand
+        type: STRING
+        comment: "Brand"
+      - name: client_flag
+        type: STRING
+        comment: "Flag to indicate whether it is client or competitor"
+      - name: my_brand_by_client_flag
+        type: STRING
+        comment: "My Brand By Client Flag"
+      - name: sp_page_1_count
+        type: DECIMAL(38,4)
+        comment: "Sponsored Product Page 1 Count"
+      - name: sp_top_3_count
+        type: DECIMAL(38,4)
+        comment: "Sponsored Product Top 3 Count"
+      - name: sp_top_10_count
+        type: DECIMAL(38,4)
+        comment: "Sponsored Product Top 10 Count"
+      - name: organic_page_1_count
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: organic_top_3_count
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: organic_top_10_count
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: sb_page_1_count
+        type: DECIMAL(38,4)
+        comment: "Sponsored Brand Page 1 Count"
+      - name: sb_top_3_count
+        type: DECIMAL(38,4)
+        comment: "Sponsored Brand Top 3 Count"
+      - name: sb_top_10_count
+        type: DECIMAL(38,4)
+        comment: "Sponsored Brand Top 10 Count"
+      - name: all_page_1_count
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: all_top_3_count
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: all_top_10_count
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: keyword_type
+        type: STRING
+        comment: "Keyword Type"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created on the EDM table"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified  on the EDM table"
+      - name: no_of_crawls
+        type: DECIMAL(38,0)
+        comment: "The number of crawls for given client x search_term x feed_date. This is got from left-joining with sov_crawls_pre_output table"

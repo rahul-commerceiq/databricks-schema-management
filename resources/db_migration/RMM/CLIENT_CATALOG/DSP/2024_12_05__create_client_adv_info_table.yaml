@@ -1,0 +1,17 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.dsp_client_advertiser_info
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: client_name
+        type: STRING
+        comment: "Client Name"
+      - name: advertiser_id
+        type: STRING
+        comment: "Client specific advertiser Id for shared account"

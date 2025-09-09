@@ -1,0 +1,325 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.category_analytics.rem_pipeline_refresh
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: REFRESH_ID
+        type: STRING NOT NULL
+        comment: "Refresh Id"
+      - name: PIPELINE_ID
+        type: STRING
+        comment: "Pipeline Id"
+      - name: CREATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Created At"
+      - name: UPDATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Updated At"
+  - id: 2
+    tableName: client_catalog.category_analytics.keyword_volume_pipeline_request_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: PIPELINE_ID
+        type: STRING
+        comment: "Pipeline Id"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Created At"
+      - name: ERRORS
+        type: STRING
+        comment: "Errors"
+      - name: BACKUP_TABLE
+        type: STRING
+        comment: "Backup Table"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Updated At"
+      - name: RETAILER_ID
+        type: DECIMAL(10, 0)
+        comment: "Retailer Id"
+  - id: 3
+    tableName: client_catalog.category_analytics.rem_pipeline_logs
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: PIPELINE_ID
+        type: STRING NOT NULL
+        comment: "Pipeline Id"
+      - name: STEP_ID
+        type: STRING
+        comment: "Step Id"
+      - name: REQUEST_ID
+        type: STRING
+        comment: "Request Id"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: CREATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Created At"
+  - id: 4
+    tableName: client_catalog.category_analytics.keyword_volume_pipeline_request
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: PIPELINE_ID
+        type: STRING
+        comment: "Pipeline Id"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Created At"
+      - name: ERRORS
+        type: STRING
+        comment: "Errors"
+      - name: BACKUP_TABLE
+        type: STRING
+        comment: "Backup Table"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Updated At"
+  - id: 5
+    tableName: client_catalog.ca_setup.category_mapping
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: ID
+        type: STRING
+        comment: "Id"
+      - name: PARENT_ID
+        type: STRING
+        comment: "Parent Id"
+      - name: CREATEDAT
+        type: TIMESTAMP
+        comment: "Createdat"
+      - name: UPDATEDAT
+        type: TIMESTAMP
+        comment: "Updatedat"
+      - name: ID_SN
+        type: STRING
+        comment: "Id Sn"
+      - name: IS_DELETED
+        type: BOOLEAN DEFAULT FALSE
+        comment: "Is Deleted"
+  - id: 6
+    tableName: client_catalog.category_analytics.sti_pipeline_requests_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: STI_ID
+        type: STRING
+        comment: "Sti Id"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Created At"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Updated At"
+      - name: MI_REQUEST_ID
+        type: STRING
+        comment: "Mi Request Id"
+      - name: RETAILER_ID
+        type: DECIMAL(10, 0)
+        comment: "Retailer Id"
+      - name: KEYWORDS_LIST
+        type: STRING
+        comment: "Keywords List"
+  - id: 7
+    tableName: client_catalog.category_analytics.sti_pipeline_request
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: STI_ID
+        type: STRING
+        comment: "Sti Id"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Created At"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Updated At"
+      - name: MI_REQUEST_ID
+        type: STRING
+        comment: "Mi Request Id"
+      - name: RETAILER_ID
+        type: DECIMAL(10, 0)
+        comment: "Retailer Id"
+  - id: 8
+    tableName: client_catalog.ca_setup.setup_tags
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: TAG_ID
+        type: STRING
+        comment: "Tag Id"
+      - name: TAG_NAME
+        type: STRING
+        comment: "Tag Name"
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: NODE_ID
+        type: STRING
+        comment: "Node Id"
+      - name: NODE_PATH
+        type: STRING
+        comment: "Node Path"
+      - name: CREATEDAT
+        type: TIMESTAMP
+        comment: "Createdat"
+      - name: UPDATEDAT
+        type: TIMESTAMP
+        comment: "Updatedat"
+  - id: 9
+    tableName: client_catalog.category_analytics.rem_pipeline_steps
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: STEP_ID
+        type: DECIMAL(2, 0)
+        comment: "Step Id"
+      - name: STEP_NAME
+        type: STRING
+        comment: "Step Name"
+      - name: ORDER_NO
+        type: DECIMAL(2, 0)
+        comment: "Order No"
+      - name: IS_MANDATORY_STEP
+        type: BOOLEAN
+        comment: "Is Mandatory Step"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        comment: "Is Active"
+  - id: 10
+    tableName: client_catalog.ca_setup.alias_mapping
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: ID
+        type: STRING
+        comment: "Id"
+      - name: ALIAS_LABEL
+        type: STRING
+        comment: "Alias Label"
+      - name: CREATEDAT
+        type: TIMESTAMP
+        comment: "Createdat"
+      - name: UPDATEDAT
+        type: TIMESTAMP
+        comment: "Updatedat"
+      - name: ID_SN
+        type: STRING
+        comment: "Id Sn"
+  - id: 11
+    tableName: client_catalog.category_analytics.rem_pipeline
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: PIPELINE_ID
+        type: STRING NOT NULL
+        comment: "Pipeline Id"
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: STATUS
+        type: STRING
+        comment: "Status"
+      - name: STEPS_LIST
+        type: STRING
+        comment: "Steps List"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: REQUEST_BODY_JSON
+        type: STRING
+        comment: "Request Body Json"
+      - name: CREATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Created At"
+      - name: UPDATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Updated At"
+  - id: 12
+    tableName: client_catalog.category_analytics.brands_matching_keys
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: MATCHING_KEYS
+        type: STRING
+        comment: "Matching Keys"
+  - id: 13
+    tableName: client_catalog.ca_setup.brands_details
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SETUP_ID
+        type: STRING
+        comment: "Setup Id"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: BRANDS
+        type: STRING
+        comment: "Brands"
+      - name: CREATEDAT
+        type: TIMESTAMP
+        comment: "Createdat"
+      - name: UPDATEDAT
+        type: TIMESTAMP
+        comment: "Updatedat"

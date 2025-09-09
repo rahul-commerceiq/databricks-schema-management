@@ -1,0 +1,42 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.currency_exchange_rate
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: BASE
+        type: string
+        addNotNullConstraint: true
+        comment: "BASE"
+      - name: USD
+        type: FLOAT
+        comment: "USD"
+      - name: EUR
+        type: FLOAT
+        comment: "EUR"
+      - name: GBP
+        type: FLOAT
+        comment: "GBP"
+      - name: INR
+        type: FLOAT
+        comment: "INR"
+      - name: PLN
+        type: FLOAT
+        comment: "PLN"
+      - name: ANG
+        type: FLOAT
+        comment: "ANG"
+      - name: MXN
+        type: FLOAT
+        comment: "MXN"
+      - name: CAD
+        type: FLOAT
+        comment: "CAD"
+      - name: DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "DATE"
+      - name: CREATION_TIME
+        type: timestamp default current_timestamp()
+        comment: "CREATION TIME"

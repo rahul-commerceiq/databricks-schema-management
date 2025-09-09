@@ -1,0 +1,18 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.temp_table_rebase1
+    tableMetaData:
+      team: "abc"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        addNotNullConstraint: false
+        comment: "Description for column1"
+      - name: column2
+        type: LONG
+        comment: "Description for column2"
+        autoIncrement: true
+      - name: client_id
+        type: LONG
+        comment: "Description for column3"

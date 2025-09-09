@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.msps_data_integration.msps_search_ranking_v60
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "gathered_timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "insert_timestamp"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "sponsored"
+      - name: promotion_text
+        type: STRING
+        comment: "promotion_text"
+      - name: promotion_type
+        type: STRING
+        comment: "promotion_type"
+      - name: search_term
+        type: STRING
+        comment: "search_term"
+      - name: rank
+        type: INT
+        comment: "rank"
+      - name: gather_screenshot
+        type: STRING
+        comment: "gather_screenshot"
+      - name: row_num
+        type: INT
+        comment: "row_num"

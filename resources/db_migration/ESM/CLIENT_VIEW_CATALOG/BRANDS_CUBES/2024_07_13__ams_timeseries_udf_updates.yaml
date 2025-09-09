@@ -1,0 +1,279 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.ams_campaigns_asin_workbench_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+      client_id int, 
+      ASIN string,
+      week_date date,
+      week_no int, 
+      Timeperiod string,
+      cost FLOAT,
+      attributedsales14d decimal(38,2),
+      attributedUnitsOrderedNewToBrand14d decimal(38,10),
+      attributedOrdersNewToBrand14d decimal(38,10),
+      attributedSalesNewToBrand14d decimal(38,10),
+      clicks decimal(38,0),
+      attributedconversions14d decimal(38,2),
+      impressions decimal(38,0),
+      attributedSales14dSameSKU decimal(38,2),
+      attributedunitsordered14d decimal(38,2)
+      ) RETURN 
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        `week_ID`,
+        cost,
+        attributedsales14d,
+        attributedUnitsOrderedNewToBrand14d,
+        attributedOrdersNewToBrand14d,
+        attributedSalesNewToBrand14d,
+        clicks,
+        attributedconversions14d,
+        impressions,
+        attributedSales14dSameSKU,
+        attributedunitsordered14d
+      from
+        (
+        select
+        clientId,
+        asin,
+        `start`,
+        one,
+        `week_ID`,
+        cost,
+        attributedsales14d,
+        attributedUnitsOrderedNewToBrand14d,
+        attributedOrdersNewToBrand14d,
+        attributedSalesNewToBrand14d,
+        clicks,
+        attributedconversions14d,
+        impressions,
+        attributedSales14dSameSKU,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            asin,
+            CASE WHEN DAYOFWEEK(report_date) = 1 THEN report_date ELSE DATE_SUB(
+              DATE_TRUNC('WEEK', report_date), 
+              1
+            ) END AS `start`,
+            CASE WHEN DAYOFWEEK(report_date) = 1 AND  WEEKOFYEAR(report_date)+1 > 52 then 1 WHEN DAYOFWEEK(report_date) = 1 then  WEEKOFYEAR(report_date)+1 ELSE WEEKOFYEAR(report_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two,             
+            concat('WEEK_MINUS_', (two - one)) as `week_ID`,
+            sum(cost) as cost,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(attributedUnitsOrderedNewToBrand14d) as attributedUnitsOrderedNewToBrand14d,
+            sum(attributedOrdersNewToBrand14d) as attributedOrdersNewToBrand14d,
+            sum(attributedSalesNewToBrand14d) as attributedSalesNewToBrand14d,
+            sum(clicks) as clicks,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(impressions) as impressions,
+            sum(attributedSales14dSameSKU) as attributedSales14dSameSKU,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ad_serving_status,
+                campaign_state_daily,
+                attributedunitsordered14d,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedSalesNewToBrand14d,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedunitsordered1d,
+                attributedSales7dSameSKU,
+                attributedSales14dSameSKU,
+                attributedsales7d,
+                impressions,
+                portfolio_name,
+                attributedsales1d,
+                search_text_id,
+                attributedunitsordered7d,
+                ad_id,
+                serving_status,
+                campaign_serving_status_daily,
+                targeting_type,
+                profile_id,
+                clicks,
+                attributedOrdersNewToBrand14d,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                adgroup_name,
+                attributedconversions14d,
+                active_campaign
+              FROM
+                client_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+                
+              
+            )
+          where
+            report_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            one,two,
+            asin
+        )
+        );
+  - id: 2
+    functionDefinition: >
+          create or replace function client_view_catalog.ams_cubes.ams_campaigns_workbench_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (CLIENT_ID DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, WEEK_DATE TIMESTAMP_NTZ, WEEK_NO DECIMAL(38,0), TIMEPERIOD STRING, ATTRIBUTEDSALES14D DECIMAL(38,0), COST DECIMAL(38,0), INCREMENTAL_FRACTION DECIMAL(38,0), CLICKS DECIMAL(38,0), PERCENT_TIME_IN_BUDGET DECIMAL(38,0), IMPRESSIONS DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D DECIMAL(38,0)) RETURN
+          select
+            clientId,
+            level_1,
+            level_2,
+            `start`,
+            one,
+            `week_ID`,
+            attributedsales14d,
+            cost,
+            incremental_fraction,
+            clicks,
+            percent_time_in_budget,
+            impressions,
+            attributedconversions14d,
+            attributedunitsordered14d
+          from
+            (
+              SELECT
+                level_1,
+                level_2,
+                CASE WHEN DAYOFWEEK(report_date) = 1 THEN report_date ELSE DATE_SUB(
+                  DATE_TRUNC('WEEK', report_date), 
+                  1
+                ) END AS `start`,
+                CASE WHEN DAYOFWEEK(report_date) = 1 AND  WEEKOFYEAR(report_date)+1 > 52 then 1 WHEN DAYOFWEEK(report_date) = 1 then  WEEKOFYEAR(report_date)+1 ELSE WEEKOFYEAR(report_date) end as  one,
+                CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two,
+                concat('WEEK_MINUS_', (two - one)) as `week_ID`,
+                sum(attributedsales14d) as attributedsales14d,
+                sum(cost) as cost,
+                sum(incremental_fraction) as incremental_fraction,
+                sum(clicks) as clicks,
+                sum(percent_time_in_budget) as percent_time_in_budget,
+                sum(impressions) as impressions,
+                sum(attributedconversions14d) as attributedconversions14d,
+                sum(attributedunitsordered14d) as attributedunitsordered14d
+              FROM
+                (
+                  SELECT
+                    DISTINCT level1 as level_1,
+                    level2 as level_2,
+                    report_date,
+                    attributedsales14d,
+                    cost,
+                    incremental_fraction,
+                    clicks,
+                    percent_time_in_budget,
+                    impressions,
+                    attributedconversions14d,
+                    attributedunitsordered14d
+                  FROM
+                    client_catalog.ams_cubes.CAMPAIGN_DATA_AT_LEVEL_CONFIG
+                  where
+                    client_id = clientId
+                    -- client_id = 1672
+                )
+              where
+                report_date between dateadd(week, -53, date_trunc('week', rundate))
+                and rundate
+              GROUP BY
+                `start`,
+                level_1,
+                level_2,one,two
+          );
+
+  - id: 3
+    functionDefinition: >
+          CREATE OR REPLACE FUNCTION client_view_catalog.ams_cubes.budget_reporting_campaign_workbench_weekly_timeslice_udf(rundate DATE, clientId INT) 
+          RETURNS TABLE (
+            CLIENT_ID DECIMAL(38,0), 
+            LEVEL_1 STRING, 
+            LEVEL_2 STRING, 
+            WEEK_DATE TIMESTAMP, 
+            WEEK_NO DECIMAL(38,0), 
+            TIMEPERIOD STRING, 
+            PLANNED_BUDGET DECIMAL(38,0), 
+            SPENDS DECIMAL(38,0), 
+            SPEND_MINUS_PLANNED DECIMAL(38,0)
+          ) 
+          RETURN 
+          SELECT
+            clientId,
+            level_1,
+            level_2,
+            `start`,
+            one,
+            `week_ID`,
+            planned_budget,
+            spends,
+            spend_minus_planned
+          FROM (
+            SELECT
+              level_1,
+              level_2,
+              CASE 
+                WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date 
+                ELSE DATE_SUB(DATE_TRUNC('WEEK', feed_date), 1) 
+              END AS `start`,
+              CASE 
+                WHEN DAYOFWEEK(feed_date) = 1 AND WEEKOFYEAR(feed_date) + 1 > 52 THEN 1 
+                WHEN DAYOFWEEK(feed_date) = 1 THEN WEEKOFYEAR(feed_date) + 1 
+                ELSE WEEKOFYEAR(feed_date) 
+              END AS one,
+              CASE 
+                WHEN DAYOFWEEK(rundate) = 1 AND WEEKOFYEAR(rundate) + 1 > 52 THEN 1 
+                WHEN DAYOFWEEK(rundate) = 1 THEN WEEKOFYEAR(rundate) + 1 
+                ELSE WEEKOFYEAR(rundate) 
+              END AS two,
+              CONCAT('WEEK_MINUS_', (two - one)) AS `week_ID`,
+              SUM(planned_budget) AS planned_budget,
+              SUM(spends) AS spends,
+              SUM(spend_minus_planned) AS spend_minus_planned
+            FROM (
+              SELECT
+                DISTINCT level_1,
+                level_2,
+                feed_date,
+                planned_budget,
+                spends,
+                (planned_budget - spends) AS spend_minus_planned
+              FROM
+                client_catalog.ams_cubes.budget_plan_for_timeseries
+              WHERE
+                client_id = clientId
+            )
+            WHERE
+              feed_date BETWEEN DATEADD(week, -53, DATE_TRUNC('week', rundate)) AND rundate
+            GROUP BY
+              `start`,
+              level_1,
+              level_2,
+              one,
+              two
+          );

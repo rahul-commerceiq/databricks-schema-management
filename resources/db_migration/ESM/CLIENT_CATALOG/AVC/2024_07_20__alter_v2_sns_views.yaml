@@ -1,0 +1,193 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE or replace VIEW client_catalog.avc.subscribe_and_save_weekly_report_view (
+      parent_client_id,
+      client_id,
+      asin,
+      not_delivered_due_to_oos,
+      shipped_subscription_unity,
+      total_subscriptions_revenue,
+      revenue_penetration,
+      active_subscriptions,
+      currency,
+      start_date,
+      end_date,
+      feed_date,
+      creation_time)
+      AS SELECT
+      parent_client_id,
+      parent_client_id as client_id,
+      asin,
+      not_delivered_due_to_oos,
+      shipped_subscription_unity,
+      total_subscriptions_revenue,
+      revenue_penetration,
+      active_subscriptions,
+      currency,
+      start_date,
+      end_date,
+      feed_date,
+      creation_time
+      FROM
+      (
+      select
+      vdnpr.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdnpr.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      partition by vdnpr.asin,
+      vdnpr.start_date,
+      vdnpr.end_date
+      order by
+      acpcm.priority,
+      vdnpr.creation_time desc
+      ) as row_number
+      from
+      client_catalog.avc.SUBSCRIBE_AND_SAVE_WEEKLY_REPORT vdnpr
+      left join client_catalog.avc.avc_client_parent_child_mapping acpcm on vdnpr.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1;
+  - id: 2
+    viewStatement:
+      CREATE or replace VIEW client_catalog.avc.subscribe_and_save_monthly_report_view (
+      parent_client_id,
+      client_id,
+      asin,
+      not_delivered_due_to_oos,
+      shipped_subscription_unity,
+      total_subscriptions_revenue,
+      revenue_penetration,
+      active_subscriptions,
+      currency,
+      start_date,
+      end_date,
+      feed_date,
+      creation_time)
+      AS SELECT
+      parent_client_id,
+      PARENT_CLIENT_ID AS client_id,
+      asin,
+      not_delivered_due_to_oos,
+      shipped_subscription_unity,
+      total_subscriptions_revenue,
+      revenue_penetration,
+      active_subscriptions,
+      currency,
+      start_date,
+      end_date,
+      feed_date,
+      creation_time
+      FROM
+      (
+      select
+      vdnpr.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdnpr.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      partition by vdnpr.asin,
+      vdnpr.start_date,
+      vdnpr.end_date
+      order by
+      acpcm.priority,
+      vdnpr.creation_time desc
+      ) as row_number
+      from
+      client_catalog.avc.SUBSCRIBE_AND_SAVE_MONTHLY_REPORT vdnpr
+      left join client_catalog.avc.avc_client_parent_child_mapping acpcm on vdnpr.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1;
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.avc.subscribe_and_save_discounts_report_view (
+      parent_client_id,
+      CLIENT_ID,
+      ASIN,
+      MARKETPLACE_ID,
+      PROGRAM_TYPE,
+      SELLING_PARTNER_FUNDED_BASE_DISCOUNT_PERCENTAGE,
+      SELLING_PARTNER_FUNDED_TIERED_DISCOUNT_PERCENTAGE,
+      AMAZON_FUNDED_BASE_DISCOUNT_PERCENTAGE,
+      AMAZON_FUNDED_TIERED_DISCOUNT_PERCENTAGE,
+      ELIGIBILITY,
+      VENDOR_CODES,
+      FEED_DATE,
+      creation_time)
+      AS select
+      parent_client_id,
+      PARENT_CLIENT_ID as CLIENT_ID,
+      ASIN,
+      MARKETPLACE_ID,
+      PROGRAM_TYPE,
+      SELLING_PARTNER_FUNDED_BASE_DISCOUNT_PERCENTAGE,
+      SELLING_PARTNER_FUNDED_TIERED_DISCOUNT_PERCENTAGE,
+      AMAZON_FUNDED_BASE_DISCOUNT_PERCENTAGE,
+      AMAZON_FUNDED_TIERED_DISCOUNT_PERCENTAGE,
+      ELIGIBILITY,
+      VENDOR_CODES,
+      FEED_DATE,
+      creation_time
+      from
+      (
+      select
+      vdnpr.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdnpr.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      partition by vdnpr.asin,
+      vdnpr.feed_date
+      order by
+      acpcm.priority,
+      vdnpr.creation_time desc
+      ) as row_number
+      from
+      client_catalog.avc.SUBSCRIBE_AND_SAVE_DISCOUNTS_REPORT vdnpr
+      left join client_catalog.avc.avc_client_parent_child_mapping acpcm on vdnpr.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1;
+  - id: 4
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.avc.subscribe_and_save_avg_revenue_loss_report_view (
+      parent_client_id,
+      CLIENT_ID,
+      SUBSCRIBER_AVERAGE_REVENUE,
+      NON_SUBSCRIBER_AVERAGE_REVENUE,
+      START_DATE,
+      END_DATE,
+      CURRENCY_CODE,
+      FEED_DATE,
+      creation_time)
+      AS select
+      parent_client_id,
+      PARENT_CLIENT_ID as CLIENT_ID,
+      SUBSCRIBER_AVERAGE_REVENUE,
+      NON_SUBSCRIBER_AVERAGE_REVENUE,
+      START_DATE,
+      END_DATE,
+      CURRENCY_CODE,
+      FEED_DATE,
+      creation_time
+      from
+      (
+      select
+      vdnpr.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdnpr.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      partition by vdnpr.client_id,
+      vdnpr.start_date,
+      vdnpr.end_date
+      order by
+      acpcm.priority,
+      vdnpr.creation_time desc
+      ) as row_number
+      from
+      client_catalog.avc.SUBSCRIBE_AND_SAVE_AVG_REVENUE_LOSS_REPORT vdnpr
+      left join client_catalog.avc.avc_client_parent_child_mapping acpcm on vdnpr.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1;

@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.dsa_data_validation.results
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: BqTable_Name
+        type: STRING
+        comment: "BqTable_Name"
+      - name: DbxTable_Name
+        type: STRING
+        comment: "DbxTable_Name"
+      - name: Workflow_Name
+        type: STRING
+        comment: "Workflow_Name"
+      - name: BqTable_Data_Count
+        type: BIGINT
+        comment: "BqTable_Data_Count"
+      - name: DbxTable_Data_Count
+        type: BIGINT
+        comment: "DbxTable_Data_Count"
+      - name: Record_cnt_diff_bq_minus_dbx 
+        type: BIGINT
+        comment: "Record_cnt_diff_bq_minus_dbx"
+      - name: Data_count_difference_variance_percent
+        type: DOUBLE
+        comment: "Data_count_difference_variance%"
+      - name: SrcToTgtMismatchRcdCount
+        type: BIGINT
+        comment: "SrcToTgtMismatchRcdCount"
+      - name: Recon_Status
+        type: STRING
+        comment: "Recon_Status"
+      - name: Recon_run_date
+        type: TIMESTAMP
+        comment: "Recon_run_date"
+      - name: recon_date_filter
+        type: STRING
+        comment: "recon_date_filter"
+      - name: recon_date
+        type: STRING
+        comment: "recon_date"

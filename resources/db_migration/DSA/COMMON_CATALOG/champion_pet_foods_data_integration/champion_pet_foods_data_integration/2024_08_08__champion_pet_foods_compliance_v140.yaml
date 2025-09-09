@@ -1,0 +1,154 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.champion_pet_foods_data_integration.champion_pet_foods_compliance_v140
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "gathered_timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "insert_timestamp"
+      - name: description
+        type: STRING
+        comment: "description"
+      - name: ingredients
+        type: STRING
+        comment: "ingredients"
+      - name: allergens
+        type: STRING
+        comment: "allergens"
+      - name: nutrition
+        type: STRING
+        comment: "nutrition"
+      - name: instructions
+        type: STRING
+        comment: "instructions"
+      - name: storage
+        type: STRING
+        comment: "storage"
+      - name: image_url
+        type: STRING
+        comment: "image_url"
+      - name: bullet_points
+        type: ARRAY<STRING>
+        comment: "bullet_points"
+      - name: has_rich_content
+        type: BOOLEAN
+        comment: "has_rich_content"
+      - name: video
+        type: STRING
+        comment: "video"
+      - name: seller_name
+        type: STRING
+        comment: "seller_name"
+      - name: seller_type
+        type: STRING
+        comment: "seller_type"
+      - name: wsp_rsp
+        type: STRING
+        comment: "wsp_rsp"
+      - name: wsp_por
+        type: STRING
+        comment: "wsp_por"
+      - name: wsp_vat
+        type: STRING
+        comment: "wsp_vat"
+      - name: wsp_case_size
+        type: STRING
+        comment: "wsp_case_size"
+      - name: wsp_inc_vat
+        type: STRING
+        comment: "wsp_inc_vat"
+      - name: basics_score
+        type: INT
+        comment: "basics_score"
+      - name: compliance_score
+        type: INT
+        comment: "compliance_score"
+      - name: score_name
+        type: INT
+        comment: "score_name"
+      - name: score_price
+        type: INT
+        comment: "score_price"
+      - name: score_description
+        type: INT
+        comment: "score_description"
+      - name: score_net_quantity
+        type: INT
+        comment: "score_net_quantity"
+      - name: score_ingredients
+        type: INT
+        comment: "score_ingredients"
+      - name: score_nutrition
+        type: INT
+        comment: "score_nutrition"
+      - name: score_storage
+        type: INT
+        comment: "score_storage"
+      - name: score_manufacturer
+        type: INT
+        comment: "score_manufacturer"
+      - name: score_country
+        type: INT
+        comment: "score_country"
+      - name: score_wsp_rsp
+        type: INT
+        comment: "score_wsp_rsp"
+      - name: score_wsp_por
+        type: INT
+        comment: "score_wsp_por"
+      - name: score_wsp_vat
+        type: INT
+        comment: "score_wsp_vat"
+      - name: score_wsp_inc_vat
+        type: INT
+        comment: "score_wsp_inc_vat"
+      - name: score_image
+        type: INT
+        comment: "score_image"
+      - name: title_keyword_test_expected
+        type: STRING
+        comment: "title_keyword_test_expected"
+      - name: title_keyword_test_missing
+        type: STRING
+        comment: "title_keyword_test_missing"
+      - name: title_keyword_test_score
+        type: DOUBLE
+        comment: "title_keyword_test_score"
+      - name: gsn_keywords_in_title_test_expected
+        type: STRING
+        comment: "gsn_keywords_in_title_test_expected"
+      - name: gsn_keywords_in_title_test_missing
+        type: STRING
+        comment: "gsn_keywords_in_title_test_missing"
+      - name: gsn_keywords_in_title_test_score
+        type: DOUBLE
+        comment: "gsn_keywords_in_title_test_score"
+      - name: bullet_point_test
+        type: ARRAY<STRUCT<score DOUBLE, position INT, goldBulletPoint STRING>>
+        comment: "bullet_point_test"
+      - name: retailer_product_url
+        type: STRING
+        comment: "retailer_product_url"
+      - name: screenshot_url
+        type: STRING
+        comment: "screenshot_url"
+      - name: expected_seller_type
+        type: STRING
+        comment: "expected_seller_type"
+      - name: row_num
+        type: INT
+        comment: "row_num"

@@ -1,0 +1,28 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.saas_postgres.location_group_items
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: data
+        type: STRING
+        comment: Raw data or metadata associated with the location item.
+      - name: user_email
+        type: STRING
+        comment: The email of the user who created or last modified the record.
+      - name: client_id
+        type: STRING
+        comment: The unique identifier for the client associated with this item.
+      - name: post_code
+        type: STRING
+        comment: The postal code for the location item.
+      - name: retailer
+        type: STRING
+        comment: The retailer associated with this location item.
+      - name: id
+        type: STRING
+        comment: The unique identifier for the location group item.
+      - name: location_group_id
+        type: STRING
+        comment: The foreign key linking to the location_groups table.

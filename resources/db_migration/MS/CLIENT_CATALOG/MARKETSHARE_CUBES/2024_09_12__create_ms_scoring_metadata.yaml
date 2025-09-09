@@ -1,0 +1,41 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.marketshare_cubes.score_data_prep_metadata
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client ID of the partition"
+      - name: SCRAPE_WEEK
+        type: DATE
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Week of marketshare"
+      - name: SCRAPE_DATE
+        type: DATE
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Date of marketshare"
+      - name: ASIN
+        type: STRING
+        addNotNullConstraint: true
+        comment: "SKU column"
+      - name: PARENT_SKU
+        type: STRING
+        comment: "parent sku for this asin"
+      - name: BSR_CATEGORY
+        type: ARRAY<string>
+        comment: "list of BSR categories for the ASIN"
+      - name: BSR_CAT_RANK
+        type: ARRAY<string>
+        comment: "list of BSR ranks for the ASIN"
+      - name: REJECT_CODE
+        type: INT
+        comment: "PDP fill rate source type for this row"
+      - name: COMP_STATUS
+        type: STRING
+        comment: "info on 1P / FBR / 3PT"

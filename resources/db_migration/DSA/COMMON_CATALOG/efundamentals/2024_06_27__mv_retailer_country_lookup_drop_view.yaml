@@ -1,0 +1,5 @@
+DDLType: drop_view
+changeSets:
+  - id: 1
+    viewName: common_catalog.efundamentals.retailer_country_lookup
+    

@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.criteo.criteo_async_jobs
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        partitionColumn: true
+        comment: 'Id of the client'
+      - name: job_id
+        type: string
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: 'Async Job Id'
+      - name: status
+        type: string
+        comment: 'current status og job'
+      - name: client_name
+        type: string
+        comment: 'Name of the client'
+      - name: report_type
+        type: string
+        comment: 'type of report'
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: CREATED_AT
+        type: timestamp
+        comment: "Created At timestamp"
+      - name: UPDATED_AT
+        type: timestamp
+        comment: "Updated At timestamp"

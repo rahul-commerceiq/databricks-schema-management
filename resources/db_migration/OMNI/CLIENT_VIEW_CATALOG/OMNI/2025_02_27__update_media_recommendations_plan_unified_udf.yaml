@@ -1,0 +1,70 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.media_recommendations_unified(
+          c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+          client_id DECIMAL(38,0),
+          retailer_id DECIMAL(38,0),
+          product_id STRING,
+          plan_id DECIMAL(38,0),
+          plan_kpi STRING,
+          plan DECIMAL(32,4),
+          actuals DECIMAL(32,4),
+          forecast DECIMAL(32,4),
+          projected DECIMAL(32,4),
+          gap_to_plan DECIMAL(32,4),
+          optimised_plan DECIMAL(32,4),
+          optimised_gap_to_plan DECIMAL(32,4),
+          redistributed_g2p DECIMAL(32,4),
+          recommended_budget DECIMAL(32,4),
+          average_roas DECIMAL(32,4),
+          interval_type STRING,
+          is_recommended BOOLEAN,
+          plan_start_date DATE,
+          plan_end_date DATE,
+          actuals_start_date DATE,
+          actuals_end_date DATE,
+          forecast_start_date DATE,
+          forecast_end_date DATE,
+          created_time TIMESTAMP
+      )
+      RETURN 
+          SELECT 
+          PGS.client_id,
+          PGS.retailer_id,
+          PGS.product_id,
+          PGS.plan_id,
+          PGS.plan_kpi,
+          PGS.plan,
+          PGS.actuals,
+          PGS.forecast,
+          PGS.projected,
+          PGS.gap_to_plan,
+          CASE WHEN MR.redistributed_g2p IS NOT NULL THEN PGS.plan + PGS.gap_to_plan - MR.redistributed_g2p ELSE PGS.projected END AS optimised_plan,
+          MR.redistributed_g2p AS optimised_gap_to_plan,
+          MR.redistributed_g2p,
+          MR.recommended_budget,
+          MR.average_roas,
+          PGS.period as interval_type,
+          CASE WHEN MR.redistributed_g2p IS NOT NULL THEN TRUE ELSE FALSE END AS is_recommended,
+          PGS.plan_start_date,
+          PGS.plan_end_date,
+          PGS.actuals_start_date,
+          PGS.actuals_end_date,
+          PGS.forecast_start_date,
+          PGS.forecast_end_date,
+          MR.created_time
+          FROM 
+              client_catalog.omni.plan_gap_summary PGS
+          LEFT JOIN 
+              client_catalog.omni.media_recommendations MR
+          ON 
+              MR.client_id = PGS.client_id AND MR.product_id = PGS.product_id AND MR.retailer_id = PGS.retailer_id AND MR.interval_type = PGS.period AND MR.plan_id = PGS.plan_id
+          WHERE 
+              PGS.client_id = c_id;
+      
+      
+      

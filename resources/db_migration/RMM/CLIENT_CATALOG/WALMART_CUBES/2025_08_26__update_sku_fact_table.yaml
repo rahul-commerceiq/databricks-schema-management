@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.walmart_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: LAST_BID_CHANGE
+      type: DATE
+      comment: 'last bid change'

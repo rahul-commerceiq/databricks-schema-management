@@ -1,0 +1,20 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.ms_product_tagging_base
+    forceDrop: true
+  - id: 2
+    tableName: common_catalog.sku_tagging.ms_product_tagging_base_with_img_path
+    forceDrop: true
+  - id: 3
+    tableName: common_catalog.sku_tagging.ms_text_embeddings_inference_master
+    forceDrop: true
+  - id: 4
+    tableName: common_catalog.sku_tagging.ms_image_embeddings_inference_master
+    forceDrop: true
+  - id: 5
+    tableName: common_catalog.sku_tagging.ms_sku_inference_incremental_base_search_results
+    forceDrop: true
+  - id: 6
+    tableName: common_catalog.sku_tagging.ms_sku_inference_master
+    forceDrop: true

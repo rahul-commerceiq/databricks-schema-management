@@ -1,0 +1,743 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.competition_au
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: comp_sku
+        comment: comp_sku
+        type: string
+      - name: variant_key
+        comment: variant_key
+        type: string
+      - name: comp_name
+        comment: comp_name
+        type: string
+      - name: comp_website
+        comment: comp_website
+        type: string
+      - name: scrape_date
+        comment: scrape_date
+        type: timestamp
+      - name: scraped_sku
+        comment: scraped_sku
+        type: string
+      - name: product_page_url
+        comment: product_page_url
+        type: string
+      - name: title
+        comment: title
+        type: string
+      - name: description
+        comment: description
+        type: string
+      - name: category_level1
+        comment: category_level1
+        type: string
+      - name: model_number
+        comment: model_number
+        type: string
+      - name: ean
+        comment: ean
+        type: string
+      - name: upc
+        comment: upc
+        type: string
+      - name: isbn
+        comment: isbn
+        type: string
+      - name: brand
+        comment: brand
+        type: string
+      - name: manufacturer
+        comment: manufacturer
+        type: string
+      - name: mpn
+        comment: mpn
+        type: string
+      - name: currency
+        comment: currency
+        type: string
+      - name: is_add_on
+        comment: is_add_on
+        type: decimal(38,0)
+      - name: new_offers
+        comment: new_offers
+        type: decimal(38,0)
+      - name: used_offers
+        comment: used_offers
+        type: decimal(38,0)
+      - name: refurbished_offers
+        comment: refurbished_offers
+        type: decimal(38,0)
+      - name: customer_reviews_count
+        comment: customer_reviews_count
+        type: decimal(38,0)
+      - name: avg_product_rating
+        comment: avg_product_rating
+        type: decimal(5,2)
+      - name: sales_rank
+        comment: sales_rank
+        type: decimal(38,0)
+      - name: list_price
+        comment: list_price
+        type: decimal(12,2)
+      - name: msrp
+        comment: msrp
+        type: decimal(12,2)
+      - name: in_store_only
+        comment: in_store_only
+        type: decimal(38,0)
+      - name: is_pre_order
+        comment: is_pre_order
+        type: decimal(38,0)
+      - name: image_url
+        comment: image_url
+        type: string
+      - name: variation_color
+        comment: variation_color
+        type: string
+      - name: variation_size
+        comment: variation_size
+        type: string
+      - name: variation_style
+        comment: variation_style
+        type: string
+      - name: variation_condition
+        comment: variation_condition
+        type: string
+      - name: pack_size
+        comment: pack_size
+        type: string
+      - name: sas_offer_price
+        comment: sas_offer_price
+        type: decimal(12,2)
+      - name: sas_promo_price
+        comment: sas_promo_price
+        type: decimal(12,2)
+      - name: sas_shipping_charge
+        comment: sas_shipping_charge
+        type: decimal(12,2)
+      - name: sas_price_per_piece
+        comment: sas_price_per_piece
+        type: decimal(12,2)
+      - name: sas_price_total_pack
+        comment: sas_price_total_pack
+        type: decimal(12,2)
+      - name: sas_core_charge
+        comment: sas_core_charge
+        type: decimal(12,2)
+      - name: sas_seller_name
+        comment: sas_seller_name
+        type: string
+      - name: sas_seller_rating
+        comment: sas_seller_rating
+        type: decimal(5,2)
+      - name: sas_seller_reviews_count
+        comment: sas_seller_reviews_count
+        type: decimal(38,0)
+      - name: sas_on_promo
+        comment: sas_on_promo
+        type: decimal(38,0)
+      - name: sas_on_clearance
+        comment: sas_on_clearance
+        type: decimal(38,0)
+      - name: sas_in_stock
+        comment: sas_in_stock
+        type: decimal(38,0)
+      - name: sas_is_buybox
+        comment: sas_is_buybox
+        type: decimal(38,0)
+      - name: sas_below_map
+        comment: sas_below_map
+        type: decimal(38,0)
+      - name: sas_inventory
+        comment: sas_inventory
+        type: decimal(38,0)
+      - name: sas_markdown_percentage
+        comment: sas_markdown_percentage
+        type: decimal(12,2)
+      - name: sas_break_point_price1
+        comment: sas_break_point_price1
+        type: decimal(12,2)
+      - name: sas_break_point_qty1
+        comment: sas_break_point_qty1
+        type: string
+      - name: sas_break_point_price2
+        comment: sas_break_point_price2
+        type: decimal(12,2)
+      - name: sas_break_point_qty2
+        comment: sas_break_point_qty2
+        type: string
+      - name: sas_break_point_price3
+        comment: sas_break_point_price3
+        type: decimal(12,2)
+      - name: sas_break_point_qty3
+        comment: sas_break_point_qty3
+        type: string
+      - name: sas_promo_code
+        comment: sas_promo_code
+        type: string
+      - name: sas_promo_name
+        comment: sas_promo_name
+        type: string
+      - name: sas_promo_start_date
+        comment: sas_promo_start_date
+        type: timestamp
+      - name: sas_promo_description
+        comment: sas_promo_description
+        type: string
+      - name: sas_promo_end_date
+        comment: sas_promo_end_date
+        type: timestamp
+      - name: fbr_offer_price
+        comment: fbr_offer_price
+        type: decimal(12,2)
+      - name: fbr_promo_price
+        comment: fbr_promo_price
+        type: decimal(12,2)
+      - name: fbr_shipping_charge
+        comment: fbr_shipping_charge
+        type: decimal(12,2)
+      - name: fbr_price_per_piece
+        comment: fbr_price_per_piece
+        type: decimal(12,2)
+      - name: fbr_price_total_pack
+        comment: fbr_price_total_pack
+        type: decimal(12,2)
+      - name: fbr_seller_name
+        comment: fbr_seller_name
+        type: string
+      - name: fbr_seller_rating
+        comment: fbr_seller_rating
+        type: decimal(5,2)
+      - name: fbr_seller_reviews_count
+        comment: fbr_seller_reviews_count
+        type: decimal(38,0)
+      - name: fbr_on_promo
+        comment: fbr_on_promo
+        type: decimal(38,0)
+      - name: fbr_on_clearance
+        comment: fbr_on_clearance
+        type: decimal(38,0)
+      - name: fbr_in_stock
+        comment: fbr_in_stock
+        type: decimal(38,0)
+      - name: fbr_is_buybox
+        comment: fbr_is_buybox
+        type: decimal(38,0)
+      - name: fbr_below_map
+        comment: fbr_below_map
+        type: decimal(38,0)
+      - name: fbr_inventory
+        comment: fbr_inventory
+        type: decimal(38,0)
+      - name: fbr_markdown_percentage
+        comment: fbr_markdown_percentage
+        type: decimal(12,2)
+      - name: fbr_break_point_price1
+        comment: fbr_break_point_price1
+        type: decimal(12,2)
+      - name: fbr_break_point_qty1
+        comment: fbr_break_point_qty1
+        type: string
+      - name: fbr_break_point_price2
+        comment: fbr_break_point_price2
+        type: decimal(12,2)
+      - name: fbr_break_point_qty2
+        comment: fbr_break_point_qty2
+        type: string
+      - name: fbr_break_point_price3
+        comment: fbr_break_point_price3
+        type: decimal(12,2)
+      - name: fbr_break_point_qty3
+        comment: fbr_break_point_qty3
+        type: string
+      - name: fbr_promo_code
+        comment: fbr_promo_code
+        type: string
+      - name: fbr_promo_name
+        comment: fbr_promo_name
+        type: string
+      - name: fbr_promo_start_date
+        comment: fbr_promo_start_date
+        type: timestamp
+      - name: fbr_promo_description
+        comment: fbr_promo_description
+        type: string
+      - name: fbr_promo_end_date
+        comment: fbr_promo_end_date
+        type: timestamp
+      - name: third_party_offer_price
+        comment: third_party_offer_price
+        type: decimal(12,2)
+      - name: third_party_promo_price
+        comment: third_party_promo_price
+        type: decimal(12,2)
+      - name: third_party_shipping_charge
+        comment: third_party_shipping_charge
+        type: decimal(12,2)
+      - name: third_party_price_per_piece
+        comment: third_party_price_per_piece
+        type: decimal(12,2)
+      - name: third_party_price_total_pack
+        comment: third_party_price_total_pack
+        type: decimal(12,2)
+      - name: third_party_seller_name
+        comment: third_party_seller_name
+        type: string
+      - name: third_party_seller_rating
+        comment: third_party_seller_rating
+        type: decimal(5,2)
+      - name: third_party_seller_reviews_count
+        comment: third_party_seller_reviews_count
+        type: decimal(38,0)
+      - name: third_party_on_promo
+        comment: third_party_on_promo
+        type: decimal(38,0)
+      - name: third_party_on_clearance
+        comment: third_party_on_clearance
+        type: decimal(38,0)
+      - name: third_party_in_stock
+        comment: third_party_in_stock
+        type: decimal(38,0)
+      - name: third_party_is_buybox
+        comment: third_party_is_buybox
+        type: decimal(38,0)
+      - name: third_party_below_map
+        comment: third_party_below_map
+        type: decimal(38,0)
+      - name: third_party_inventory
+        comment: third_party_inventory
+        type: decimal(38,0)
+      - name: third_party_markdown_percentage
+        comment: third_party_markdown_percentage
+        type: decimal(12,2)
+      - name: third_party_break_point_price1
+        comment: third_party_break_point_price1
+        type: decimal(12,2)
+      - name: third_party_break_point_qty1
+        comment: third_party_break_point_qty1
+        type: string
+      - name: third_party_break_point_price2
+        comment: third_party_break_point_price2
+        type: decimal(12,2)
+      - name: third_party_break_point_qty2
+        comment: third_party_break_point_qty2
+        type: string
+      - name: third_party_break_point_price3
+        comment: third_party_break_point_price3
+        type: decimal(12,2)
+      - name: third_party_break_point_qty3
+        comment: third_party_break_point_qty3
+        type: string
+      - name: third_party_promo_code
+        comment: third_party_promo_code
+        type: string
+      - name: third_party_promo_name
+        comment: third_party_promo_name
+        type: string
+      - name: third_party_promo_start_date
+        comment: third_party_promo_start_date
+        type: timestamp
+      - name: third_party_promo_description
+        comment: third_party_promo_description
+        type: string
+      - name: third_party_promo_end_date
+        comment: third_party_promo_end_date
+        type: timestamp
+      - name: unkn_offer_price
+        comment: unkn_offer_price
+        type: decimal(12,2)
+      - name: unkn_promo_price
+        comment: unkn_promo_price
+        type: decimal(12,2)
+      - name: unkn_shipping_charge
+        comment: unkn_shipping_charge
+        type: decimal(12,2)
+      - name: unkn_price_per_piece
+        comment: unkn_price_per_piece
+        type: decimal(12,2)
+      - name: unkn_price_total_pack
+        comment: unkn_price_total_pack
+        type: decimal(12,2)
+      - name: unkn_seller_name
+        comment: unkn_seller_name
+        type: string
+      - name: unkn_seller_rating
+        comment: unkn_seller_rating
+        type: decimal(5,2)
+      - name: unkn_seller_reviews_count
+        comment: unkn_seller_reviews_count
+        type: decimal(38,0)
+      - name: unkn_on_promo
+        comment: unkn_on_promo
+        type: decimal(38,0)
+      - name: unkn_on_clearance
+        comment: unkn_on_clearance
+        type: decimal(38,0)
+      - name: unkn_in_stock
+        comment: unkn_in_stock
+        type: decimal(38,0)
+      - name: unkn_is_buybox
+        comment: unkn_is_buybox
+        type: decimal(38,0)
+      - name: unkn_below_map
+        comment: unkn_below_map
+        type: decimal(38,0)
+      - name: unkn_inventory
+        comment: unkn_inventory
+        type: decimal(38,0)
+      - name: unkn_markdown_percentage
+        comment: unkn_markdown_percentage
+        type: decimal(12,2)
+      - name: unkn_break_point_price1
+        comment: unkn_break_point_price1
+        type: decimal(12,2)
+      - name: unkn_break_point_qty1
+        comment: unkn_break_point_qty1
+        type: string
+      - name: unkn_break_point_price2
+        comment: unkn_break_point_price2
+        type: decimal(12,2)
+      - name: unkn_break_point_qty2
+        comment: unkn_break_point_qty2
+        type: string
+      - name: unkn_break_point_price3
+        comment: unkn_break_point_price3
+        type: decimal(12,2)
+      - name: unkn_break_point_qty3
+        comment: unkn_break_point_qty3
+        type: string
+      - name: unkn_promo_code
+        comment: unkn_promo_code
+        type: string
+      - name: unkn_promo_name
+        comment: unkn_promo_name
+        type: string
+      - name: unkn_promo_start_date
+        comment: unkn_promo_start_date
+        type: timestamp
+      - name: unkn_promo_description
+        comment: unkn_promo_description
+        type: string
+      - name: unkn_promo_end_date
+        comment: unkn_promo_end_date
+        type: timestamp
+      - name: buybox_offer_price
+        comment: buybox_offer_price
+        type: decimal(12,2)
+      - name: buybox_promo_price
+        comment: buybox_promo_price
+        type: decimal(12,2)
+      - name: buybox_shipping_charge
+        comment: buybox_shipping_charge
+        type: decimal(12,2)
+      - name: buybox_price_per_piece
+        comment: buybox_price_per_piece
+        type: decimal(12,2)
+      - name: buybox_price_total_pack
+        comment: buybox_price_total_pack
+        type: decimal(12,2)
+      - name: buybox_seller_name
+        comment: buybox_seller_name
+        type: string
+      - name: buybox_seller_rating
+        comment: buybox_seller_rating
+        type: decimal(5,2)
+      - name: buybox_seller_reviews_count
+        comment: buybox_seller_reviews_count
+        type: decimal(38,0)
+      - name: buybox_on_promo
+        comment: buybox_on_promo
+        type: decimal(38,0)
+      - name: buybox_on_clearance
+        comment: buybox_on_clearance
+        type: decimal(38,0)
+      - name: buybox_in_stock
+        comment: buybox_in_stock
+        type: decimal(38,0)
+      - name: buybox_is_buybox
+        comment: buybox_is_buybox
+        type: decimal(38,0)
+      - name: buybox_below_map
+        comment: buybox_below_map
+        type: decimal(38,0)
+      - name: buybox_inventory
+        comment: buybox_inventory
+        type: decimal(38,0)
+      - name: buybox_markdown_percentage
+        comment: buybox_markdown_percentage
+        type: decimal(12,2)
+      - name: buybox_break_point_price1
+        comment: buybox_break_point_price1
+        type: decimal(12,2)
+      - name: buybox_break_point_qty1
+        comment: buybox_break_point_qty1
+        type: string
+      - name: buybox_break_point_price2
+        comment: buybox_break_point_price2
+        type: decimal(12,2)
+      - name: buybox_break_point_qty2
+        comment: buybox_break_point_qty2
+        type: string
+      - name: buybox_break_point_price3
+        comment: buybox_break_point_price3
+        type: decimal(12,2)
+      - name: buybox_break_point_qty3
+        comment: buybox_break_point_qty3
+        type: string
+      - name: buybox_promo_code
+        comment: buybox_promo_code
+        type: string
+      - name: buybox_promo_name
+        comment: buybox_promo_name
+        type: string
+      - name: buybox_promo_start_date
+        comment: buybox_promo_start_date
+        type: timestamp
+      - name: buybox_promo_description
+        comment: buybox_promo_description
+        type: string
+      - name: buybox_promo_end_date
+        comment: buybox_promo_end_date
+        type: timestamp
+      - name: comp_status
+        comment: comp_status
+        type: string
+      - name: has_variations
+        comment: has_variations
+        type: decimal(38,0)
+      - name: variant_json
+        comment: variant_json
+        type: string
+      - name: scraper_status
+        comment: scraper_status
+        type: string
+      - name: star1_product_rating
+        comment: star1_product_rating
+        type: decimal(12,2)
+      - name: star2_product_rating
+        comment: star2_product_rating
+        type: decimal(12,2)
+      - name: star3_product_rating
+        comment: star3_product_rating
+        type: decimal(12,2)
+      - name: star4_product_rating
+        comment: star4_product_rating
+        type: decimal(12,2)
+      - name: star5_product_rating
+        comment: star5_product_rating
+        type: decimal(12,2)
+      - name: feed_date
+        comment: feed_date
+        type: timestamp
+      - name: creation_date
+        comment: creation_date
+        type: timestamp
+      - name: optional_flags
+        comment: optional_flags
+        type: string
+      - name: optional_text_fields
+        comment: optional_text_fields
+        type: string
+      - name: optional_fields
+        comment: optional_fields
+        type: string
+  - id: 2
+    tableName: client_catalog.aramus.amazon_parent_child_mapping_au
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38, 0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: parent_sku
+        comment: "parent_sku"
+        type: string
+      - name: child_sku
+        comment: "child_sku"
+        type: string
+      - name: retailer_site
+        comment: "retailer_site"
+        type: string
+      - name: feed_date
+        comment: "feed_date"
+        type: timestamp
+  - id: 3
+    tableName: client_catalog.aramus.review_data_archive_au
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38, 0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: comp_sku
+        comment: "comp_sku"
+        type: string
+      - name: comp_name
+        comment: "comp_name"
+        type: string
+      - name: product_url
+        comment: "product_url"
+        type: string
+      - name: page_number
+        comment: "page_number"
+        type: decimal(38, 0)
+      - name: crawled_page_count
+        comment: "crawled_page_count"
+        type: decimal(38, 0)
+      - name: total_page_count
+        comment: "total_page_count"
+        type: decimal(38, 0)
+      - name: max_pages
+        comment: "max_pages"
+        type: decimal(38, 0)
+      - name: error_page_count
+        comment: "error_page_count"
+        type: decimal(38, 0)
+      - name: queued_page_count
+        comment: "queued_page_count"
+        type: decimal(38, 0)
+      - name: review_title
+        comment: "review_title"
+        type: string
+      - name: review_desc
+        comment: "review_desc"
+        type: string
+      - name: review_rating
+        comment: "review_rating"
+        type: decimal(38, 4)
+      - name: review_date
+        comment: "review_date"
+        type: timestamp
+      - name: vote_statement
+        comment: "vote_statement"
+        type: string
+      - name: scrape_date
+        comment: "scrape_date"
+        type: timestamp
+      - name: scraper_status
+        comment: "scraper_status"
+        type: string
+      - name: feed_date
+        comment: "feed_date"
+        type: timestamp
+      - name: reviewer_details
+        comment: "reviewer_details"
+        type: string
+      - name: review_link
+        comment: "review_link"
+        type: string
+      - name: review_location
+        comment: "review_location"
+        type: string
+      - name: verified_purchase
+        comment: "verified_purchase"
+        type: boolean
+  - id: 4
+    tableName: client_catalog.aramus.search_data_archive_au
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38, 0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: search
+        comment: "search"
+        type: string
+      - name: has_error
+        comment: "has_error"
+        type: boolean
+      - name: error_message
+        comment: "error_message"
+        type: string
+      - name: input_url
+        comment: "input_url"
+        type: string
+      - name: comp_name
+        comment: "comp_name"
+        type: string
+      - name: http_code
+        comment: "http_code"
+        type: decimal(38, 0)
+      - name: page_type
+        comment: "page_type"
+        type: string
+      - name: scrape_date
+        comment: "scrape_date"
+        type: timestamp
+      - name: comp_sku
+        comment: "comp_sku"
+        type: string
+      - name: product_url
+        comment: "product_url"
+        type: string
+      - name: title
+        comment: "title"
+        type: string
+      - name: category
+        comment: "category"
+        type: string
+      - name: model_number
+        comment: "model_number"
+        type: string
+      - name: upc
+        comment: "upc"
+        type: string
+      - name: brand
+        comment: "brand"
+        type: string
+      - name: avg_product_rating
+        comment: "avg_product_rating"
+        type: decimal(38, 4)
+      - name: core_price
+        comment: "core_price"
+        type: decimal(38, 4)
+      - name: list_price
+        comment: "list_price"
+        type: decimal(38, 4)
+      - name: offer_price
+        comment: "offer_price"
+        type: decimal(38, 4)
+      - name: min_offer_price
+        comment: "min_offer_price"
+        type: decimal(38, 4)
+      - name: max_offer_price
+        comment: "max_offer_price"
+        type: decimal(38, 4)
+      - name: customer_reviews_count
+        comment: "customer_reviews_count"
+        type: decimal(38, 0)
+      - name: description
+        comment: "description"
+        type: string
+      - name: image_url
+        comment: "image_url"
+        type: string
+      - name: header_name
+        comment: "header_name"
+        type: string
+      - name: searh_type
+        comment: "search_type"
+        type: string
+      - name: search_suggestions
+        comment: "search_suggestions"
+        type: string
+      - name: feed_date
+        comment: "feed_date"
+        type: timestamp
+      - name: search_rank
+        comment: "search_rank"
+        type: decimal(38, 0)
+      - name: sku_search_rank
+        type: decimal(38, 0)
+        comment: "sku_search_rank"

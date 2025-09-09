@@ -1,0 +1,79 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.cvs_criteo_cubes.campaign_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: TYPE
+        type: STRING
+        comment: 'Type'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: 'Budget'
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: 'Budget Spent'
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: 'Budget Remaining'
+      - name: CLICK_ATTRIBUTION_WINDOW
+        type: STRING
+        comment: 'Click Attribution Window'
+      - name: VIEW_ATTRIBUTION_WINDOW
+        type: STRING
+        comment: 'View Attribution Window'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Spend'
+      - name: CAMPAIGN_PLACEMENT_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Placement Impressions'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales'
+      - name: UNIQUE_VISTORS
+        type: DECIMAL(38, 0)
+        comment: 'Unique Vistors'
+      - name: IMPRESSION_FREQUENCY
+        type: DECIMAL(38,4)
+        comment: 'Impression Frequency'
+      - name: BRANDS
+        type: STRING
+        comment: 'Brands'
+      - name: CLICK_ATTRIBUTION_SCOPE
+        type: STRING
+        comment: 'Click Attribution Scope'
+      - name: VIEW_ATTRIBUTION_SCOPE
+        type: STRING
+        comment: 'View Attribution Scope'

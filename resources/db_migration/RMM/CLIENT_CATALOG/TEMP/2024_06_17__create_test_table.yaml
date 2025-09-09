@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.test_table1
+    tableMetaData:
+      team: "test"
+    columns:
+      - name: RETAILER
+        type: STRING NOT NULL
+        comment: "Retailer"
+      - name: CLIENT
+        type: STRING NOT NULL
+        comment: "Client"
+      - name: SOV_V2_ENABLED
+        type: BOOLEAN NOT NULL
+        comment: "Sov V2 Enabled"
+      - name: STRATEGY_BUILDER_ENABLED
+        type: BOOLEAN NOT NULL
+        comment: "Strategy Builder Enabled"
+      - name: CAMPAIGN_MANAGEMENT_ENABLED
+        type: BOOLEAN NOT NULL
+        comment: "Campaign Management Enabled"
+      - name: BUDGET_OPTIMIZER_ENABLED
+        type: BOOLEAN NOT NULL
+        comment: "Budget Optimizer Enabled"
+      - name: OUTPUT_SCHEMA
+        type: STRING
+        comment: "Output Schema"
+      - name: OVERRIDE_WORKFLOW
+        type: STRING
+        comment: "Override Workflow"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0) NOT NULL DEFAULT 0
+        comment: "Retailer Id"
+      - name: INTRADAY_ENABLED
+        type: BOOLEAN DEFAULT FALSE
+        comment: "Intraday Enabled"
+      - name: INCREMENTALITY_ENABLED
+        type: BOOLEAN DEFAULT FALSE
+        comment: "Incrementality Enabled"

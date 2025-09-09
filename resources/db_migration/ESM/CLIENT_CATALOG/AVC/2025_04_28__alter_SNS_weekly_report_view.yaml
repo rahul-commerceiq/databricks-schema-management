@@ -1,0 +1,52 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE or replace VIEW client_catalog.avc.subscribe_and_save_weekly_report_view (
+      parent_client_id,
+      client_id,
+      asin,
+      not_delivered_due_to_oos,
+      shipped_subscription_unity,
+      total_subscriptions_revenue,
+      revenue_penetration,
+      active_subscriptions,
+      currency,
+      start_date,
+      end_date,
+      feed_date,
+      creation_time)
+      AS SELECT
+      parent_client_id,
+      parent_client_id as client_id,
+      asin,
+      not_delivered_due_to_oos,
+      shipped_subscription_unity,
+      total_subscriptions_revenue,
+      revenue_penetration,
+      active_subscriptions,
+      currency,
+      start_date,
+      end_date,
+      feed_date,
+      creation_time
+      FROM
+      (
+      select
+      vdnpr.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdnpr.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdnpr.CLIENT_ID),vdnpr.asin,
+      vdnpr.start_date,
+      vdnpr.end_date
+      order by
+      acpcm.priority,
+      vdnpr.creation_time desc
+      ) as row_number
+      from
+      client_catalog.avc.SUBSCRIBE_AND_SAVE_WEEKLY_REPORT vdnpr
+      left join client_catalog.avc.avc_client_parent_child_mapping acpcm on vdnpr.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1;

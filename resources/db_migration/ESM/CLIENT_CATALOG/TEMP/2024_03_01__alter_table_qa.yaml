@@ -1,0 +1,19 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.qa_tempTable__6
+    alterationType: add_column
+    column:
+      name: column12
+      type: VARCHAR(50)
+  - id: 2
+    tableName: client_catalog.temp.qa_tempTable__6
+    alterationType: rename_column
+    column:
+      name: column1
+      newName: new_column1_name
+  - id: 3
+    tableName: client_catalog.temp.qa_tempTable__7
+    alterationType: drop_column
+    column:
+      name: column1

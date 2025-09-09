@@ -1,0 +1,131 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.pol_purchase_plan
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account"
+      - name: plan_creation_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date when this purchase order plan was generated."
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "report date"
+      - name: creation_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "creation time"
+      - name: vendor_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Targets vendor identification number"
+      - name: vop
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Vendor order point"
+      - name: avg_lead_time
+        type: STRING
+        addNotNullConstraint: false
+        comment: "number of days between PO create and arrival at RDC (domestic ordering) or IDC (import ordering)"
+      - name: dpci
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Targets item identification (Department-Class-Item)"
+      - name: item_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Item name and details"
+      - name: upc
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Universal product code"
+      - name: uom_type
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Unit of measure a product is being ordered in."
+      - name: order_week
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The week, in which, the purchase order plan projects these order/delivery quantities. This column is only present in the week views."
+      - name: ord_wk_end_date
+        type: STRING
+        addNotNullConstraint: false
+        comment: "order week end date"
+      - name: uom
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Unit of measure a product is being ordered in."
+      - name: vcp
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Vendor case pack (# of units making up a case)."
+      - name: total_eop
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total End of Period - Minimum number of units of inventory intended to be in the store for a given time at the end of a period (usually the end of a day)"
+      - name: eow_total_bop
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total Beginning of Period - Minimum number of units of inventory intended to be in the store for a given time at the beginning of a period (usually the beginning of a day)"
+      - name: eow_total_eop
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total End of Period - Minimum number of units of inventory intended to be in the store for a given time at the end of a period (usually the end of a day)"
+      - name: selected_forecast
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Roll up of projected sales for a given week."
+      - name: projected_order_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Roll up of projected order quantities for a given week."
+      - name: projected_order_cost
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "cost of projected order quantities for a given week."
+      - name: total_receipt_units_planned_open
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "total receipt units planned open"
+      - name: total_receipt_cost_planned_open
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "total receipt cost planned open"
+      - name: planned_receipt_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "planned receipt units"
+      - name: planned_receipt_cost
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "planned receipt cost"
+      - name: total_open_receipts_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "total open receipts units"
+      - name: total_open_receipts_cost
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "total open receipts cost"
+      - name: total_dc_oh_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "How much inventory is projected to be present in the DCs on the order day/future looking date"
+      - name: total_dc_oh_cost
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "cost of on hand inventory projected to be present in the DCs on the order day/future looking date"
+      - name: initial_store_oh_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "How much inventory is projected to be present in the stores on the order day/future looking date"
+      - name: initial_store_oh_cost
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "cost of on hand inventory projected to be present in the stores on the order day/future looking date"

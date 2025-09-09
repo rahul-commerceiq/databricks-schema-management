@@ -1,0 +1,36 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.avc.avc_client_subscription
+    tableMetaData:
+      team: PLATFORM
+    columns:
+      - name: CLIENT_ID
+        type: string
+        comment: "clientid"
+        addNotNullConstraint: true
+      - name: CLIENT_NAME
+        type: string
+        comment: "client name"
+      - name: REGION
+        type: string
+        comment: "region"
+      - name: SUBSCRIPTION_ID
+        type: string
+        comment: "subscription id"
+        addNotNullConstraint: true
+      - name: USECASE
+        type: string
+        comment: "usecase"
+      - name: TIMESTAMP
+        type: long
+        comment: "timestamp"
+      - name: CHILD_ID
+        type: string
+        comment: "child id"
+      - name: CHILD_NAME
+        type: string
+        comment: "child name"
+      - name: CHILD_REGION
+        type: string
+        comment: "child region"

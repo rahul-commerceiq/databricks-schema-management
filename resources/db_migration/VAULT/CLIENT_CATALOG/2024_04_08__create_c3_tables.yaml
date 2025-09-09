@@ -1,0 +1,468 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.deck_content
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: prompt_id
+        type: STRING
+        comment: "Identifier for the prompt"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the content"
+      - name: end_date
+        type: DATE
+        comment: "End date for the content"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: content
+        type: STRING
+        comment: "Content for the deck"
+      - name: deck_type
+        type: STRING
+        comment: "Type of the deck"
+      - name: slide_number
+        type: INT
+        comment: "Number of the slide in the deck"
+      - name: variable_name
+        type: STRING
+        comment: "Name of the variable in the content"
+      - name: metadata
+        type: STRING
+        comment: "Metadata for the content"
+  - id: 2
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.category_level_market_share_computed_data
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the data"
+      - name: end_date
+        type: DATE
+        comment: "End date for the data"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category"
+      - name: client_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the client in the category"
+      - name: client_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the client in the category"
+      - name: pre_total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category in the previous value period"
+      - name: pre_client_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the client in the category in the previous value period"
+      - name: pre_client_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the client in the category in the previous value period"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation"
+  - id: 3
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.category_retailer_level_market_share_computed_data
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the data"
+      - name: end_date
+        type: DATE
+        comment: "End date for the data"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: amazon_total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category on Amazon"
+      - name: amazon_client_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the client in the category on Amazon"
+      - name: amazon_client_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the client in the category on Amazon"
+      - name: amazon_pre_total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category on Amazon in the previous value period"
+      - name: amazon_pre_client_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the client in the category on Amazon in the previous value period"
+      - name: amazon_pre_client_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the client in the category on Amazon in the previous value period"
+      - name: walmart_total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category on Walmart"
+      - name: walmart_client_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the client in the category on Walmart"
+      - name: walmart_client_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the client in the category on Walmart"
+      - name: walmart_pre_total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category on Walmart in the previous value period"
+      - name: walmart_pre_client_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the client in the category on Walmart in the previous value period"
+      - name: walmart_pre_client_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the client in the category on Walmart in the previous value period"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation"
+  - id: 4
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.category_brand_movers_market_share_computed_data
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the data"
+      - name: end_date
+        type: DATE
+        comment: "End date for the data"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: top_mover_brand_1
+        type: STRING
+        comment: "Top mover brand 1"
+      - name: top_mover_brand_1_client_flag
+        type: STRING
+        comment: "Client flag for top mover brand 1"
+      - name: top_mover_brand_market_share_1
+        type: DECIMAL(38,4)
+        comment: "Market share of top mover brand 1"
+      - name: top_mover_brand_pre_market_share_1
+        type: DECIMAL(38,4)
+        comment: "Market share of top mover brand 1 in the previous value period"
+      - name: top_mover_brand_2
+        type: STRING
+        comment: "Top mover brand 2"
+      - name: top_mover_brand_2_client_flag
+        type: STRING
+        comment: "Client flag for top mover brand 2"
+      - name: top_mover_brand_market_share_2
+        type: DECIMAL(38,4)
+        comment: "Market share of top mover brand 2"
+      - name: top_mover_brand_pre_market_share_2
+        type: DECIMAL(38,4)
+        comment: "Market share of top mover brand 2 in the previous value period"
+      - name: top_mover_brand_3
+        type: STRING
+        comment: "Top mover brand 3"
+      - name: top_mover_brand_3_client_flag
+        type: STRING
+        comment: "Client flag for top mover brand 3"
+      - name: top_mover_brand_market_share_3
+        type: DECIMAL(38,4)
+        comment: "Market share of top mover brand 3"
+      - name: top_mover_brand_pre_market_share_3
+        type: DECIMAL(38,4)
+        comment: "Market share of top mover brand 3 in the previous value period"
+      - name: top_loser_brand_1
+        type: STRING
+        comment: "Top loser brand 1"
+      - name: top_loser_brand_1_client_flag
+        type: STRING
+        comment: "Client flag for top loser brand 1"
+      - name: top_loser_brand_market_share_1
+        type: DECIMAL(38,4)
+        comment: "Market share of top loser brand 1"
+      - name: top_loser_brand_pre_market_share_1
+        type: DECIMAL(38,4)
+        comment: "Market share of top loser brand 1 in the previous value period"
+      - name: top_loser_brand_2
+        type: STRING
+        comment: "Top loser brand 2"
+      - name: top_loser_brand_2_client_flag
+        type: STRING
+        comment: "Client flag for top loser brand 2"
+      - name: top_loser_brand_market_share_2
+        type: DECIMAL(38,4)
+        comment: "Market share of top loser brand 2"
+      - name: top_loser_brand_pre_market_share_2
+        type: DECIMAL(38,4)
+        comment: "Market share of top loser brand 2 in the previous value period"
+      - name: top_loser_brand_3
+        type: STRING
+        comment: "Top loser brand 3"
+      - name: top_loser_brand_3_client_flag
+        type: STRING
+        comment: "Client flag for top loser brand 3"
+      - name: top_loser_brand_market_share_3
+        type: DECIMAL(38,4)
+        comment: "Market share of top loser brand 3"
+      - name: top_loser_brand_pre_market_share_3
+        type: DECIMAL(38,4)
+        comment: "Market share of top loser brand 3 in the previous value period"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation"
+  - id: 5
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.category_brand_level_data_computed_data
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: brand
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the brand"
+      - name: client_flag
+        type: STRING
+        comment: "Client flag for the brand"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the data"
+      - name: end_date
+        type: DATE
+        comment: "End date for the data"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category"
+      - name: pre_total_category_size
+        type: DECIMAL(38,2)
+        comment: "Total size of the category in the previous value period"
+      - name: brand_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the brand"
+      - name: pre_brand_market_share
+        type: DECIMAL(38,4)
+        comment: "Market share of the brand in the previous value period"
+      - name: brand_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the brand"
+      - name: pre_brand_sales
+        type: DECIMAL(38,2)
+        comment: "Sales of the brand in the previous value period"
+      - name: average_selling_price
+        type: DECIMAL(38,2)
+        comment: "Average selling price of the brand"
+      - name: pre_average_selling_price
+        type: DECIMAL(38,2)
+        comment: "Average selling price of the brand in the previous value period"
+      - name: organic_sov_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Organic share of voice percentage for the brand"
+      - name: pre_organic_sov_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Organic share of voice percentage for the brand in the previous value period"
+      - name: sponsored_sov_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Sponsored share of voice percentage for the brand"
+      - name: pre_sponsored_sov_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Sponsored share of voice percentage for the brand in the previous value period"
+      - name: brand_strength_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Brand strength share percentage"
+      - name: pre_brand_strength_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Brand strength share percentage in the previous value period"
+      - name: out_of_stock_rate
+        type: DECIMAL(38,4)
+        comment: "Out of stock rate for the brand"
+      - name: pre_out_of_stock_rate
+        type: DECIMAL(38,4)
+        comment: "Out of stock rate for the brand in the previous value period"
+      - name: promo_rate
+        type: DECIMAL(38,4)
+        comment: "Promotion rate for the brand"
+      - name: pre_promo_rate
+        type: DECIMAL(38,4)
+        comment: "Promotion rate for the brand in the previous value period"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation"
+  - id: 6
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.category_brand_strength_data
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the data"
+      - name: end_date
+        type: DATE
+        comment: "End date for the data"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: brand
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the brand"
+      - name: brand_strength_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Brand strength share percentage"
+      - name: pre_brand_strength_share_percentage
+        type: DECIMAL(38,4)
+        comment: "Brand strength share percentage in the previous value period"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation"
+  - id: 7
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.category_theme_brand_share_data
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date for the data"
+      - name: end_date
+        type: DATE
+        comment: "End date for the data"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date for the previous value period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date for the previous value period"
+      - name: theme
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the theme"
+      - name: brand
+        type: STRING
+        comment: "Name of the brand"
+      - name: client_flag
+        type: STRING
+        comment: "Client flag for the brand"
+      - name: theme_size
+        type: DECIMAL(38,4)
+        comment: "Size of the theme"
+      - name: pre_theme_size
+        type: DECIMAL(38,4)
+        comment: "Size of the theme in the previous value period"
+      - name: brand_share
+        type: DECIMAL(38,4)
+        comment: "Share of the brand in the theme"
+      - name: pre_brand_share
+        type: DECIMAL(38,4)
+        comment: "Share of the brand in the theme in the previous value period"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation"

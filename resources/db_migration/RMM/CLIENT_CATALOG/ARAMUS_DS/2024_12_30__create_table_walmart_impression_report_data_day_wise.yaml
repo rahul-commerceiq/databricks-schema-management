@@ -1,0 +1,91 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.walmart_search_impression_share_report_daily
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the performance metrics"
+      - name: SEARCHED_KEYWORD
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Keyword that was searched"
+      - name: NUM_ADS_SHOWN
+        type: DECIMAL(18, 0)
+        comment: "Number of ads shown for the searched keyword"
+      - name: SEARCHED_KEYWORD_IMPRESSION_SHARE
+        type: DECIMAL(18, 2)
+        comment: "Impression share of the searched keyword"
+      - name: SEARCHED_KEYWORD_IMPRESSION_RANK
+        type: DECIMAL(18, 2)
+        comment: "Impression rank of the searched keyword"
+      - name: TOS_SEARCHED_KEYWORD_IMPRESSION_SHARE
+        type: DECIMAL(18, 2)
+        comment: "Top of search impression share of the searched keyword"
+      - name: TOS_SEARCHED_KEYWORD_IMPRESSION_RANK
+        type: DECIMAL(18, 2)
+        comment: "Top of search impression rank of the searched keyword"
+      - name: NUM_ADS_CLICKS
+        type: DECIMAL(18, 0)
+        comment: "Number of clicks on the ads"
+      - name: AD_SPEND
+        type: DECIMAL(18, 2)
+        comment: "Total ad spend for the given date"
+      - name: ATTRIBUTED_ORDERS_3DAYS
+        type: DECIMAL(18, 0)
+        comment: "Number of orders attributed to ads within 3 days"
+      - name: ATTRIBUTED_ORDERS_14DAYS
+        type: DECIMAL(18, 0)
+        comment: "Number of orders attributed to ads within 14 days"
+      - name: ATTRIBUTED_ORDERS_30DAYS
+        type: DECIMAL(18, 0)
+        comment: "Number of orders attributed to ads within 30 days"
+      - name: ADVERTISED_SKU_SALES_3DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of advertised SKUs attributed to ads within 3 days"
+      - name: ADVERTISED_SKU_SALES_14DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of advertised SKUs attributed to ads within 14 days"
+      - name: ADVERTISED_SKU_SALES_30DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of advertised SKUs attributed to ads within 30 days"
+      - name: OTHER_SKU_SALES_3DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of other SKUs attributed to ads within 3 days"
+      - name: OTHER_SKU_SALES_14DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of other SKUs attributed to ads within 14 days"
+      - name: OTHER_SKU_SALES_30DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of other SKUs attributed to ads within 30 days"
+      - name: ADVERTISED_SKU_UNITS_3DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of advertised SKUs sold within 3 days"
+      - name: ADVERTISED_SKU_UNITS_14DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of advertised SKUs sold within 14 days"
+      - name: ADVERTISED_SKU_UNITS_30DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of advertised SKUs sold within 30 days"
+      - name: OTHER_SKU_UNITS_3DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of other SKUs sold within 3 days"
+      - name: OTHER_SKU_UNITS_14DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of other SKUs sold within 14 days"
+      - name: OTHER_SKU_UNITS_30DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of other SKUs sold within 30 days"
+      - name: CLIENT
+        type: STRING
+        comment: "Name of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Unique identifier for the advertiser"

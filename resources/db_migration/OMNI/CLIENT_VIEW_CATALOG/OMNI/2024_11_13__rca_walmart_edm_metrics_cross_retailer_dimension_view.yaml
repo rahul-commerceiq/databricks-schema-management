@@ -1,0 +1,5 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.rca_walmart_edm_metrics_cross_retailer_dimension_view AS select EDM.*, brand, category, sub_category, asin from client_catalog.edm.product_metrics EDM left join client_catalog.walmart_cubes.common_filter_view CFV ON EDM.product_id = CFV.asin;

@@ -1,0 +1,22 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_view_catalog.ams_metadata.combine_brands_for_sov as 
+        select *  from client_catalog.ams_metadata.combine_brands_for_sov
+        where client_id in (
+        select distinct b.child_client_id 
+        from admin_catalog.ciq.access_control_table a 
+        inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user() 
+        ) 
+  - id: 2
+    viewStatement: 
+     create or replace view client_view_catalog.citrus_adv.enhanced_attribution_agg as 
+        select *  from client_catalog.citrus_adv.enhanced_attribution_agg
+        where client_id in (
+        select distinct b.child_client_id 
+        from admin_catalog.ciq.access_control_table a 
+        inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user() 
+        ) 
+  
+  

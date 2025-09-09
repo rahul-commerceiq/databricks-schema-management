@@ -1,0 +1,49 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.cocacola_data_integration.cocacola_store_availability_scores_v10
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: run_date
+        type: DATE
+        comment: "run date"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer product id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer group id"
+      - name: store_id
+        type: STRING
+        comment: "store id"
+      - name: store_name
+        type: STRING
+        comment: "store name"
+      - name: status
+        type: STRING
+        comment: "status"
+      - name: score
+        type: INT
+        comment: "score"
+      - name: measure
+        type: STRING
+        comment: "measure"
+      - name: measure_display
+        type: STRING
+        comment: "measure display"
+      - name: assortment
+        type: ARRAY<STRING>
+        comment: "assortment"
+      - name: country
+        type: STRING
+        comment: "country"
+      - name: post_code
+        type: STRING
+        comment: "post code"
+      - name: location_group_name
+        type: STRING
+        comment: "location group name"

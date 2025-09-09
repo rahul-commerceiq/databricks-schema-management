@@ -1,0 +1,125 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.adgroups_headline_report_backup_oct_5_2020
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) not null
+        comment: "client_id"
+      - name: profile_id
+        type: STRING
+        comment: "Identifier for the profile"
+      - name: adgroup_id
+        type: DECIMAL(38, 0)
+        comment: "Identifier for the ad group"
+      - name: attributedconversions1dsamesku
+        type: STRING
+        comment: "Attribute indicating conversions within 1 day for the same SKU"
+      - name: attributedsales7d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 7 days"
+      - name: attributedsales30d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 30 days"
+      - name: cost
+        type: DECIMAL(38, 10)
+        comment: "Cost associated with the campaign"
+      - name: attributedsales1d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 1 day"
+      - name: attributedconversions1d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 1 day"
+      - name: attributedsales7dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 7 days for the same SKU"
+      - name: attributedsales14dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 14 days for the same SKU"
+      - name: attributedsales1dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 1 day for the same SKU"
+      - name: attributedsales30dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 30 days for the same SKU"
+      - name: attributedconversions30d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 30 days"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions for the ad"
+      - name: attributedconversions7d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 7 days"
+      - name: attributedconversions30dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 30 days for the same SKU"
+      - name: attributedconversions14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 14 days"
+      - name: attributedconversions14dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 14 days for the same SKU"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Number of clicks on the ad"
+      - name: attributedconversions7dsamesku
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating conversions within 7 days for the same SKU"
+      - name: attributedsales14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales within 14 days"
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: "Identifier for the campaign"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+      - name: campaign_type
+        type: STRING
+        comment: "Type of the campaign"
+      - name: campaign_budget
+        type: DECIMAL(38, 10)
+        comment: "Budget allocated for the campaign"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of the budget for the campaign"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: created_time
+        type: TIMESTAMP DEFAULT CAST(CURRENT_TIMESTAMP() AS TIMESTAMP)
+        comment: "Timestamp indicating the creation time of the record"
+      - name: version_id
+        type: STRING
+        comment: "Version identifier"
+      - name: attributedorderratenewtobrand14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating order rate new to brand within 14 days"
+      - name: attributedordersnewtobrand14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating orders new to brand within 14 days"
+      - name: attributedordersnewtobrandpercentage14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating percentage of orders new to brand within 14 days"
+      - name: attributedsalesnewtobrand14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating sales new to brand within 14 days"
+      - name: attributedsalesnewtobrandpercentage14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating percentage of sales new to brand within 14 days"
+      - name: attributedunitsorderednewtobrand14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating units ordered new to brand within 14 days"
+      - name: attributedunitsorderednewtobrandpercentage14d
+        type: DECIMAL(38, 10)
+        comment: "Attribute indicating percentage of units ordered new to brand within 14 days"
+      - name: adgroup_name
+        type: STRING
+        comment: "Name of the ad group"
+    

@@ -1,0 +1,18 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dvt.impact_po_discrepancy
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: ID
+        type: decimal(38,0)
+        comment: "id"
+        addNotNullConstraint: true
+      - name: IMPACT
+        type: decimal(38,4)
+        comment: "impact"

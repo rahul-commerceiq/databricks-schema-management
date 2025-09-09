@@ -1,0 +1,23 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.v2_forecast_calander_definition_mapper
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38, 0) not null
+        comment: "client id"
+      - name: DEFINITIONID
+        type: decimal(38, 0)
+        comment: "definition id"
+      - name: CLIENTDETAILSID
+        type: decimal(38, 0)
+        comment: "clientdetailsid"
+      - name: IS_DELETED
+        type: boolean default false
+        comment: "is deleted"
+      - name: CREATION_DATE
+        type: timestamp_ltz default current_timestamp()
+        comment: "creation date"
+      

@@ -1,0 +1,50 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: instock_percentage
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Instock %"
+  - id: 2
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: replen_instock_percentage
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Replen Instock %"
+  - id: 3
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: first_time_pick_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "First Time Pick Rate"
+  - id: 4
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: nil_pick_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Nil Pick Rate"
+  - id: 5
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: pre_substitute_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Pre Substitute Rate"
+  - id: 6
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: post_substitute_rate
+      type: DECIMAL(10,4)
+      addNotNullConstraint: false
+      comment: "Post Substitute Rate" 

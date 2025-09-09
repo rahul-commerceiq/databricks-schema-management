@@ -1,0 +1,44 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: customer_flag
+      newName: customer_brand_flag
+  - id: 2
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: category_id1
+      newName: category1_id
+  - id: 3
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: category_id2
+      newName: category2_id
+  - id: 4
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: category_id3
+      newName: category3_id
+  - id: 5
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: category_1_alias
+      newName: category1_alias
+  - id: 6
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: category_2_alias
+      newName: category2_alias
+  - id: 7
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    alterationType: rename_column
+    column:
+      name: category_3_alias
+      newName: category3_alias

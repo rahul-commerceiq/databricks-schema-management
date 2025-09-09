@@ -1,0 +1,447 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.pol_sales_inventory
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "target client id"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "report_date"
+      - name: creation_time
+        type: DATE
+        addNotNullConstraint: true
+        comment: "audit column"
+      - name: tcin
+        type: STRING
+        addNotNullConstraint: true
+        comment: "The unique sequence of random numbers assigned to all goods/services at Target. The TCIN is used to identify an item at Target as well as to retrieve information of the said item at any point in the items lifecycle"
+      - name: brand
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name of the brand on the item"
+      - name: brand_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Brand ID or Brand Number "
+      - name: group_merch
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name that identifies the highest level of the merchandise organization hierarchy."
+      - name: subgroup
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name of a Merchandising Sub-Group"
+      - name: style
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The merchandise style name of a department, including department number and style ID"
+      - name: channel_fulfilled
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The fulfilled channel for where the transaction/inventory occurred (Stores vs. Online)"
+      - name: fulfillment_method_fulfilled
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The fulfillment method for how the product was delivered to the guest (i.e. Stores, Flexible Fulfillment, etc.)"
+      - name: item_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The textual description of an item; populates from the Product Title in Launchpad"
+      - name: item_sellable_flag
+        type: STRING
+        addNotNullConstraint: false
+        comment: "A flag that indicates if item is sellable. Current values: [true, false, null]"
+      - name: item_launch_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "The date the Item is launched on the Website"
+      - name: vendor
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Vendor Name"
+      - name: vendor_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "ID number of the vendor"
+      - name: color
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Item attribute that represents the color of an item"
+      - name: intended_selling_channel
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The different channels (store or online) where an item is expected to be sold when the item is set-up. (i.e. Sold in Store, Sold Online)"
+      - name: barcode_upc
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The UPC/barcode of the items being sold. Only available for sales-based reporting (i.e. does not work with inventory)"
+      - name: item_image
+        type: STRING
+        addNotNullConstraint: false
+        comment: "GUID Image"
+      - name: item_type
+        type: STRING
+        addNotNullConstraint: false
+        comment: "an industry-standard categorization of items based on guest perception"
+      - name: merch_type
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Merchandise Type"
+      - name: product_sub_type
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name of the product sub type (i.e. indoor toys, beauty care products, cabinets shelving and storage)."
+      - name: product_type
+        type: STRING
+        addNotNullConstraint: false
+        comment: "The name of the product type (i.e. toys, health and beauty, furniture)."
+      - name: group_merch_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "group merch id"
+      - name: street_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "The date on which this entertainment product can be sold at any point of sale."
+      - name: avg_inv_dollar_per_location
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average inventory dollars on-hand, per location, for a given time period."
+      - name: avg_inv_dollar_per_location_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average inventory dollars on-hand, per location, for a given time period.  Last year version"
+      - name: avg_weekly_inv_cost_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The average cost of the average amount of inventory for the reporting period."
+      - name: avg_weekly_inv_cost_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The average cost of the average amount of inventory for the reporting period. Last Year"
+      - name: avg_inv_avg_retail_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The average retail price of the average amount of inventory for the reporting period."
+      - name: avg_inv_avg_retl_amt
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The average retail price of the average amount of inventory for the reporting period for Last Year"
+      - name: avg_inv_qty
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Average inventory in units is calculated by adding up the beginning period inventory and the cumulative EOH for each period and dividing by the number of periods plus one. This number is used in turnover calculation"
+      - name: avg_inv_qty_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Average inventory QTY LY in units is calculated by adding up the beginning period inventory and the cumulative EOH for each period and dividing by the number of periods plus one, for the previous year. This number is commonly used in turnover calculations."
+      - name: avg_inv_units_per_location
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The average (daily) inventory units per location. Calculation is [BOH + EOH (for each individual day)"
+      - name: avg_inv_units_per_location_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The average (daily) inventory units per location for last year. Calculation is [BOH + EOH (for each individual day)"
+      - name: avg_sell_price
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average selling price ratio of sales $ to units"
+      - name: avg_sell_price_percent_chg
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Average selling price ratio of sales $ to units compared to last year"
+      - name: avg_sell_price_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average selling price ratio of sales $ to units for last year"
+      - name: avg_weekly_inv_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average inventory in dollars is calculated by adding up the beginning period inventory and the cumulative EOH for each period and dividing by the number of periods plus one. This number is used in turnover calculation."
+      - name: avg_weekly_inv_dollar_percent_chg
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Average weekly inventory $ increased compared to prior year."
+      - name: avg_weekly_inv_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average inventory in dollars is calculated by adding up the beginning period inventory and the cumulative EOH for each period and dividing by the number of periods plus one. This number is used in turnover calculation."
+      - name: avg_weekly_inv_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Average inventory in units is calculated by adding up the beginning period inventory and the cumulative EOH for each period and dividing by the number of periods plus one. This number is used in turnover calculation"
+      - name: avg_weekly_inv_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Average inventory in units is calculated by adding up the beginning period inventory and the cumulative EOH for each period and dividing by the number of periods plus one. This number is used in turnover calculation"
+      - name: avg_weekly_sales_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average weekly sales $"
+      - name: avg_weekly_sales_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Average weekly sales $ for last year"
+      - name: avg_weekly_sales_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Average weekly sales units"
+      - name: avg_weekly_sales_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Average weekly sales units for last year"
+      - name: demand_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Digital sales $ that have gone through the check-out process, but have not yet shipped to the guest. Demand Cancels are not subtracted. This metric only includes sales, it does not include returns or exchanges. Demand $ is digital sales only with no channel breakouts. "
+      - name: demand_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Last year Digital sales $ that have gone through the check-out process, but have not yet shipped to the guest. Last year Store sales $ have gone through the store check-out. Demand Cancels are not subtracted. This metric only includes sales, it does not include returns or exchanges."
+      - name: demand_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "All product units that have gone through the check-out process, but have not shipped to the guest yet. Demand Cancels are not subtracted from this number. This metric only includes sales, it does not include returns or exchanges."
+      - name: eoh_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The quantity of units (eaches, pounds, etc) of inventory at a store or warehouse at the end of the day after subtracting out any guest order demand at the location multiplied by retail."
+      - name: eoh_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Ending On Hand (EOH) is the inventory value ( retail) of all merchandise owned at the end of a period for Last Year."
+      - name: eoh_cost_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The quantity of units (eaches, pounds, etc) of inventory at a store or warehouse at the end of the day after subtracting out any guest order demand at the location where  dimensions have met the criteria to be tracked (reporting flag is set to 1)."
+      - name: eoh_cost_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The quantity of units (eaches, pounds, etc) of inventory at a store or warehouse at the end of the day after subtracting out any guest order demand at the location where LYs dimensions have met the criteria to be tracked (LYs reporting flag is set to 1)."
+      - name: eoh_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The quantity of units (eaches, pounds, etc) of inventory at a store or warehouse at the end of the day after subtracting out any guest order demand at the location."
+      - name: eoh_units_percent_chg_to_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percent change of EOH units this year over last year"
+      - name: eoh_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Ending on hand units= Total number of units on hand for all LOCs including stores and DCs. Expressed as eaches or pounds, depending on unit of measure at end of ITAs Date for Last Year."
+      - name: gross_margin_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Total sales less product costs, or costs directly tied to the item sold in stores or online (which includes cost of goods sold and other costs of sales).These costs include raw material charges, freight and most transportation and sourcing costs."
+      - name: gross_margin_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Total sales less product costs for last year "
+      - name: gross_margin_percent
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Gross Margin Dollars expressed as a percent of Sales Dollars."
+      - name: gross_margin_percent_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Gross Margin Dollars expressed as a percent of Sales Dollars for a given period during last year."
+      - name: instock_percent
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The cumulative, weekly instock for all items that have met the criteria to be tracked for instocks"
+      - name: instock_percent_chg
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percent change in Instocks between this year and a comparable time period last year."
+      - name: instock_sales_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Sums sales units that occurred in a week that was entirely instock online"
+      - name: instock_percent_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The cumulative, weekly instock for all items that have met the criteria to be tracked for instocks for last year"
+      - name: item_count
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of unique items that are considered active (definition of Item/Locs Active metric)"
+      - name: oos_percent
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percentage representing the number of tracked item/locs that are at 0 units on hand"
+      - name: oos_percent_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percentage representing the number of tracked item locs with zero units on-hand for last year"
+      - name: net_demand_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Demand dollars less any retail adjustments. This metric only includes sales, it does not include returns or exchanges."
+      - name: net_demand_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Demand dollars less any retail adjustments for last year. This metric only includes sales, it does not include returns or exchanges."
+      - name: net_demand_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Demand units net of any retail adjustments. This metric only includes sales, it does not include returns or exchanges."
+      - name: net_demand_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Demand Units less any retail adjustments from prior year. This metric only includes sales, it does not include returns or exchanges."
+      - name: return_dollar_abandon_cancels
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Return sales dollars based on product being abandon/canceled and not picked up by the guest"
+      - name: return_dollar_guest_returns
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Retail $ from returns that the guest intentionally returned - does not include abandon/cancels."
+      - name: return_dollar_guest_returns_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Retail $ from returns that the guest intentionally returned for last year - does not include abandon/cancels. "
+      - name: return_units_abandon_cancels
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Cancelled/abandoned Units Returned"
+      - name: return_units_guest_returns
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Return Units that the guest intentionally returned - does not include abandon/cancels. "
+      - name: return_units_guest_returns_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Return Units that the guest intentionally returned for last year - does not include abandon/cancels. "
+      - name: sales_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Total Sales dollars of Regular, Promotional, and Clearance Sales. This metric does take into account returns."
+      - name: sales_dollar_percent_chg
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Sales $ percent change over last year for the comparable time period"
+      - name: sales_dollar_chg
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The change + or (-) between the sales dollars during a current specified period this year, and the sales dollars during the same period last year."
+      - name: sales_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Total dollars collected at store registers minus returns, gift cards, and sales tax for last year."
+      - name: sales_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Sales Units"
+      - name: sales_units_percent_chg
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "Percentage variance of Sales Units compared to Sales Units for last year"
+      - name: sales_units_chg
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Variance of Sales Units compared to Sales Units for last year"
+      - name: sales_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Sales Units for Last Year"
+      - name: sell_through_percent_dollar
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percentage of the inventory dollars that were sold for the reporting period."
+      - name: sell_through_percent_dollar_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percentage of the inventory dollars that were sold for the reporting period for last year."
+      - name: sell_through_percent_units
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percentage of the inventory quantity that was sold for the reporting period."
+      - name: sell_through_percent_units_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percentage of the inventory quantity that was sold for the reporting period for last year."
+      - name: ship_items_tracked
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "The number of TCINs that are tracked for Ship OOS percent by meeting tracking requirements."
+      - name: ship_oos_percent
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percent of Tracked TCINs that have 0 units on hand across all eligible ship to guest (FC, Store, RDC, etc.) Locations. Calculated at a daily level and aggregated from the daily level to all other time periods. VENDOR should use Ship OOS percent (Requires Vendor) metric"
+      - name: ship_oos_percent_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The percent of Tracked TCINs that have 0 units on hand across all eligible ship to guest (FC, Store, RDC, etc.) Locations. Calculated at a daily level and aggregated from the daily level to all other time periods."
+      - name: store_eoh_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total ending inventory retail dollars at the stores."
+      - name: store_eoh_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The total ending inventory retail dollars at the stores for last Year."
+      - name: store_eoh_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Ending on hand units= Total number of units on hand for all LOCs including stores and FCs. Expressed as eaches or pounds, depending on unit of measure at end of ITAs Date."
+      - name: store_eoh_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Ending on hand units= Total number of units on hand for all LOCs including stores and DCs. Expressed as eaches or pounds, depending on unit of measure at end of ITAs Date."
+      - name: vendor_fill_rate_percent_original
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "WEEKLY Metric. Definition: Fill Rate Original compares units received to units originally ordered Calculation: FRO percent = (Units received) / (Units originally ordered) Timing: Units are calculated and aggregated based on their first receipt date + 7 days"
+      - name: vendor_fill_rate_percent_revised
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "WEEKLY Metric Definition: Fill Rate Revised compares units received to the revised order quantity Calculation: FRR percent = (Units received) / (Revised units ordered) Timing: Units are calculated and aggregated based on their first receipt date + 7 days"
+      - name: vendor_receipt_cost_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The Total Dollar Cost of Goods received on the Purchase Order based on receipt post date. Includes Legacy and Modern PO."
+      - name: vendor_receipt_cost_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The Total Dollar Cost of Goods received on the Purchase Order based on receipt post date. Includes Legacy and Modern PO."
+      - name: vendor_receipt_retail_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Total retail $ receipts first received from vendors at all Target location types including RDC/FDC/IW/UDC/STR for a designated time period."
+      - name: vendor_receipt_retail_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Total retail $ receipts first received from vendors at all Target location types including RDC/FDC/IW/UDC/STR for a designated time period."
+      - name: vendor_receipt_units
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total unit receipts first received from vendors at all Target location types including RDC/FDC/IW/UDC/STR for a designated time period."
+      - name: vendor_receipt_units_ly
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Total unit receipts first received from vendors at all Target location types including RDC/FDC/IW/UDC/STR for a designated time period."
+      - name: weeks_of_supply_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The number of weeks of supply of inventory available based on average weekly sales dollars of the time period selected. "
+      - name: weeks_of_supply_units
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The number of weeks of supply of inventory available based on average weekly sales units of the time period selected. "
+      - name: weeks_of_supply_units_ly
+        type: DECIMAL(10,4)
+        addNotNullConstraint: false
+        comment: "The number of weeks of supply of inventory available based on average weekly sales units of the time period selected. "
+      - name: week_of_supply_dollar_ly
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "The number of weeks of supply of inventory available based on average weekly sales dollars of the time period selected. "

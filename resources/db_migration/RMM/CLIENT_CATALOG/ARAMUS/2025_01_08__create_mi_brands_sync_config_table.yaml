@@ -1,0 +1,32 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.mi_brand_sync_config
+    tableMetaData:
+      team: "RMM"
+    columns:
+
+      - name: client_id
+        type: INTEGER
+        comment: "Client Id"
+      - name: client_name
+        type: STRING
+        comment: "Client Name"
+      - name: retailer_id
+        type: INTEGER
+        comment: "retailer id which is present in crawling table"
+      - name: retailer
+        type: STRING
+        comment: "retailer name"
+      - name: added_on
+        type: TIMESTAMP
+        comment: "when this config entry added"
+      - name: job_status
+        type: STRING
+        comment: "current status of job"
+      - name: last_executed_at
+        type: TIMESTAMP
+        comment: "last execution time of job"
+
+
+

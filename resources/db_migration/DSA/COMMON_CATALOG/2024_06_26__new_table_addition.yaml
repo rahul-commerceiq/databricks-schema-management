@@ -1,0 +1,313 @@
+
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.newell_data_integration.newell_gather_completeness_v10
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: TIMESTAMP
+        comment: "Date of the data"
+      - name: page_type
+        type: STRING
+        comment: "Type of page"
+      - name: retailer
+        type: STRING
+        comment: "Retailer name"
+      - name: country
+        type: STRING
+        comment: "Country of the data"
+      - name: success_rate
+        type: FLOAT
+        comment: "Success rate of the data"
+  - id: 2
+    tableName: common_catalog.integration_support.newell_metadatacategories
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: seedjourney
+        type: STRING
+        comment: "Seed Journey"
+  - id: 3
+    tableName: common_catalog.newell_data_integration.newell_products_v100
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: "Client ID"
+      - name: category
+        type: STRING
+        comment: "Category"
+      - name: sub_category
+        type: STRING
+        comment: "Sub Category"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer"
+      - name: brand
+        type: STRING
+        comment: "Brand"
+      - name: sub_brand
+        type: STRING
+        comment: "Sub Brand"
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer Product ID"
+      - name: retailer_group_id
+        type: STRING
+        comment: "Retailer Group ID"
+      - name: gtin
+        type: STRING
+        comment: "GTIN"
+      - name: zrep
+        type: STRING
+        comment: "ZREP"
+      - name: standard_name
+        type: STRING
+        comment: "Standard Name"
+      - name: standard_weight
+        type: STRING
+        comment: "Standard Weight"
+      - name: country
+        type: STRING
+        comment: "Country"
+  - id: 4
+    tableName: common_catalog.newell_data_integration.newell_search_ranking_v30
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer Product ID"
+      - name: retailer_group_id
+        type: STRING
+        comment: "Retailer Group ID"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "Gathered Timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "Insert Timestamp"
+      - name: retailer_product_name
+        type: STRING
+        comment: "Retailer Product Name"
+      - name: net_quantity
+        type: STRING
+        comment: "Net Quantity"
+      - name: price
+        type: STRING
+        comment: "Price"
+      - name: price_per_unit
+        type: STRING
+        comment: "Price Per Unit"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored"
+      - name: promotion_text
+        type: STRING
+        comment: "Promotion Text"
+      - name: parsed_price
+        type: FLOAT
+        comment: "Parsed Price"
+      - name: promotion_type
+        type: STRING
+        comment: "Promotion Type"
+      - name: search_term
+        type: STRING
+        comment: "Search Term"
+      - name: rank
+        type: INTEGER
+        comment: "Rank"
+      - name: country
+        type: STRING
+        comment: "Country"
+      - name: gather_screenshot
+        type: STRING
+        comment: "Gather Screenshot"
+      - name: row_num
+        type: INTEGER
+        comment: "Row Num"
+  - id: 5
+    tableName: common_catalog.newell_data_integration.newell_store_metadata
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: store_id
+        type: STRING
+        comment: "Store ID"
+      - name: store_name
+        type: STRING
+        comment: "Store Name"
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: latitude
+        type: FLOAT
+        comment: "Latitude"
+      - name: longitude
+        type: FLOAT
+        comment: "Longitude"
+      - name: country
+        type: STRING
+        comment: "Country"
+  - id: 6
+    tableName: common_catalog.arla_data_integration.arla_manufacturer_share_of_assortment_v10
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "Date"
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: category
+        type: STRING
+        comment: "Category"
+      - name: sub_category
+        type: STRING
+        comment: "Sub Category"
+      - name: category_shelf
+        type: STRING
+        comment: "Category Shelf"
+      - name: all_listed_products
+        type: INTEGER
+        comment: "All Listed Products"
+  - id: 7
+    tableName: common_catalog.arla_data_integration.arla_share_of_assortment_v10
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "Date"
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: category
+        type: STRING
+        comment: "Category"
+      - name: sub_category
+        type: STRING
+        comment: "Sub Category"
+      - name: category_shelf
+        type: STRING
+        comment: "Category Shelf"
+      - name: brand
+        type: STRING
+        comment: "Brand"
+      - name: sub_brand
+        type: STRING
+        comment: "Sub Brand"
+      - name: my_listed_products
+        type: INTEGER
+        comment: "My Listed Products"
+  - id: 8
+    tableName: common_catalog.shared.gold_standard_names
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer Product ID"
+      - name: gold_standard_name
+        type: ARRAY<STRING>
+        comment: "Gold Standard Name"
+  - id: 9
+    tableName: common_catalog.pim.pim_synchronizer_audit
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: pim_config
+        type: STRING
+        comment: "PIM Configuration"
+      - name: external_id
+        type: STRING
+        comment: "External ID"
+      - name: action
+        type: STRING
+        comment: "Action"
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: product_id
+        type: STRING
+        comment: "Product ID"
+      - name: value
+        type: STRING
+        comment: "Value"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp"
+  - id: 10
+    tableName: common_catalog.gold_data.gold_standard_name_events
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer Product ID"
+      - name: gold_standard_name
+        type: ARRAY<STRING>
+        comment: "Gold Standard Name"
+      - name: gold_content_date
+        type: TIMESTAMP
+        comment: "Gold Content Date"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp"
+  - id: 11
+    tableName: common_catalog.pim_matching.pim_matching_validation_results
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: hex_id
+        type: STRING
+        comment: "Hex ID"
+      - name: pdb_id
+        type: STRING
+        comment: "PDB ID"
+      - name: retailer_id
+        type: STRING
+        comment: "Retailer ID"
+      - name: retailer_name
+        type: STRING
+        comment: "Retailer Name"
+      - name: gtin
+        type: STRING
+        comment: "GTIN"
+      - name: matching_result
+        type: STRING
+        comment: "Matching Result"
+      - name: user_id
+        type: STRING
+        comment: "User ID"
+      - name: user_comments
+        type: ARRAY<STRING>
+        comment: "User Comments"
+      - name: manually_validated_flag
+        type: STRING
+        comment: "Manually Validated Flag"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp"
+      - name: pim_config
+        type: STRING
+        comment: "PIM Configuration"
+      - name: preference
+        type: STRING
+        comment: "Preference"

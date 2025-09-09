@@ -1,0 +1,47 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_index_input
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: TIMESTAMP
+        comment: 'Report Date'
+      - name: NUM_ADS_CLICKS
+        type: DOUBLE
+        comment: 'Number of ads clicks'
+      - name: NUM_ADS_SHOWN
+        type: DOUBLE
+        comment: 'Number of ads shown'
+      - name: AD_SPEND
+        type: DOUBLE
+        comment: 'Ad spend'
+      - name: CLICK_REVENUE
+        type: DOUBLE
+        comment: 'clicks revenue'
+      - name: ORDERS
+        type: DOUBLE
+        comment: 'orders'
+      - name: TOTAL_REVENUE
+        type: DOUBLE
+        comment: 'total revenue'
+      - name: CLIENT_ID
+        type: STRING
+        comment: 'Client ID'
+      - name: categorisation
+        type: STRING
+        comment: 'categorisation'
+      - name: LEVEL1
+        type: STRING
+        comment: 'Level 1 value'
+      - name: LEVEL2
+        type: STRING
+        comment: 'Level 2 value'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer name'
+      - name: VERSION_DATE
+        type: STRING
+        comment: 'Run Date'
+

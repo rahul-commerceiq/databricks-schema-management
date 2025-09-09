@@ -1,0 +1,89 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.marketshare_cubes.marketshare_taxonomy_metadata
+    tableMetaData:
+      team: "MS"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client identifier"
+        partitionColumn: true
+      - name: ASIN
+        type: STRING
+        comment: "Amazon Standard Identification Number"
+      - name: title
+        type: STRING
+        comment: "Product title"
+      - name: WEEK_START_DATE
+        type: DATE
+        comment: "Start date of the week"
+      - name: category
+        type: STRING
+        comment: "Product category"
+      - name: sub_category_1
+        type: STRING
+        comment: "Product sub-category level 1"
+      - name: sub_category_2
+        type: STRING
+        comment: "Product sub-category level 2"
+      - name: sub_category_3
+        type: STRING
+        comment: "Product sub-category level 3"
+      - name: sub_category_4
+        type: STRING
+        comment: "Product sub-category level 4"
+      - name: sub_category_5
+        type: STRING
+        comment: "Product sub-category level 5"
+      - name: brand
+        type: STRING
+        comment: "Product brand"
+      - name: manufacturer
+        type: STRING
+        comment: "Product manufacturer"
+      - name: AMAZON_CATEGORY_L1
+        type: STRING
+        comment: "Amazon category level 1"
+      - name: AMAZON_CATEGORY_L2
+        type: STRING
+        comment: "Amazon category level 2"
+      - name: AMAZON_CATEGORY_L3
+        type: STRING
+        comment: "Amazon category level 3"
+      - name: AMAZON_CATEGORY_L4
+        type: STRING
+        comment: "Amazon category level 4"
+      - name: AMAZON_CATEGORY_L5
+        type: STRING
+        comment: "Amazon category level 5"
+      - name: BEST_SELLER_RANK_NODE_L1
+        type: STRING
+        comment: "Best seller rank node level 1"
+      - name: BEST_SELLER_RANK_NODE_L2
+        type: STRING
+        comment: "Best seller rank node level 2"
+      - name: BEST_SELLER_RANK_NODE_L3
+        type: STRING
+        comment: "Best seller rank node level 3"
+      - name: UNIT_ESTIMATES_1P
+        type: DECIMAL(38,4)
+        comment: "Unit estimates for 1P (first-party) sales"
+      - name: SALES_ESTIMATES_1P
+        type: DECIMAL(38,4)
+        comment: "Sales estimates for 1P (first-party) sales"
+      - name: UNIT_ESTIMATES_3P
+        type: DECIMAL(38,4)
+        comment: "Unit estimates for 3P (third-party) sales"
+      - name: SALES_ESTIMATES_3P
+        type: DECIMAL(38,4)
+        comment: "Sales estimates for 3P (third-party) sales"
+      - name: UNIT_ESTIMATES_TOTAL
+        type: DECIMAL(38,4)
+        comment: "Total unit estimates (1P + 3P)"
+      - name: SALES_ESTIMATES_TOTAL
+        type: DECIMAL(38,4)
+        comment: "Total sales estimates (1P + 3P)"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Timestamp when record was created"

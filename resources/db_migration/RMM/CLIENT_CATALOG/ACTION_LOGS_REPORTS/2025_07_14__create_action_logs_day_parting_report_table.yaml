@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.actions.action_logs_day_parting_report
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: REPORT_ID
+        type: STRING NOT NULL
+        comment: "Primary key for the report"
+      - name: REPORT_DATE
+        type: STRING
+        comment: "Report Date"
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: FORWARD_SUCCESS_COUNT
+        type: INT
+        comment: "Forward Success Count"
+      - name: FORWARD_FAILURE_COUNT
+        type: INT
+        comment: "Forward Failure Count"
+      - name: REVERT_SUCCESS_COUNT
+        type: INT
+        comment: "Revert Success Count"
+      - name: REVERT_FAILURE_COUNT
+        type: INT
+        comment: "Revert Failure Count"

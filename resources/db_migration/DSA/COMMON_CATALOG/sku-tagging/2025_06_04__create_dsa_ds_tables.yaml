@@ -1,0 +1,125 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.text_embeddings_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"    
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: TEXT_VECTOR
+        type: ARRAY<FLOAT>
+        comment: "Text vector"
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "run date"     
+  - id: 2
+    tableName: common_catalog.sku_tagging.image_embeddings_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"    
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"
+      - name: IMAGE_PATH
+        type: STRING
+        addNotNullConstraint: true
+        comment: "path of downloaded image"      
+      - name: IMAGE_VECTOR
+        type: ARRAY<FLOAT>
+        comment: "Image vector"
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "run date"
+  - id: 3
+    tableName: common_catalog.sku_tagging.sku_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: PREDICTED_CATEGORY
+        type: STRING
+        comment: "predicted category"   
+      - name: SIMILARITY_RESULTS
+        type: STRING
+        comment: "similarity results"   
+      - name: LOGS
+        type: STRING
+        comment: "logs"   
+      - name: IS_VALID
+        type: STRING
+        comment: "decisioning results are valid or not"                   
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "last run date"
+  - id: 4
+    tableName: common_catalog.sku_tagging.sku_inference_incremental_base_search_results
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: " run date"
+      - name: SIMILARITY_RESULTS
+        type: STRING
+        comment: "similarity results of the product"   
+      - name: IS_VALID
+        type: STRING
+        comment: "Inference results are valid or not"           
+      - name: LOGS
+        type: STRING
+        comment: "inferencing logs"  

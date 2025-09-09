@@ -1,0 +1,103 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_constraints
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+        partitionColumn: true
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: LEVEL_1
+        type: STRING
+        comment: 'Level 1'
+      - name: LEVEL_2
+        type: STRING
+        comment: 'Level 2'
+      - name: LEVEL_3
+        type: STRING
+        comment: 'Level 3'
+      - name: LEVEL_4
+        type: STRING
+        comment: 'Level 4'
+      - name: LEVEL_5
+        type: STRING
+        comment: 'Level 5'
+      - name: LEVEL_KEY
+        type: STRING
+        comment: 'Level Key'
+      - name: CONSTRAINTS
+        type: STRING
+        comment: 'Constraints'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+      - name: SUPPORTING_DATA
+        type: STRING
+        comment: 'Supporting Data'
+  - id: 2
+    tableName: client_catalog.aramus_ds.gbo_constraints_archive
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: ARCHIVE_TIME
+        type: TIMESTAMP
+        comment: 'Archive Time'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+        partitionColumn: true
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: LEVEL_1
+        type: STRING
+        comment: 'Level 1'
+      - name: LEVEL_2
+        type: STRING
+        comment: 'Level 2'
+      - name: LEVEL_3
+        type: STRING
+        comment: 'Level 3'
+      - name: LEVEL_4
+        type: STRING
+        comment: 'Level 4'
+      - name: LEVEL_5
+        type: STRING
+        comment: 'Level 5'
+      - name: LEVEL_KEY
+        type: STRING
+        comment: 'Level Key'
+      - name: CONSTRAINTS
+        type: STRING
+        comment: 'Constraints'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+      - name: SUPPORTING_DATA
+        type: STRING
+        comment: 'Supporting Data'

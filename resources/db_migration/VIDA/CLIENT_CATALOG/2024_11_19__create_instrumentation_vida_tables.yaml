@@ -1,0 +1,82 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableMetaData:
+      team: "Vida"
+    tableName: client_catalog.vida.page_instrumentation
+    columns:
+      - name: module_type
+        type: STRING
+        comment: "Type of the module"
+      - name: client_name
+        type: STRING
+        comment: "Name of the client"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: userName
+        type: STRING
+        comment: "Username of the individual"
+      - name: personlisation_action
+        type: STRING
+        comment: "Action related to personalization"
+      - name: page_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the page"
+      - name: default_id
+        type: INT
+        comment: "Identifier for the default configuration"
+      - name: parent_id
+        type: INT
+        comment: "Identifier for the parent entity"
+      - name: date_range_type
+        type: STRING
+        comment: "Type of the date range"
+      - name: request
+        type: STRING
+        comment: "Request payload or metadata"
+  - id: 2
+    tableMetaData:
+      team: "Vida"
+    tableName: client_catalog.vida.widget_instrumentation
+    columns:
+      - name: module_type
+        type: STRING
+        comment: "Type of the module"
+      - name: client_name
+        type: STRING
+        comment: "Name of the client"
+      - name: retailer
+        type: STRING
+        comment: "Retailer associated with the widget"
+      - name: user_name
+        type: STRING
+        comment: "Name of the user"
+      - name: personlisation_action
+        type: STRING
+        comment: "Action performed related to personalization"
+      - name: page_id
+        type: INT
+        comment: "Identifier for the page"
+      - name: widget_id
+        type: INT
+        comment: "Unique identifier for the widget"
+      - name: default_id
+        type: INT
+        comment: "Default configuration identifier"
+      - name: parent_id
+        type: INT
+        comment: "Identifier for the parent entity"
+      - name: viz
+        type: STRING
+        comment: "Visualization type or details"
+      - name: datasource
+        type: STRING
+        comment: "Datasource associated with the widget"
+      - name: is_template
+        type: BOOLEAN
+        comment: "Indicates if the widget is a template"
+      - name: metrics
+        type: ARRAY<STRING>
+        comment: "List of metrics associated with the widget"

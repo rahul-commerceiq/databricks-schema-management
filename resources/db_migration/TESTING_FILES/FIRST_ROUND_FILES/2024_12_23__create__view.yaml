@@ -1,0 +1,14 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: >
+      CREATE OR REPLACE VIEW client_catalog.temp.view_1
+      AS ( select * from client_catalog.ams_cubes.budget_reporting_campaign_timeslice_py_data 
+      UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) ) 
+      ORDER BY timeperiod )
+  - id: 2
+    viewStatement: >
+      CREATE OR REPLACE VIEW client_catalog.temp.view_2
+      AS ( select * from client_catalog.ams_cubes.budget_reporting_campaign_py_data_monthly
+      UNPIVOT( metric_value FOR metric IN ( planned_budget, spends, spend_minus_planned ) )
+      ORDER BY timeperiod )

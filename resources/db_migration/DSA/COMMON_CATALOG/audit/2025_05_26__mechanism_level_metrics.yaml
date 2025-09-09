@@ -1,0 +1,33 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.mechanism_level_metrics
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: metric_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the metric"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date for which metric is reported"
+      - name: Retailer_Name
+        type: STRING
+        comment: "Name of the retailer"
+      - name: PDP_Count
+        type: BIGINT
+        comment: "Count of PDP (Detail Page) metrics"
+      - name: Search_Count
+        type: BIGINT
+        comment: "Count of Search metrics"
+      - name: Category_Count
+        type: BIGINT
+        comment: "Count of Category-level metrics"
+      - name: Store_Count
+        type: BIGINT
+        comment: "Count of Store-level metrics"
+      - name: created_at
+        type: TIMESTAMP
+        comment: "Record creation timestamp"

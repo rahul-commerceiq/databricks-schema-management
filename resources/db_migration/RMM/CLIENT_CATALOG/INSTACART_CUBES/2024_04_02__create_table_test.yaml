@@ -1,0 +1,25 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_cubes.adgroups_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: DEFAULT_BID
+        type: DECIMAL(38, 10)
+        comment: 'Default Bid'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'

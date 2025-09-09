@@ -1,0 +1,72 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.plan_lifecycle
+    tableMetaData:
+      team: COMMON
+    columns:
+      - name: PLAN_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "An ID generated while ingesting the data of a plan"
+      - name: PLAN_NAME
+        type: STRING
+        comment: "Name of the PLAN that is ingested"
+      - name: CLIENT_ID
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: RETAILER_ID
+        type: INT
+        comment: "ID of the retailer"
+      - name: RETAILER_NAME
+        type: STRING
+        comment: "Name of the retailer"
+      - name: KPI
+        type: STRING
+        comment: "KPI - Stands for Key Performance Indicator- representing the metric name for which the client sets goals"
+      - name: LEVEL_TYPE
+        type: STRING
+        comment: "LEVEL- Indicates the specific level or dimension the client is targeting with their goal. It could be brand category subcategory or ASIN "
+      - name: LEVEL_NAME
+        type: STRING
+        comment: "LEVEL_NAME - Specifies the name of the brand category subcategory or ASIN relevant to the goal or as provided by the client"
+      - name: GOAL_TYPE
+        type: STRING
+        comment: "GOAL_TYPE-This signifies whether the clients goal is based on a percentage increase or revenue value"
+      - name: GOAL_VALUE
+        type: STRING
+        comment: "GOAL- Contains the actual goal value set by the client whether numeric (revenue-based) or a percentage"
+      - name: START_DATE
+        type: DATE
+        comment: "Indicate the start date associated with the clients goal"
+      - name: END_DATE
+        type: DATE
+        comment: "Indicate the end date  associated with the clients goal"
+      - name: EXCLUSION_TYPE
+        type: STRING
+        comment: "Type of Exclusion of entities from the plan"
+      - name: EXCLUSION_VALUE
+        type: ARRAY<STRING>
+        comment: "Actual values of excluded entities from the plan"
+      - name: STATUS
+        type: STRING
+        comment: "Status of the plan"
+      - name: FILE_PATH
+        type: STRING
+        comment: "s3 file path where the plan is stored"
+      - name: JOB_ID
+        type: STRING
+        comment: "Exec ID of the TRIGGERED plan"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Represents the timestamp when the goal plan was created."
+      - name: CREATED_BY
+        type: STRING
+        comment: "Name of the user ingesting the plan"
+
+
+

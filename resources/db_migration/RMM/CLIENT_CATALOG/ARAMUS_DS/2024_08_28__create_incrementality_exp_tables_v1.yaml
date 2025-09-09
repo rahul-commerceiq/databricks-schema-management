@@ -1,0 +1,126 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.campaign_experiment_ds
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: EXPERIMENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the experiment"
+      - name: EXPERIMENT_NAME
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the experiment"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for the campaign."
+      - name: PROFILE_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for the profile."
+      - name: STRATEGY
+        type: STRING
+        comment: "Strategy used in the experiment"
+      - name: INPUT_TEST_PARAMS
+        type: MAP<STRING, FLOAT>
+        comment: "Input test parameters"
+      - name: INPUT_CONTROL_PARAMS
+        type: MAP<STRING, FLOAT>
+        comment: "Input control parameters"
+      - name: CREATION_DATE
+        type: DATE
+        comment: "Date when the experiment was created"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start date of the experiment"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End date of the experiment"
+      - name: INITIAL_PARAMS_WHILE_STARTING_EXPERIMENT
+        type: MAP<STRING, STRING>
+        comment: "Initial parameters when starting the experiment"
+      - name: STATUS
+        type: STRING
+        comment: "Status of the experiment"
+      - name: STRATEGY_INFO
+        type: MAP<STRING, STRING>
+        comment: "Information about the strategy"
+      - name: HASH_KEY
+        type: STRING
+        comment: "Hash key for integrity check"
+      - name: IS_HASH_TAMPARED
+        type: BOOLEAN
+        comment: "Indicator if the hash was tampered with"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional information related to the experiment."
+  - id: 2
+    tableName: client_catalog.aramus_ds.campaign_experiment_ds_history
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: EXPERIMENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the experiment"
+      - name: EXPERIMENT_NAME
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the experiment"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for the campaign"
+      - name: PROFILE_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for the profile"
+      - name: STRATEGY
+        type: STRING
+        comment: "Strategy used in the experiment"
+      - name: INPUT_TEST_PARAMS
+        type: MAP<STRING, STRING>
+        comment: "Input test parameters"
+      - name: INPUT_CONTROL_PARAMS
+        type: MAP<STRING, STRING>
+        comment: "Input control parameters"
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        comment: "Timestamp when the experiment was created"
+      - name: START_DATE
+        type: DATE
+        comment: "Start date of the experiment"
+      - name: END_DATE
+        type: DATE
+        comment: "End date of the experiment"
+      - name: INITIAL_PARAMS_WHILE_STARTING_EXPERIMENT
+        type: MAP<STRING, STRING>
+        comment: "Initial parameters when starting the experiment"
+      - name: STATUS
+        type: STRING
+        comment: "Status of the experiment"
+      - name: STRATEGY_INFO
+        type: MAP<STRING, STRING>
+        comment: "Information about the strategy"
+      - name: HASH_KEY
+        type: STRING
+        comment: "Hash key for integrity check"
+      - name: IS_HASH_TAMPARED
+        type: BOOLEAN
+        comment: "Indicator if the hash was tampered with"
+      - name: PAYLOAD
+        type: STRING
+        comment: "Payload information"
+      - name: OUTPUT_DATA
+        type: STRING
+        comment: "Output data"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional information related to the experiment."

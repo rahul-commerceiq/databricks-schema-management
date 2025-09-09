@@ -1,0 +1,152 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_api.aditem_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAdvertisedSales14days
+      type: DECIMAL(38,4)
+  - id: 2
+    tableName: client_catalog.walmart_api.aditem_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAttributedSales14days
+      type: DECIMAL(38,4)
+  - id: 3
+    tableName: client_catalog.walmart_api.aditem_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOrders14days
+      type: DECIMAL(38,4)
+  - id: 4
+    tableName: client_catalog.walmart_api.aditem_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOtherSales14days
+      type: DECIMAL(38,4)
+  - id: 5
+    tableName: client_catalog.walmart_api.aditem_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreUnitsSold14days
+      type: DECIMAL(38,4)
+  - id: 6
+    tableName: client_catalog.walmart_api.keyword_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAdvertisedSales14days
+      type: DECIMAL(38,4)
+  - id: 7
+    tableName: client_catalog.walmart_api.keyword_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAttributedSales14days
+      type: DECIMAL(38,4)
+  - id: 8
+    tableName: client_catalog.walmart_api.keyword_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOrders14days
+      type: DECIMAL(38,4)
+  - id: 9
+    tableName: client_catalog.walmart_api.keyword_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOtherSales14days
+      type: DECIMAL(38,4)
+  - id: 10
+    tableName: client_catalog.walmart_api.keyword_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreUnitsSold14days
+      type: DECIMAL(38,4)
+  - id: 11
+    tableName: client_catalog.walmart_api.placement_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAdvertisedSales14days
+      type: DECIMAL(38,4)
+  - id: 12
+    tableName: client_catalog.walmart_api.placement_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAttributedSales14days
+      type: DECIMAL(38,4)
+  - id: 13
+    tableName: client_catalog.walmart_api.placement_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOrders14days
+      type: DECIMAL(38,4)
+  - id: 14
+    tableName: client_catalog.walmart_api.placement_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOtherSales14days
+      type: DECIMAL(38,4)
+  - id: 15
+    tableName: client_catalog.walmart_api.placement_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreUnitsSold14days
+      type: DECIMAL(38,4)
+  - id: 16
+    tableName: client_catalog.walmart_api.pagetype_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAdvertisedSales14days
+      type: DECIMAL(38,4)
+  - id: 17
+    tableName: client_catalog.walmart_api.pagetype_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAttributedSales14days
+      type: DECIMAL(38,4)
+  - id: 18
+    tableName: client_catalog.walmart_api.pagetype_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOrders14days
+      type: DECIMAL(38,4)
+  - id: 19
+    tableName: client_catalog.walmart_api.pagetype_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOtherSales14days
+      type: DECIMAL(38,4)
+  - id: 20
+    tableName: client_catalog.walmart_api.pagetype_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreUnitsSold14days
+      type: DECIMAL(38,4)
+  - id: 21
+    tableName: client_catalog.walmart_api.platform_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAdvertisedSales14days
+      type: DECIMAL(38,4)
+  - id: 22
+    tableName: client_catalog.walmart_api.platform_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreAttributedSales14days
+      type: DECIMAL(38,4)
+  - id: 23
+    tableName: client_catalog.walmart_api.platform_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOrders14days
+      type: DECIMAL(38,4)
+  - id: 24
+    tableName: client_catalog.walmart_api.platform_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreOtherSales14days
+      type: DECIMAL(38,4)
+  - id: 25
+    tableName: client_catalog.walmart_api.platform_performance_report_14days
+    alterationType: add_column
+    column:
+      name: inStoreUnitsSold14days
+      type: DECIMAL(38,4)

@@ -1,0 +1,65 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ba_trials.sgf_weekly_old_data_from_the_client
+    tableMetaData:
+      team: MS
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        partitionColumn: true
+        addNotNullConstraint: true
+      - name: CATEGORY
+        type: string
+        comment: "CATEGORY"
+      - name: BRAND_NAME
+        type: string
+        comment: "BRAND_NAME"
+      - name: WEEK_END_DATE
+        type: DATE
+        comment: "WEEK_END_DATE"
+      - name: SALES_ESTIMATES_TOTAL_SUMMED_UP
+        type: string
+        comment: "SALES_ESTIMATES_TOTAL_SUMMED_UP"
+  - id: 2
+    tableName: client_catalog.ba_trials.sgf_category_brand_name
+    tableMetaData:
+      team: MS
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        partitionColumn: true
+        addNotNullConstraint: true
+      - name: CATEGORY
+        type: string
+        comment: "CATEGORY"
+      - name: BRAND_NAME
+        type: string
+        comment: "BRAND_NAME"
+  - id: 3
+    tableName: client_catalog.ba_trials.sgf_sub_category_asins_pair
+    tableMetaData:
+      team: MS
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        partitionColumn: true
+        addNotNullConstraint: true
+      - name: ASIN
+        type: string
+        comment: "ASIN"
+      - name: SEGMENT
+        type: string
+        comment: "SEGMENT"
+      - name: PRODUCT_TITLE
+        type: string
+        comment: "PRODUCT_TITLE"
+      - name: SUB_CATEGORY
+        type: string
+        comment: "SUB_CATEGORY"
+      - name: TAG
+        type: string
+        comment: "TAG"

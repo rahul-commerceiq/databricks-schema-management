@@ -1,0 +1,87 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      create
+      or replace function client_catalog.ams_cubes.skus_metadata_udf(cid decimal(38, 0)) RETURNS TABLE(
+        ad_id string,
+        client_id decimal(38, 0),
+        campaign_id string,
+        adgroup_id string,
+        asin string,
+        state_latest string
+      ) RETURN
+      select
+        distinct ad_id,
+        client_id,
+        first_value(campaign_id) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as campaign_id,
+        first_value(adgroup_id) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as adgroup_id,
+        first_value(asin) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as asin,
+        first_value(state_latest) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as state_latest
+      from
+        client_catalog.ams_cubes.skus_metadata
+      where
+        client_id = cid
+  - id: 2
+    functionDefinition: >
+      create
+      or replace function client_view_catalog.ams_cubes.skus_metadata_udf(cid decimal(38, 0)) RETURNS TABLE(
+        ad_id string,
+        client_id decimal(38, 0),
+        campaign_id string,
+        adgroup_id string,
+        asin string,
+        state_latest string
+      ) RETURN
+      select
+        distinct ad_id,
+        client_id,
+        first_value(campaign_id) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as campaign_id,
+        first_value(adgroup_id) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as adgroup_id,
+        first_value(asin) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as asin,
+        first_value(state_latest) ignore nulls over (
+          partition by ad_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as state_latest
+      from
+        client_view_catalog.ams_cubes.skus_metadata
+      where
+        client_id = cid
+

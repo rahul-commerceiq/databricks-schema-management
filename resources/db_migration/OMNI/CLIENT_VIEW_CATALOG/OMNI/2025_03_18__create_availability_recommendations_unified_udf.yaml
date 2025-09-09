@@ -1,0 +1,78 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.availability_recommendations_unified(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        client_id DECIMAL(38,0),
+        retailer_id DECIMAL(38,0),
+        product_id STRING,
+        avg_daily_sales DECIMAL(32,4),
+        current_inventory DECIMAL(38,0),
+        weeks_of_supply DECIMAL(32,4),
+        opportunity_to_buy DECIMAL(38,0),
+        is_recommended BOOLEAN,
+        revenue_loss DECIMAL(32,4),
+        availability_status STRING,
+        status_tenure DECIMAL(38,0),
+        status_since DATE,
+        created_time TIMESTAMP,
+        plan DECIMAL(32,4),
+        actuals DECIMAL(32,4),
+        forecast DECIMAL(32,4),
+        projected DECIMAL(32,4),
+        gap_to_plan DECIMAL(32,4),
+        period STRING,
+        retailer_gap_to_plan_contribution DECIMAL(32,4),
+        plan_start_date DATE,
+        plan_end_date DATE,
+        actuals_start_date DATE,
+        actuals_end_date DATE,
+        forecast_start_date DATE,
+        forecast_end_date DATE
+      )
+      RETURN 
+      WITH Filtered_AR AS (
+          SELECT *
+          FROM client_view_catalog.omni.availability_recommendations
+          WHERE client_id = c_id
+      ), Filtered_PGS AS (
+          SELECT *
+          FROM client_view_catalog.omni.plan_gap_summary
+          WHERE client_id = c_id
+      )
+      SELECT 
+        AR.client_id,
+        AR.retailer_id,
+        AR.product_id,
+        AR.avg_daily_sales,
+        AR.current_inventory,
+        AR.weeks_of_supply,
+        AR.opportunity_to_buy,
+        AR.is_recommended,
+        AR.revenue_loss,
+        AR.availability_status,
+        AR.status_tenure,
+        AR.status_since,
+        AR.created_time,
+        PGS.plan,
+        PGS.actuals,
+        PGS.forecast,
+        PGS.projected,
+        PGS.gap_to_plan,
+        PGS.period,
+        PGS.retailer_gap_to_plan_contribution,
+        PGS.plan_start_date,
+        PGS.plan_end_date,
+        PGS.actuals_start_date,
+        PGS.actuals_end_date,
+        PGS.forecast_start_date,
+        PGS.forecast_end_date
+      FROM 
+          Filtered_AR AR
+      INNER JOIN 
+          Filtered_PGS PGS
+      ON 
+          AR.product_id = PGS.product_id AND AR.retailer_id = PGS.retailer_id;

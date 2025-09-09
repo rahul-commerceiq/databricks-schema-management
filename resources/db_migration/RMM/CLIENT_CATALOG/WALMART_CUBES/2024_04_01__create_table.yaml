@@ -1,0 +1,3256 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_ds.incrementality_metadata_citrus
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: TOTAL_KEYWORD_COST_PERFORMANCE
+        type: DECIMAL(38,4)
+        comment: 'Total Keyword Cost Performance'
+      - name: TOTAL_COST_INTERSECTION
+        type: DECIMAL(38,4)
+        comment: 'Total Cost Intersection'
+      - name: TOTAL_KEYWORD_COST_IF
+        type: DECIMAL(30, 2)
+        comment: 'Total Keyword Cost If'
+      - name: KEYWORD_IF_COVERAGE
+        type: DECIMAL(38,4)
+        comment: 'Keyword If Coverage'
+      - name: TOTAL_CAMPAIGN_COST_IF
+        type: DECIMAL(30, 2)
+        comment: 'Total Campaign Cost If'
+      - name: TOTAL_KEYWORD_COUNT_PERFORMANCE
+        type: DECIMAL(30, 0)
+        comment: 'Total Keyword Count Performance'
+      - name: TOTAL_SCRAPED_KEYWORD_COUNT
+        type: DECIMAL(18, 0)
+        comment: 'Total Scraped Keyword Count'
+      - name: TOTAL_COUNT_INTERSECTION
+        type: DECIMAL(18, 0)
+        comment: 'Total Count Intersection'
+      - name: KEYWORD_COUNT_IF
+        type: DECIMAL(18, 0)
+        comment: 'Keyword Count If'
+      - name: CAMPAIGN_COUNT_IF
+        type: DECIMAL(18, 0)
+        comment: 'Campaign Count If'
+      - name: MIN_KEYWORD_IF
+        type: DECIMAL(18, 2)
+        comment: 'Min Keyword If'
+      - name: MAX_KEYWORD_IF
+        type: DECIMAL(18, 2)
+        comment: 'Max Keyword If'
+      - name: MIN_CAMPAIGN_IF
+        type: DECIMAL(18, 2)
+        comment: 'Min Campaign If'
+      - name: MAX_CAMPAIGN_IF
+        type: DECIMAL(18, 2)
+        comment: 'Max Campaign If'
+      - name: RETAILER_ID
+        type: DECIMAL(2, 0)
+        comment: 'Retailer Id'
+  - id: 2
+    tableName: client_catalog.walmart_ds.incrementality_metadata_walmart
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: TOTAL_KEYWORD_COST_PERFORMANCE
+        type: DECIMAL(38,4)
+        comment: 'Total Keyword Cost Performance'
+      - name: TOTAL_COST_INTERSECTION
+        type: DECIMAL(38,4)
+        comment: 'Total Cost Intersection'
+      - name: TOTAL_KEYWORD_COST_IF
+        type: DECIMAL(30, 2)
+        comment: 'Total Keyword Cost If'
+      - name: KEYWORD_IF_COVERAGE
+        type: DECIMAL(38,4)
+        comment: 'Keyword If Coverage'
+      - name: TOTAL_CAMPAIGN_COST_IF
+        type: DECIMAL(30, 2)
+        comment: 'Total Campaign Cost If'
+      - name: TOTAL_KEYWORD_COUNT_PERFORMANCE
+        type: DECIMAL(30, 0)
+        comment: 'Total Keyword Count Performance'
+      - name: TOTAL_SCRAPED_KEYWORD_COUNT
+        type: DECIMAL(18, 0)
+        comment: 'Total Scraped Keyword Count'
+      - name: TOTAL_COUNT_INTERSECTION
+        type: DECIMAL(18, 0)
+        comment: 'Total Count Intersection'
+      - name: KEYWORD_COUNT_IF
+        type: DECIMAL(18, 0)
+        comment: 'Keyword Count If'
+      - name: CAMPAIGN_COUNT_IF
+        type: DECIMAL(18, 0)
+        comment: 'Campaign Count If'
+      - name: MIN_KEYWORD_IF
+        type: DECIMAL(18, 2)
+        comment: 'Min Keyword If'
+      - name: MAX_KEYWORD_IF
+        type: DECIMAL(18, 2)
+        comment: 'Max Keyword If'
+      - name: MIN_CAMPAIGN_IF
+        type: DECIMAL(18, 2)
+        comment: 'Min Campaign If'
+      - name: MAX_CAMPAIGN_IF
+        type: DECIMAL(18, 2)
+        comment: 'Max Campaign If'
+  - id: 3
+    tableName: client_catalog.walmart_cubes.sba_email_latest_adgroup_review_status
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: REVIEW_ID
+        type: STRING
+        comment: 'Review Id'
+      - name: LATEST_REPORT_DATE
+        type: DATE
+        comment: 'Latest Report Date'
+      - name: LATEST_REVIEW_STATUS
+        type: STRING
+        comment: 'Latest Review Status'
+      - name: OLD_REVIEW_STATUS
+        type: STRING
+        comment: 'Old Review Status'
+      - name: LATEST_CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Latest Creation Time'
+      - name: OLD_CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Old Creation Time'
+  - id: 4
+    tableName: client_catalog.walmart_cubes.sba_profiles_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: SBA_PROFILE_ID
+        type: STRING
+        comment: 'Sba Profile Id'
+      - name: SEARCH_AMP_NAME
+        type: STRING
+        comment: 'Search Amp Name'
+      - name: HEADLINE_TEXT
+        type: STRING
+        comment: 'Headline Text'
+      - name: LOGO_URL
+        type: STRING
+        comment: 'Logo Url'
+      - name: CLICK_URL
+        type: STRING
+        comment: 'Click Url'
+      - name: REVIEW_STATUS
+        type: STRING
+        comment: 'Review Status'
+      - name: REVIEW_REASON
+        type: STRING
+        comment: 'Review Reason'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+  - id: 5
+    tableName: client_catalog.walmart_cubes.platform_bid_multipliers_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: PLATFORM_TYPE
+        type: STRING
+        comment: 'Platform Type'
+      - name: MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Multiplier'
+  - id: 6
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: CAMPAIGN_START_DATE
+        type: DATE
+        comment: 'Campaign Start Date'
+      - name: CAMPAIGN_END_DATE
+        type: DATE
+        comment: 'Campaign End Date'
+      - name: TOTAL_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Total Budget'
+      - name: TOTAL_BUDGET_AVAILABLE
+        type: DECIMAL(38,4)
+        comment: 'Total Budget Available'
+      - name: TOTAL_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Total Ad Spend'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: DAILY_BUDGET_AVAILABLE
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget Available'
+      - name: DAILY_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Daily Ad Spend'
+      - name: TOTAL_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Total Impressions'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: IS_DISCOUNTED
+        type: BOOLEAN
+        comment: 'Is Discounted'
+      - name: DISCOUNT
+        type: DECIMAL(38,4)
+        comment: 'Discount'
+      - name: NOTES
+        type: STRING
+        comment: 'Notes'
+      - name: EFFECTIVE_END_TIME
+        type: TIMESTAMP
+        comment: 'Effective End Time'
+      - name: IS_DYNAMIC
+        type: BOOLEAN
+        comment: 'Is Dynamic'
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: 'Created At'
+      - name: TENANT
+        type: STRING
+        comment: 'Tenant'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: LAST_CLICK_TIME
+        type: TIMESTAMP
+        comment: 'Last Click Time'
+      - name: TODAY_CLICK_TIME
+        type: TIMESTAMP
+        comment: 'Today Click Time'
+      - name: ROLL_OVER
+        type: BOOLEAN
+        comment: 'Roll Over'
+      - name: TRIAL
+        type: BOOLEAN
+        comment: 'Trial'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_DISQUALIFIED
+        type: BOOLEAN
+        comment: 'Campaign Disqualified'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales'
+      - name: UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Units Sold'
+      - name: ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct View Sales'
+      - name: ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand View Sales'
+      - name: TOTAL_ATTRIBUTED_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales Shipping'
+      - name: TOTAL_ATTRIBUTED_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Direct Click Sales'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct Click Sales Shipping'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct Click Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Related Click Sales'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Attributed Related Click Sales Shipping'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Attributed Related Click Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Brand Click Sales'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand Click Sales Shipping'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand Click Sales Curbside Pickup And Delivery'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: ADVERTISED_SKU_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Advertised Sku Units'
+      - name: OTHER_SKU_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Other Sku Units'
+      - name: ADVERTISED_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Advertised Sku Sales'
+      - name: OTHER_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Other Sku Sales'
+      - name: NTB_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Ntb Orders'
+      - name: NTB_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Ntb Units'
+      - name: NTB_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Ntb Revenue'
+      - name: CONVERSION_RATE
+        type: DECIMAL(38,4)
+        comment: 'Conversion Rate'
+      - name: DESKTOP_ADDED_VALUE_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Desktop Added Value Ad Spend'
+      - name: DESKTOP_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Desktop Units Sold'
+      - name: DESKTOP_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop View Revenue'
+      - name: DESKTOP_OFFLINE_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Offline View Revenue'
+      - name: DESKTOP_NUM_ADS_CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Desktop Num Ads Clicks'
+      - name: DESKTOP_AVG_CPC
+        type: DECIMAL(38,4)
+        comment: 'Desktop Avg Cpc'
+      - name: DESKTOP_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Revenue'
+      - name: DESKTOP_ACQUISITION_COST
+        type: DECIMAL(38,4)
+        comment: 'Desktop Acquisition Cost'
+      - name: DESKTOP_NUM_ADS_SHOWN
+        type: DECIMAL(38, 0)
+        comment: 'Desktop Num Ads Shown'
+      - name: DESKTOP_RELATED_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Related Click Revenue'
+      - name: DESKTOP_BRAND_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Brand Click Revenue'
+      - name: DESKTOP_BRAND_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Brand View Revenue'
+      - name: DESKTOP_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Desktop Ad Spend'
+      - name: DESKTOP_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Click Revenue'
+      - name: DESKTOP_NUM_ADS_IN_VIEW
+        type: DECIMAL(38, 0)
+        comment: 'Desktop Num Ads In View'
+      - name: DESKTOP_OFFLINE_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Desktop Offline Click Revenue'
+      - name: MOBILE_ADDED_VALUE_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Mobile Added Value Ad Spend'
+      - name: MOBILE_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Mobile Units Sold'
+      - name: MOBILE_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile View Revenue'
+      - name: MOBILE_OFFLINE_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Offline View Revenue'
+      - name: MOBILE_NUM_ADS_CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Mobile Num Ads Clicks'
+      - name: MOBILE_AVG_CPC
+        type: DECIMAL(38,4)
+        comment: 'Mobile Avg Cpc'
+      - name: MOBILE_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Revenue'
+      - name: MOBILE_ACQUISITION_COST
+        type: DECIMAL(38,4)
+        comment: 'Mobile Acquisition Cost'
+      - name: MOBILE_NUM_ADS_SHOWN
+        type: DECIMAL(38, 0)
+        comment: 'Mobile Num Ads Shown'
+      - name: MOBILE_RELATED_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Related Click Revenue'
+      - name: MOBILE_BRAND_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Brand Click Revenue'
+      - name: MOBILE_BRAND_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Brand View Revenue'
+      - name: MOBILE_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Mobile Ad Spend'
+      - name: MOBILE_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Click Revenue'
+      - name: MOBILE_NUM_ADS_IN_VIEW
+        type: DECIMAL(38, 0)
+        comment: 'Mobile Num Ads In View'
+      - name: MOBILE_OFFLINE_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Mobile Offline Click Revenue'
+      - name: APP_ADDED_VALUE_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'App Added Value Ad Spend'
+      - name: APP_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'App Units Sold'
+      - name: APP_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App View Revenue'
+      - name: APP_OFFLINE_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Offline View Revenue'
+      - name: APP_NUM_ADS_CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'App Num Ads Clicks'
+      - name: APP_AVG_CPC
+        type: DECIMAL(38,4)
+        comment: 'App Avg Cpc'
+      - name: APP_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Revenue'
+      - name: APP_ACQUISITION_COST
+        type: DECIMAL(38,4)
+        comment: 'App Acquisition Cost'
+      - name: APP_NUM_ADS_SHOWN
+        type: DECIMAL(38, 0)
+        comment: 'App Num Ads Shown'
+      - name: APP_RELATED_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Related Click Revenue'
+      - name: APP_BRAND_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Brand Click Revenue'
+      - name: APP_BRAND_VIEW_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Brand View Revenue'
+      - name: APP_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'App Ad Spend'
+      - name: APP_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Click Revenue'
+      - name: APP_NUM_ADS_IN_VIEW
+        type: DECIMAL(38, 0)
+        comment: 'App Num Ads In View'
+      - name: APP_OFFLINE_CLICK_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'App Offline Click Revenue'
+      - name: SEARCH_INGRID_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Search Ingrid Impressions'
+      - name: SEARCH_INGRID_CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Search Ingrid Clicks'
+      - name: SEARCH_INGRID_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Ad Spend'
+      - name: SEARCH_INGRID_TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Total Attributed Sales'
+      - name: SEARCH_INGRID_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Search Ingrid Units Sold'
+      - name: SEARCH_INGRID_ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Attributed Direct View Sales'
+      - name: SEARCH_INGRID_ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Attributed Direct Click Sales'
+      - name: SEARCH_INGRID_ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Attributed Brand View Sales'
+      - name: SEARCH_INGRID_ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Attributed Brand Click Sales'
+      - name: SEARCH_INGRID_ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Search Ingrid Attributed Related Click Sales'
+      - name: LATEST_SEARCH_INGRID_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Search Ingrid Multiplier'
+      - name: SEARCH_INGRID_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Search Ingrid Multiplier Id'
+      - name: SEARCH_INGRID_PLACEMENT_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Search Ingrid Placement Type Id'
+      - name: LATEST_BUY_BOX_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Buy Box Multiplier'
+      - name: BUY_BOX_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Buy Box Multiplier Id'
+      - name: BUY_BOX_PLACEMENT_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Buy Box Placement Type Id'
+      - name: LATEST_STOCK_UP_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Stock Up Multiplier'
+      - name: STOCK_UP_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Stock Up Multiplier Id'
+      - name: STOCK_UP_PLACEMENT_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Stock Up Placement Type Id'
+      - name: LATEST_HOME_PAGE_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Home Page Multiplier'
+      - name: HOME_PAGE_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Home Page Multiplier Id'
+      - name: HOME_PAGE_PLACEMENT_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Home Page Placement Type Id'
+      - name: LATEST_MOBILE_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Mobile Multiplier'
+      - name: MOBILE_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Mobile Multiplier Id'
+      - name: MOBILE_PLATFORM_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Mobile Platform Type Id'
+      - name: LATEST_DESKTOP_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Desktop Multiplier'
+      - name: DESKTOP_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Desktop Multiplier Id'
+      - name: DESKTOP_PLATFORM_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Desktop Platform Type Id'
+      - name: LATEST_MWEB_MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Latest Mweb Multiplier'
+      - name: MWEB_MULTIPLIER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Mweb Multiplier Id'
+      - name: MWEB_PLATFORM_TYPE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Mweb Platform Type Id'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: 'Campaign List'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 7
+    tableName: client_catalog.walmart_cubes.walmart_keywords_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: 'Keyword Text'
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 0)
+        comment: 'Keyword Id'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: STATE
+        type: STRING
+        comment: 'State'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_DISQUALIFIED
+        type: BOOLEAN
+        comment: 'Campaign Disqualified'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales'
+      - name: UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Units Sold'
+      - name: ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct View Sales'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct Click Sales'
+      - name: ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand View Sales'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand Click Sales'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Related Click Sales'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: ADVERTISED_SKU_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Advertised Sku Units'
+      - name: OTHER_SKU_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Other Sku Units'
+      - name: ADVERTISED_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Advertised Sku Sales'
+      - name: OTHER_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Other Sku Sales'
+      - name: NTB_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Ntb Orders'
+      - name: NTB_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Ntb Units'
+      - name: NTB_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Ntb Revenue'
+      - name: CONVERSION_RATE
+        type: DECIMAL(38,4)
+        comment: 'Conversion Rate'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: BID_CHANGE_DATE_CURRENT
+        type: DATE
+        comment: 'Bid Change Date Current'
+      - name: BID_CHANGE_DATE_REAL_CURRENT
+        type: DATE
+        comment: 'Bid Change Date Real Current'
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: 'Campaign List'
+      - name: SHELF_HIERARCHY
+        type: ARRAY<STRING>
+        comment: 'Shelf Hierarchy'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 8
+    tableName: client_catalog.walmart_cubes.aditems_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: ITEM_ID
+        type: STRING
+        comment: 'Item Id'
+      - name: ADITEM_ID
+        type: STRING
+        comment: 'Aditem Id'
+      - name: ADITEM_NAME
+        type: STRING
+        comment: 'Aditem Name'
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: ITEM_IMAGE_URL
+        type: STRING
+        comment: 'Item Image Url'
+      - name: REVIEW_STATUS
+        type: STRING
+        comment: 'Review Status'
+      - name: REVIEW_REASON
+        type: STRING
+        comment: 'Review Reason'
+      - name: ITEM_PAGE_URL
+        type: STRING
+        comment: 'Item Page Url'
+      - name: SEARCH_TEXT
+        type: STRING
+        comment: 'Search Text'
+  - id: 9
+    tableName: client_catalog.walmart_cubes.campaign_adgroup_advertiser_daily_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: ADGROUP_STATUS
+        type: STRING
+        comment: 'Adgroup Status'
+  - id: 10
+    tableName: client_catalog.walmart_cubes.walmart_advertiser_details
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: ADVERTISER_TYPE
+        type: STRING
+        comment: 'Advertiser Type'
+  - id: 11
+    tableName: client_catalog.walmart_cubes.sba_email_review_status_changed_profiles
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Adgroup Id'
+      - name: SBA_PROFILE_ID
+        type: DECIMAL(38, 0)
+        comment: 'Sba Profile Id'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: HEADLINE_TEXT
+        type: STRING
+        comment: 'Headline Text'
+      - name: LOGO_URL
+        type: STRING
+        comment: 'Logo Url'
+      - name: CLICK_URL
+        type: STRING
+        comment: 'Click Url'
+      - name: REVIEW_STATUS
+        type: STRING
+        comment: 'Review Status'
+      - name: REVIEW_REASON
+        type: STRING
+        comment: 'Review Reason'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+  - id: 12
+    tableName: client_catalog.target_citrus_cubes.sov_sku_data_intraday_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+      - name: CRAWL_HOUR
+        type: TIMESTAMP
+        comment: 'Crawl Hour'
+  - id: 13
+    tableName: client_catalog.walmart_cubes.walmart_search_terms_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: 'Keyword Text'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 5)
+        comment: 'Keyword Id'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: STATE
+        type: STRING
+        comment: 'State'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_DISQUALIFIED
+        type: BOOLEAN
+        comment: 'Campaign Disqualified'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales'
+      - name: UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Units Sold'
+      - name: ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct View Sales'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct Click Sales'
+      - name: ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand View Sales'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand Click Sales'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Related Click Sales'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 5)
+        comment: 'Attributed Orders'
+      - name: ADVERTISED_SKU_UNITS
+        type: DECIMAL(38, 5)
+        comment: 'Advertised Sku Units'
+      - name: OTHER_SKU_UNITS
+        type: DECIMAL(38, 5)
+        comment: 'Other Sku Units'
+      - name: ADVERTISED_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Advertised Sku Sales'
+      - name: OTHER_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Other Sku Sales'
+      - name: NTB_ORDERS
+        type: DECIMAL(38, 5)
+        comment: 'Ntb Orders'
+      - name: NTB_UNITS
+        type: DECIMAL(38, 5)
+        comment: 'Ntb Units'
+      - name: NTB_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Ntb Revenue'
+      - name: CONVERSION_RATE
+        type: DECIMAL(38,4)
+        comment: 'Conversion Rate'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: 'Campaign List'
+      - name: SHELF_HIERARCHY
+        type: ARRAY<STRING>
+        comment: 'Shelf Hierarchy'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 14
+    tableName: client_catalog.walmart_cubes.sba_email_review_status_changed_keywords
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Adgroup Id'
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 0)
+        comment: 'Keyword Id'
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: 'Keyword Text'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: STATE
+        type: STRING
+        comment: 'State'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+  - id: 15
+    tableName: client_catalog.walmart_cubes.placement_bid_multipliers_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: PLACEMENT_TYPE
+        type: STRING
+        comment: 'Placement Type'
+      - name: MULTIPLIER
+        type: DECIMAL(38,4)
+        comment: 'Multiplier'
+  - id: 16
+    tableName: client_catalog.target_citrus_cubes.sov_sku_data_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+  - id: 17
+    tableName: client_catalog.walmart_cubes.walmart_skus_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: AD_GROUP_CONTENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Content Id'
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: ITEM_ORDER
+        type: DECIMAL(38, 0)
+        comment: 'Item Order'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: ITEM_ID
+        type: DECIMAL(38, 0)
+        comment: 'Item Id'
+      - name: ITEM_NAME
+        type: STRING
+        comment: 'Item Name'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_DISQUALIFIED
+        type: BOOLEAN
+        comment: 'Campaign Disqualified'
+      - name: PUBLISH_STATUS
+        type: STRING
+        comment: 'Publish Status'
+      - name: AVAILABILITY_PCT
+        type: DECIMAL(38, 0)
+        comment: 'Availability Pct'
+      - name: BUY_BOX_PCT
+        type: DECIMAL(38,4)
+        comment: 'Buy Box Pct'
+      - name: PAGE_VIEWS
+        type: DECIMAL(38, 0)
+        comment: 'Page Views'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: CONVERSION_RATE
+        type: DECIMAL(38,4)
+        comment: 'Conversion Rate'
+      - name: TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales'
+      - name: UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Units Sold'
+      - name: ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct View Sales'
+      - name: ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand View Sales'
+      - name: TOTAL_ATTRIBUTED_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales Shipping'
+      - name: TOTAL_ATTRIBUTED_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Direct Click Sales'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct Click Sales Shipping'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Attributed Direct Click Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Related Click Sales'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Attributed Related Click Sales Shipping'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Attributed Related Click Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Attributed Brand Click Sales'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES_SHIPPING
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand Click Sales Shipping'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38,4)
+        comment: 'Attributed Brand Click Sales Curbside Pickup And Delivery'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: ADVERTISED_SKU_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Advertised Sku Units'
+      - name: OTHER_SKU_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Other Sku Units'
+      - name: ADVERTISED_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Advertised Sku Sales'
+      - name: OTHER_SKU_SALES
+        type: DECIMAL(38,4)
+        comment: 'Other Sku Sales'
+      - name: NTB_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Ntb Orders'
+      - name: NTB_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Ntb Units'
+      - name: NTB_REVENUE
+        type: DECIMAL(38,4)
+        comment: 'Ntb Revenue'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: 'Campaign List'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 18
+    tableName: client_catalog.walmart_cubes.sba_email_review_status_changed_campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: REVIEW_ID
+        type: STRING
+        comment: 'Review Id'
+      - name: LATEST_REVIEW_STATUS
+        type: STRING
+        comment: 'Latest Review Status'
+  - id: 19
+    tableName: client_catalog.walmart_cubes.campaigns_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: START_DATE
+        type: DATE
+        comment: 'Start Date'
+      - name: END_DATE
+        type: DATE
+        comment: 'End Date'
+      - name: TOTAL_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Total Budget'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: ROLLOVER
+        type: BOOLEAN
+        comment: 'Rollover'
+      - name: CHANNEL
+        type: STRING
+        comment: 'Channel'
+  - id: 20
+    tableName: client_catalog.target_citrus_cubes.sov_sku_data_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+  - id: 21
+    tableName: client_catalog.walmart_cubes.sku_catalog
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: PRODUCT_TITLE
+        type: STRING
+        comment: 'Product Title'
+      - name: BUY_BOX_PCT
+        type: DECIMAL(36, 2)
+        comment: 'Buy Box Pct'
+      - name: AVAILABILITY_PCT
+        type: DECIMAL(36, 2)
+        comment: 'Availability Pct'
+      - name: AVAILABILITY_STATUS
+        type: STRING
+        comment: 'Availability Status'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: OFFER_PRICE
+        type: DECIMAL(36, 2)
+        comment: 'Offer Price'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: PRODUCT_URL
+        type: STRING
+        comment: 'Product Url'
+      - name: SEARCH_TEXT
+        type: STRING
+        comment: 'Search Text'
+      - name: SUGGESTED_BID
+        type: DECIMAL(36, 2)
+        comment: 'Suggested Bid'
+      - name: ADGROUP_IDS
+        type: STRING
+        comment: 'Adgroup Ids'
+      - name: CAMPAIGN_IDS
+        type: STRING
+        comment: 'Campaign Ids'
+  - id: 22
+    tableName: client_catalog.walmart_cubes.es_campaign_filter_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: ROW_NUMBER
+        type: DECIMAL(18, 0)
+        comment: 'Row Number'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: CAMPAIGN_REVIEW_STATUS
+        type: STRING
+        comment: 'Campaign Review Status'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: STATE
+        type: STRING
+        comment: 'State'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: ADGROUP_STATUS
+        type: STRING
+        comment: 'Adgroup Status'
+      - name: SEARCH_TERM_TYPE
+        type: STRING
+        comment: 'Search Term Type'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CATEGORY
+        type: STRING
+        comment: 'Category'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+      - name: ES_DATA_SET_NAME
+        type: STRING
+        comment: 'Es Data Set Name'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'

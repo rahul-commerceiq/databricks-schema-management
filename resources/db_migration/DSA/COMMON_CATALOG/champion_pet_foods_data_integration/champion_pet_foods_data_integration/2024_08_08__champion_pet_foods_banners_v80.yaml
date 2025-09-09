@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.champion_pet_foods_data_integration.champion_pet_foods_banners_v80
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment:  "gathered timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment:  "insert timestamp"
+      - name: retailer
+        type: STRING
+        comment:  "retailer id"
+      - name: page_type
+        type: STRING
+        comment:  "page type"
+      - name: banner_type
+        type: STRING
+        comment:  "banner type"
+      - name: carousel_position
+        type: INT
+        comment:  "carousel position"
+      - name: page_position
+        type: STRING
+        comment:  "page position"
+      - name: brands
+        type: ARRAY<STRING>
+        comment:  "array of brands"
+      - name: banner_image
+        type: STRING
+        comment:  "banner image"
+      - name: url
+        type: STRING
+        comment:  "url"
+      - name: href
+        type: STRING
+        comment:  "href"
+      - name: row_num
+        type: INT
+        comment:  "row number"

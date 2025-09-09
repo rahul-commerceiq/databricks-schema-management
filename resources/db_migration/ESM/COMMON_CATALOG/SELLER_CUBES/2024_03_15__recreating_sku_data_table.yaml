@@ -1,0 +1,263 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.seller_cubes.sku_data
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "client id"
+      - name: TITLE
+        type: string
+        addNotNullConstraint: false
+        comment: "title"
+      - name: SKU_ID
+        type: string
+        addNotNullConstraint: false
+        comment: "sku id"
+      - name: ORDERED_PRODUCT_SALES
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "ordered product sales"
+      - name: ORDERED_PRODUCT_SALES_B2B
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "ordered product sales b2b"
+      - name: PAGE_VIEWS
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "page views"
+      - name: PAGE_VIEWS_B2B
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "page views b2b"
+      - name: FEATURED_OFFER_PERCENTAGE
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "featured offer percentage"
+      - name: UNITS_ORDERED
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "units ordered"
+      - name: UNITS_ORDERED_B2B
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "units ordered b2b"
+      - name: UNIT_CONVERSION
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "unit conversion"
+      - name: UNIT_CONVERSION_B2B
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "unit conversion b2b"
+      - name: AVAILABLE_INVENTORY
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "available inventory"
+      - name: REFERRAL_FEE
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "referral fee"
+      - name: FBA_FEE
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "fba fee"
+      - name: ASP
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "asp"
+      - name: UNIT_TOTAL_FEES
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "unit total fees"
+      - name: UNIT_TOTAL_RECEIPT
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "unit total receipt"
+      - name: UNIT_NET_PROFIT
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "unit net profit"
+      - name: UNIT_NET_PROFIT_MARGIN
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "unit net profit margin"
+      - name: DAYS_INVENTORY
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "days inventory"
+      - name: INVENTORY_OLDER_THAN_90_DAYS
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "inventory older than 90 days"
+      - name: INVENTORY_OLDER_THAN_180_DAYS
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "inventory older than 180 days"
+      - name: INVENTORY_OLDER_THAN_365_DAYS
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "inventory older than 365 days"
+      - name: BEST_SELLER_NODE
+        type: string
+        addNotNullConstraint: false
+        comment: "best seller node"
+      - name: LATEST_BEST_SELLER_RANK
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "latest best seller rank"
+      - name: AVG_BEST_SELLER_RANK
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "avg best seller rank"
+      - name: SEARCH_AD_SPEND
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "search ad spend"
+      - name: AD_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "ad attributed sales"
+      - name: RATING
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "rating"
+      - name: NO_OF_REVIEWS
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "no of reviews"
+      - name: BRAND
+        type: string
+        addNotNullConstraint: false
+        comment: "brand"
+      - name: CATEGORY
+        type: string
+        addNotNullConstraint: false
+        comment: "category"
+      - name: ASIN
+        type: string
+        addNotNullConstraint: false
+        comment: "asin"
+      - name: PARENT_ASIN
+        type: string
+        addNotNullConstraint: false
+        comment: "parent asin"
+      - name: FEED_DATE
+        type: date
+        addNotNullConstraint: false
+        comment: "feed date"
+      - name: SCRAPE_DATE
+        type: date
+        addNotNullConstraint: false
+        comment: "scrape date"
+      - name: GROUP_ID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "group id"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "clientdetailsid"
+      - name: SUBCATEGORY
+        type: string
+        addNotNullConstraint: false
+        comment: "subcategory"
+      - name: REPLENISHMENT_CODE
+        type: string
+        addNotNullConstraint: false
+        comment: "replenishment code"
+      - name: MANUFACTURER_CODE
+        type: string
+        addNotNullConstraint: false
+        comment: "manufacturer code"
+      - name: IMAGE_URL
+        type: string
+        addNotNullConstraint: false
+        comment: "image url"
+      - name: PRODUCT_URL
+        type: string
+        addNotNullConstraint: false
+        comment: "product url"
+      - name: PRODUCT_GROUP
+        type: string
+        addNotNullConstraint: false
+        comment: "product group"
+      - name: REGION
+        type: string
+        addNotNullConstraint: false
+        comment: "region"
+      - name: TITLE_LENGTH
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "title length"
+      - name: DESCRIPTION_LENGTH
+        type: string
+        addNotNullConstraint: false
+        comment: "description length"
+      - name: NO_OF_BULLETS
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "no of bullets"
+      - name: NO_OF_IMAGES
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "no of images"
+      - name: VIDEOS
+        type: boolean
+        addNotNullConstraint: false
+        comment: "videos"
+      - name: BULLET_POINTS
+        type: string
+        addNotNullConstraint: false
+        comment: "bullet points"
+      - name: DESCRIPTION
+        type: string
+        addNotNullConstraint: false
+        comment: "description"
+      - name: A_PLUS_CONTENT
+        type: boolean
+        addNotNullConstraint: false
+        comment: "a plus content"
+      - name: LISTING_STATUS
+        type: string
+        addNotNullConstraint: false
+        comment: "listing status"
+      - name: WOC_AVC
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "woc avc"
+      - name: CHECKSUM
+        type: string
+        addNotNullConstraint: false
+        comment: "checksum"
+      - name: CHILD_CLIENT_ID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "child client id"
+      - name: FBA_SELL_THROUGH
+        type: decimal(38,4)
+        addNotNullConstraint: false
+        comment: "fba sell through"
+      - name: LAST_UPDATED_AT
+        type: timestamp
+        addNotNullConstraint: false
+        comment: "last updated at"
+      - name: FBA_MINIMUM_INVENTORY_LEVEL
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "fba minimum inventory level"
+      - name: FBA_INVENTORY_LEVEL_HEALTH_STATUS
+        type: string
+        addNotNullConstraint: false
+        comment: "fba inventory level health status"
+      - name: RECOMMENDED_SHIP_IN_QUANTITY
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "recommended ship in quantity"
+      - name: RECOMMENDED_SHIP_IN_DATE
+        type: date
+        addNotNullConstraint: false
+        comment: "recommended ship in date"

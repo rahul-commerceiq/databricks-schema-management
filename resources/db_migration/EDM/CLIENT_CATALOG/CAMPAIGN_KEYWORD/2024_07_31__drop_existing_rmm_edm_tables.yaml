@@ -1,0 +1,23 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.campaign_performance_metrics
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.edm.campaigns_keyword_performance_metrics
+    forceDrop: true
+  - id: 3
+    tableName: client_catalog.edm.product_ads_performance_metrics
+    forceDrop: true
+  - id: 4
+    tableName: client_catalog.edm.product_forecast_metrics
+    forceDrop: true
+  - id: 5
+    tableName: client_catalog.edm.product_metadata_pit
+    forceDrop: true
+  - id: 6
+    tableName: client_catalog.edm.campaign_metadata_pit
+    forceDrop: true
+  - id: 7
+    tableName: client_catalog.edm.campaigns_keyword_metadata_pit
+    forceDrop: true

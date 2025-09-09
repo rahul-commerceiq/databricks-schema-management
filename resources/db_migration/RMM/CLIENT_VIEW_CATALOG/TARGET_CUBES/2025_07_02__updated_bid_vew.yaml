@@ -1,0 +1,170 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.target_cubes.keyword_base_bid AS
+      WITH keywords_data AS (
+      SELECT
+      client_id,
+      entity_id,
+      action_type,
+      source,
+      CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+      CASE
+      WHEN source = 'criteo-dayparting' THEN prev_value
+      ELSE new_value
+      END AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'target'
+      AND entity_type = 'KEYWORD'
+      AND action_type = 'criteoCommonLineItemKeywordsUpdateBids'
+      ),
+      workbench_data AS (
+      SELECT
+      client_id,
+      keyword_id AS entity_id,
+      'workbench_default_keyword' AS action_type,
+      NULL AS source,
+      report_date AS action_timestamp,
+      bid AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY keyword_id ORDER BY report_date DESC) AS wb_rank
+      FROM client_catalog.target_cubes.campaign_keyword_bid
+      )
+      SELECT DISTINCT
+      COALESCE(kd.client_id, wb.client_id) AS client_id,
+      COALESCE(kd.entity_id, wb.entity_id) AS entity_id,
+      COALESCE(kd.action_type, wb.action_type) AS action_type,
+      COALESCE(kd.source, 'default') AS source,
+      COALESCE(kd.action_timestamp, TIMESTAMP(wb.action_timestamp), CURRENT_TIMESTAMP) AS action_timestamp,
+      COALESCE(kd.base_bid, wb.base_bid) AS base_bid
+      FROM
+      (SELECT * FROM keywords_data WHERE rank = 1) kd
+      FULL OUTER JOIN
+      (SELECT * FROM workbench_data WHERE wb_rank = 1) wb
+      ON kd.entity_id = wb.entity_id;
+
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.target_cubes.sku_base_bid AS
+      WITH sku_data AS (
+      SELECT
+      client_id,
+      entity_id,
+      action_type,
+      source,
+      CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+      CASE
+      WHEN source = 'criteo-dayparting' THEN prev_value
+      ELSE new_value
+      END AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'target'
+      AND entity_type = 'SKU'
+      AND action_type = 'criteoCommonSkUBidChange'
+      ),
+      workbench_data AS (
+      SELECT
+      client_id,
+      campaign_product_id AS entity_id,
+      'workbench_default_sku' AS action_type,
+      NULL AS source,
+      report_date AS action_timestamp,
+      product_bid_override AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY campaign_product_id ORDER BY report_date DESC) AS wb_rank
+      FROM client_catalog.target_cubes.campaign_ad_skus_bid
+      )
+      SELECT DISTINCT
+      COALESCE(sd.client_id, wb.client_id) AS client_id,
+      COALESCE(sd.entity_id, wb.entity_id) AS entity_id,
+      COALESCE(sd.action_type, wb.action_type) AS action_type,
+      COALESCE(sd.source, 'default') AS source,
+      COALESCE(sd.action_timestamp, TIMESTAMP(wb.action_timestamp), CURRENT_TIMESTAMP) AS action_timestamp,
+      COALESCE(sd.base_bid, wb.base_bid) AS base_bid
+      FROM
+      (SELECT * FROM sku_data WHERE rank = 1) sd
+      FULL OUTER JOIN
+      (SELECT * FROM workbench_data WHERE wb_rank = 1) wb
+      ON sd.entity_id = wb.entity_id;
+
+
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.target_cubes.line_item_base_bid_budget AS
+      WITH entity_data AS (
+      SELECT
+      client_id,
+      entity_id,
+      CASE
+      WHEN action_type = 'criteoCommonLineItemTargetBidChange' THEN source
+      ELSE NULL
+      END AS bid_source,
+      CASE
+      WHEN action_type = 'criteoCommonMonthlyAndDailyPacingChange' THEN source
+      ELSE NULL
+      END AS budget_source,
+      CASE
+      WHEN action_type = 'criteoCommonLineItemTargetBidChange' THEN action_timestamp
+      ELSE NULL
+      END AS bid_action_timestamp,
+      CASE
+      WHEN action_type = 'criteoCommonMonthlyAndDailyPacingChange' THEN action_timestamp
+      ELSE NULL
+      END AS budget_action_timestamp,
+      CASE
+      WHEN action_type = 'criteoCommonLineItemTargetBidChange' AND source = 'criteo-dayparting' THEN prev_value
+      WHEN action_type = 'criteoCommonLineItemTargetBidChange' THEN new_value
+      ELSE NULL
+      END AS base_bid,
+      CASE
+      WHEN action_type = 'criteoCommonMonthlyAndDailyPacingChange' AND source = 'criteo-dayparting' THEN prev_value
+      WHEN action_type = 'criteoCommonMonthlyAndDailyPacingChange' THEN new_value
+      ELSE NULL
+      END AS base_budget,
+      ROW_NUMBER() OVER (
+      PARTITION BY entity_id, action_type
+      ORDER BY action_timestamp DESC
+      ) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'target'
+      AND entity_type = 'LINE_ITEM'
+      AND action_type IN (
+      'criteoCommonLineItemTargetBidChange',
+      'criteoCommonMonthlyAndDailyPacingChange'
+      )
+      ),
+      filtered_entity AS (
+      SELECT * FROM entity_data WHERE rank = 1
+      ),
+      workbench_data AS (
+      SELECT
+      client_id,
+      line_item_campaign_id AS entity_id,
+      'workbench_default' AS bid_source,
+      'workbench_default' AS budget_source,
+      report_date AS bid_action_timestamp,
+      report_date AS budget_action_timestamp,
+      target_bid AS base_bid,
+      DAILY_PACING AS base_budget,
+      ROW_NUMBER() OVER (PARTITION BY LINE_ITEM_CAMPAIGN_ID ORDER BY report_date DESC) AS wb_rank
+      FROM client_catalog.target_cubes.campaign_line_items_bid_budget
+      ),
+      filtered_workbench AS (
+      SELECT * FROM workbench_data WHERE wb_rank = 1
+      )
+      SELECT
+      client_id,
+      entity_id,
+      MAX(bid_source) AS bid_source,
+      MAX(budget_source) AS budget_source,
+      MAX(bid_action_timestamp) AS bid_action_timestamp,
+      MAX(budget_action_timestamp) AS budget_action_timestamp,
+      MAX(base_bid) AS base_bid,
+      MAX(base_budget) AS base_budget
+      FROM (
+      SELECT * FROM filtered_entity
+      UNION ALL
+      SELECT * FROM filtered_workbench
+      ) combined_data
+      GROUP BY client_id, entity_id;

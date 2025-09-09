@@ -1,0 +1,85 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.snapshot_keywords_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: PROFILE_ID
+        type: DECIMAL(38, 0)
+        comment: "Profile Id"
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 0)
+        comment: "Keyword Id"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign Id"
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: "Adgroup Id"
+      - name: STATE
+        type: STRING
+        comment: "State"
+      - name: BID
+        type: DECIMAL(38, 10)
+        comment: "Bid"
+      - name: SERVING_STATUS
+        type: STRING
+        comment: "Serving Status"
+      - name: LATEST_REPORT_DATE
+        type: TIMESTAMP
+        comment: "Latest Report Date for each keyword_id"
+      - name: CREATED_AT
+        type: TIMESTAMP NOT NULL
+        comment: "Created At"
+      - name: SNAPSHOT_REPORT_DATE
+        type: TIMESTAMP NOT NULL
+        comment: "Snapshot Report Date"
+
+  - id: 2
+    tableName: client_catalog.ams_cubes.snapshot_keywords_clicks_and_bids
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 0)
+        comment: "Keyword Id"
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: "Adgroup Id"
+      - name: PROFILE_ID
+        type: DECIMAL(38, 0)
+        comment: "Profile Id"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign Id"
+      - name: BID
+        type: DECIMAL(38, 10)
+        comment: "Bid"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: BID_CHANGE_DATE
+        type: TIMESTAMP
+        comment: "Bid Change Date"
+      - name: BID_EVER_UPDATED
+        type: BOOLEAN
+        comment: "Bid Ever Updated"
+      - name: SOURCE
+        type: STRING
+        comment: "Source"
+      - name: SINCE_LAST_BID_METRICS
+        type: STRUCT<clicks DECIMAL(38,0), days BIGINT>
+        comment: "Clicks and days since last bid change"
+      - name: CREATED_AT
+        type: TIMESTAMP NOT NULL
+        comment: "Created At"
+      - name: SNAPSHOT_REPORT_DATE
+        type: TIMESTAMP NOT NULL
+        comment: "Snapshot Report Date"

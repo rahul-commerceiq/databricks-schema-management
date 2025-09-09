@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.edm.testing_final_beta
+    forceDrop: true

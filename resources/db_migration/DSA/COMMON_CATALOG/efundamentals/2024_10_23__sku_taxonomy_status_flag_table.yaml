@@ -1,0 +1,74 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.efundamentals.sku_taxonomy_status_flag_table
+    tableMetaData:
+      team: "dsa"
+    columns:
+      - name: account_id
+        type: string
+        comment: "Account ID"
+        partitionColumn: true
+      - name: client_id
+        type: string
+        comment: "Client ID"
+      - name: product_id
+        type: string
+        comment: "Product ID"
+      - name: retailer_id
+        type: string
+        comment: "Retailer ID"
+      - name: brand_process_flag
+        type: boolean
+        comment: "Brand Process Flag"
+      - name: top_brand_flag
+        type: boolean
+        comment: "Top Brand Flag"
+      - name: customer_flag
+        type: boolean
+        comment: "Customer Flag"
+      - name: ds_brand
+        type: string
+        comment: "DS Brand"
+      - name: ds_sub_brand
+        type: string
+        comment: "DS Sub Brand"
+      - name: product_tagging_flag
+        type: string
+        comment: "Product Tagging Flag"
+      - name: is_brand_tag_processed
+        type: boolean
+        comment: "Is Brand Tag Processed"
+      - name: category_id1
+        type: string
+        comment: "Category ID 1"
+      - name: category_id2
+        type: string
+        comment: "Category ID 2"
+      - name: category_id3
+        type: string
+        comment: "Category ID 3"
+      - name: category_1_alias
+        type: string
+        comment: "Category 1 Alias"
+      - name: category_2_alias
+        type: string
+        comment: "Category 2 Alias"
+      - name: category_3_alias
+        type: string
+        comment: "Category 3 Alias"
+      - name: confidence_band_on_category1
+        type: string
+        comment: "Confidence Band on Category 1"
+      - name: is_product_tag_processed
+        type: boolean
+        comment: "Is Product Tag Processed"
+      - name: updated_at
+        type: string
+        comment: "Updated At"
+      - name: created_at
+        type: string
+        comment: "Created At"
+      - name: source_of_update
+        type: string
+        comment: "Source of Update"

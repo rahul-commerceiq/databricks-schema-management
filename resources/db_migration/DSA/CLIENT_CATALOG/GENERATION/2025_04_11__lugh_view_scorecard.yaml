@@ -1,0 +1,78 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: >
+      CREATE OR REPLACE VIEW client_catalog.edm_derived.lugh_view_scorecard AS(
+        WITH lugh_detail AS (
+          SELECT
+            distinct
+            DATE(s.timestamp) AS gather_date,
+            s.timestamp AS gather_timestamp,
+            s.extract.name AS extract_product_name,
+            s.extract.description AS extract_description,
+            s.extract.productNo AS extract_product_id,
+            s.extract.groupId AS extract_group_id,
+            s.gather.url AS gather_product_url,
+            s.extract.imageURL AS extract_image_url,
+            s.extract.bulletPoints AS extract_bullet_points,
+            s.extract.video AS extract_video,
+            s.extract.outOfStock AS extract_out_of_stock,
+            s.extract.sellerType AS seller_type,
+            s.extract.hasRichContent AS extract_has_rich_content,
+            s.extract.subscription AS extract_subscription,
+            s.metadata.journey AS metadata_journey,
+            s.metadata.retailer AS metadata_retailer,
+            CASE
+                WHEN (s.tests.preferredProductImageInCarousel.score IS NULL OR s.tests.preferredProductImageInCarousel.score <= 0)
+              THEN NULL
+                ELSE 100.0 - s.tests.preferredProductImageInCarousel.score
+              END 
+            AS image_match_percentage,
+            s.tests AS tests,
+            s.compliance AS compliance,
+            ROW_NUMBER() OVER (
+              PARTITION BY 
+                s.extract.productNo, 
+                s.metadata.retailer, 
+                DATE(s.timestamp)
+              ORDER BY
+                s._insertTimestamp DESC
+            ) AS rowNumber
+          FROM common_catalog.efundamentals.sku_detail_v2 AS s
+          WHERE (s.duplicate IS NULL OR s.duplicate = FALSE) 
+          QUALIFY rowNumber = 1
+        )
+        , final AS (
+          SELECT *
+          FROM client_catalog.edm_derived.dsa_scorecard_final_display
+        )
+        SELECT 
+          distinct
+          final.client_dsa,
+          final.client_id,
+          lugh_detail.gather_date as date,
+          lugh_detail.gather_timestamp,
+          lugh_detail.extract_product_name,
+          lugh_detail.extract_description,
+          lugh_detail.extract_product_id as product_id,
+          lugh_detail.extract_group_id,
+          lugh_detail.gather_product_url,
+          lugh_detail.extract_image_url,
+          lugh_detail.extract_bullet_points,
+          lugh_detail.extract_video,
+          lugh_detail.extract_out_of_stock,
+          lugh_detail.seller_type,
+          lugh_detail.extract_has_rich_content,
+          lugh_detail.extract_subscription,
+          lugh_detail.metadata_journey,
+          lugh_detail.metadata_retailer as retailer_dsa,
+          lugh_detail.image_match_percentage,
+          final.retailer_id,
+          lugh_detail.tests,
+          lugh_detail.compliance
+        FROM lugh_detail
+        INNER JOIN final 
+          ON lugh_detail.extract_product_id = final.product_id
+          AND lugh_detail.metadata_retailer = final.retailer_dsa
+          AND lugh_detail.gather_date = final.date
+      )

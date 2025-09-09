@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.data_testing.client_daily_data_lag_report
+    alterationType: add_column
+    column:
+      name: ENTITY_TYPE
+      type: string
+      comment: "entity type"

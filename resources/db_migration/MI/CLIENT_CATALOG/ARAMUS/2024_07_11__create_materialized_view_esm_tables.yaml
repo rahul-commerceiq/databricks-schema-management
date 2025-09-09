@@ -1,0 +1,12 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE MATERIALIZED VIEW client_catalog.aramus.catalog_listing_materialized_view AS
+      SELECT *
+      FROM client_catalog.aramus.catalog_listing_view;
+  - id: 2
+    viewStatement:
+      CREATE MATERIALIZED VIEW client_catalog.aramus.sourcing_product_catalog_materialized_view AS
+      SELECT *
+      FROM client_catalog.aramus.sourcing_product_catalog_view;

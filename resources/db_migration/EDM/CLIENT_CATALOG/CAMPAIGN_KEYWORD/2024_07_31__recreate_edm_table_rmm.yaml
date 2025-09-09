@@ -1,0 +1,481 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_metadata_pit
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: product_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier of Product entity on a specific retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: image_url
+        type: VARCHAR(255)
+        comment: "Image url of product on Retailer live page"
+      - name: product_url
+        type: VARCHAR(255)
+        comment: "Retailer product url for the specific product"
+      - name: product_title
+        type: VARCHAR(255)
+        comment: "Title of the product"
+      - name: retailer_brand
+        type: VARCHAR(255)
+        comment: "Brand of the product as defined by the retailer"
+      - name: retailer_category
+        type: VARCHAR(255)
+        comment: "Category of the product as defined by the retailer"
+      - name: retailer_subcategory
+        type: VARCHAR(255)
+        comment: "Subcategory of the product as defined by the retailer"
+      - name: retailer_distribution_type
+        type: VARCHAR(255)
+        comment: "Retailer defined distribution type of the product, e.g., Sourcing/Manufacturing"
+      - name: internal_sku_number
+        type: VARCHAR(255)
+        comment: "Client internal SKU number for the product"
+      - name: upc
+        type: VARCHAR(255)
+        comment: "Universal Product Code"
+      - name: ean
+        type: VARCHAR(255)
+        comment: "European Article Number"
+      - name: model_number
+        type: VARCHAR(255)
+        comment: "Model number of the product"
+      - name: manufacturer_code
+        type: VARCHAR(255)
+        comment: "Manufacturers code for the product"
+      - name: parent_manufacturer_code
+        type: VARCHAR(255)
+        comment: "Parent manufacturer code for the product"
+      - name: country
+        type: VARCHAR(255)
+        comment: "Country of origin of the product"
+      - name: currency
+        type: VARCHAR(255)
+        comment: "Currency in which the product is sold"
+      - name: replenishment_code
+        type: VARCHAR(255)
+        comment: "Code used for inventory replenishment"
+      - name: parent_product_id
+        type: VARCHAR(255)
+        comment: "Identifier for the parent product, if any"
+      - name: external_id
+        type: VARCHAR(255)
+        comment: "External identifier used for the product"
+      - name: released_date
+        type: TIMESTAMP
+        comment: "Listing date of the product as per retailer"
+      - name: list_price
+        type: DECIMAL(20,4)
+        comment: "List price of the product"
+      - name: product_group
+        type: VARCHAR(255)
+        comment: "Group classification of the product"
+      - name: catalog_number
+        type: VARCHAR(255)
+        comment: "Catalog number for the product"
+      - name: brand_code
+        type: VARCHAR(255)
+        comment: "Brand code associated with the product"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 2
+    tableName: client_catalog.edm.campaign_metadata_pit
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: campaign_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the marketing campaign"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: start_date
+        type: TIMESTAMP
+        comment: "Start date of the campaign"
+      - name: end_date
+        type: TIMESTAMP
+        comment: "End date of the campaign"
+      - name: campaign_type
+        type: VARCHAR(255)
+        comment: "Type of campaign, e.g., brand awareness, sales"
+      - name: targeting_type
+        type: VARCHAR(255)
+        comment: "Targeting type used in the campaign, e.g., demographic, keyword-based"
+      - name: campaign_state
+        type: VARCHAR(255)
+        comment: "Current state of the campaign, e.g., active, paused, ended"
+      - name: daily_budget
+        type: DECIMAL(20,4)
+        comment: "Daily budget allocated for the campaign"
+      - name: campaign_name
+        type: VARCHAR(255)
+        comment: "Name of the marketing campaign"
+      - name: advertiser_id
+        type: VARCHAR(255)
+        comment: "Identifier for the advertiser responsible for the campaign"
+      - name: placement_id
+        type: VARCHAR(255)
+        comment: "Identifier for the placement of ads within the campaign"
+      - name: campaign_creation_time
+        type: TIMESTAMP
+        comment: "Timestamp when the campaign was created"
+      - name: campaign_modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the campaign was last modified"
+      - name: total_budget
+        type: DECIMAL(20,4)
+        comment: "Total budget allocated for the campaign"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 3
+    tableName: client_catalog.edm.campaign_performance_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: campaign_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the marketing campaign"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the performance data is applicable"
+      - name: impressions
+        type: DECIMAL(38,0)
+        comment: "Total number of times ads were viewed"
+      - name: clicks
+        type: DECIMAL(38,0)
+        comment: "Total number of clicks on ads"
+      - name: ad_spend
+        type: DECIMAL(20,4)
+        comment: "Total amount spent on the advertising campaign"
+      - name: attributed_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed sales associated with the campaign"
+      - name: attributed_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed orders associated with the campaign"
+      - name: attributed_units14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed units ordered associated with the campaign"
+      - name: incremental_fraction
+        type: DECIMAL(20,4)
+        comment: "incremental fraction for the campaign"
+      - name: attributed_ntb_units14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand units ordered with the campaign"
+      - name: attributed_ntb_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand orders associated with the campaign"
+      - name: attributed_ntb_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand sales associated with the campaign"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 4
+    tableName: client_catalog.edm.campaigns_keyword_metadata_pit
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: keyword_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the keyword"
+      - name: campaign_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the marketing campaign"
+      - name: adgroup_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the ad group within the campaign"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: keyword_text
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Text of the keyword used in the campaign"
+      - name: keyword_type
+        type: VARCHAR(255)
+        comment: "Type of keyword, e.g., branded, non-branded"
+      - name: keyword_bid
+        type: DECIMAL(20,4)
+        comment: "Bid amount for the keyword"
+      - name: keyword_status
+        type: VARCHAR(255)
+        comment: "Current status of the keyword, e.g., active, paused, deleted"
+      - name: match_type
+        type: VARCHAR(255)
+        comment: "Match type of the keyword, e.g., exact, phrase, broad"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 5
+    tableName: client_catalog.edm.campaigns_keyword_performance_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: keyword_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the keyword"
+      - name: campaign_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the marketing campaign"
+      - name: adgroup_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the ad group within the campaign"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the report data is applicable"
+      - name: keyword_text
+        type: VARCHAR(255)
+        comment: "Text of the keyword used in the campaign"
+      - name: match_type
+        type: VARCHAR(255)
+        comment: "Match type of the keyword, e.g., exact, phrase, broad"
+      - name: clicks
+        type: DECIMAL(38,0)
+        comment: "Total number of clicks received by the keyword"
+      - name: impressions
+        type: DECIMAL(38,0)
+        comment: "Total number of impressions received by the keyword"
+      - name: ad_spend
+        type: DECIMAL(20,4)
+        comment: "Total cost associated with the keyword"
+
+      - name: attributed_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed sales 14 days associated with the keyword"
+
+      - name: attributed_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed orders 14 days associated with the keyword"
+
+      - name: attributed_units14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed units ordered 14 days associated with the keyword"
+
+      - name: incremental_fraction
+        type: DECIMAL(20,4)
+        comment: "incremental fraction for the keyword"
+
+      - name: attributed_ntb_units14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand units ordered associated with the keyword"
+
+      - name: attributed_ntb_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand orders  associated with the keyword"
+
+      - name: attributed_ntb_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand sales associated with the keyword"
+
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 6
+    tableName: client_catalog.edm.campaigns_product_ads_performance_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: productad_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the product ad"
+
+      - name: product_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier of the product associated with the ad"
+
+      - name: adgroup_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Identifier for the ad group within the campaign"
+
+      - name: campaign_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Identifier of the campaign associated with the ad"
+
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer where the product ad is shown"
+
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the report data is applicable"
+      - name: clicks
+        type: DECIMAL(38,0)
+        comment: "Total number of clicks on the product ad"
+
+      - name: impressions
+        type: DECIMAL(38,0)
+        comment: "Total number of times the product ad was viewed"
+
+      - name: ad_spend
+        type: DECIMAL(20,4)
+        comment: "Total cost associated with the product ad"
+
+      - name: attributed_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed sales 14 days associated with the product ad"
+
+      - name: attributed_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed orders 14 days associated with the product ad"
+
+      - name: attributed_units14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed units ordered 14 day sassociated with the product ad"
+
+      - name: incremental_fraction
+        type: DECIMAL(20,4)
+        comment: "Incremental fraction for product ad"
+
+      - name: attributed_ntb_units14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand units ordered 14 day associated with the product ad"
+
+      - name: attributed_ntb_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand orders 14 days associated with the product ad"
+
+      - name: attributed_ntb_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total new to sales 14 days associated with the product ad"
+
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 7
+    tableName: client_catalog.edm.product_forecast_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: product_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier of the product"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the forecast data is applicable"
+      - name: forecast_source
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Source of the forecast data"
+      - name: point_estimate
+        type: DECIMAL(20,4)
+        addNotNullConstraint: true
+        comment: "Point estimate of the forecast"
+      - name: confidence_bound_lower
+        type: DECIMAL(20,4)
+        comment: "Lower bound of the confidence interval for the forecast"
+      - name: confidence_bound_upper
+        type: DECIMAL(20,4)
+        comment: "Upper bound of the confidence interval for the forecast"
+      - name: confidence_level
+        type: DECIMAL(20,4)
+        comment: "Confidence level of the forecast interval"
+      - name: type
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Type of forecast, e.g., sales, inventory"
+      - name: forecast_unit
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unit of measurement for the forecast, e.g., pieces, kilograms"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"

@@ -1,0 +1,7 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.media_recommendations AS
+      SELECT *
+      FROM client_catalog.omni.media_recommendations;

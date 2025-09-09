@@ -1,0 +1,50 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: NUM_GOOGLE_TRANSLATE_API_CALLS_SUCCESSFUL
+      type: decimal(38,0)
+  - id: 2
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: TOTAL_GOOGLE_TRANSLATE_TIME_SECS
+      type: DOUBLE
+  - id: 3
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: NUM_LIBRE_TRANSLATE_API_CALLS_SUCCESSFUL
+      type: decimal(38,0)
+  - id: 4
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: TOTAL_LIBRE_TRANSLATE_TIME_SECS
+      type: DOUBLE
+  - id: 5
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: TOTAL_GET_CACHE_TIME_SECS
+      type: DOUBLE
+  - id: 6
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: TOTAL_SET_CACHE_TIME_SECS
+      type: DOUBLE
+  - id: 7
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: NUM_TRANSLATE_CALLS
+      type: decimal(38,0)
+  - id: 8
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    alterationType: add_column
+    column:
+      name: TOTAL_ROW_PROCESSING_TIME_SECS
+      type: DOUBLE

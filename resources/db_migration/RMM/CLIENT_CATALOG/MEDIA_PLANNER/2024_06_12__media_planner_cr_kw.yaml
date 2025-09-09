@@ -1,0 +1,70 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_backfill_combined
+    tableMetaData:
+      team: "Media Planner"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Client ID"
+      - name: PROFILE_ID
+        type: DECIMAL(38,5)
+        comment: "Profile ID"
+      - name: PROFILE_NAME
+        type: STRING
+        comment: "Profile Name"
+      - name: PORTFOLIO_ID
+        type: DECIMAL(38,0)
+        comment: "Portfolio ID"
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: "Portfolio Name"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: CREATIVE_TYPE
+        type: STRING
+        comment: "Creative Type"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: STATE_LATEST
+        type: STRING
+        comment: "State Latest"
+      - name: SERVING_STATUS
+        type: STRING
+        comment: "Serving Status"
+      - name: TACTIC
+        type: STRING
+        comment: "Tactic"
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword ID"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38,4)
+        comment: "Attributed Sales 14 Days"
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: "Spend"
+      - name: TOTAL_CLICKS
+        type: DECIMAL(38,4)
+        comment: "Total Clicks"
+      - name: TOTAL_IMPRESSIONS
+        type: DECIMAL(38,4)
+        comment: "Total Impressions"
+      - name: ATTRIBUTEDSALESNEWTOBRAND14D
+        type: DECIMAL(38,4)
+        comment: "Attributed Sales New to Brand 14 Days"
+      - name: ATTRIBUTEDORDERS14D
+        type: DECIMAL(38,4)
+        comment: "Attributed Orders 14 Days"
+      - name: DATA_AVAILABLE_FROM_DATE
+        type: DATE
+        comment: "Data Available From Date"

@@ -1,0 +1,39 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.price_variance_master
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "client id"
+      - name: invoice_number
+        type: string
+        addNotNullConstraint: false
+        comment: "invoice number"
+      - name: invoice_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "invoice date"
+      - name: po
+        type: string
+        addNotNullConstraint: false
+        comment: "po"
+      - name: vendor
+        type: string
+        addNotNullConstraint: false
+        comment: "vendor"
+      - name: invoice_status
+        type: string
+        addNotNullConstraint: false
+        comment: "invoice status"
+      - name: client
+        type: string
+        addNotNullConstraint: false
+        comment: "client"
+      - name: FEED_DATE
+        type: timestamp
+        addNotNullConstraint: false
+        comment: "feed date"

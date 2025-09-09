@@ -1,0 +1,135 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.dsa_scorecard_target_sku_data
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: date
+        type: DATE
+        comment: "Date of the record"
+        partitionColumn: true
+      - name: client_id
+        type: STRING
+        comment: "Client identifier"
+        partitionColumn: true
+      - name: client_dsa
+        type: STRING
+        comment: "Client DSA identifier"
+      - name: product_id
+        type: STRING
+        comment: "Product identifier"
+      - name: dsa_mla_listed_products_in_stock
+        type: FLOAT
+        comment: "Average score for MLA listed products in stock measure"
+      - name: dsa_mla_listed_products_in_stock_target
+        type: FLOAT
+        comment: "Target value for MLA listed products in stock measure"
+      - name: dsa_mla_listed_products_current
+        type: FLOAT
+        comment: "Average score for MLA listed products current measure"
+      - name: dsa_mla_listed_products_current_target
+        type: FLOAT
+        comment: "Target value for MLA listed products current measure"
+      - name: dsa_has_description
+        type: FLOAT
+        comment: "Average score for has description measure"
+      - name: dsa_has_description_target
+        type: FLOAT
+        comment: "Target value for has description measure"
+      - name: dsa_has_enough_bullet_points
+        type: FLOAT
+        comment: "Average score for has enough bullet points measure"
+      - name: dsa_has_enough_bullet_points_target
+        type: FLOAT
+        comment: "Target value for has enough bullet points measure"
+      - name: dsa_has_enough_images
+        type: FLOAT
+        comment: "Average score for has enough images measure"
+      - name: dsa_has_enough_images_target
+        type: FLOAT
+        comment: "Target value for has enough images measure"
+      - name: dsa_has_rich_content
+        type: FLOAT
+        comment: "Average score for has rich content measure"
+      - name: dsa_has_rich_content_target
+        type: FLOAT
+        comment: "Target value for has rich content measure"
+      - name: dsa_has_video
+        type: FLOAT
+        comment: "Average score for has video measure"
+      - name: dsa_has_video_target
+        type: FLOAT
+        comment: "Target value for has video measure"
+      - name: dsa_has_gsi_match
+        type: FLOAT
+        comment: "Average score for has GSI match measure"
+      - name: dsa_has_gsi_match_target
+        type: FLOAT
+        comment: "Target value for has GSI match measure"
+      - name: dsa_has_gsn_keywords_in_title
+        type: FLOAT
+        comment: "Average score for has GSN keywords in title measure"
+      - name: dsa_has_gsn_keywords_in_title_target
+        type: FLOAT
+        comment: "Target value for has GSN keywords in title measure"
+      - name: dsa_bullet_points_tracker
+        type: FLOAT
+        comment: "Average score for bullet points tracker measure"
+      - name: dsa_bullet_points_tracker_target
+        type: FLOAT
+        comment: "Target value for bullet points tracker measure"
+      - name: dsa_has_good_rating_and_enough_review
+        type: FLOAT
+        comment: "Average score for has good rating and enough review measure"
+      - name: dsa_has_good_rating_and_enough_review_target
+        type: FLOAT
+        comment: "Target value for has good rating and enough review measure"
+      - name: dsa_average_review_pct
+        type: FLOAT
+        comment: "Average score for average review percentage measure"
+      - name: dsa_average_review_pct_target
+        type: FLOAT
+        comment: "Target value for average review percentage measure"
+      - name: dsa_average_review
+        type: FLOAT
+        comment: "Average score for average review measure"
+      - name: dsa_average_review_target
+        type: FLOAT
+        comment: "Target value for average review measure"
+      - name: dsa_has_enough_reviews
+        type: FLOAT
+        comment: "Average score for has enough reviews measure"
+      - name: dsa_has_enough_reviews_target
+        type: FLOAT
+        comment: "Target value for has enough reviews measure"
+      - name: dsa_review_count
+        type: FLOAT
+        comment: "Average score for review count measure"
+      - name: dsa_review_count_target
+        type: FLOAT
+        comment: "Target value for review count measure"
+      - name: dsa_content
+        type: FLOAT
+        comment: "Aggregated score for content measures"
+      - name: dsa_content_target
+        type: FLOAT
+        comment: "Aggregated target value for content measures"
+      - name: dsa_availability
+        type: FLOAT
+        comment: "Aggregated score for availability measures"
+      - name: dsa_availability_target
+        type: FLOAT
+        comment: "Aggregated target value for availability measures"
+      - name: dsa_ratings_and_reviews
+        type: FLOAT
+        comment: "Aggregated score for ratings and reviews measures"
+      - name: dsa_ratings_and_reviews_target
+        type: FLOAT
+        comment: "Aggregated target value for ratings and reviews measures"
+      - name: dsa_overall
+        type: FLOAT
+        comment: "Overall aggregated score across all measures"
+      - name: dsa_overall_target
+        type: FLOAT
+        comment: "Overall aggregated target value across all measures"

@@ -1,0 +1,46 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.common_taxonomy_configs
+    tableMetaData:
+      team: "RMM"
+    columns:
+
+      - name: entity_column
+        type: STRING
+        comment: "Unique Key for Entity"
+      - name: entity_type
+        type: STRING
+        comment: "Name of the Entity"
+      - name: retailer
+        type: STRING
+        comment: "retailer name"
+      - name: workbench_table
+        type: STRING
+        comment: "source table for corresponding entity and retailer"
+      - name: filter_table
+        type: STRING
+        comment: "Filter view which contains union of taxonomy and rmm data"
+      - name: defaultMetrics
+        type: ARRAY<STRING>
+        comment: "Metrics which needs to shown on UI"
+      - name: filters
+        type: MAP<STRING, STRING>
+        comment: "filters which will be used while fetching the taxonomy data"
+      - name: date_dimension
+        type: STRING
+        comment: "dimension which is being used to get the latest data"
+      - name: order_by
+        type: STRING
+        comment: "will be used in sorting of data"
+      - name: download_default_metrics
+        type: ARRAY<STRING>
+        comment: "List of metrics which needs to be shown in excel sheet"
+      - name: ui_metadata
+        type: STRING
+        comment: "Ui metadata which is being used on UI side"
+      - name: internal_metadata
+        type: STRING
+        comment: "metadata which is being used on backend side"
+
+

@@ -1,0 +1,27 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.edm_aggregators_audit
+    tableMetaData:
+      team: "abc"
+    columns:
+      - name: run_id
+        type: varchar(50)
+        comment: "run_id for EDM workflows"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: false
+        comment: "retailer_id"
+      - name: client_id
+        type: INT
+        comment: "client_id"
+      - name: aggregator_name
+        type: VARCHAR(100)
+        comment: "aggregator_name"
+      - name: status
+        type: VARCHAR(50)
+        comment: "execution status of the aggregator"
+      
+       
+      
+  

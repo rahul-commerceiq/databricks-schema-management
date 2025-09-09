@@ -1,0 +1,26 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.STRATEGY_RECOMMENDATION_MAPPING
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: ID
+        type: decimal(38,0)
+        comment: "ID"
+      - name: STRATEGY_NAME
+        type: VARCHAR(1000)
+        comment: "STRATEGY NAME"
+      - name: STRATEGY_DESCRIPTION
+        type: VARCHAR(50000)
+        comment: "STRATEGY DESCRIPTION"
+      - name: RECOMMENDATION_NAME
+        type: VARCHAR(1000)
+        comment: "RECOMMENDATION NAME"
+      - name: RECOMMENDATION_TYPE
+        type: VARCHAR(1000)
+        comment: "RECOMMENDATION TYPE"
+      - name: RECOMMENDATION_GROUP
+        type: VARCHAR(1000)
+        comment: "RECOMMENDATION GROUP"
+

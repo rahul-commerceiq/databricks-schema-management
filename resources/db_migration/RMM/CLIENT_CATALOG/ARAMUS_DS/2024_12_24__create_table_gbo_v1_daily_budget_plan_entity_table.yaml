@@ -1,0 +1,56 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_daily_budget_plan_entity_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: PLAN_VERSION_ID
+        type: STRING
+        comment: "Plan version id to maintain different plans"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Creation time of the entry"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the budget plan entity"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date for which plan needs to be fetched"
+      - name: DAY_BUDGET
+        type: DECIMAL(18, 2)
+        comment: "Budget for the feed date"
+      - name: GOAL
+        type: DECIMAL(18, 2)
+        comment: "Metric value to optimize for"
+      - name: GOAL_TYPE
+        type: STRING
+        comment: "Metric to optimize for"
+      - name: CONSTRAINTS
+        type: MAP<STRING, STRING>
+        comment: "JSON of all the constraints which applies to this budget plan entity"
+      - name: BUDGET_PLAN_ENTITY_NAME
+        type: STRING
+        comment: "Budget plan entity name"
+      - name: BUDGET_PLAN_ENTITY_NAME_DETAILS
+        type: STRING
+        comment: "Full details including the level1name, values in a JSON format"
+      - name: BUDGET_GRANULARITY
+        type: STRING
+        comment: "Granularity of the budget"
+      - name: BUDGET_OPTIMIZATION_PERIOD
+        type: STRING
+        comment: "Start and end date of the budget for which plan was uploaded"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Extra variable to store additional details"

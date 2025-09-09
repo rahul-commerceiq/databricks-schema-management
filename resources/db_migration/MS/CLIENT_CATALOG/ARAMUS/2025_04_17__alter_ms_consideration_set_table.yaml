@@ -1,0 +1,20 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.ms_consideration_set
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+  - id: 2
+    tableName: client_catalog.aramus.ms_consideration_set
+    alterationType: add_column
+    column:
+      name: COMMENTS
+      type: STRING
+  - id: 3
+    tableName: client_catalog.aramus.ms_consideration_set
+    alterationType: add_column
+    column:
+      name: SCRAPE_DATE
+      type: TIMESTAMP
+      comment: "The last scrap_date of the SKU when there was any change in the signals"

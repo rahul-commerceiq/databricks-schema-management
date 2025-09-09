@@ -1,0 +1,178 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.costco_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.costco_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.costco_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.costco_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.albertsons_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.albertsons_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 4
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.albertsons_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.albertsons_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 5
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.target_rms_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.target_rms_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 6
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.target_rms_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.target_rms_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 7
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.asda_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.asda_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 8
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.asda_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.asda_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 9
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.cvs_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.cvs_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 10
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.cvs_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.cvs_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 11
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.meijer_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.meijer_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 12
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.meijer_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.meijer_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 13
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.shipt_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.shipt_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 14
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.shipt_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.shipt_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 15
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.target_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.target_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 16
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.target_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.target_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 17
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.walgreen_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.walgreen_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 18
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.walgreen_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.walgreen_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 19
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.walmart_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.walmart_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 20
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.walmart_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.walmart_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 21
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.fresh_direct_criteo_cubes.catalog_filter_view AS
+        SELECT *  FROM client_catalog.fresh_direct_criteo_cubes.catalog_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 22
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.fresh_direct_criteo_cubes.lineitem_filter_view AS
+        SELECT *  FROM client_catalog.fresh_direct_criteo_cubes.lineitem_filter_view
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())

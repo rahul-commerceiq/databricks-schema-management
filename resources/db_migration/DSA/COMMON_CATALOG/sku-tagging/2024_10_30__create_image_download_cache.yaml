@@ -1,0 +1,30 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.image_download_cache
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "run date"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"
+      - name: IMAGE_PATH
+        type: STRING
+        comment: "image download path in DBX"
+ 

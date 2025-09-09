@@ -1,0 +1,496 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.omni_product_data_output_ms
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: 'Client Id'
+      - name: ID
+        type: string
+        comment: 'Id'
+      - name: RETAILER_ID
+        type: decimal(38,0)
+        comment: 'Retailer Id'
+      - name: MERCHANT_ID
+        type: string
+        comment: 'Merchant Id'
+      - name: SEARCH_TERM
+        type: string
+        comment: 'Search Term'
+      - name: NODE_ID
+        type: string
+        comment: 'Node Id'
+      - name: IS_DEEPCRAWL
+        type: boolean
+        comment: 'Is Deepcrawl'
+      - name: PRODUCT_URL
+        type: string
+        comment: 'Product Url'
+      - name: TITLE
+        type: string
+        comment: 'Title'
+      - name: BRAND_NAME
+        type: string
+        comment: 'Brand Name'
+      - name: CATEGORY
+        type: string
+        comment: 'Category'
+      - name: RATING_COUNT
+        type: decimal(38,0)
+        comment: 'Rating Count'
+      - name: AVG_RATING
+        type: decimal(38,4)
+        comment: 'Avg Rating'
+      - name: LIST_PRICE
+        type: decimal(38,4)
+        comment: 'List Price'
+      - name: OFFER_PRICE
+        type: decimal(38,4)
+        comment: 'Offer Price'
+      - name: IMAGE_URL
+        type: string
+        comment: 'Image Url'
+      - name: CURRENCY
+        type: string
+        comment: 'Currency'
+      - name: CRAWL_TIME
+        type: timestamp
+        comment: 'Crawl Time'
+      - name: CREATED_AT
+        type: timestamp
+        comment: 'Created At'
+      - name: TAG
+        type: string
+        comment: 'Tag'
+      - name: OTHER_ATTRIBUTES
+        type: string
+        comment: 'Other Attributes'
+      - name: DESCRIPTION
+        type: string
+        comment: 'Description'
+      - name: IS_DISCONTINUED_BY_MANUFACTURER
+        type: boolean
+        comment: 'Is Discontinued By Manufacturer'
+      - name: MODEL_NUMBER
+        type: string
+        comment: 'Model Number'
+      - name: EAN
+        type: string
+        comment: 'Ean'
+      - name: UPC
+        type: string
+        comment: 'Upc'
+      - name: ISBN
+        type: string
+        comment: 'Isbn'
+      - name: MANUFACTURER
+        type: string
+        comment: 'Manufacturer'
+      - name: MPN
+        type: string
+        comment: 'Mpn'
+      - name: IS_ADD_ON
+        type: boolean
+        comment: 'Is Add On'
+      - name: CUSTOMER_REVIEWS_COUNT
+        type: decimal(38,0)
+        comment: 'Customer Reviews Count'
+      - name: BEST_SELLER_RANK
+        type: array<string>
+        comment: 'Best Seller Rank'
+      - name: UNIT_PRICE
+        type: decimal(38,0)
+        comment: 'Unit Price'
+      - name: ZIP_CODE
+        type: string
+        comment: 'Zip Code'
+      - name: AVAILABILITY_STATUS
+        type: string
+        comment: 'Availability Status'
+      - name: COUPON_AVAILABLE
+        type: boolean
+        comment: 'Coupon Available'
+      - name: COUPON_DISCOUNT
+        type: boolean
+        comment: 'Coupon Discount'
+      - name: MSRP
+        type: decimal(38,0)
+        comment: 'Msrp'
+      - name: IN_STORE_ONLY
+        type: boolean
+        comment: 'In Store Only'
+      - name: PRE_ORDER
+        type: boolean
+        comment: 'Pre Order'
+      - name: VARIATION_COLOR
+        type: string
+        comment: 'Variation Color'
+      - name: VARIATION_SIZE
+        type: string
+        comment: 'Variation Size'
+      - name: VARIATION_STYLE
+        type: string
+        comment: 'Variation Style'
+      - name: VARIATION_CONDITION
+        type: string
+        comment: 'Variation Condition'
+      - name: PACK_SIZE
+        type: decimal(38,0)
+        comment: 'Pack Size'
+      - name: HAS_VARIATIONS
+        type: boolean
+        comment: 'Has Variations'
+      - name: STAR1_PRODUCT_RATING
+        type: decimal(38,0)
+        comment: 'Star1 Product Rating'
+      - name: STAR2_PRODUCT_RATING
+        type: decimal(38,0)
+        comment: 'Star2 Product Rating'
+      - name: STAR3_PRODUCT_RATING
+        type: decimal(38,0)
+        comment: 'Star3 Product Rating'
+      - name: STAR4_PRODUCT_RATING
+        type: decimal(38,0)
+        comment: 'Star4 Product Rating'
+      - name: STAR5_PRODUCT_RATING
+        type: decimal(38,0)
+        comment: 'Star5 Product Rating'
+      - name: COMP_SKU
+        type: string
+        comment: 'Comp Sku'
+      - name: SCRAPER_STATUS
+        type: string
+        comment: 'Scraper Status'
+      - name: CATEGORY_LEVEL_1
+        type: string
+        comment: 'Category Level 1'
+      - name: BSR_RANK_1
+        type: decimal(38,0)
+        comment: 'Bsr Rank 1'
+      - name: BSR_RANK_2
+        type: decimal(38,0)
+        comment: 'Bsr Rank 2'
+      - name: BSR_RANK_3
+        type: decimal(38,0)
+        comment: 'Bsr Rank 3'
+      - name: BSR_RANK_1_TEXT
+        type: string
+        comment: 'Bsr Rank 1 Text'
+      - name: BSR_RANK_2_TEXT
+        type: string
+        comment: 'Bsr Rank 2 Text'
+      - name: BSR_RANK_3_TEXT
+        type: string
+        comment: 'Bsr Rank 3 Text'
+      - name: ABOUT_ITEM
+        type: string
+        comment: 'About Item'
+      - name: PRODUCT_OVERVIEW
+        type: string
+        comment: 'Product Overview'
+      - name: COMP_STATUS
+        type: string
+        comment: 'Comp Status'
+      - name: SCRAPED_SKU
+        type: string
+        comment: 'Scraped Sku'
+      - name: VARIANT_JSON
+        type: string
+        comment: 'Variant Json'
+      - name: SAS_OFFER_PRICE
+        type: decimal(12,2)
+        comment: 'Sas Offer Price'
+      - name: SAS_PROMO_PRICE
+        type: decimal(12,2)
+        comment: 'Sas Promo Price'
+      - name: SAS_SELLER_NAME
+        type: string
+        comment: 'Sas Seller Name'
+      - name: SAS_SELLER_RATING
+        type: decimal(5,2)
+        comment: 'Sas Seller Rating'
+      - name: SAS_SELLER_REVIEWS_COUNT
+        type: decimal(38,0)
+        comment: 'Sas Seller Reviews Count'
+      - name: SAS_SHIPPING_CHARGE
+        type: decimal(12,2)
+        comment: 'Sas Shipping Charge'
+      - name: SAS_IS_BUYBOX
+        type: decimal(38,0)
+        comment: 'Sas Is Buybox'
+      - name: FBR_OFFER_PRICE
+        type: decimal(12,2)
+        comment: 'Fbr Offer Price'
+      - name: FBR_PROMO_PRICE
+        type: decimal(12,2)
+        comment: 'Fbr Promo Price'
+      - name: FBR_SELLER_NAME
+        type: string
+        comment: 'Fbr Seller Name'
+      - name: FBR_SELLER_RATING
+        type: decimal(5,2)
+        comment: 'Fbr Seller Rating'
+      - name: FBR_SELLER_REVIEWS_COUNT
+        type: decimal(38,0)
+        comment: 'Fbr Seller Reviews Count'
+      - name: FBR_SHIPPING_CHARGE
+        type: decimal(12,2)
+        comment: 'Fbr Shipping Charge'
+      - name: THIRD_PARTY_OFFER_PRICE
+        type: decimal(12,2)
+        comment: 'Third Party Offer Price'
+      - name: THIRD_PARTY_PROMO_PRICE
+        type: decimal(12,2)
+        comment: 'Third Party Promo Price'
+      - name: THIRD_PARTY_SELLER_NAME
+        type: string
+        comment: 'Third Party Seller Name'
+      - name: THIRD_PARTY_SELLER_RATING
+        type: decimal(5,2)
+        comment: 'Third Party Seller Rating'
+      - name: THIRD_PARTY_SELLER_REVIEWS_COUNT
+        type: decimal(38,0)
+        comment: 'Third Party Seller Reviews Count'
+      - name: THIRD_PARTY_SHIPPING_CHARGE
+        type: decimal(12,2)
+        comment: 'Third Party Shipping Charge'
+      - name: UNKN_OFFER_PRICE
+        type: decimal(12,2)
+        comment: 'Unkn Offer Price'
+      - name: UNKN_PROMO_PRICE
+        type: decimal(12,2)
+        comment: 'Unkn Promo Price'
+      - name: UNKN_SELLER_NAME
+        type: string
+        comment: 'Unkn Seller Name'
+      - name: UNKN_SELLER_RATING
+        type: decimal(5,2)
+        comment: 'Unkn Seller Rating'
+      - name: UNKN_SELLER_REVIEWS_COUNT
+        type: decimal(38,0)
+        comment: 'Unkn Seller Reviews Count'
+      - name: UNKN_SHIPPING_CHARGE
+        type: decimal(12,2)
+        comment: 'Unkn Shipping Charge'
+      - name: BUYBOX_OFFER_PRICE
+        type: decimal(12,2)
+        comment: 'Buybox Offer Price'
+      - name: BUYBOX_PROMO_PRICE
+        type: decimal(12,2)
+        comment: 'Buybox Promo Price'
+      - name: BUYBOX_SELLER_NAME
+        type: string
+        comment: 'Buybox Seller Name'
+      - name: BUYBOX_SELLER_RATING
+        type: decimal(5,2)
+        comment: 'Buybox Seller Rating'
+      - name: BUYBOX_SELLER_REVIEWS_COUNT
+        type: decimal(38,0)
+        comment: 'Buybox Seller Reviews Count'
+      - name: BUYBOX_SHIPPING_CHARGE
+        type: decimal(12,2)
+        comment: 'Buybox Shipping Charge'
+      - name: OPTIONAL_FLAGS
+        type: string
+        comment: 'Optional Flags'
+      - name: OPTIONAL_TEXT_FIELDS
+        type: string
+        comment: 'Optional Text Fields'
+      - name: OPTIONAL_FIELDS
+        type: string
+        comment: 'Optional Fields'
+      - name: OMNI_SEARCH_PRODUCT_MAPPING_ID
+        type: string
+        comment: 'Omni Search Product Mapping Id'
+      - name: ZIPCODE
+        type: string
+        comment: 'Zipcode'
+      - name: SHIPPING_INFO
+        type: string
+        comment: 'Shipping Info'
+      - name: SPECIFICATIONS
+        type: string
+        comment: 'Specifications'
+      - name: INGREDIENTS
+        type: string
+        comment: 'Ingredients'
+      - name: TAXONOMY_ID
+        type: decimal(38,0)
+        comment: 'Taxonomy Id'
+      - name: VARIANT_LIST
+        type: string
+        comment: 'Variant List'
+  - id: 2
+    tableName: client_catalog.aramus.omni_parent_child_mapping_ms
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: 'Client Id'
+      - name: ID
+        type: string
+        comment: 'Id'
+      - name: OMNI_PRODUCT_DATA_OUTPUT_ID
+        type: string
+        comment: 'Omni Product Data Output Id'
+      - name: TAG
+        type: string
+        comment: 'Tag'
+      - name: PARENT_SKU
+        type: string
+        comment: 'Parent Sku'
+      - name: CHILD_SKU
+        type: string
+        comment: 'Child Sku'
+      - name: RETAILER_ID
+        type: decimal(38,0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: timestamp
+        comment: 'Feed Date'
+      - name: ZIP_CODE
+        type: string
+        comment: 'Zip Code'
+  - id: 3
+    tableName: client_catalog.aramus.omni_search_data_output_ms
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: 'Client Id'
+      - name: ID
+        type: string
+        comment: 'Id'
+      - name: SEARCH_TERM
+        type: string
+        comment: 'Search Term'
+      - name: RETAILER_ID
+        type: decimal(38,0)
+        comment: 'Retailer Id'
+      - name: IS_LAST_PAGE
+        type: boolean
+        comment: 'Is Last Page'
+      - name: SCRAPER_STATUS
+        type: string
+        comment: 'Scraper Status'
+      - name: LISTING_PAGE
+        type: decimal(38,0)
+        comment: 'Listing Page'
+      - name: CRAWL_TIME
+        type: timestamp
+        comment: 'Crawl Time'
+      - name: SCRAPE_TIME
+        type: timestamp
+        comment: 'Scrape Time'
+      - name: CREATED_AT
+        type: timestamp
+        comment: 'Created At'
+      - name: URL
+        type: string
+        comment: 'Url'
+      - name: OTHER_ATTRIBUTES
+        type: string
+        comment: 'Other Attributes'
+      - name: NODE_ID
+        type: string
+        comment: 'Node Id'
+      - name: TAXONOMY_ID
+        type: decimal(38,0)
+        comment: 'Taxonomy Id'
+      - name: PAGE_TYPE
+        type: string
+        comment: 'Page Type'
+      - name: TAG
+        type: string
+        comment: 'Tag'
+      - name: OPTIONAL_TEXT_FIELDS
+        type: string
+        comment: 'Optional Text Fields'
+  - id: 4
+    tableName: client_catalog.aramus.omni_search_product_mapping_ms
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: 'Client Id'
+      - name: ID
+        type: string
+        comment: 'Id'
+      - name: SKU
+        type: string
+        comment: 'Sku'
+      - name: TITLE
+        type: string
+        comment: 'Title'
+      - name: IS_LAST_PAGE
+        type: boolean
+        comment: 'Is Last Page'
+      - name: SEARCH_TERM
+        type: string
+        comment: 'Search Term'
+      - name: NODE_ID
+        type: string
+        comment: 'Node Id'
+      - name: RETAILER_ID
+        type: decimal(38,0)
+        comment: 'Retailer Id'
+      - name: LISTING_TYPE
+        type: string
+        comment: 'Listing Type'
+      - name: LISTING_RANK
+        type: decimal(38,0)
+        comment: 'Listing Rank'
+      - name: LISTING_CATEGORY_RANK
+        type: decimal(38,0)
+        comment: 'Listing Category Rank'
+      - name: LISTING_PAGE
+        type: decimal(38,0)
+        comment: 'Listing Page'
+      - name: SKU_URL
+        type: string
+        comment: 'Sku Url'
+      - name: TAG
+        type: string
+        comment: 'Tag'
+      - name: CRAWL_TIME
+        type: timestamp
+        comment: 'Crawl Time'
+      - name: CREATED_AT
+        type: timestamp
+        comment: 'Created At'
+      - name: OTHER_ATTRIBUTES
+        type: string
+        comment: 'Other Attributes'
+      - name: CALL_TO_ACTION_TEXT
+        type: string
+        comment: 'Call To Action Text'
+      - name: SELLER_NAME
+        type: string
+        comment: 'Seller Name'
+      - name: BADGE
+        type: string
+        comment: 'Badge'
+      - name: LIST_PRICE
+        type: decimal(38,0)
+        comment: 'List Price'
+      - name: OFFER_PRICE
+        type: decimal(38,0)
+        comment: 'Offer Price'
+      - name: TAXONOMY_ID
+        type: decimal(38,0)
+        comment: 'Taxonomy Id'
+      - name: PAGE_TYPE
+        type: string
+        comment: 'Page Type'
+      - name: TOTAL_RATING_COUNT
+        type: decimal(38,0)
+        comment: 'Total Rating Count'
+      - name: RATING_NUMBER
+        type: decimal(38,2)
+        comment: 'Rating Number'

@@ -1,0 +1,36 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: orders_in_transit
+      type: INTEGER
+  - id: 2
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: po_fill_rate
+      type: DECIMAL(10,4)
+  - id: 3
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: promo_sales
+      type: DECIMAL(32,4)
+  - id: 4
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: promo_sales_units
+      type: INTEGER
+  - id: 5
+    tableName: client_catalog.edm.product_metrics
+    alterationType: add_column
+    column:
+      name: promo_sales_rate
+      type: DECIMAL(10,4)
+
+
+
+      

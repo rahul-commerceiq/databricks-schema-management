@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.crawl_metrics
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: metric_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the metric"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date for which metric is reported"
+      - name: Overall
+        type: BIGINT
+        comment: "Total metric count"
+      - name: Web
+        type: BIGINT
+        comment: "Metric count from Web"
+      - name: API
+        type: BIGINT
+        comment: "Metric count from API"
+      - name: MI
+        type: BIGINT
+        comment: "Metric count from MI"
+      - name: '3P'
+        type: BIGINT
+        comment: "Metric count from 3P sources"
+      - name: created_at
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+

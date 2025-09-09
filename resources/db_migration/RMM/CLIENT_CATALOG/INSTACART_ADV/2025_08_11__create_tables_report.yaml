@@ -1,0 +1,771 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_adv.dsp_campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: CPM
+        type: DECIMAL(38,4)
+        comment: 'Cost per impression (CPM) - cost per 1,000 impressions'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Click through rate'
+      - name: DIRECT_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using last-touch attribution'
+      - name: DIRECT_ROAS_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using linear attribution'
+      - name: DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: HALO_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: HALO_ROAS_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using linear attribution'
+      - name: HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using last-touch attribution'
+      - name: HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using linear attribution'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: NTB_DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: NTB_DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using linear attribution'
+      - name: PERCENT_NTB_DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: PERCENT_NTB_DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using last-touch attribution'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 2
+    tableName: client_catalog.instacart_adv.dsp_adgroups
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'The name of the ad group'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: CPM
+        type: DECIMAL(38,4)
+        comment: 'Cost per impression (CPM) - cost per 1,000 impressions'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Click through rate'
+      - name: DIRECT_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using last-touch attribution'
+      - name: DIRECT_ROAS_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using linear attribution'
+      - name: DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: HALO_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: HALO_ROAS_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using linear attribution'
+      - name: HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using last-touch attribution'
+      - name: HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using linear attribution'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: NTB_DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: NTB_DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using linear attribution'
+      - name: PERCENT_NTB_DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: PERCENT_NTB_DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using last-touch attribution'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 3
+    tableName: client_catalog.instacart_adv.dsp_keywords
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'The name of the ad group'
+      - name: KEYWORD_NAME
+        type: STRING
+        comment: 'The search term for display ads'
+      - name: EVENT_KEYWORD_NAME
+        type: STRING
+        comment: 'The keyword text'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: CPM
+        type: DECIMAL(38,4)
+        comment: 'Cost per impression (CPM) - cost per 1,000 impressions'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Click through rate'
+      - name: DIRECT_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using last-touch attribution'
+      - name: DIRECT_ROAS_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using linear attribution'
+      - name: DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: HALO_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: HALO_ROAS_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using linear attribution'
+      - name: HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using last-touch attribution'
+      - name: HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using linear attribution'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: NTB_DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: NTB_DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using linear attribution'
+      - name: PERCENT_NTB_DIRECT_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: PERCENT_NTB_DIRECT_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using last-touch attribution'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 4
+    tableName: client_catalog.instacart_adv.dsp_products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: PRODUCT_ID
+        type: DECIMAL(38,0)
+        comment: 'The unique identifier for the product'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: NTB_ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: PERCENT_NTB_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand attributed sales calculated using last-touch attribution'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 5
+    tableName: client_catalog.instacart_adv.video_campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Click through rate'
+      - name: CPM
+        type: DECIMAL(38,4)
+        comment: 'Cost per impression (CPM) - cost per 1,000 impressions'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: VTR
+        type: DECIMAL(38,4)
+        comment: 'View through rate'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: TWO_SECOND_VIEWS
+        type: DECIMAL(38,0)
+        comment: '2-second views'
+      - name: ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: ROAS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using linear attribution'
+      - name: ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using last-touch attribution'
+      - name: NTB_ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: HALO_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using linear attribution'
+      - name: HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using last-touch attribution'
+      - name: HALO_ROAS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: HALO_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using linear attribution'
+      - name: PERCENT_NTB_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: PERCENT_NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using last-touch attribution'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 6
+    tableName: client_catalog.instacart_adv.video_adgroups
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'The name of the ad group'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Click through rate'
+      - name: CPM
+        type: DECIMAL(38,4)
+        comment: 'Cost per impression (CPM) - cost per 1,000 impressions'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: VTR
+        type: DECIMAL(38,4)
+        comment: 'View through rate'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: TWO_SECOND_VIEWS
+        type: DECIMAL(38,0)
+        comment: '2-second views'
+      - name: ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: ROAS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using linear attribution'
+      - name: ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using last-touch attribution'
+      - name: NTB_ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: HALO_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using linear attribution'
+      - name: HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using last-touch attribution'
+      - name: HALO_ROAS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: HALO_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using linear attribution'
+      - name: PERCENT_NTB_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: PERCENT_NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using last-touch attribution'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 7
+    tableName: client_catalog.instacart_adv.video_keywords
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'The name of the ad group'
+      - name: KEYWORD_NAME
+        type: STRING
+        comment: 'The value of the keyword'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Click through rate'
+      - name: CPM
+        type: DECIMAL(38,4)
+        comment: 'Cost per impression (CPM) - cost per 1,000 impressions'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: VTR
+        type: DECIMAL(38,4)
+        comment: 'View through rate'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: TWO_SECOND_VIEWS
+        type: DECIMAL(38,0)
+        comment: '2-second views'
+      - name: ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: ROAS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using linear attribution'
+      - name: ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Return on ads spend calculated using last-touch attribution'
+      - name: NTB_ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: HALO_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using linear attribution'
+      - name: HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo sales calculated using last-touch attribution'
+      - name: HALO_ROAS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: HALO_ROAS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Halo return on ad spend calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using last-touch attribution'
+      - name: NTB_HALO_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand halo sales calculated using linear attribution'
+      - name: PERCENT_NTB_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: PERCENT_NTB_HALO_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_HALO_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of halo sales that is new-to-brand calculated using last-touch attribution'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+  - id: 8
+    tableName: client_catalog.instacart_adv.video_products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'The name of the campaign'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'The id of the Campaign'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'The id of the ad group'
+      - name: PRODUCT_ID
+        type: DECIMAL(38,0)
+        comment: 'The unique identifier for the product'
+      - name: EVENT_DATE
+        type: DATE
+        comment: 'Date. Recorded in YYYY-MM-DD format. All dates are in PST'
+      - name: ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using linear attribution'
+      - name: ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed sales calculated using last-touch attribution'
+      - name: ATTRIBUTED_UNITS_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using linear attribution'
+      - name: ATTRIBUTED_UNITS_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Attributed units calculated using last-touch attribution'
+      - name: NTB_ATTRIBUTED_SALES_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using linear attribution'
+      - name: NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'New-to-brand attributed sales calculated using last-touch attribution'
+      - name: PERCENT_NTB_SALES_MULTI_TOUCH_LINEAR
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using linear attribution'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES_LAST_TOUCH
+        type: DECIMAL(38,4)
+        comment: 'Percentage of attributed sales that is new-to-brand calculated using last-touch attribution'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+

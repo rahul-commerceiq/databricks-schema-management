@@ -1,0 +1,139 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_cubes.sov_search_term_level_performance_core_output_v1
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 2 Count'
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 2 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 5 Count'
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 5 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 2 Count'
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 2 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 5 Count'
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 5 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 2 Count'
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 2 Count'
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 3 Count'
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 3 Count'
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 5 Count'
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 5 Count'
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 10 Count'
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 2 Count'
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 2 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 5 Count'
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 5 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'

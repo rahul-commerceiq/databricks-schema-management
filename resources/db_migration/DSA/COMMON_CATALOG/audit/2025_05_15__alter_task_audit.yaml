@@ -1,0 +1,65 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: task.params.page.maxDepth
+      type: INT
+      comment: "This column contains max depth value for the page"
+
+  - id: 2
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: task.params.url
+      type: INT
+      comment: "URL of the seed"
+
+  - id: 3
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: task.clients
+      type: ARRAY<STRUCT<id STRING, universe STRING, account STRING>>
+      comment: "This column contains client information for the task"
+
+  - id: 4
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: task.metadata
+      type: VARIANT
+      comment: "This column contains metadata information for the task"
+
+  - id: 5
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: state
+      type: STRING
+      comment: "This column contains the state of the seed"
+
+  - id: 6
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: source
+      type: STRING
+      comment: "This column contains the source of the task"
+
+  - id: 7
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: providerMetadata
+      type: STRUCT<provider STRING, jobId STRING>
+      comment: "This column contains provider metadata information for the task"
+
+  - id: 8
+    tableName: common_catalog.audit.task_audit
+    alterationType: add_column
+    column:
+      name: descriptorUrl
+      type: STRING
+      comment: "This column contains the URL of the descriptor file"

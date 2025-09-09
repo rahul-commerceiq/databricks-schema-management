@@ -1,0 +1,56 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.table_1
+    tableMetaData:
+      team: "abc"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        comment: "Description for column1"
+        partitionColumn: true
+      - name: column2
+        type: BIGINT
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        partitionColumn: true
+        comment: "Description for column2"
+      - name: client_id
+        type: LONG
+        comment: "Description for client_id"
+
+  - id: 2
+    tableName: client_catalog.temp.table_2
+    tableMetaData:
+      team: "abc"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        comment: "Description for column1"
+      - name: column2
+        type: BIGINT
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        comment: "Description for column2"
+      - name: client_id
+        type: LONG
+        comment: "Description for client_id"
+  - id: 1
+    tableName: client_catalog.temp.table_3
+    tableMetaData:
+      team: "abc"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        comment: "Description for column1"
+      - name: column2
+        type: BIGINT
+        comment: "Description for column2"
+      - name: client_id
+        type: LONG
+        comment: "Description for client_id"
+        autoIncrement: true

@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.archive_gbo_index_output
+    alterationType: add_column
+    column:
+      name: seasonal_overall
+      type: DOUBLE
+      comment: "Seasonal Overall"

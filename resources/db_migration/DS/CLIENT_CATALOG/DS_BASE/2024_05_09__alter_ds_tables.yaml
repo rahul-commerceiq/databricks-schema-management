@@ -1,0 +1,62 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ds_base.category_search_mapping
+    alterationType: add_column
+    column:
+      name: sub_category_2
+      type: STRING
+    column:
+      name: sub_category_3
+      type: STRING
+    column:
+      name: sub_category_4
+      type: STRING      
+  - id: 2
+    tableName: client_catalog.ds_base.theme_percentage
+    alterationType: add_column
+    column:
+      name: sub_category_2
+      type: STRING
+    column:
+      name: sub_category_3
+      type: STRING
+    column:
+      name: sub_category_4
+      type: STRING
+  - id: 3
+    tableName: client_catalog.ds_base.theme_search_term_mapping
+    alterationType: add_column
+    column:
+      name: sub_category_2
+      type: STRING
+    column:
+      name: sub_category_3
+      type: STRING
+    column:
+      name: sub_category_4
+      type: STRING
+  - id: 4
+    tableName: client_catalog.ds_base.trend_brand_share
+    alterationType: add_column
+    column:
+      name: sub_category_2
+      type: STRING
+    column:
+      name: sub_category_3
+      type: STRING
+    column:
+      name: sub_category_4
+      type: STRING
+  - id: 5
+    tableName: client_catalog.ds_base.trend_percentage
+    alterationType: add_column
+    column:
+      name: sub_category_2
+      type: STRING
+    column:
+      name: sub_category_3
+      type: STRING
+    column:
+      name: sub_category_4
+      type: STRING

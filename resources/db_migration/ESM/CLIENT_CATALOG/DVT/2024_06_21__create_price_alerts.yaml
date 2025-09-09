@@ -1,0 +1,67 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dvt.price_alerts_edlp
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ASIN
+        type: string
+        comment: "asin"
+      - name: EDLP
+        type: decimal(38,2)
+        comment: "edlp"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: CATEGORY
+        type: string
+        comment: "category"
+      - name: SUBCATEGORY
+        type: string
+        comment: "subcategory"
+      - name: FIVE_DIGIT_SKU
+        type: decimal(38,0)
+        comment: "five digit sku"
+      - name: BRAND
+        type: string
+        comment: "brand"
+      - name: SUB_BRAND
+        type: string
+        comment: "sub brand"
+      - name: PACK_SIZE
+        type: string
+        comment: "pack size"
+      - name: DESCRIPTION
+        type: string
+        comment: "description"
+      - name: BU
+        type: string
+        comment: "bu"
+      - name: FAMILY_GROUP
+        type: decimal(38,0)
+        comment: "family group"
+      - name: T12W_ASP
+        type: decimal(38,2)
+        comment: "t12w asp"
+      - name: SKU
+        type: string
+        comment: "sku"
+      - name: WALMART_URL
+        type: string
+        comment: "walmart url"
+      - name: TARGET_URL
+        type: string
+        comment: "target url"
+      - name: DATABASE_NAME
+        type: string
+        comment: "asin"
+      - name: MSRP
+        type: decimal(38,2)
+        comment: "msrp"
+      - name: MAP
+        type: decimal(38,2)
+        comment: "map"

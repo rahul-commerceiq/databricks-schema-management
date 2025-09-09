@@ -1,0 +1,10 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.asda_criteo_cubes.sov_search_term_brand_mapping_core_output
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.cvs_criteo_cubes.sov_search_term_brand_mapping_core_output
+    forceDrop: true
+
+    

@@ -1,0 +1,55 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.perf_vs_plan_sales_scogs_view AS
+      WITH historical_sales AS (
+      SELECT
+      pm.product_id,
+      pm.client_id,
+      pm.retailer_id,
+      pm.report_date,
+      pm.ordered_revenue AS sales
+      FROM client_catalog.edm.product_metrics pm
+      ),
+      forecasted_sales AS (
+      SELECT
+      of.product_id,
+      of.client_id,
+      of.retailer_id,
+      of.report_date,
+      of.point_estimate AS projected_sales
+      FROM client_catalog.omni.omni_forecasts_final of
+      WHERE of.type="scogs"
+      ),
+      plan_data AS (
+      SELECT
+      psd.PLAN_ID,
+      psd.sku as product_id,
+      psd.client_id,
+      psd.retailer_id,
+      psd.PLAN_DATE,
+      psd.METRIC_VALUE AS sales_plan
+      FROM client_catalog.omni.plan_sku_level_decomposition psd
+      WHERE psd.IS_PLAN_ACTIVE=true and psd.KPI="scogs"
+      )
+      SELECT
+      pd.client_id,
+      pd.retailer_id,
+      pd.product_id,
+      pd.PLAN_DATE AS report_date,
+      hs.report_date AS sales_date,
+      hs.sales,
+      pd.sales_plan,
+      fs.projected_sales
+      FROM plan_data pd
+      LEFT JOIN historical_sales hs
+      ON pd.client_id = hs.client_id
+      AND pd.retailer_id = hs.retailer_id
+      AND pd.product_id = hs.product_id
+      AND pd.PLAN_DATE = hs.report_date
+      LEFT JOIN forecasted_sales fs
+      ON pd.client_id = fs.client_id
+      AND pd.retailer_id = fs.retailer_id
+      AND pd.product_id = fs.product_id
+      AND pd.PLAN_DATE = fs.report_date;

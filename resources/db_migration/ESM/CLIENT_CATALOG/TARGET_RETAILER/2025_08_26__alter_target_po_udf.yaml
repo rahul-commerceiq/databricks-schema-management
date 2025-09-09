@@ -1,0 +1,80 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+        CREATE OR REPLACE FUNCTION client_catalog.target.pol_purchase_orders_udf(
+              c_id INT
+            ) RETURNS TABLE (
+              client_id INT,
+              report_date DATE,
+              po_number STRING,
+              department STRING,
+              dpci STRING,
+              tcin STRING,
+              upc STRING,
+              item_description STRING,
+              manufacturer_style STRING,
+              vendor_id STRING,
+              vendor_name STRING,
+              vendor_order_point STRING,
+              import_flag BOOLEAN,
+              canceled_flag BOOLEAN,
+              original_quantity INT,
+              revised_quantity INT,
+              vcp_quantity INT,
+              ssp_quantity INT,
+              original_cost_dollar DECIMAL(32,4),
+              revised_cost_dollar DECIMAL(32,4),
+              original_retail_dollar DECIMAL(32,4),
+              revised_retail_dollar DECIMAL(32,4),
+              original_ship_begin_date DATE,
+              original_ship_end_date DATE,
+              rev_ship_begin_date DATE,
+              rev_ship_end_date DATE,
+              original_eta DATE,
+              revised_eta DATE,
+              orginal_projected_dc_availability_date DATE,
+              revised_projected_dc_availability_date DATE,
+              tlo_reference_id STRING
+            )
+            RETURN
+            SELECT
+              tgt_pcm.parent_client_id AS client_id,
+              po.report_date,
+              po.po_number,
+              po.department,
+              po.dpci,
+              po.tcin,
+              po.upc,
+              po.item_description,
+              po.manufacturer_style,
+              po.vendor_id,
+              po.vendor_name,
+              po.vendor_order_point,
+              po.import_flag,
+              po.canceled_flag,
+              po.original_quantity,
+              po.revised_quantity,
+              po.vcp_quantity,
+              po.ssp_quantity,
+              po.original_cost_dollar,
+              po.revised_cost_dollar,
+              po.original_retail_dollar,
+              po.revised_retail_dollar,
+              po.original_ship_begin_date,
+              po.original_ship_end_date,
+              po.rev_ship_begin_date,
+              po.rev_ship_end_date,
+              po.original_eta,
+              po.revised_eta,
+              po.orginal_projected_dc_availability_date,
+              po.revised_projected_dc_availability_date,
+              po.tlo_reference_id
+            FROM
+              client_catalog.target.pol_purchase_orders po
+            LEFT JOIN
+              client_catalog.avc.avc_client_parent_child_mapping tgt_pcm
+              ON po.client_id = tgt_pcm.child_client_id
+            WHERE
+              tgt_pcm.parent_client_id = c_id
+              AND tgt_pcm.retailer = 'target';

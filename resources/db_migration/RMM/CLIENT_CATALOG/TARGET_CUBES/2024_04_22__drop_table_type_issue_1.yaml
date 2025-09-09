@@ -1,0 +1,7 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_cubes.sov_search_term_sku_mapping_post_output
+    forceDrop: true
+
+    

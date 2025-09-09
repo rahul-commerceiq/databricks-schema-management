@@ -1,0 +1,678 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.budget_reporting_campaign_workbench_weekly_timeslice_udf (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      RETURNS	TABLE (CLIENT_ID DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, WEEK_DATE TIMESTAMP, WEEK_NO DECIMAL(38,0), TIMEPERIOD STRING, PLANNED_BUDGET DECIMAL(38,0), SPENDS DECIMAL(38,0), SPEND_MINUS_PLANNED DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        level_1,
+        level_2,
+        `start`,
+        one,
+        `week_ID`,
+        planned_budget,
+        spends,
+        spend_minus_planned
+      from
+        (
+          SELECT
+            level_1,
+            level_2,
+            -- TIME_SLICE(feed_date, 1, 'WEEK') AS `start`,
+            date_trunc('WEEK',feed_date) AS `start`,
+            WEEKOFYEAR(`start`) as one,
+            WEEKOFYEAR(rundate) as two,
+            concat('WEEK_MINUS_', (two - one)) as `week_ID`,
+            sum(planned_budget) as planned_budget,
+            sum(spends) as spends,
+            sum(spend_minus_planned) as spend_minus_planned
+          FROM
+            (
+              SELECT
+                DISTINCT level_1,
+                level_2,
+                feed_date,
+                planned_budget,
+                spends,
+                (planned_budget - spends) as spend_minus_planned
+              FROM
+                client_catalog.ams_cubes.budget_plan_for_timeseries
+              where
+                client_id = clientId
+                -- client_id = 1613
+            )
+          where
+            feed_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            level_1,
+            level_2
+        )
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.budget_reporting_campaign_workbench_monthly_timeslice_udf  (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, MONTH_DATE DATE, MONTH_NO DECIMAL(38,0), TIMEPERIOD STRING, PLANNED_BUDGET DECIMAL(38,0), SPENDS DECIMAL(38,0), SPEND_MINUS_PLANNED DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        level_1,
+        level_2,
+        `start`,
+        one,
+        `month_ID`,
+        planned_budget,
+        spends,
+        spend_minus_planned
+      from
+        (
+          SELECT
+            level_1,
+            level_2,
+            -- TIME_SLICE(feed_date, 1, 'MONTH') AS `start`,
+            date_trunc('MONTH', feed_date) AS `start`,
+            MONTH(`start`) as one,
+            MONTH(rundate) as two,
+            concat('MONTH_MINUS_', (two - one)) as `month_ID`,
+            sum(planned_budget) as planned_budget,
+            sum(spends) as spends,
+            sum(spend_minus_planned) as spend_minus_planned
+          FROM
+            (
+              SELECT
+                DISTINCT level_1,
+                level_2,
+                feed_date,
+                planned_budget,
+                spends,(planned_budget - spends) as spend_minus_planned
+              FROM
+                client_catalog.ams_cubes.budget_plan_for_timeseries
+              where
+                client_id = clientId
+                
+            )
+          where
+            feed_date between dateadd(MONTH, -13, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            level_1,
+            level_2
+        )
+  - id: 3
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.budget_reporting_campaign_workbench_quaterly_timeslice_udf   (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns TABLE (CLIENT_ID DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, QTR_DATE DATE, QTR_NO DECIMAL(38,0), TIMEPERIOD STRING, PLANNED_BUDGET DECIMAL(38,0), SPENDS DECIMAL(38,0), SPEND_MINUS_PLANNED DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        level_1,
+        level_2,
+        `start`,
+        one,
+        `QUARTER_ID`,
+        planned_budget,
+        spends,
+        spend_minus_planned
+      from
+        (
+          SELECT
+            level_1,
+            level_2,
+            -- TIME_SLICE(feed_date, 1, 'QUARTER') AS `start`,
+            date_trunc('QUARTER', feed_date) AS `start`,
+
+            QUARTER(`start`) as one,
+            QUARTER(rundate) as two,
+            concat('QUARTER_MINUS_', (two - one)) as `QUARTER_ID`,
+            sum(planned_budget) as planned_budget,
+            sum(spends) as spends,
+            sum(spend_minus_planned) as spend_minus_planned
+          FROM
+            (
+              SELECT
+                DISTINCT level_1,
+                level_2,
+                feed_date,
+                planned_budget,
+                spends,(planned_budget - spends) as spend_minus_planned
+              FROM
+                client_catalog.ams_cubes.budget_plan_for_timeseries
+              where
+                client_id = clientId
+                
+            )
+          where
+            feed_date between dateadd(QUARTER, -5, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            level_1,
+            level_2
+        )
+  - id: 4
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.ams_campaigns_asin_workbench_weekly_timeslice_udf   (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID DECIMAL(38,0), ASIN STRING, WEEK_DATE DATE, WEEK_NO DECIMAL(38,0), TIMEPERIOD STRING, COST FLOAT, ATTRIBUTEDSALES14D DECIMAL(38,0), ATTRIBUTEDUNITSORDEREDNEWTOBRAND14D DECIMAL(38,0), ATTRIBUTEDORDERSNEWTOBRAND14D DECIMAL(38,0), ATTRIBUTEDSALESNEWTOBRAND14D DECIMAL(38,0), CLICKS DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D DECIMAL(38,0), IMPRESSIONS DECIMAL(38,0), ATTRIBUTEDSALES14DSAMESKU DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        `week_ID`,
+        cost,
+        attributedsales14d,
+        attributedUnitsOrderedNewToBrand14d,
+        attributedOrdersNewToBrand14d,
+        attributedSalesNewToBrand14d,
+        clicks,
+        attributedconversions14d,
+        impressions,
+        attributedSales14dSameSKU,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            asin,
+            date_trunc('WEEK',report_date) AS `start`,
+            WEEKOFYEAR(`start`) as one,
+            WEEKOFYEAR(rundate) as two,
+
+            concat('WEEK_MINUS_', (two - one)) as `week_ID`,
+            sum(cost) as cost,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(attributedUnitsOrderedNewToBrand14d) as attributedUnitsOrderedNewToBrand14d,
+            sum(attributedOrdersNewToBrand14d) as attributedOrdersNewToBrand14d,
+            sum(attributedSalesNewToBrand14d) as attributedSalesNewToBrand14d,
+            sum(clicks) as clicks,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(impressions) as impressions,
+            sum(attributedSales14dSameSKU) as attributedSales14dSameSKU,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ad_serving_status,
+                campaign_state_daily,
+                attributedunitsordered14d,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedSalesNewToBrand14d,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedunitsordered1d,
+                attributedSales7dSameSKU,
+                attributedSales14dSameSKU,
+                attributedsales7d,
+                impressions,
+                portfolio_name,
+                attributedsales1d,
+                search_text_id,
+                attributedunitsordered7d,
+                ad_id,
+                serving_status,
+                campaign_serving_status_daily,
+                targeting_type,
+                profile_id,
+                clicks,
+                attributedOrdersNewToBrand14d,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                adgroup_name,
+                attributedconversions14d,
+                active_campaign
+              FROM
+                client_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+                
+              
+            )
+          where
+            report_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 5
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.ams_campaigns_asin_workbench_monthly_timeslice_udf   (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID DECIMAL(38,0), ASIN string, MONTH_DATE DATE, MONTH_NO DECIMAL(38,0), TIMEPERIOD string, COST FLOAT, ATTRIBUTEDSALES14D DECIMAL(38,0), ATTRIBUTEDUNITSORDEREDNEWTOBRAND14D DECIMAL(38,0), ATTRIBUTEDORDERSNEWTOBRAND14D DECIMAL(38,0), ATTRIBUTEDSALESNEWTOBRAND14D DECIMAL(38,0), CLICKS DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D DECIMAL(38,0), IMPRESSIONS DECIMAL(38,0), ATTRIBUTEDSALES14DSAMESKU DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D DECIMAL(38,0))
+      return
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        `month_ID`,
+        cost,
+        attributedsales14d,
+        attributedUnitsOrderedNewToBrand14d,
+        attributedOrdersNewToBrand14d,
+        attributedSalesNewToBrand14d,
+        clicks,
+        attributedconversions14d,
+        impressions,
+        attributedSales14dSameSKU,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            asin,
+            -- TIME_SLICE(report_date, 1, 'MONTH') AS `start`,
+            date_trunc('MONTH', report_date) AS `start`,
+            MONTH(`start`) as one,
+            MONTH(rundate) as two,
+            
+            concat('MONTH_MINUS_', (two - one)) as `month_ID`,
+            sum(cost) as cost,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(attributedUnitsOrderedNewToBrand14d) as attributedUnitsOrderedNewToBrand14d,
+            sum(attributedOrdersNewToBrand14d) as attributedOrdersNewToBrand14d,
+            sum(attributedSalesNewToBrand14d) as attributedSalesNewToBrand14d,
+            sum(clicks) as clicks,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(impressions) as impressions,
+            sum(attributedSales14dSameSKU) as attributedSales14dSameSKU,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ad_serving_status,
+                campaign_state_daily,
+                attributedunitsordered14d,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedSalesNewToBrand14d,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedunitsordered1d,
+                attributedSales7dSameSKU,
+                attributedSales14dSameSKU,
+                attributedsales7d,
+                impressions,
+                portfolio_name,
+                attributedsales1d,
+                search_text_id,
+                attributedunitsordered7d,
+                ad_id,
+                serving_status,
+                campaign_serving_status_daily,
+                targeting_type,
+                profile_id,
+                clicks,
+                attributedOrdersNewToBrand14d,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                adgroup_name,
+                attributedconversions14d,
+                active_campaign
+              FROM
+                client_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+                
+            )
+          where
+            report_date between dateadd(MONTH, -13, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 6
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.ams_campaigns_asin_workbench_quaterly_timeslice_udf(RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID DECIMAL(38,0), ASIN STRING, QTR_DATE DATE, QTR_NO DECIMAL(38,0), TIMEPERIOD STRING, COST FLOAT, ATTRIBUTEDSALES14D DECIMAL(38,0), ATTRIBUTEDUNITSORDEREDNEWTOBRAND14D DECIMAL(38,0), ATTRIBUTEDORDERSNEWTOBRAND14D DECIMAL(38,0), ATTRIBUTEDSALESNEWTOBRAND14D DECIMAL(38,0), CLICKS DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D DECIMAL(38,0), IMPRESSIONS DECIMAL(38,0), ATTRIBUTEDSALES14DSAMESKU DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        `QUARTER_ID`,
+        cost,
+        attributedsales14d,
+        attributedUnitsOrderedNewToBrand14d,
+        attributedOrdersNewToBrand14d,
+        attributedSalesNewToBrand14d,
+        clicks,
+        attributedconversions14d,
+        impressions,
+        attributedSales14dSameSKU,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            asin,
+            -- TIME_SLICE(report_date, 1, 'QUARTER') AS `start`,
+            date_trunc('QUARTER', report_date) AS `start`,
+            QUARTER(`start`) as one,
+            QUARTER(rundate) as two,
+            concat('QUARTER_MINUS_', (two - one)) as `QUARTER_ID`,
+            sum(cost) as cost,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(attributedUnitsOrderedNewToBrand14d) as attributedUnitsOrderedNewToBrand14d,
+            sum(attributedOrdersNewToBrand14d) as attributedOrdersNewToBrand14d,
+            sum(attributedSalesNewToBrand14d) as attributedSalesNewToBrand14d,
+            sum(clicks) as clicks,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(impressions) as impressions,
+            sum(attributedSales14dSameSKU) as attributedSales14dSameSKU,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ad_serving_status,
+                campaign_state_daily,
+                attributedunitsordered14d,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedSalesNewToBrand14d,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedunitsordered1d,
+                attributedSales7dSameSKU,
+                attributedSales14dSameSKU,
+                attributedsales7d,
+                impressions,
+                portfolio_name,
+                attributedsales1d,
+                search_text_id,
+                attributedunitsordered7d,
+                ad_id,
+                serving_status,
+                campaign_serving_status_daily,
+                targeting_type,
+                profile_id,
+                clicks,
+                attributedOrdersNewToBrand14d,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                adgroup_name,
+                attributedconversions14d,
+                active_campaign
+              FROM
+                client_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+                -- client_id = 1672
+            )
+          where
+            report_date between dateadd(QUARTER, -5, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 7
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.ams_campaigns_workbench_weekly_timeslice_udf   (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, WEEK_DATE TIMESTAMP_NTZ, WEEK_NO DECIMAL(38,0), TIMEPERIOD STRING, ATTRIBUTEDSALES14D DECIMAL(38,0), COST DECIMAL(38,0), INCREMENTAL_FRACTION DECIMAL(38,0), CLICKS DECIMAL(38,0), PERCENT_TIME_IN_BUDGET DECIMAL(38,0), IMPRESSIONS DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        level_1,
+        level_2,
+        `start`,
+        one,
+        `week_ID`,
+        attributedsales14d,
+        cost,
+        incremental_fraction,
+        clicks,
+        percent_time_in_budget,
+        impressions,
+        attributedconversions14d,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            level_1,
+            level_2,
+            -- TIME_SLICE(report_date, 1, 'WEEK') AS `start`,
+            date_trunc('WEEK',report_date) AS `start`,
+            WEEKOFYEAR(`start`) as one,
+            WEEKOFYEAR(rundate) as two,
+            concat('WEEK_MINUS_', (two - one)) as `week_ID`,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(cost) as cost,
+            sum(incremental_fraction) as incremental_fraction,
+            sum(clicks) as clicks,
+            sum(percent_time_in_budget) as percent_time_in_budget,
+            sum(impressions) as impressions,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT level1 as level_1,
+                level2 as level_2,
+                report_date,
+                attributedsales14d,
+                cost,
+                incremental_fraction,
+                clicks,
+                percent_time_in_budget,
+                impressions,
+                attributedconversions14d,
+                attributedunitsordered14d
+              FROM
+                client_catalog.ams_cubes.CAMPAIGN_DATA_AT_LEVEL_CONFIG
+              where
+                client_id = clientId
+                -- client_id = 1672
+            )
+          where
+            report_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            level_1,
+            level_2
+        )
+  - id: 8
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.ams_cubes.ams_campaigns_workbench_quaterly_timeslice_udf   (RUNDATE DATE, CLIENTID DECIMAL(38,0))
+      returns	TABLE (CLIENT_ID DECIMAL(38,0), LEVEL_1 STRING, LEVEL_2 STRING, QTR_DATE TIMESTAMP_NTZ, QTR_NO DECIMAL(38,0), TIMEPERIOD STRING, ATTRIBUTEDSALES14D DECIMAL(38,0), COST DECIMAL(38,0), INCREMENTAL_FRACTION DECIMAL(38,0), CLICKS DECIMAL(38,0), PERCENT_TIME_IN_BUDGET DECIMAL(38,0), IMPRESSIONS DECIMAL(38,0), ATTRIBUTEDCONVERSIONS14D DECIMAL(38,0), ATTRIBUTEDUNITSORDERED14D DECIMAL(38,0))
+      RETURN
+      select
+        clientId,
+        level_1,
+        level_2,
+        `start`,
+        one,
+        `QUARTER_ID`,
+        attributedsales14d,
+        cost,
+        incremental_fraction,
+        clicks,
+        percent_time_in_budget,
+        impressions,
+        attributedconversions14d,
+        attributedunitsordered14d
+      from
+        (
+          SELECT
+            level_1,
+            level_2,
+            date_trunc('QUARTER', report_date) AS `start`,
+            QUARTER(`start`) as one,
+            QUARTER(rundate) as two,
+            concat('QUARTER_MINUS_', (two - one)) as `QUARTER_ID`,
+            sum(attributedsales14d) as attributedsales14d,
+            sum(cost) as cost,
+            sum(incremental_fraction) as incremental_fraction,
+            sum(clicks) as clicks,
+            sum(percent_time_in_budget) as percent_time_in_budget,
+            sum(impressions) as impressions,
+            sum(attributedconversions14d) as attributedconversions14d,
+            sum(attributedunitsordered14d) as attributedunitsordered14d
+          FROM
+            (
+              SELECT
+                DISTINCT level1 as level_1,
+                level2 as level_2,
+                report_date,
+                attributedsales14d,
+                cost,
+                incremental_fraction,
+                clicks,
+                percent_time_in_budget,
+                impressions,
+                attributedconversions14d,
+                attributedunitsordered14d
+              FROM
+                client_catalog.ams_cubes.CAMPAIGN_DATA_AT_LEVEL_CONFIG
+              where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(QUARTER, -5, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            level_1,
+            level_2
+        )
+  - id: 9
+    functionDefinition: > 
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.NEGATIVE_KEYWORD_MESSAGE(KEYWORD_TEXT STRING,MATCH_TYPE STRING)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+      if KEYWORD_TEXT is None or MATCH_TYPE is None :
+              return None
+      return f"Add keyword '{KEYWORD_TEXT}'as a negative keyword in the recommended campaign(s) with the match type '{MATCH_TYPE}'"
+      $$
+  - id: 10
+    functionDefinition: > 
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.CREATE_KEYWORD_AS_EXACT_MATCH_MESSAGE(search_term STRING,bid FLOAT)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+      if search_term is None or bid is None :
+              return None
+      return f"Add keyword '{search_term}' as an exact match in the recommended campaign(s) with recommended bid $ {bid}"
+      $$
+  - id: 11
+    functionDefinition: > 
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.CREATE_KEYWORD_IN_ANY_CAMPAIGNS_MESSAGE(search_term STRING,bid FLOAT)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+          if search_term is None or bid is None:
+              return None
+          return f"""Add keyword '{search_term}' as an exact/phrase match in any of the available campaign(s) with recommended bid $ {bid}"""
+      $$
+  - id: 12
+    functionDefinition: > 
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_RECOMMENDATIONS.CAMPAIGN_BUDGET_CHANGE_MESSAGE(daily_budget FLOAT, new_daily_budget FLOAT)
+      RETURNS string
+      LANGUAGE PYTHON
+      AS $$
+      if daily_budget is None or new_daily_budget is None:
+        return None
+      if new_daily_budget > daily_budget:
+        return "Increase daily budget to $" + str(new_daily_budget)
+      elif new_daily_budget < daily_budget:
+        return "Decrease daily budget to $" + str(new_daily_budget)
+      else:
+        return "No change required"
+      $$
+  - id: 13
+    functionDefinition: > 
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_RECOMMENDATIONS.BIDCHANGERECOMMENDATIONMESSAGE(CURRENTBID FLOAT, NEWBID FLOAT)
+      RETURNS string
+      LANGUAGE PYTHON
+      AS $$
+      if CURRENTBID is None or NEWBID is None:
+        return None
+      if NEWBID > CURRENTBID:
+        return "Increase bid to $" + str(NEWBID)
+      elif NEWBID < CURRENTBID:
+        return "Decrease bid to $" + str(NEWBID)
+      else:
+        return "No change required"
+      $$
+  - id: 14
+    functionDefinition: > 
+      CREATE OR REPLACE FUNCTION client_view_catalog.PUBLIC.ARRAY_SIMILARITY_SCORE(A ARRAY<STRING>, B ARRAY<STRING>)
+      RETURNS FLOAT
+      LANGUAGE PYTHON
+      AS $$
+            if len(A) == 0 or len(B) == 0:
+              return 0
+                
+            setA = set(A)
+            setB = set(B)
+                
+            intersection = setA.intersection(setB)
+            union = setA.union(setB)
+                
+            return round(len(intersection) / len(union), 2)
+      $$

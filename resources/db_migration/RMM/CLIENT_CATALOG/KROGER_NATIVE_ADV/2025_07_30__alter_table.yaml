@@ -1,0 +1,320 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_native_adv.campaigns
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_TYPE
+      type: STRING
+  - id: 2
+    tableName: client_catalog.kroger_native_adv.campaigns
+    alterationType: add_column
+    column:
+      name: IS_ARCHIVED
+      type: BOOLEAN
+  - id: 3
+    tableName: client_catalog.kroger_native_adv.adgroups
+    alterationType: add_column
+    column:
+      name: keyword_bid_modifiers
+      type: ARRAY<DECIMAL(38,0)>
+  - id: 4
+    tableName: client_catalog.kroger_native_adv.adgroups
+    alterationType: add_column
+    column:
+      name: is_archived
+      type: BOOLEAN
+  - id: 5
+    tableName: client_catalog.kroger_native_adv.adgroups
+    alterationType: add_column
+    column:
+      name: carousel_headline
+      type: STRING
+  - id: 6
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: ACCOUNTS
+      type: STRING
+  - id: 7
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: AD_GROUP_BUDGET
+      type: DECIMAL(38,4)
+  - id: 8
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: AD_GROUP_BUDGET_TYPE
+      type: STRING
+  - id: 9
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: AD_GROUP_START_DATE
+      type: STRING
+  - id: 10
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: AD_GROUP_END_DATE
+      type: STRING
+  - id: 11
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: AD_GROUP_SHORT_ID
+      type: STRING
+  - id: 12
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: AD_GROUP_STATUS
+      type: STRING
+  - id: 13
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: ADVERTISER_TYPE
+      type: STRING
+  - id: 14
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: BILLINGS
+      type: STRING
+  - id: 15
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: BRAND_NAMES
+      type: STRING
+  - id: 16
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_BUDGET
+      type: DECIMAL(38,0)
+  - id: 17
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_BUDGET_TYPE
+      type: STRING
+  - id: 18
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_START_DATE
+      type: STRING
+  - id: 19
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_END_DATE
+      type: STRING
+  - id: 20
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_STATUS
+      type: STRING
+  - id: 21
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: CAMPAIGN_TYPE
+      type: STRING
+  - id: 22
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: COMMODITY
+      type: STRING
+  - id: 23
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: COMMODITY_ID
+      type: STRING
+  - id: 24
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: COST_PER_THOUSAND
+      type: STRING
+  - id: 25
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: COST_PER_TRANSACTION
+      type: STRING
+  - id: 26
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: DAILY_DATE
+      type: STRING
+  - id: 27
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: DEPARTMENT
+      type: STRING
+  - id: 28
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: DEPARTMENT_ID
+      type: STRING
+  - id: 29
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: DIVISION_BANNER
+      type: STRING
+  - id: 30
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: ENTITY_ID
+      type: DECIMAL(38,0)
+  - id: 31
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: ENTITY_NAME
+      type: STRING
+  - id: 32
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: HOURS_LIVE
+      type: DECIMAL(38,4)
+  - id: 33
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: IO_LINE_ITEM_AMOUNT
+      type: DECIMAL(38,4)
+  - id: 34
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: IO_LINE_ITEM_NAME
+      type: STRING
+  - id: 35
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: IO_LINE_ITEM_NUMBER
+      type: STRING
+  - id: 36
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: IO_NAME
+      type: STRING
+  - id: 37
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: IO_NUMBER
+      type: STRING
+  - id: 38
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: IO_REMAINING_AMOUNT
+      type: DECIMAL(38,4)
+  - id: 39
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: KEYWORD
+      type: STRING
+  - id: 40
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: MONTH_DATE
+      type: STRING
+  - id: 41
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: OPPORTUNITIES
+      type: DECIMAL(38,0)
+  - id: 42
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: PACING
+      type: DECIMAL(38,4)
+  - id: 43
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: PRIMARY_ACCOUNT_NAME
+      type: STRING
+  - id: 44
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: PURCHASE_ORDER_NUMBER
+      type: STRING
+  - id: 45
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: SUB_COMMODITY
+      type: STRING
+  - id: 46
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: SUB_COMMODITY_ID
+      type: STRING
+  - id: 47
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: UNIQUE_USER_CONVERSIONS
+      type: DECIMAL(38,0)
+  - id: 48
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: UNIQUE_USER_IMPRESSIONS
+      type: DECIMAL(38,0)
+  - id: 49
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: VIEWED_CONVERSION_RATE
+      type: DECIMAL(38,4)
+  - id: 50
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: VIEWED_ORDER_VALUE_AVG
+      type: DECIMAL(38,4)
+  - id: 51
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: VIEWED_UNIT_PRICE_AVG
+      type: DECIMAL(38,4)
+  - id: 52
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: WEEK_DATE
+      type: STRING
+  - id: 53
+    tableName: client_catalog.kroger_native_adv.performance_report
+    alterationType: add_column
+    column:
+      name: WIN_RATE
+      type: DECIMAL(38,4)

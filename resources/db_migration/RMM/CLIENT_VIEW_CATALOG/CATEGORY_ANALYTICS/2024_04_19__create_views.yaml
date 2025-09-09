@@ -1,0 +1,43 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_view_catalog.category_analytics.sti_pipeline_requests_v2 as 
+        select *  from client_catalog.category_analytics.sti_pipeline_requests_v2
+  - id: 2
+    viewStatement: 
+     create or replace view client_view_catalog.category_analytics.rem_pipeline_logs as 
+        select *  from client_catalog.category_analytics.rem_pipeline_logs
+  - id: 3
+    viewStatement: 
+     create or replace view client_view_catalog.category_analytics.rem_pipeline_refresh as 
+        select *  from client_catalog.category_analytics.rem_pipeline_refresh
+  - id: 4
+    viewStatement: 
+     create or replace view client_view_catalog.category_analytics.rem_pipeline_steps as 
+        select *  from client_catalog.category_analytics.rem_pipeline_steps
+  - id: 5
+    viewStatement: 
+     create or replace view client_view_catalog.category_analytics.brands_matching_keys as 
+        select *  from client_catalog.category_analytics.brands_matching_keys
+  - id: 6
+    viewStatement: 
+     create or replace view client_view_catalog.ca_setup.brands_details as 
+        select *  from client_catalog.ca_setup.brands_details
+  - id: 7
+    viewStatement: 
+     create or replace view client_view_catalog.ca_setup.alias_mapping as 
+        select *  from client_catalog.ca_setup.alias_mapping
+  - id: 8
+    viewStatement: 
+     create or replace view client_view_catalog.ca_setup.setup_tags as 
+        select *  from client_catalog.ca_setup.setup_tags
+  - id: 9
+    viewStatement: 
+     create or replace view client_view_catalog.ca_setup.category_mapping as 
+        select *  from client_catalog.ca_setup.category_mapping
+  - id: 10
+    viewStatement: 
+     create or replace view client_view_catalog.category_analytics.sti_pipeline_request as 
+        select *  from client_catalog.category_analytics.sti_pipeline_request
+ 

@@ -1,0 +1,10 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: creation_time
+      type: TIMESTAMP
+      addNotNullConstraint: true
+      comment: "Audit column creation time"

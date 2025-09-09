@@ -1,0 +1,30 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_forecast_metrics_transposed
+    alterationType: add_column
+    column:
+      name: ship_rev_forecast_source
+      type: STRING
+      comment: "Indicates the forecast sources for shipped revenue (ex. retailer , ciq)"
+  - id: 2
+    tableName: client_catalog.omni.product_forecast_metrics_transposed
+    alterationType: add_column
+    column:
+      name: ship_rev_point_estimate
+      type: DECIMAL(20,4)
+      comment: "Point estimate of forecast - shipped_revenue"
+  - id: 3
+    tableName: client_catalog.omni.product_forecast_metrics_transposed
+    alterationType: add_column
+    column:
+      name: ship_rev_forecast_unit
+      type: STRING
+      comment: "Unit of measurement for the forecast"
+  - id: 4
+    tableName: client_catalog.omni.plan_sku_level_decomposition_transposed
+    alterationType: add_column
+    column:
+      name: SHIP_REV_PLAN_VALUE
+      type: DECIMAL(32,4)
+      comment: "Shipped Revenue Plan for the sku"

@@ -1,0 +1,25 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.ca_cubes.category_insights_category_landscape_cube_v2 (
+      TIMEPERIOD,
+      MODULE,
+      BROWSE_NODE,
+      LEVEL,
+      ATTRIBUTES,
+      SEARCH_VOL_POST_VALUE,
+      SEARCH_VOL_PRE_VALUE,
+      SOV_POST_VALUE,
+      SOV_PRE_VALUE,
+      SEARCH_VOL_SEARCH_TERMS,
+      SOV_SEARCH_TERMS,
+      CLIENT_ID,
+      RETAILER_ID
+      )
+      AS SELECT *  FROM CLIENT_CATALOG.CA_CUBES.CATEGORY_INSIGHTS_CATEGORY_LANDSCAPE_CUBE_V2 
+      WHERE CLIENT_ID IN (
+      SELECT DISTINCT b.child_client_id 
+      FROM admin_catalog.ciq.access_control_table a 
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user() 
+      );

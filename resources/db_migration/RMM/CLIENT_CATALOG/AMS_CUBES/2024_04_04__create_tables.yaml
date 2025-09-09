@@ -1,0 +1,1305 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.search_term_fact_table_custom_strategy_builder
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: PROFILE_ID
+        type: DECIMAL(38, 0)
+        comment: "Profile Id"
+      - name: PROFILE_NAME
+        type: STRING
+        comment: "Profile Name"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign Id"
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 0)
+        comment: "Keyword Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: STATE
+        type: STRING
+        comment: "State"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: PREMIUM_BID_ADJUSTMENT
+        type: BOOLEAN
+        comment: "Premium Bid Adjustment"
+      - name: CAMPAIGN_LAST_UPDATED_DATE
+        type: TIMESTAMP
+        comment: "Campaign Last Updated Date"
+      - name: SERVING_STATUS
+        type: STRING
+        comment: "Serving Status"
+      - name: REPORT_DATE
+        type: TIMESTAMP
+        comment: "Report Date"
+      - name: VERSION_ID
+        type: STRING
+        comment: "Version Id"
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: "Adgroup Id"
+      - name: BID
+        type: DECIMAL(38, 10)
+        comment: "Bid"
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: "Keyword Text"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: MATCH_TYPE
+        type: STRING
+        comment: "Match Type"
+      - name: SEARCH_KEYWORD
+        type: STRING
+        comment: "Search Keyword"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: SUBCATEGORY
+        type: STRING
+        comment: "Subcategory"
+      - name: ORGANIC_SEARCH_COUNT
+        type: DECIMAL(30, 0)
+        comment: "Organic Search Count"
+      - name: TOTAL_ORGANIC_SEARCH_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Organic Search Count"
+      - name: HEADER_SEARCH_COUNT
+        type: DECIMAL(30, 0)
+        comment: "Header Search Count"
+      - name: TOTAL_HEADER_SEARCH_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Header Search Count"
+      - name: SPONSORED_SEARCH_COUNT
+        type: DECIMAL(30, 0)
+        comment: "Sponsored Search Count"
+      - name: TOTAL_SPONSORED_SEARCH_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Sponsored Search Count"
+      - name: TOTAL_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Total Impressions"
+      - name: TOTAL_CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Total Clicks"
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: "Spend"
+      - name: INVENTORY
+        type: DECIMAL(38, 0)
+        comment: "Inventory"
+      - name: CUSTOMER_ORDERS
+        type: DECIMAL(38,4)
+        comment: "Customer Orders"
+      - name: UNIT_COGS
+        type: DECIMAL(38,4)
+        comment: "Unit Cogs"
+      - name: AVG_SELLING_PRICE
+        type: DECIMAL(38, 11)
+        comment: "Avg Selling Price"
+      - name: TOTAL_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Sales"
+      - name: ATTRIBUTEDUNITSORDERED1D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered1D Keyword"
+      - name: ATTRIBUTEDUNITSORDERED7D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered7D Keyword"
+      - name: ATTRIBUTEDUNITSORDERED14D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered14D Keyword"
+      - name: ATTRIBUTEDUNITSORDERED30D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered30D Keyword"
+      - name: ATTRIBUTEDSALES1D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales1D"
+      - name: ATTRIBUTEDSALES7D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales7D"
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales14D"
+      - name: ATTRIBUTEDSALES30D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales30D"
+      - name: ATTRIBUTEDORDERS1D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders1D"
+      - name: ATTRIBUTEDORDERS7D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders7D"
+      - name: ATTRIBUTEDORDERS14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders14D"
+      - name: ATTRIBUTEDORDERS30D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders30D"
+      - name: ATTRIBUTEDCONVERSIONS1D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions1D"
+      - name: ATTRIBUTEDCONVERSIONS7D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions7D"
+      - name: ATTRIBUTEDCONVERSIONS14D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions14D"
+      - name: ATTRIBUTEDCONVERSIONS30D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions30D"
+      - name: KEYWORD_VOLUME
+        type: DECIMAL(38, 0)
+        comment: "Keyword Volume"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: SEARCH_TEXT_ID
+        type: STRING
+        comment: "Search Text Id"
+      - name: PCOGS
+        type: DECIMAL(38,4)
+        comment: "Pcogs"
+      - name: ASP
+        type: DECIMAL(38,4)
+        comment: "Asp"
+      - name: ORGANIC_SALES
+        type: DECIMAL(38,4)
+        comment: "Organic Sales"
+      - name: INVENTORY_DAILY
+        type: DECIMAL(38, 0)
+        comment: "Inventory Daily"
+      - name: CAMPAIGN_STATE_DAILY
+        type: STRING
+        comment: "Campaign State Daily"
+      - name: CAMPAIGN_SERVING_STATUS_DAILY
+        type: STRING
+        comment: "Campaign Serving Status Daily"
+      - name: ATTRIBUTEDSALES14DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales14Dsamesku"
+      - name: ATTRIBUTEDSALES7DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales7Dsamesku"
+      - name: ATTRIBUTEDSALES1DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales1Dsamesku"
+      - name: PORTFOLIO_ID
+        type: DECIMAL(38, 0)
+        comment: "Portfolio Id"
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: "Portfolio Name"
+      - name: PORTFOLIO_STATE
+        type: STRING
+        comment: "Portfolio State"
+      - name: BUDGET_AMOUNT
+        type: DECIMAL(38, 2)
+        comment: "Budget Amount"
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: "Adgroup Name"
+      - name: CREATIVE_TYPE
+        type: STRING
+        comment: "Creative Type"
+      - name: SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: "Search Frequency Rank"
+      - name: EXPRESSION
+        type: ARRAY<STRING>
+        comment: "Expression"
+      - name: CAMPAIGN_STATUS_CURRENT
+        type: STRING
+        comment: "Campaign Status Current"
+      - name: SERVING_STATUS_CURRENT
+        type: STRING
+        comment: "Serving Status Current"
+      - name: STATE_CURRENT
+        type: STRING
+        comment: "State Current"
+      - name: BID_CURRENT
+        type: DECIMAL(38, 10)
+        comment: "Bid Current"
+      - name: BID_CHANGE_DATE_CURRENT
+        type: TIMESTAMP
+        comment: "Bid Change Date Current"
+      - name: BID_CHANGE_DATE_REAL_CURRENT
+        type: TIMESTAMP
+        comment: "Bid Change Date Real Current"
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: "Is Day Parting Entity"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Page 1 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 3 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Page 1 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Page 1 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 3 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Page 1 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 3 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 10 Count"
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: "Incremental Fraction"
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: "Campaign List"
+      - name: SHELF_HIERARCHY
+        type: ARRAY<STRING>
+        comment: "Shelf Hierarchy"
+      - name: DIMENSION1
+        type: STRING
+        comment: "Dimension1"
+      - name: DIMENSION2
+        type: STRING
+        comment: "Dimension2"
+      - name: DIMENSION3
+        type: STRING
+        comment: "Dimension3"
+      - name: DIMENSION4
+        type: STRING
+        comment: "Dimension4"
+      - name: DIMENSION5
+        type: STRING
+        comment: "Dimension5"
+      - name: DIMENSION6
+        type: STRING
+        comment: "Dimension6"
+      - name: DIMENSION7
+        type: STRING
+        comment: "Dimension7"
+      - name: DIMENSION8
+        type: STRING
+        comment: "Dimension8"
+      - name: DIMENSION9
+        type: STRING
+        comment: "Dimension9"
+      - name: DIMENSION10
+        type: STRING
+        comment: "Dimension10"
+      - name: DIMENSION11
+        type: STRING
+        comment: "Dimension11"
+      - name: DIMENSION12
+        type: STRING
+        comment: "Dimension12"
+      - name: DIMENSION13
+        type: STRING
+        comment: "Dimension13"
+      - name: DIMENSION14
+        type: STRING
+        comment: "Dimension14"
+      - name: DIMENSION15
+        type: STRING
+        comment: "Dimension15"
+      - name: DIMENSION16
+        type: STRING
+        comment: "Dimension16"
+      - name: DIMENSION17
+        type: STRING
+        comment: "Dimension17"
+      - name: DIMENSION18
+        type: STRING
+        comment: "Dimension18"
+      - name: DIMENSION19
+        type: STRING
+        comment: "Dimension19"
+      - name: DIMENSION20
+        type: STRING
+        comment: "Dimension20"
+      - name: DIMENSION21
+        type: STRING
+        comment: "Dimension21"
+      - name: DIMENSION22
+        type: STRING
+        comment: "Dimension22"
+      - name: DIMENSION23
+        type: STRING
+        comment: "Dimension23"
+      - name: DIMENSION24
+        type: STRING
+        comment: "Dimension24"
+      - name: DIMENSION25
+        type: STRING
+        comment: "Dimension25"
+      - name: DIMENSION26
+        type: STRING
+        comment: "Dimension26"
+      - name: DIMENSION27
+        type: STRING
+        comment: "Dimension27"
+      - name: DIMENSION28
+        type: STRING
+        comment: "Dimension28"
+      - name: DIMENSION29
+        type: STRING
+        comment: "Dimension29"
+      - name: DIMENSION30
+        type: STRING
+        comment: "Dimension30"
+      - name: DIMENSION31
+        type: STRING
+        comment: "Dimension31"
+      - name: DIMENSION32
+        type: STRING
+        comment: "Dimension32"
+      - name: DIMENSION33
+        type: STRING
+        comment: "Dimension33"
+      - name: DIMENSION34
+        type: STRING
+        comment: "Dimension34"
+      - name: DIMENSION35
+        type: STRING
+        comment: "Dimension35"
+      - name: DIMENSION36
+        type: STRING
+        comment: "Dimension36"
+      - name: DIMENSION37
+        type: STRING
+        comment: "Dimension37"
+      - name: DIMENSION38
+        type: STRING
+        comment: "Dimension38"
+      - name: DIMENSION39
+        type: STRING
+        comment: "Dimension39"
+      - name: DIMENSION40
+        type: STRING
+        comment: "Dimension40"
+      - name: DIMENSION41
+        type: STRING
+        comment: "Dimension41"
+      - name: DIMENSION42
+        type: STRING
+        comment: "Dimension42"
+      - name: DIMENSION43
+        type: STRING
+        comment: "Dimension43"
+      - name: DIMENSION44
+        type: STRING
+        comment: "Dimension44"
+      - name: DIMENSION45
+        type: STRING
+        comment: "Dimension45"
+      - name: DIMENSION46
+        type: STRING
+        comment: "Dimension46"
+      - name: DIMENSION47
+        type: STRING
+        comment: "Dimension47"
+      - name: DIMENSION48
+        type: STRING
+        comment: "Dimension48"
+      - name: DIMENSION49
+        type: STRING
+        comment: "Dimension49"
+      - name: DIMENSION50
+        type: STRING
+        comment: "Dimension50"
+      - name: DIMENSION51
+        type: STRING
+        comment: "Dimension51"
+      - name: DIMENSION52
+        type: STRING
+        comment: "Dimension52"
+      - name: DIMENSION53
+        type: STRING
+        comment: "Dimension53"
+      - name: DIMENSION54
+        type: STRING
+        comment: "Dimension54"
+      - name: DIMENSION55
+        type: STRING
+        comment: "Dimension55"
+      - name: DIMENSION56
+        type: STRING
+        comment: "Dimension56"
+      - name: DIMENSION57
+        type: STRING
+        comment: "Dimension57"
+      - name: DIMENSION58
+        type: STRING
+        comment: "Dimension58"
+      - name: DIMENSION59
+        type: STRING
+        comment: "Dimension59"
+      - name: DIMENSION60
+        type: STRING
+        comment: "Dimension60"
+      - name: DIMENSION61
+        type: STRING
+        comment: "Dimension61"
+      - name: DIMENSION62
+        type: STRING
+        comment: "Dimension62"
+      - name: DIMENSION63
+        type: STRING
+        comment: "Dimension63"
+      - name: DIMENSION64
+        type: STRING
+        comment: "Dimension64"
+      - name: DIMENSION65
+        type: STRING
+        comment: "Dimension65"
+      - name: DIMENSION66
+        type: STRING
+        comment: "Dimension66"
+      - name: DIMENSION67
+        type: STRING
+        comment: "Dimension67"
+      - name: DIMENSION68
+        type: STRING
+        comment: "Dimension68"
+      - name: DIMENSION69
+        type: STRING
+        comment: "Dimension69"
+      - name: DIMENSION70
+        type: STRING
+        comment: "Dimension70"
+      - name: DIMENSION71
+        type: STRING
+        comment: "Dimension71"
+      - name: DIMENSION72
+        type: STRING
+        comment: "Dimension72"
+      - name: DIMENSION73
+        type: STRING
+        comment: "Dimension73"
+      - name: DIMENSION74
+        type: STRING
+        comment: "Dimension74"
+      - name: DIMENSION75
+        type: STRING
+        comment: "Dimension75"
+      - name: DIMENSION76
+        type: STRING
+        comment: "Dimension76"
+      - name: DIMENSION77
+        type: STRING
+        comment: "Dimension77"
+      - name: DIMENSION78
+        type: STRING
+        comment: "Dimension78"
+      - name: DIMENSION79
+        type: STRING
+        comment: "Dimension79"
+      - name: DIMENSION80
+        type: STRING
+        comment: "Dimension80"
+      - name: DIMENSION81
+        type: STRING
+        comment: "Dimension81"
+      - name: DIMENSION82
+        type: STRING
+        comment: "Dimension82"
+      - name: DIMENSION83
+        type: STRING
+        comment: "Dimension83"
+      - name: DIMENSION84
+        type: STRING
+        comment: "Dimension84"
+      - name: DIMENSION85
+        type: STRING
+        comment: "Dimension85"
+      - name: DIMENSION86
+        type: STRING
+        comment: "Dimension86"
+      - name: DIMENSION87
+        type: STRING
+        comment: "Dimension87"
+      - name: DIMENSION88
+        type: STRING
+        comment: "Dimension88"
+      - name: DIMENSION89
+        type: STRING
+        comment: "Dimension89"
+      - name: DIMENSION90
+        type: STRING
+        comment: "Dimension90"
+      - name: DIMENSION91
+        type: STRING
+        comment: "Dimension91"
+      - name: DIMENSION92
+        type: STRING
+        comment: "Dimension92"
+      - name: DIMENSION93
+        type: STRING
+        comment: "Dimension93"
+      - name: DIMENSION94
+        type: STRING
+        comment: "Dimension94"
+      - name: DIMENSION95
+        type: STRING
+        comment: "Dimension95"
+      - name: DIMENSION96
+        type: STRING
+        comment: "Dimension96"
+      - name: DIMENSION97
+        type: STRING
+        comment: "Dimension97"
+      - name: DIMENSION98
+        type: STRING
+        comment: "Dimension98"
+      - name: DIMENSION99
+        type: STRING
+        comment: "Dimension99"
+      - name: DIMENSION100
+        type: STRING
+        comment: "Dimension100"
+  - id: 2
+    tableName: client_catalog.ams_cubes.keywords_fact_table_custom_strategy_builder
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: PROFILE_ID
+        type: DECIMAL(38, 0)
+        comment: "Profile Id"
+      - name: PROFILE_NAME
+        type: STRING
+        comment: "Profile Name"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: STATE
+        type: STRING
+        comment: "State"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: PREMIUM_BID_ADJUSTMENT
+        type: BOOLEAN
+        comment: "Premium Bid Adjustment"
+      - name: CAMPAIGN_LAST_UPDATED_DATE
+        type: TIMESTAMP
+        comment: "Campaign Last Updated Date"
+      - name: SERVING_STATUS
+        type: STRING
+        comment: "Serving Status"
+      - name: REPORT_DATE
+        type: TIMESTAMP
+        comment: "Report Date"
+      - name: VERSION_ID
+        type: STRING
+        comment: "Version Id"
+      - name: ADGROUP_ID
+        type: STRING
+        comment: "Adgroup Id"
+      - name: BID
+        type: DECIMAL(38, 10)
+        comment: "Bid"
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword Id"
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: "Keyword Text"
+      - name: MATCH_TYPE
+        type: STRING
+        comment: "Match Type"
+      - name: SEARCH_KEYWORD
+        type: STRING
+        comment: "Search Keyword"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: ORGANIC_SEARCH_COUNT
+        type: DECIMAL(30, 0)
+        comment: "Organic Search Count"
+      - name: TOTAL_ORGANIC_SEARCH_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Organic Search Count"
+      - name: HEADER_SEARCH_COUNT
+        type: DECIMAL(30, 0)
+        comment: "Header Search Count"
+      - name: TOTAL_HEADER_SEARCH_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Header Search Count"
+      - name: SPONSORED_SEARCH_COUNT
+        type: DECIMAL(30, 0)
+        comment: "Sponsored Search Count"
+      - name: TOTAL_SPONSORED_SEARCH_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total Sponsored Search Count"
+      - name: TOTAL_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Total Impressions"
+      - name: TOTAL_CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Total Clicks"
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: "Spend"
+      - name: INVENTORY
+        type: DECIMAL(38, 0)
+        comment: "Inventory"
+      - name: CUSTOMER_ORDERS
+        type: DECIMAL(38,4)
+        comment: "Customer Orders"
+      - name: UNIT_COGS
+        type: DECIMAL(38,4)
+        comment: "Unit Cogs"
+      - name: AVG_SELLING_PRICE
+        type: DECIMAL(38, 11)
+        comment: "Avg Selling Price"
+      - name: TOTAL_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Sales"
+      - name: ATTRIBUTEDUNITSORDERED1D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered1D Keyword"
+      - name: ATTRIBUTEDUNITSORDERED7D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered7D Keyword"
+      - name: ATTRIBUTEDUNITSORDERED14D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered14D Keyword"
+      - name: ATTRIBUTEDUNITSORDERED30D_KEYWORD
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsordered30D Keyword"
+      - name: ATTRIBUTEDSALES1D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales1D"
+      - name: ATTRIBUTEDSALES7D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales7D"
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales14D"
+      - name: ATTRIBUTEDSALES30D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales30D"
+      - name: ATTRIBUTEDORDERS1D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders1D"
+      - name: ATTRIBUTEDORDERS7D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders7D"
+      - name: ATTRIBUTEDORDERS14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders14D"
+      - name: ATTRIBUTEDORDERS30D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorders30D"
+      - name: ATTRIBUTEDCONVERSIONS1D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions1D"
+      - name: ATTRIBUTEDCONVERSIONS7D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions7D"
+      - name: ATTRIBUTEDCONVERSIONS14D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions14D"
+      - name: ATTRIBUTEDCONVERSIONS30D
+        type: DECIMAL(38, 8)
+        comment: "Attributedconversions30D"
+      - name: KEYWORD_VOLUME
+        type: DECIMAL(38, 0)
+        comment: "Keyword Volume"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: SEARCH_TEXT_ID
+        type: STRING
+        comment: "Search Text Id"
+      - name: PCOGS
+        type: DECIMAL(38,4)
+        comment: "Pcogs"
+      - name: ASP
+        type: DECIMAL(38,4)
+        comment: "Asp"
+      - name: ORGANIC_SALES
+        type: DECIMAL(38,4)
+        comment: "Organic Sales"
+      - name: KEYWORD_STATE
+        type: STRING
+        comment: "Keyword State"
+      - name: INVENTORY_DAILY
+        type: DECIMAL(38, 0)
+        comment: "Inventory Daily"
+      - name: STATE_LATEST
+        type: STRING
+        comment: "State Latest"
+      - name: CAMPAIGN_STATE_DAILY
+        type: STRING
+        comment: "Campaign State Daily"
+      - name: CAMPAIGN_SERVING_STATUS_DAILY
+        type: STRING
+        comment: "Campaign Serving Status Daily"
+      - name: KEYWORD_SERVING_STATUS_LATEST
+        type: STRING
+        comment: "Keyword Serving Status Latest"
+      - name: BID_SUGGESTED
+        type: DECIMAL(18, 2)
+        comment: "Bid Suggested"
+      - name: BID_RANGE_START
+        type: DECIMAL(18, 2)
+        comment: "Bid Range Start"
+      - name: BID_RANGE_END
+        type: DECIMAL(18, 2)
+        comment: "Bid Range End"
+      - name: ATTRIBUTEDSALES14DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales14Dsamesku"
+      - name: ATTRIBUTEDSALES7DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales7Dsamesku"
+      - name: ATTRIBUTEDSALES1DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributedsales1Dsamesku"
+      - name: PORTFOLIO_ID
+        type: STRING
+        comment: "Portfolio Id"
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: "Portfolio Name"
+      - name: PORTFOLIO_STATE
+        type: STRING
+        comment: "Portfolio State"
+      - name: BUDGET_AMOUNT
+        type: DECIMAL(38, 2)
+        comment: "Budget Amount"
+      - name: ATTRIBUTEDORDERRATENEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedorderratenewtobrand14D"
+      - name: ATTRIBUTEDORDERSNEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedordersnewtobrand14D"
+      - name: ATTRIBUTEDORDERSNEWTOBRANDPERCENTAGE14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedordersnewtobrandpercentage14D"
+      - name: ATTRIBUTEDSALESNEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsalesnewtobrand14D"
+      - name: ATTRIBUTEDSALESNEWTOBRANDPERCENTAGE14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedsalesnewtobrandpercentage14D"
+      - name: ATTRIBUTEDUNITSORDEREDNEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsorderednewtobrand14D"
+      - name: ATTRIBUTEDUNITSORDEREDNEWTOBRANDPERCENTAGE14D
+        type: DECIMAL(38, 2)
+        comment: "Attributedunitsorderednewtobrandpercentage14D"
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: "Adgroup Name"
+      - name: CREATIVE_TYPE
+        type: STRING
+        comment: "Creative Type"
+      - name: TACTIC
+        type: STRING
+        comment: "Tactic"
+      - name: SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: "Search Frequency Rank"
+      - name: CAMPAIGN_STATUS_CURRENT
+        type: STRING
+        comment: "Campaign Status Current"
+      - name: KEYWORD_SERVING_STATUS_LATEST_CURRENT
+        type: STRING
+        comment: "Keyword Serving Status Latest Current"
+      - name: STATE_LATEST_CURRENT
+        type: STRING
+        comment: "State Latest Current"
+      - name: CAMPAIGN_STATE_DAILY_CURRENT
+        type: STRING
+        comment: "Campaign State Daily Current"
+      - name: STATE_CURRENT
+        type: STRING
+        comment: "State Current"
+      - name: CAMPAIGN_SERVING_STATUS_DAILY_CURRENT
+        type: STRING
+        comment: "Campaign Serving Status Daily Current"
+      - name: BID_CURRENT
+        type: DECIMAL(38, 10)
+        comment: "Bid Current"
+      - name: BID_CHANGE_DATE_CURRENT
+        type: DATE
+        comment: "Bid Change Date Current"
+      - name: BID_CHANGE_DATE_REAL_CURRENT
+        type: DATE
+        comment: "Bid Change Date Real Current"
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: "Is Day Parting Entity"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Page 1 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 3 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sp Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Sb Page 1 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Page 1 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 3 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total Organic Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Page 1 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 3 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Total All Top 10 Count"
+      - name: CAMPAIGN_LIST
+        type: ARRAY<STRING>
+        comment: "Campaign List"
+      - name: SHELF_HIERARCHY
+        type: ARRAY<STRING>
+        comment: "Shelf Hierarchy"
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(38, 10)
+        comment: "Incremental Fraction"
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: "Incremental Sales"
+      - name: DIMENSION1
+        type: STRING
+        comment: "Dimension1"
+      - name: DIMENSION2
+        type: STRING
+        comment: "Dimension2"
+      - name: DIMENSION3
+        type: STRING
+        comment: "Dimension3"
+      - name: DIMENSION4
+        type: STRING
+        comment: "Dimension4"
+      - name: DIMENSION5
+        type: STRING
+        comment: "Dimension5"
+      - name: DIMENSION6
+        type: STRING
+        comment: "Dimension6"
+      - name: DIMENSION7
+        type: STRING
+        comment: "Dimension7"
+      - name: DIMENSION8
+        type: STRING
+        comment: "Dimension8"
+      - name: DIMENSION9
+        type: STRING
+        comment: "Dimension9"
+      - name: DIMENSION10
+        type: STRING
+        comment: "Dimension10"
+      - name: DIMENSION11
+        type: STRING
+        comment: "Dimension11"
+      - name: DIMENSION12
+        type: STRING
+        comment: "Dimension12"
+      - name: DIMENSION13
+        type: STRING
+        comment: "Dimension13"
+      - name: DIMENSION14
+        type: STRING
+        comment: "Dimension14"
+      - name: DIMENSION15
+        type: STRING
+        comment: "Dimension15"
+      - name: DIMENSION16
+        type: STRING
+        comment: "Dimension16"
+      - name: DIMENSION17
+        type: STRING
+        comment: "Dimension17"
+      - name: DIMENSION18
+        type: STRING
+        comment: "Dimension18"
+      - name: DIMENSION19
+        type: STRING
+        comment: "Dimension19"
+      - name: DIMENSION20
+        type: STRING
+        comment: "Dimension20"
+      - name: DIMENSION21
+        type: STRING
+        comment: "Dimension21"
+      - name: DIMENSION22
+        type: STRING
+        comment: "Dimension22"
+      - name: DIMENSION23
+        type: STRING
+        comment: "Dimension23"
+      - name: DIMENSION24
+        type: STRING
+        comment: "Dimension24"
+      - name: DIMENSION25
+        type: STRING
+        comment: "Dimension25"
+      - name: DIMENSION26
+        type: STRING
+        comment: "Dimension26"
+      - name: DIMENSION27
+        type: STRING
+        comment: "Dimension27"
+      - name: DIMENSION28
+        type: STRING
+        comment: "Dimension28"
+      - name: DIMENSION29
+        type: STRING
+        comment: "Dimension29"
+      - name: DIMENSION30
+        type: STRING
+        comment: "Dimension30"
+      - name: DIMENSION31
+        type: STRING
+        comment: "Dimension31"
+      - name: DIMENSION32
+        type: STRING
+        comment: "Dimension32"
+      - name: DIMENSION33
+        type: STRING
+        comment: "Dimension33"
+      - name: DIMENSION34
+        type: STRING
+        comment: "Dimension34"
+      - name: DIMENSION35
+        type: STRING
+        comment: "Dimension35"
+      - name: DIMENSION36
+        type: STRING
+        comment: "Dimension36"
+      - name: DIMENSION37
+        type: STRING
+        comment: "Dimension37"
+      - name: DIMENSION38
+        type: STRING
+        comment: "Dimension38"
+      - name: DIMENSION39
+        type: STRING
+        comment: "Dimension39"
+      - name: DIMENSION40
+        type: STRING
+        comment: "Dimension40"
+      - name: DIMENSION41
+        type: STRING
+        comment: "Dimension41"
+      - name: DIMENSION42
+        type: STRING
+        comment: "Dimension42"
+      - name: DIMENSION43
+        type: STRING
+        comment: "Dimension43"
+      - name: DIMENSION44
+        type: STRING
+        comment: "Dimension44"
+      - name: DIMENSION45
+        type: STRING
+        comment: "Dimension45"
+      - name: DIMENSION46
+        type: STRING
+        comment: "Dimension46"
+      - name: DIMENSION47
+        type: STRING
+        comment: "Dimension47"
+      - name: DIMENSION48
+        type: STRING
+        comment: "Dimension48"
+      - name: DIMENSION49
+        type: STRING
+        comment: "Dimension49"
+      - name: DIMENSION50
+        type: STRING
+        comment: "Dimension50"
+      - name: DIMENSION51
+        type: STRING
+        comment: "Dimension51"
+      - name: DIMENSION52
+        type: STRING
+        comment: "Dimension52"
+      - name: DIMENSION53
+        type: STRING
+        comment: "Dimension53"
+      - name: DIMENSION54
+        type: STRING
+        comment: "Dimension54"
+      - name: DIMENSION55
+        type: STRING
+        comment: "Dimension55"
+      - name: DIMENSION56
+        type: STRING
+        comment: "Dimension56"
+      - name: DIMENSION57
+        type: STRING
+        comment: "Dimension57"
+      - name: DIMENSION58
+        type: STRING
+        comment: "Dimension58"
+      - name: DIMENSION59
+        type: STRING
+        comment: "Dimension59"
+      - name: DIMENSION60
+        type: STRING
+        comment: "Dimension60"
+      - name: DIMENSION61
+        type: STRING
+        comment: "Dimension61"
+      - name: DIMENSION62
+        type: STRING
+        comment: "Dimension62"
+      - name: DIMENSION63
+        type: STRING
+        comment: "Dimension63"
+      - name: DIMENSION64
+        type: STRING
+        comment: "Dimension64"
+      - name: DIMENSION65
+        type: STRING
+        comment: "Dimension65"
+      - name: DIMENSION66
+        type: STRING
+        comment: "Dimension66"
+      - name: DIMENSION67
+        type: STRING
+        comment: "Dimension67"
+      - name: DIMENSION68
+        type: STRING
+        comment: "Dimension68"
+      - name: DIMENSION69
+        type: STRING
+        comment: "Dimension69"
+      - name: DIMENSION70
+        type: STRING
+        comment: "Dimension70"
+      - name: DIMENSION71
+        type: STRING
+        comment: "Dimension71"
+      - name: DIMENSION72
+        type: STRING
+        comment: "Dimension72"
+      - name: DIMENSION73
+        type: STRING
+        comment: "Dimension73"
+      - name: DIMENSION74
+        type: STRING
+        comment: "Dimension74"
+      - name: DIMENSION75
+        type: STRING
+        comment: "Dimension75"
+      - name: DIMENSION76
+        type: STRING
+        comment: "Dimension76"
+      - name: DIMENSION77
+        type: STRING
+        comment: "Dimension77"
+      - name: DIMENSION78
+        type: STRING
+        comment: "Dimension78"
+      - name: DIMENSION79
+        type: STRING
+        comment: "Dimension79"
+      - name: DIMENSION80
+        type: STRING
+        comment: "Dimension80"
+      - name: DIMENSION81
+        type: STRING
+        comment: "Dimension81"
+      - name: DIMENSION82
+        type: STRING
+        comment: "Dimension82"
+      - name: DIMENSION83
+        type: STRING
+        comment: "Dimension83"
+      - name: DIMENSION84
+        type: STRING
+        comment: "Dimension84"
+      - name: DIMENSION85
+        type: STRING
+        comment: "Dimension85"
+      - name: DIMENSION86
+        type: STRING
+        comment: "Dimension86"
+      - name: DIMENSION87
+        type: STRING
+        comment: "Dimension87"
+      - name: DIMENSION88
+        type: STRING
+        comment: "Dimension88"
+      - name: DIMENSION89
+        type: STRING
+        comment: "Dimension89"
+      - name: DIMENSION90
+        type: STRING
+        comment: "Dimension90"
+      - name: DIMENSION91
+        type: STRING
+        comment: "Dimension91"
+      - name: DIMENSION92
+        type: STRING
+        comment: "Dimension92"
+      - name: DIMENSION93
+        type: STRING
+        comment: "Dimension93"
+      - name: DIMENSION94
+        type: STRING
+        comment: "Dimension94"
+      - name: DIMENSION95
+        type: STRING
+        comment: "Dimension95"
+      - name: DIMENSION96
+        type: STRING
+        comment: "Dimension96"
+      - name: DIMENSION97
+        type: STRING
+        comment: "Dimension97"
+      - name: DIMENSION98
+        type: STRING
+        comment: "Dimension98"
+      - name: DIMENSION99
+        type: STRING
+        comment: "Dimension99"
+      - name: DIMENSION100
+        type: STRING
+        comment: "Dimension100"
+      - name: AVG_14_DAYS_CPC
+        type: DECIMAL(38, 8)
+        comment: "Avg 14 Days Cpc"
+      - name: MULTIPLIER_ADJUSTED_CPC
+        type: DECIMAL(38, 12)
+        comment: "Multiplier Adjusted Cpc"

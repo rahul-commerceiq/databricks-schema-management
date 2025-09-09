@@ -1,0 +1,490 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.asin_level_operations_flag_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        ASIN string,
+        week_date date,
+        week_no decimal(38, 0), 
+        Timeperiod string,
+        no_of_skus decimal(38, 4)
+      ) RETURN 
+      SELECT 
+        clientId AS CLIENT_ID, 
+        asin AS ASIN, 
+        `start` AS WEEK_DATE, 
+        one AS WEEK_NO, 
+        `WEEK_ID` AS TIMEPERIOD, 
+        no_of_skus AS NO_OF_SKUS 
+      FROM 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date ELSE DATE_SUB(
+              DATE_TRUNC('week', feed_date), 
+              1
+            ) END AS `start`, 
+            asin, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two, 
+            CONCAT(
+              'WEEK_MINUS_', 
+              (two - one)
+            ) AS `WEEK_ID`, 
+            SUM(
+              CASE WHEN (unavl_flag = 1) THEN 1 ELSE 0 END
+            ) AS no_of_skus 
+          FROM 
+            (
+              SELECT 
+                DISTINCT asin, 
+                clientdetailsid, 
+                feed_date, 
+                unavl_flag 
+              FROM 
+                client_catalog.brands_cubes.asin_level_operations_flag
+            ) 
+          WHERE 
+            feed_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            and rundate 
+            and (clientdetailsid = clientId) 
+          GROUP BY 
+            `start`, 
+            asin
+        );
+  - id: 2
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.po_fill_rate_widget_data_v2_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        ASIN string,
+        week_date date,
+        week_no decimal(38, 0), 
+        Timeperiod string, 
+        accepted_cases_case_cost decimal(38, 4),
+        ordered_units decimal(38, 4),
+        fulfilled_units decimal(38, 4),
+        recieved_cases decimal(38, 4),
+        accepted_cases decimal(38, 4),
+        ordered_cases_case_cost decimal(38, 4),
+        ordered_cases_minus_accepted_cases decimal(38, 4),
+        ordered_cases_minus_accepted_cases_case_cost decimal(38, 4)
+      ) RETURN
+      SELECT 
+        clientId AS CLIENT_ID, 
+        asin AS ASIN, 
+        `start` AS WEEK_DATE, 
+        one AS WEEK_NO, 
+        `WEEK_ID` AS TIMEPERIOD, 
+        accepted_cases_case_cost AS ACCEPTED_CASES_CASE_COST, 
+        ordered_units AS ORDERED_UNITS, 
+        fulfilled_units AS FULFILLED_UNITS, 
+        recieved_cases AS RECIEVED_CASES, 
+        accepted_cases AS ACCEPTED_CASES, 
+        ordered_cases_case_cost AS ORDERED_CASES_CASE_COST, 
+        ordered_cases_minus_accepted_cases AS ORDERED_CASES_MINUS_ACCEPTED_CASES, 
+        ordered_cases_minus_accepted_cases_case_cost AS ORDERED_CASES_MINUS_ACCEPTED_CASES_CASE_COST 
+      FROM 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(ordered_on) = 1 THEN ordered_on ELSE DATE_SUB(
+              DATE_TRUNC('week', ordered_on), 
+              1
+            ) END AS `start`, 
+            asin, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two, 
+            CONCAT(
+              'WEEK_MINUS_', 
+              (two - one)
+            ) AS `WEEK_ID`, 
+            SUM(accepted_cases * case_cost) AS accepted_cases_case_cost, 
+            SUM(ordered_units) AS ordered_units, 
+            SUM(fulfilled_units) AS fulfilled_units, 
+            SUM(recieved_cases) AS recieved_cases, 
+            SUM(accepted_cases) AS accepted_cases, 
+            SUM(ordered_cases * case_cost) AS ordered_cases_case_cost, 
+            SUM(ordered_cases - accepted_cases) AS ordered_cases_minus_accepted_cases, 
+            SUM(
+              (ordered_cases - accepted_cases) * case_cost
+            ) AS ordered_cases_minus_accepted_cases_case_cost 
+          FROM 
+            (
+              SELECT 
+                DISTINCT asin, 
+                clientdetailsid, 
+                ordered_on, 
+                accepted_cases, 
+                case_cost, 
+                ordered_units, 
+                fulfilled_units, 
+                recieved_cases, 
+                ordered_cases, 
+                po 
+              FROM 
+                client_catalog.brands_cubes.po_fill_rate_widget_data_v2
+            ) 
+          WHERE 
+            ordered_on BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            AND rundate 
+            AND (clientdetailsid = CLIENTID) 
+          GROUP BY 
+            `start`, 
+            asin
+        );
+  - id: 3
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.revenue_lost_metrics_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        ASIN string,
+        week_date date,
+        week_no decimal(38, 0), 
+        Timeperiod string, 
+        unavailability_views decimal(38, 4),
+        unavailability_divide_100_views decimal(38, 4), 
+        views decimal(38, 4), 
+        actual_views decimal(38, 4), 
+        revenue_loss_due_to_lbb decimal(38, 4), 
+        revenue_loss_due_to_oos decimal(38, 4), 
+        actual_rep_oos_actual_views decimal(38, 4), 
+        actual_rep_oos_divide_100_actual_views decimal(38, 4), 
+        lostbuybox_views decimal(38, 4), 
+        lostbuybox_divide_100_views decimal(38, 4) 
+      ) RETURN
+      SELECT 
+        clientId AS CLIENT_ID, 
+        asin AS ASIN, 
+        `start` AS WEEK_DATE, 
+        one AS WEEK_NO, 
+        week_ID AS TIMEPERIOD, 
+        unavailability_views AS UNAVAILABILITY_VIEWS, 
+        unavailability_divide_100_views AS UNAVAILABILITY_DIVIDE_100_VIEWS, 
+        views AS VIEWS, 
+        actual_views AS ACTUAL_VIEWS, 
+        revenue_loss_due_to_lbb AS REVENUE_LOSS_DUE_TO_LBB, 
+        revenue_loss_due_to_oos AS REVENUE_LOSS_DUE_TO_OOS, 
+        actual_rep_oos_actual_views AS ACTUAL_REP_OOS_ACTUAL_VIEWS, 
+        actual_rep_oos_divide_100_actual_views AS ACTUAL_REP_OOS_DIVIDE_100_ACTUAL_VIEWS, 
+        lostbuybox_views AS LOSTBUYBOX_VIEWS, 
+        lostbuybox_divide_100_views AS LOSTBUYBOX_DIVIDE_100_VIEWS 
+      FROM 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date ELSE DATE_SUB(
+              DATE_TRUNC('week', feed_date), 
+              1
+            ) END AS `start`, 
+            asin, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two, 
+            CONCAT(
+              'WEEK_MINUS_', 
+              (two - one)
+            ) AS `WEEK_ID`, 
+            SUM(unavailability * views) AS unavailability_views, 
+            SUM(
+              (unavailability / 100) * views
+            ) AS unavailability_divide_100_views, 
+            SUM(views) AS views, 
+            SUM(actual_views) AS actual_views, 
+            SUM(revenue_loss_due_to_lbb) AS revenue_loss_due_to_lbb, 
+            SUM(revenue_loss_due_to_oos) AS revenue_loss_due_to_oos, 
+            SUM(actual_rep_oos * actual_views) AS actual_rep_oos_actual_views, 
+            SUM(
+              (actual_rep_oos / 100) * actual_views
+            ) AS actual_rep_oos_divide_100_actual_views, 
+            SUM(lostbuybox * views) AS lostbuybox_views, 
+            SUM(
+              (lostbuybox / 100) * views
+            ) AS lostbuybox_divide_100_views 
+          FROM 
+            (
+              SELECT 
+                DISTINCT asin, 
+                clientdetailsid, 
+                feed_date, 
+                unavailability, 
+                views, 
+                actual_views, 
+                revenue_loss_due_to_lbb, 
+                revenue_loss_due_to_oos, 
+                actual_rep_oos, 
+                lostbuybox 
+              FROM 
+                client_catalog.brands_cubes.revenue_lost_metrics
+            ) 
+          WHERE 
+            feed_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            AND rundate 
+            AND (clientdetailsid = CLIENTID) 
+          GROUP BY 
+            `start`, 
+            asin
+        );
+
+  - id: 4
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.roi_automation_sales_combined_weekly_timeseries_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        ASIN string,
+        week_date date,
+        week_no decimal(38, 0), 
+        Timeperiod string,
+        three_p_variants_impact decimal(38, 4), 
+        variation_authority_impact decimal(38, 4), 
+        ordered_revenue decimal(38, 4), 
+        revenue_loss_due_to_lbb decimal(38, 4), 
+        duplicate_listing_impact decimal(38, 4), 
+        unavailable_skus_impact decimal(38, 4), 
+        revenue_loss_due_to_oos_woc_more_than_2 decimal(38, 4), 
+        content_authority_impact decimal(38, 4), 
+        successful_resolution decimal(38, 0), 
+        total_cases decimal(38, 0) 
+      ) RETURN
+      SELECT 
+        clientId AS CLIENT_ID, 
+        asin AS ASIN, 
+        `start` AS WEEK_DATE, 
+        one AS WEEK_NO, 
+        `week_ID` AS TIMEPERIOD, 
+        three_p_variants_impact AS THREE_P_VARIANTS_IMPACT, 
+        variation_authority_impact AS VARIATION_AUTHORITY_IMPACT, 
+        ordered_revenue AS ORDERED_REVENUE, 
+        revenue_loss_due_to_lbb AS REVENUE_LOSS_DUE_TO_LBB, 
+        duplicate_listing_impact AS DUPLICATE_LISTING_IMPACT, 
+        unavailable_skus_impact AS UNAVAILABLE_SKUS_IMPACT, 
+        revenue_loss_due_to_oos_woc_more_than_2 AS REVENUE_LOSS_DUE_TO_OOS_WOC_MORE_THAN_2, 
+        content_authority_impact AS CONTENT_AUTHORITY_IMPACT, 
+        successful_resolution AS SUCCESSFUL_RESOLUTION, 
+        total_cases AS TOTAL_CASES 
+      FROM 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date ELSE DATE_SUB(
+              DATE_TRUNC('week', feed_date), 
+              1
+            ) END AS `start`, 
+            asin, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two, 
+            CONCAT(
+              'WEEK_MINUS_', 
+              (two - one)
+            ) AS `week_ID`, 
+            SUM(three_p_variants_impact) AS three_p_variants_impact, 
+            SUM(variation_authority_impact) AS variation_authority_impact, 
+            SUM(ordered_revenue) AS ordered_revenue, 
+            SUM(revenue_loss_due_to_lbb) AS revenue_loss_due_to_lbb, 
+            SUM(duplicate_listing_impact) AS duplicate_listing_impact, 
+            SUM(unavailable_skus_impact) AS unavailable_skus_impact, 
+            SUM(
+              revenue_loss_due_to_oos_woc_more_than_2
+            ) AS revenue_loss_due_to_oos_woc_more_than_2, 
+            SUM(content_authority_impact) AS content_authority_impact, 
+            SUM(successful_resolution) AS successful_resolution, 
+            SUM(total_cases) AS total_cases 
+          FROM 
+            (
+              SELECT 
+                DISTINCT asin, 
+                client_id, 
+                feed_date, 
+                three_p_variants_impact, 
+                variation_authority_impact, 
+                ordered_revenue, 
+                revenue_loss_due_to_lbb, 
+                duplicate_listing_impact, 
+                unavailable_skus_impact, 
+                revenue_loss_due_to_oos_woc_more_than_2, 
+                content_authority_impact, 
+                successful_resolution, 
+                total_cases 
+              FROM 
+                client_catalog.brands_cubes.roi_automation_sales_combined
+            ) 
+          WHERE 
+            feed_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            and rundate 
+            AND (client_id = CLIENTID) 
+          GROUP BY 
+            `start`, 
+            asin
+        );
+
+  - id: 5
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.sales_dashboard_weekly_timeseries_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        ASIN string,
+        week_date date,
+        week_no decimal(38, 0), 
+        Timeperiod string,
+        ds_glance_views decimal(38, 4), 
+        customer_orders decimal(38, 4),
+        cp_ds_glance_views decimal(38, 4),
+        cp_customer_orders decimal(38, 4),
+        customer_orders_unit_cogs decimal(38, 4),
+        ordered_revenue decimal(38, 4),
+        unit_cogs_customer_orders decimal(38, 4)
+      ) RETURN
+      select 
+        clientId, 
+        asin, 
+        `start`, 
+        one, 
+        `week_ID`, 
+        ds_glance_views, 
+        customer_orders, 
+        cp_ds_glance_views, 
+        cp_customer_orders, 
+        customer_orders_unit_cogs, 
+        ordered_revenue, 
+        unit_cogs_customer_orders 
+      from 
+        (
+          SELECT 
+            asin, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date ELSE DATE_SUB(
+              DATE_TRUNC('week', feed_date), 
+              1
+            ) END AS `start`, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two, 
+            concat(
+              "WEEK_MINUS_", 
+              (two - one)
+            ) as `week_ID`, 
+            sum(ds_glance_views) as ds_glance_views, 
+            sum(customer_orders) as customer_orders, 
+            sum(
+              case WHEN ds_glance_views is not null 
+              AND ds_glance_views > 0 
+              AND customer_orders >= 0 then ds_glance_views end
+            ) as cp_ds_glance_views, 
+            sum(
+              case WHEN ds_glance_views is not null 
+              and ds_glance_views > 0 
+              AND customer_orders >= 0 then customer_orders end
+            ) as cp_customer_orders, 
+            sum(customer_orders * unit_cogs) as customer_orders_unit_cogs, 
+            sum(ordered_revenue) as ordered_revenue, 
+            sum(unit_cogs * customer_orders) as unit_cogs_customer_orders 
+          FROM 
+            (
+              select 
+                distinct asin, 
+                CLIENT_ID, 
+                feed_date, 
+                ds_glance_views, 
+                customer_orders, 
+                unit_cogs, 
+                ordered_revenue 
+              from 
+                client_catalog.brands_cubes.sales_dashboard_widget_data 
+              where 
+                (CLIENT_ID = clientId)
+            ) 
+          where 
+            feed_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            and rundate 
+          GROUP BY 
+            `start`, 
+            asin
+        );
+  - id: 6
+    functionDefinition: >
+      create or replace function client_view_catalog.brands_cubes.traffic_diagnostic_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0),
+        ASIN string,
+        week_date date,
+        week_no decimal(38, 0),
+        Timeperiod string,  
+        glanceviews decimal(38, 4),
+        fast_track_glance_view decimal(38, 4)
+      ) RETURN
+      select 
+        clientId, 
+        asin, 
+        `start`, 
+        one, 
+        `week_ID`, 
+        glanceviews, 
+        fast_track_glance_view 
+      from 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date ELSE DATE_SUB(
+              DATE_TRUNC('week', feed_date), 
+              1
+            ) END AS `start`, 
+            CASE WHEN DAYOFWEEK(feed_date) = 1 AND  WEEKOFYEAR(feed_date)+1 > 52 then 1 WHEN DAYOFWEEK(feed_date) = 1 then  WEEKOFYEAR(feed_date)+1 ELSE WEEKOFYEAR(feed_date) end as  one,
+            CASE WHEN DAYOFWEEK(rundate) = 1 AND  WEEKOFYEAR(rundate)+1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then  WEEKOFYEAR(rundate)+1 ELSE WEEKOFYEAR(rundate) end as  two, 
+            concat(
+              "WEEK_MINUS_", 
+              (two - one)
+            ) as `week_ID`, 
+            sum(glanceviews) as glanceviews, 
+            sum(fast_track_glance_view) as fast_track_glance_view, 
+            asin 
+          FROM 
+            (
+              select 
+                distinct asin, 
+                CLIENT_ID, 
+                feed_date, 
+                glanceviews, 
+                fast_track_glance_view 
+              from 
+                client_catalog.aramus.traffic_diagnostic
+            ) 
+          where 
+            feed_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            and rundate 
+            and (
+              (CLIENT_ID = clientId)
+            ) 
+          GROUP BY 
+            `start`, 
+            asin
+        );

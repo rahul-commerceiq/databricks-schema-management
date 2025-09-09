@@ -1,0 +1,13 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.action_payload_template
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: ACTION_TYPE
+        type: VARCHAR(512)
+        comment: "ACTION TYPE"
+      - name: ACTION_PAYLOAD_TEMPLATE
+        type: STRING
+        comment: "ACTION PAYLOAD TEMPLATE"

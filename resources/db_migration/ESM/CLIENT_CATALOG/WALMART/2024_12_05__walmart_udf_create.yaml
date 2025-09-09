@@ -1,0 +1,189 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_catalog.walmart.luminate_ecomm_inventory_udf(
+          c_id INT
+      ) RETURNS TABLE (
+          client_id INT,
+          report_date DATE,
+          aerosol_indicator INT,
+          battery_indicator INT,
+          battery_type_code INT,
+          battery_type_description STRING,
+          brand_id STRING,
+          brand_name STRING,
+          cpsc_certificate_indicator INT,
+          catalog_item_id STRING,
+          chemical_indicator INT,
+          components_country_of_origin_name STRING,
+          controlled_substance_indicator INT,
+          current_display_status STRING,
+          current_replenishment_flag INT,
+          ecomm_upc_number STRING,
+          mercury_indicator INT,
+          omni_category_description STRING,
+          omni_category_group_description STRING,
+          omni_category_group_number BIGINT,
+          omni_department_description STRING,
+          omni_category_number BIGINT,
+          omni_department_number BIGINT,
+          omni_segment_description STRING,
+          omni_segment_number INT,
+          omni_subcategory_description STRING,
+          omni_subcategory_number BIGINT,
+          paper_wood_indicator INT,
+          pesticide_indicator INT,
+          primary_shelf_id INT,
+          product_name STRING,
+          street_date STRING,
+          walmart_order_department_number BIGINT,
+          available_to_sell_quantity INT,
+          on_hand_unit_quantity INT,
+          creation_time TIMESTAMP,
+          available_to_sell_quantity_last_year DECIMAL(32, 0),
+          on_hand_unit_quantity_last_year DECIMAL(32, 0)
+      )
+      RETURN
+      SELECT
+          wmt_pcm.client_id AS client_id,
+          report_date AS report_date,
+          aerosol_indicator AS aerosol_indicator,
+          battery_indicator AS battery_indicator,
+          battery_type_code AS battery_type_code,
+          battery_type_description AS battery_type_description,
+          brand_id AS brand_id,
+          brand_name AS brand_name,
+          cpsc_certificate_indicator AS cpsc_certificate_indicator,
+          catalog_item_id AS catalog_item_id,
+          chemical_indicator AS chemical_indicator,
+          components_country_of_origin_name AS components_country_of_origin_name,
+          controlled_substance_indicator AS controlled_substance_indicator,
+          current_display_status AS current_display_status,
+          current_replenishment_flag AS current_replenishment_flag,
+          ecomm_upc_number AS ecomm_upc_number,
+          mercury_indicator AS mercury_indicator,
+          omni_category_description AS omni_category_description,
+          omni_category_group_description AS omni_category_group_description,
+          omni_category_group_number AS omni_category_group_number,
+          omni_department_description AS omni_department_description,
+          omni_category_number AS omni_category_number,
+          omni_department_number AS omni_department_number,
+          omni_segment_description AS omni_segment_description,
+          omni_segment_number AS omni_segment_number,
+          omni_subcategory_description AS omni_subcategory_description,
+          omni_subcategory_number AS omni_subcategory_number,
+          paper_wood_indicator AS paper_wood_indicator,
+          pesticide_indicator AS pesticide_indicator,
+          primary_shelf_id AS primary_shelf_id,
+          product_name AS product_name,
+          street_date AS street_date,
+          walmart_order_department_number AS walmart_order_department_number,
+          available_to_sell_quantity AS available_to_sell_quantity,
+          on_hand_unit_quantity AS on_hand_unit_quantity,
+          creation_time AS creation_time,
+          available_to_sell_quantity_last_year AS available_to_sell_quantity_last_year,
+          on_hand_unit_quantity_last_year AS on_hand_unit_quantity_last_year
+      FROM
+          client_catalog.walmart.luminate_ecomm_inventory wmt_ecomm_inv
+      LEFT JOIN
+          client_catalog.walmart.walmart_client_parent_child_mapping wmt_pcm
+      ON
+          wmt_ecomm_inv.client_id = wmt_pcm.child_client_id
+      WHERE
+          wmt_pcm.client_id = c_id;
+
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_catalog.walmart.luminate_order_forecast_udf(
+          c_id INT
+      ) RETURNS TABLE (
+          client_id INT,
+          report_date DATE,
+          order_place_date DATE,
+          scheduled_arrival_date DATE,
+          store_dc_type STRING,
+          store_number STRING,
+          order_each_qty INT,
+          dc_number STRING,
+          dc_name STRING,
+          dc_city_name STRING,
+          state_province_code STRING,
+          street_address_of_the_location STRING,
+          dc_zip_code_or_postal_code STRING,
+          store_name STRING,
+          city_name STRING,
+          state_or_province_code STRING,
+          zip_code_or_postal_code STRING,
+          region_name STRING,
+          region_number STRING,
+          base_unit_retail_amount DECIMAL(32,4),
+          brand_name STRING,
+          brand_id STRING,
+          catalog_item_id STRING,
+          item_name STRING,
+          item_order_effective_date DATE,
+          item_replenishment_indicator STRING,
+          item_status_code STRING,
+          item_type_code STRING,
+          product_description STRING,
+          mds_fam_id STRING,
+          unit_cost_amount DECIMAL(32,4),
+          walmart_item_number STRING,
+          walmart_upc_number STRING,
+          vendor_name STRING,
+          vendor_number STRING,
+          vendor_number_9_digit STRING,
+          vendor_stock_id STRING,
+          creation_time TIMESTAMP,
+          all_links_item_number STRING
+      )
+      RETURN
+      SELECT
+          wmt_pcm.client_id AS client_id,
+          report_date AS report_date,
+          order_place_date AS order_place_date,
+          scheduled_arrival_date AS scheduled_arrival_date,
+          store_dc_type AS store_dc_type,
+          store_number AS store_number,
+          order_each_qty AS order_each_qty,
+          dc_number AS dc_number,
+          dc_name AS dc_name,
+          dc_city_name AS dc_city_name,
+          state_province_code AS state_province_code,
+          street_address_of_the_location AS street_address_of_the_location,
+          dc_zip_code_or_postal_code AS dc_zip_code_or_postal_code,
+          store_name AS store_name,
+          city_name AS city_name,
+          state_or_province_code AS state_or_province_code,
+          zip_code_or_postal_code AS zip_code_or_postal_code,
+          region_name AS region_name,
+          region_number AS region_number,
+          base_unit_retail_amount AS base_unit_retail_amount,
+          brand_name AS brand_name,
+          brand_id AS brand_id,
+          catalog_item_id AS catalog_item_id,
+          item_name AS item_name,
+          item_order_effective_date AS item_order_effective_date,
+          item_replenishment_indicator AS item_replenishment_indicator,
+          item_status_code AS item_status_code,
+          item_type_code AS item_type_code,
+          product_description AS product_description,
+          mds_fam_id AS mds_fam_id,
+          unit_cost_amount AS unit_cost_amount,
+          walmart_item_number AS walmart_item_number,
+          walmart_upc_number AS walmart_upc_number,
+          vendor_name AS vendor_name,
+          vendor_number AS vendor_number,
+          vendor_number_9_digit AS vendor_number_9_digit,
+          vendor_stock_id AS vendor_stock_id,
+          creation_time AS creation_time,
+          all_links_item_number AS all_links_item_number
+      FROM
+          client_catalog.walmart.luminate_order_forecast wmt_order_forecast
+      LEFT JOIN
+          client_catalog.walmart.walmart_client_parent_child_mapping wmt_pcm
+      ON
+           wmt_order_forecast.client_id = wmt_pcm.child_client_id
+      WHERE
+          wmt_pcm.client_id = c_id;

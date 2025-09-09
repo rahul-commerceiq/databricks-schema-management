@@ -1,0 +1,445 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_citrus_cubes.CITRUS_CAMPAIGNS_KEYWORD_WORKBENCH_AR
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: CLIENT_ID
+        type: STRING
+        comment: 'Client ID'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword ID'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog ID'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: 'Keyword Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: PLATFORM
+        type: STRING
+        comment: 'Platform'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,3)
+        comment: 'Ad Spend'
+      - name: TOTAL_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Sales In-store'
+      - name: TOTAL_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Unit In-store'
+      - name: TOTAL_CONVERSIONS_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Conversions In-store'
+      - name: SAME_SKU_CLICK_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Sales In-store'
+      - name: SAME_SKU_CLICK_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Unit In-store'
+      - name: SAME_BRAND_CLICK_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Sales In-store'
+      - name: SAME_BRAND_CLICK_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Unit In-store'
+      - name: SAME_SKU_VIEW_THROUGH_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU View Through Sales In-store'
+      - name: SAME_SKU_VIEW_THROUGH_UNIT_INSTORE
+        type: DECIMAL(38,0)
+        comment: 'Same SKU View Through Unit In-store'
+      - name: TOTAL_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Sales Online'
+      - name: TOTAL_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Unit Online'
+      - name: TOTAL_CONVERSIONS_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Conversions Online'
+      - name: SAME_SKU_CLICK_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Sales Online'
+      - name: SAME_SKU_CLICK_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Unit Online'
+      - name: SAME_BRAND_CLICK_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Sales Online'
+      - name: SAME_BRAND_CLICK_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Unit Online'
+      - name: SAME_SKU_VIEW_THROUGH_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU View Through Sales Online'
+      - name: SAME_SKU_VIEW_THROUGH_UNIT_ONLINE
+        type: DECIMAL(38,0)
+        comment: 'Same SKU View Through Unit Online'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18,2)
+        comment: 'Incremental Fraction'
+
+  - id: 2
+    tableName: client_catalog.target_citrus_cubes.CITRUS_CAMPAIGNS_SKU_WORKBENCH_AR
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SKU_ID
+        type: STRING
+        comment: 'SKU ID'
+      - name: PRODUCT_CODE
+        type: STRING
+        comment: 'Product Code'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: CLIENT_ID
+        type: STRING
+        comment: 'Client ID'
+      - name: SKU_TITLE
+        type: STRING
+        comment: 'SKU Title'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'SKU Image URL'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog ID'
+      - name: SKU_STATUS
+        type: STRING
+        comment: 'SKU Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: PLATFORM
+        type: STRING
+        comment: 'Platform'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,3)
+        comment: 'Ad Spend'
+      - name: TOTAL_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Sales In-store'
+      - name: TOTAL_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Unit In-store'
+      - name: TOTAL_CONVERSIONS_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Conversions In-store'
+      - name: SAME_SKU_CLICK_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Sales In-store'
+      - name: SAME_SKU_CLICK_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Unit In-store'
+      - name: SAME_BRAND_CLICK_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Sales In-store'
+      - name: SAME_BRAND_CLICK_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Unit In-store'
+      - name: SAME_SKU_VIEW_THROUGH_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU View Through Sales In-store'
+      - name: SAME_SKU_VIEW_THROUGH_UNIT_INSTORE
+        type: DECIMAL(38,0)
+        comment: 'Same SKU View Through Unit In-store'
+      - name: TOTAL_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Sales Online'
+      - name: TOTAL_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Unit Online'
+      - name: TOTAL_CONVERSIONS_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Conversions Online'
+      - name: SAME_SKU_CLICK_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Sales Online'
+      - name: SAME_SKU_CLICK_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Unit Online'
+      - name: SAME_BRAND_CLICK_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Sales Online'
+      - name: SAME_BRAND_CLICK_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Unit Online'
+      - name: SAME_SKU_VIEW_THROUGH_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU View Through Sales Online'
+      - name: SAME_SKU_VIEW_THROUGH_UNIT_ONLINE
+        type: DECIMAL(38,0)
+        comment: 'Same SKU View Through Unit Online'
+
+  - id: 3
+    tableName: client_catalog.target_citrus_cubes.CITRUS_CAMPAIGNS_WORKBENCH_AR
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: STRING
+        comment: 'Client ID'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: PLATFORM
+        type: STRING
+        comment: 'Platform'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,3)
+        comment: 'Ad Spend'
+      - name: TOTAL_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Sales In-store'
+      - name: TOTAL_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Unit In-store'
+      - name: TOTAL_CONVERSIONS_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Total Conversions In-store'
+      - name: SAME_SKU_CLICK_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Sales In-store'
+      - name: SAME_SKU_CLICK_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Unit In-store'
+      - name: SAME_BRAND_CLICK_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Sales In-store'
+      - name: SAME_BRAND_CLICK_UNIT_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Unit In-store'
+      - name: SAME_SKU_VIEW_THROUGH_SALES_INSTORE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU View Through Sales In-store'
+      - name: SAME_SKU_VIEW_THROUGH_UNIT_INSTORE
+        type: DECIMAL(38,0)
+        comment: 'Same SKU View Through Unit In-store'
+      - name: TOTAL_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Sales Online'
+      - name: TOTAL_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Unit Online'
+      - name: TOTAL_CONVERSIONS_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Total Conversions Online'
+      - name: SAME_SKU_CLICK_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Sales Online'
+      - name: SAME_SKU_CLICK_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU Click Unit Online'
+      - name: SAME_BRAND_CLICK_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Sales Online'
+      - name: SAME_BRAND_CLICK_UNIT_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same Brand Click Unit Online'
+      - name: SAME_SKU_VIEW_THROUGH_SALES_ONLINE
+        type: DECIMAL(38,3)
+        comment: 'Same SKU View Through Sales Online'
+      - name: SAME_SKU_VIEW_THROUGH_UNIT_ONLINE
+        type: DECIMAL(38,0)
+        comment: 'Same SKU View Through Unit Online'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_ID
+        type: STRING
+        comment: 'Placement ID'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: MAX_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Bid'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18,2)
+        comment: 'Incremental Fraction'
+      - name: WALLET_NAME
+        type: STRING
+        comment: 'Wallet Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog ID'
+      - name: CATALOG_NAME
+        type: STRING
+        comment: 'Catalog Name'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: IS_RECENTLY_FAILED
+        type: STRING
+        comment: 'Is Recently Failed'
+
+  - id: 4
+    tableName: client_catalog.target_citrus_cubes.CITRUS_CLIENT_DETAILS
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ATTRIBUTION_WINDOW
+        type: DECIMAL(38,0)
+        comment: 'Attribution Window'
+      - name: CLIENT
+        type: STRING
+        comment: 'Client'
+      - name: REGION
+        type: STRING
+        comment: 'Region'
+      - name: EMAIL
+        type: STRING
+        comment: 'Email'
+      - name: CLIENT_ID
+        type: STRING
+        comment: 'Client ID'
+      - name: TEAM_ID
+        type: STRING
+        comment: 'Team ID'
+      - name: RETAILER_ID
+        type: STRING
+        comment: 'Retailer ID'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: CATALOG_ID
+        type: STRING
+        comment: 'Catalog ID'
+      - name: IS_ACTIVE
+        type: STRING
+        comment: 'Is Active'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Creation Timestamp'
+      - name: UPDATED_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Updated Timestamp'
+
+  - id: 5
+    tableName: client_catalog.target_citrus_cubes.CITRUS_EMAIL_APPROVAL_STATUS_CHANGED_CAMPAIGNS
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: APPROVAL_STATE
+        type: STRING
+        comment: 'Approval State'
+      - name: CAMPAIGN_REJECTION_REASON
+        type: STRING
+        comment: 'Campaign Rejection Reason'
+
+  - id: 6
+    tableName: client_catalog.target_citrus_cubes.CITRUS_PAGE_WISE_MIN_MAX_FEED_DATES
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: PAGE
+        type: STRING
+        comment: 'Page'
+      - name: MAX_FEED_DATE
+        type: DATE
+        comment: 'Max Feed Date'
+      - name: MIN_FEED_DATE
+        type: DATE
+        comment: 'Min Feed Date'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38,0)
+        comment: 'Client Details ID'

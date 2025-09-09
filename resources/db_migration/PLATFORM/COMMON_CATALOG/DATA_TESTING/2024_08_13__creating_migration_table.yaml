@@ -1,0 +1,23 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.data_testing.ci_cd_migration_details
+    tableMetaData:
+      team: "Platform"
+    columns:
+      - name: PRODUCT_LINE
+        type: string
+        addNotNullConstraint: false
+        comment: "product line"
+      - name: REPOSITORY
+        type: string
+        addNotNullConstraint: false
+        comment: "bitbucket repository name"
+      - name: SONARCLOUD_PROJECT
+        type: string
+        addNotNullConstraint: false
+        comment: "sonarcloud project name"
+      - name: MIGRATION_STATUS
+        type: boolean
+        addNotNullConstraint: false
+        comment: "CI/CD migration status"

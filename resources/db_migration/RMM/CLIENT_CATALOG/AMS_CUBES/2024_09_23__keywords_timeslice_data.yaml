@@ -1,0 +1,590 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_data
+    tableMetaData:
+      team: RMM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+      - name: keyword_id
+        type: string
+        comment: "keyword_id"
+      - name: timeperiod
+        type: string
+        comment: "timeperiod"
+      - name: attributedorders1d
+        type: decimal(38,2)
+        comment: "attributedorders1d"
+      - name: attributedorders7d
+        type: decimal(38,2)
+        comment: "attributedorders7d"
+      - name: attributedsales14d
+        type: decimal(38,2)
+        comment: "attributedsales14d"
+      - name: attributedsales1d
+        type: decimal(38,2)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38,2)
+        comment: "attributedsales7d"
+      - name: attributedsalesnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedsalesnewtobrand14d"
+      - name: bid
+        type: decimal(38,10)
+        comment: "bid"
+      - name: keyword_type
+        type: string
+        comment: "keyword_type"
+      - name: attributedordersnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedordersnewtobrand14d"
+      - name: attributedunitsorderednewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedunitsorderednewtobrand14d"
+      - name: attributedorders14d
+        type: decimal(38,2)
+        comment: "attributedorders14d"
+      - name: total_impressions
+        type: decimal(38,0)
+        comment: "total_impressions"
+      - name: attributedsales1dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales14dsamesku"
+      - name: incremental_fraction
+        type: decimal(18,2)
+        comment: "incremental_fraction"
+      - name: attributedunitsordered1d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered1d_keyword"
+      - name: attributedunitsordered7d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered7d_keyword"
+      - name: attributedunitsordered14d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: last_bid_change_date
+        type: date
+        comment: "last_bid_change_date"
+      - name: match_type
+        type: string
+        comment: "match_type"
+      - name: organic_page_1_count
+        type: decimal(38,4)
+        comment: "organic_page_1_count"
+      - name: sb_page_1_count
+        type: decimal(38,4)
+        comment: "sb_page_1_count"
+      - name: sp_page_1_count
+        type: decimal(38,4)
+        comment: "sp_page_1_count"
+      - name: spend
+        type: decimal(38,2)
+        comment: "spend"
+      - name: total_clicks
+        type: decimal(38,0)
+        comment: "total_clicks"
+      - name: total_organic_page_1_count
+        type: decimal(38,4)
+        comment: "total_organic_page_1_count"
+      - name: total_sb_page_1_count
+        type: decimal(38,4)
+        comment: "total_sb_page_1_count"
+      - name: total_sp_page_1_count
+        type: decimal(38,4)
+        comment: "total_sp_page_1_count"
+  - id: 2
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_py_data
+    tableMetaData:
+      team: RMM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+      - name: keyword_id
+        type: string
+        comment: "keyword_id"
+      - name: timeperiod
+        type: string
+        comment: "timeperiod"
+      - name: attributedorders1d
+        type: decimal(38,2)
+        comment: "attributedorders1d"
+      - name: attributedorders7d
+        type: decimal(38,2)
+        comment: "attributedorders7d"
+      - name: attributedsales14d
+        type: decimal(38,2)
+        comment: "attributedsales14d"
+      - name: attributedsales1d
+        type: decimal(38,2)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38,2)
+        comment: "attributedsales7d"
+      - name: attributedsalesnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedsalesnewtobrand14d"
+      - name: bid
+        type: decimal(38,10)
+        comment: "bid"
+      - name: keyword_type
+        type: string
+        comment: "keyword_type"
+      - name: attributedordersnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedordersnewtobrand14d"
+      - name: attributedunitsorderednewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedunitsorderednewtobrand14d"
+      - name: attributedorders14d
+        type: decimal(38,2)
+        comment: "attributedorders14d"
+      - name: total_impressions
+        type: decimal(38,0)
+        comment: "total_impressions"
+      - name: attributedsales1dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales14dsamesku"
+      - name: incremental_fraction
+        type: decimal(18,2)
+        comment: "incremental_fraction"
+      - name: attributedunitsordered1d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered1d_keyword"
+      - name: attributedunitsordered7d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered7d_keyword"
+      - name: attributedunitsordered14d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: last_bid_change_date
+        type: date
+        comment: "last_bid_change_date"
+      - name: match_type
+        type: string
+        comment: "match_type"
+      - name: organic_page_1_count
+        type: decimal(38,4)
+        comment: "organic_page_1_count"
+      - name: sb_page_1_count
+        type: decimal(38,4)
+        comment: "sb_page_1_count"
+      - name: sp_page_1_count
+        type: decimal(38,4)
+        comment: "sp_page_1_count"
+      - name: spend
+        type: decimal(38,2)
+        comment: "spend"
+      - name: total_clicks
+        type: decimal(38,0)
+        comment: "total_clicks"
+      - name: total_organic_page_1_count
+        type: decimal(38,4)
+        comment: "total_organic_page_1_count"
+      - name: total_sb_page_1_count
+        type: decimal(38,4)
+        comment: "total_sb_page_1_count"
+      - name: total_sp_page_1_count
+        type: decimal(38,4)
+        comment: "total_sp_page_1_count"
+  - id: 3
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_data_monthly
+    tableMetaData:
+      team: RMM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+      - name: keyword_id
+        type: string
+        comment: "keyword_id"
+      - name: timeperiod
+        type: string
+        comment: "timeperiod"
+      - name: attributedorders1d
+        type: decimal(38,2)
+        comment: "attributedorders1d"
+      - name: attributedorders7d
+        type: decimal(38,2)
+        comment: "attributedorders7d"
+      - name: attributedsales14d
+        type: decimal(38,2)
+        comment: "attributedsales14d"
+      - name: attributedsales1d
+        type: decimal(38,2)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38,2)
+        comment: "attributedsales7d"
+      - name: attributedsalesnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedsalesnewtobrand14d"
+      - name: bid
+        type: decimal(38,10)
+        comment: "bid"
+      - name: keyword_type
+        type: string
+        comment: "keyword_type"
+      - name: attributedordersnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedordersnewtobrand14d"
+      - name: attributedunitsorderednewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedunitsorderednewtobrand14d"
+      - name: attributedorders14d
+        type: decimal(38,2)
+        comment: "attributedorders14d"
+      - name: total_impressions
+        type: decimal(38,0)
+        comment: "total_impressions"
+      - name: attributedsales1dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales14dsamesku"
+      - name: incremental_fraction
+        type: decimal(18,2)
+        comment: "incremental_fraction"
+      - name: attributedunitsordered1d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered1d_keyword"
+      - name: attributedunitsordered7d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered7d_keyword"
+      - name: attributedunitsordered14d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: last_bid_change_date
+        type: date
+        comment: "last_bid_change_date"
+      - name: match_type
+        type: string
+        comment: "match_type"
+      - name: organic_page_1_count
+        type: decimal(38,4)
+        comment: "organic_page_1_count"
+      - name: sb_page_1_count
+        type: decimal(38,4)
+        comment: "sb_page_1_count"
+      - name: sp_page_1_count
+        type: decimal(38,4)
+        comment: "sp_page_1_count"
+      - name: spend
+        type: decimal(38,2)
+        comment: "spend"
+      - name: total_clicks
+        type: decimal(38,0)
+        comment: "total_clicks"
+      - name: total_organic_page_1_count
+        type: decimal(38,4)
+        comment: "total_organic_page_1_count"
+      - name: total_sb_page_1_count
+        type: decimal(38,4)
+        comment: "total_sb_page_1_count"
+      - name: total_sp_page_1_count
+        type: decimal(38,4)
+        comment: "total_sp_page_1_count"
+  - id: 4
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_py_data_monthly
+    tableMetaData:
+      team: RMM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+      - name: keyword_id
+        type: string
+        comment: "keyword_id"
+      - name: timeperiod
+        type: string
+        comment: "timeperiod"
+      - name: attributedorders1d
+        type: decimal(38,2)
+        comment: "attributedorders1d"
+      - name: attributedorders7d
+        type: decimal(38,2)
+        comment: "attributedorders7d"
+      - name: attributedsales14d
+        type: decimal(38,2)
+        comment: "attributedsales14d"
+      - name: attributedsales1d
+        type: decimal(38,2)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38,2)
+        comment: "attributedsales7d"
+      - name: attributedsalesnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedsalesnewtobrand14d"
+      - name: bid
+        type: decimal(38,10)
+        comment: "bid"
+      - name: keyword_type
+        type: string
+        comment: "keyword_type"
+      - name: attributedordersnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedordersnewtobrand14d"
+      - name: attributedunitsorderednewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedunitsorderednewtobrand14d"
+      - name: attributedorders14d
+        type: decimal(38,2)
+        comment: "attributedorders14d"
+      - name: total_impressions
+        type: decimal(38,0)
+        comment: "total_impressions"
+      - name: attributedsales1dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales14dsamesku"
+      - name: incremental_fraction
+        type: decimal(18,2)
+        comment: "incremental_fraction"
+      - name: attributedunitsordered1d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered1d_keyword"
+      - name: attributedunitsordered7d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered7d_keyword"
+      - name: attributedunitsordered14d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: last_bid_change_date
+        type: date
+        comment: "last_bid_change_date"
+      - name: match_type
+        type: string
+        comment: "match_type"
+      - name: organic_page_1_count
+        type: decimal(38,4)
+        comment: "organic_page_1_count"
+      - name: sb_page_1_count
+        type: decimal(38,4)
+        comment: "sb_page_1_count"
+      - name: sp_page_1_count
+        type: decimal(38,4)
+        comment: "sp_page_1_count"
+      - name: spend
+        type: decimal(38,2)
+        comment: "spend"
+      - name: total_clicks
+        type: decimal(38,0)
+        comment: "total_clicks"
+      - name: total_organic_page_1_count
+        type: decimal(38,4)
+        comment: "total_organic_page_1_count"
+      - name: total_sb_page_1_count
+        type: decimal(38,4)
+        comment: "total_sb_page_1_count"
+      - name: total_sp_page_1_count
+        type: decimal(38,4)
+        comment: "total_sp_page_1_count"
+  - id: 5
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_data_qtr
+    tableMetaData:
+      team: RMM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+      - name: keyword_id
+        type: string
+        comment: "keyword_id"
+      - name: timeperiod
+        type: string
+        comment: "timeperiod"
+      - name: attributedorders1d
+        type: decimal(38,2)
+        comment: "attributedorders1d"
+      - name: attributedorders7d
+        type: decimal(38,2)
+        comment: "attributedorders7d"
+      - name: attributedsales14d
+        type: decimal(38,2)
+        comment: "attributedsales14d"
+      - name: attributedsales1d
+        type: decimal(38,2)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38,2)
+        comment: "attributedsales7d"
+      - name: attributedsalesnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedsalesnewtobrand14d"
+      - name: bid
+        type: decimal(38,10)
+        comment: "bid"
+      - name: keyword_type
+        type: string
+        comment: "keyword_type"
+      - name: attributedordersnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedordersnewtobrand14d"
+      - name: attributedunitsorderednewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedunitsorderednewtobrand14d"
+      - name: attributedorders14d
+        type: decimal(38,2)
+        comment: "attributedorders14d"
+      - name: total_impressions
+        type: decimal(38,0)
+        comment: "total_impressions"
+      - name: attributedsales1dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales14dsamesku"
+      - name: incremental_fraction
+        type: decimal(18,2)
+        comment: "incremental_fraction"
+      - name: attributedunitsordered1d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered1d_keyword"
+      - name: attributedunitsordered7d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered7d_keyword"
+      - name: attributedunitsordered14d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: last_bid_change_date
+        type: date
+        comment: "last_bid_change_date"
+      - name: match_type
+        type: string
+        comment: "match_type"
+      - name: organic_page_1_count
+        type: decimal(38,4)
+        comment: "organic_page_1_count"
+      - name: sb_page_1_count
+        type: decimal(38,4)
+        comment: "sb_page_1_count"
+      - name: sp_page_1_count
+        type: decimal(38,4)
+        comment: "sp_page_1_count"
+      - name: spend
+        type: decimal(38,2)
+        comment: "spend"
+      - name: total_clicks
+        type: decimal(38,0)
+        comment: "total_clicks"
+      - name: total_organic_page_1_count
+        type: decimal(38,4)
+        comment: "total_organic_page_1_count"
+      - name: total_sb_page_1_count
+        type: decimal(38,4)
+        comment: "total_sb_page_1_count"
+      - name: total_sp_page_1_count
+        type: decimal(38,4)
+        comment: "total_sp_page_1_count"
+  - id: 6
+    tableName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_py_data_qtr
+    tableMetaData:
+      team: RMM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+      - name: keyword_id
+        type: string
+        comment: "keyword_id"
+      - name: timeperiod
+        type: string
+        comment: "timeperiod"
+      - name: attributedorders1d
+        type: decimal(38,2)
+        comment: "attributedorders1d"
+      - name: attributedorders7d
+        type: decimal(38,2)
+        comment: "attributedorders7d"
+      - name: attributedsales14d
+        type: decimal(38,2)
+        comment: "attributedsales14d"
+      - name: attributedsales1d
+        type: decimal(38,2)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38,2)
+        comment: "attributedsales7d"
+      - name: attributedsalesnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedsalesnewtobrand14d"
+      - name: bid
+        type: decimal(38,10)
+        comment: "bid"
+      - name: keyword_type
+        type: string
+        comment: "keyword_type"
+      - name: attributedordersnewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedordersnewtobrand14d"
+      - name: attributedunitsorderednewtobrand14d
+        type: decimal(38,2)
+        comment: "attributedunitsorderednewtobrand14d"
+      - name: attributedorders14d
+        type: decimal(38,2)
+        comment: "attributedorders14d"
+      - name: total_impressions
+        type: decimal(38,0)
+        comment: "total_impressions"
+      - name: attributedsales1dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38,2)
+        comment: "attributedsales14dsamesku"
+      - name: incremental_fraction
+        type: decimal(18,2)
+        comment: "incremental_fraction"
+      - name: attributedunitsordered1d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered1d_keyword"
+      - name: attributedunitsordered7d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered7d_keyword"
+      - name: attributedunitsordered14d_keyword
+        type: decimal(38,2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: last_bid_change_date
+        type: date
+        comment: "last_bid_change_date"
+      - name: match_type
+        type: string
+        comment: "match_type"
+      - name: organic_page_1_count
+        type: decimal(38,4)
+        comment: "organic_page_1_count"
+      - name: sb_page_1_count
+        type: decimal(38,4)
+        comment: "sb_page_1_count"
+      - name: sp_page_1_count
+        type: decimal(38,4)
+        comment: "sp_page_1_count"
+      - name: spend
+        type: decimal(38,2)
+        comment: "spend"
+      - name: total_clicks
+        type: decimal(38,0)
+        comment: "total_clicks"
+      - name: total_organic_page_1_count
+        type: decimal(38,4)
+        comment: "total_organic_page_1_count"
+      - name: total_sb_page_1_count
+        type: decimal(38,4)
+        comment: "total_sb_page_1_count"
+      - name: total_sp_page_1_count
+        type: decimal(38,4)
+        comment: "total_sp_page_1_count"

@@ -1,0 +1,176 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.seller_cubes.amazon_3p_sales_timeslice_data
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: asin
+        type: string
+        comment: "asin"
+      - name: TIMEPERIOD
+        type: string
+        comment: "TIMEPERIOD"
+      - name: page_views
+        type: decimal(38, 4)
+        comment: "page views"
+      - name: units_ordered
+        type: decimal(38, 4)
+        comment: "units_ordered"
+      - name: unit_conversion
+        type: decimal(38, 4)
+        comment: "unit conversion"
+      - name: ordered_product_sales
+        type: decimal(38, 4)
+        comment: "ordered product sales"
+      - name: asp
+        type: decimal(38, 4)
+        comment: "asp"
+  - id: 2
+    tableName: client_catalog.seller_cubes.amazon_3p_sales_timeslice_py_data
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: asin
+        type: string
+        comment: "asin"
+      - name: TIMEPERIOD
+        type: string
+        comment: "TIMEPERIOD"
+      - name: page_views
+        type: decimal(38, 4)
+        comment: "page views"
+      - name: units_ordered
+        type: decimal(38, 4)
+        comment: "units_ordered"
+      - name: unit_conversion
+        type: decimal(38, 4)
+        comment: "unit conversion"
+      - name: ordered_product_sales
+        type: decimal(38, 4)
+        comment: "ordered product sales"
+      - name: asp
+        type: decimal(38, 4)
+        comment: "asp"
+  - id: 3
+    tableName: client_catalog.seller_cubes.amazon_3p_sales_timeslice_data_monthly
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: asin
+        type: string
+        comment: "asin"
+      - name: TIMEPERIOD
+        type: string
+        comment: "TIMEPERIOD"
+      - name: page_views
+        type: decimal(38, 4)
+        comment: "page views"
+      - name: units_ordered
+        type: decimal(38, 4)
+        comment: "units_ordered"
+      - name: unit_conversion
+        type: decimal(38, 4)
+        comment: "unit conversion"
+      - name: ordered_product_sales
+        type: decimal(38, 4)
+        comment: "ordered product sales"
+      - name: asp
+        type: decimal(38, 4)
+        comment: "asp"
+  - id: 4
+    tableName: client_catalog.seller_cubes.amazon_3p_sales_timeslice_py_data_monthly
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: asin
+        type: string
+        comment: "asin"
+      - name: TIMEPERIOD
+        type: string
+        comment: "TIMEPERIOD"
+      - name: page_views
+        type: decimal(38, 4)
+        comment: "page views"
+      - name: units_ordered
+        type: decimal(38, 4)
+        comment: "units_ordered"
+      - name: unit_conversion
+        type: decimal(38, 4)
+        comment: "unit conversion"
+      - name: ordered_product_sales
+        type: decimal(38, 4)
+        comment: "ordered product sales"
+      - name: asp
+        type: decimal(38, 4)
+        comment: "asp"
+  - id: 5
+    tableName: client_catalog.seller_cubes.amazon_3p_sales_timeslice_data_qtr
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: asin
+        type: string
+        comment: "asin"
+      - name: TIMEPERIOD
+        type: string
+        comment: "TIMEPERIOD"
+      - name: page_views
+        type: decimal(38, 4)
+        comment: "page views"
+      - name: units_ordered
+        type: decimal(38, 4)
+        comment: "units_ordered"
+      - name: unit_conversion
+        type: decimal(38, 4)
+        comment: "unit conversion"
+      - name: ordered_product_sales
+        type: decimal(38, 4)
+        comment: "ordered product sales"
+      - name: asp
+        type: decimal(38, 4)
+        comment: "asp"
+  - id: 6
+    tableName: client_catalog.seller_cubes.amazon_3p_sales_timeslice_py_data_qtr
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ASIN
+        type: string
+        comment: "asin"
+      - name: TIMEPERIOD
+        type: string
+        comment: "TIMEPERIOD"
+      - name: page_views
+        type: decimal(38, 4)
+        comment: "page views"
+      - name: units_ordered
+        type: decimal(38, 4)
+        comment: "units_ordered"
+      - name: unit_conversion
+        type: decimal(38, 4)
+        comment: "unit conversion"
+      - name: ordered_product_sales
+        type: decimal(38, 4)
+        comment: "ordered product sales"
+      - name: asp
+        type: decimal(38, 4)
+        comment: "asp"

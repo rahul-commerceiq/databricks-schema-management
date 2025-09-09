@@ -1,0 +1,24 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.dsa_computed_measure_scores
+    alterationType: add_column
+    column:
+      name: content_measures_metadata
+      type: STRUCT<
+          measure_groups ARRAY<
+              STRUCT<
+                  measure_group_name STRING,
+                  measure_details ARRAY<
+                      STRUCT<
+                          measure STRING,
+                          score DECIMAL(32,4),
+                          original_score DECIMAL(32,4),
+                          measure_target DECIMAL(32,4),
+                          measure_display STRING
+                      >
+                  >
+              >
+          >
+        >
+      comment: "Metadata for the content measure groups and measures"

@@ -1,0 +1,75 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.instacart_cubes.adgroups_base_bid AS
+      WITH adgroups_data AS (
+        SELECT
+          client_id,
+          entity_id,
+          action_type,
+          source,
+          CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+          CASE
+            WHEN source = 'day_parting' THEN prev_value
+            ELSE new_value
+          END AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+        FROM client_catalog.brands_base.entity_base_values_omni
+        WHERE retailer = 'instacart'
+          AND entity_type = 'ADGROUP'
+          AND action_type = 'instacartAdGroupDefaultBidChange'
+      ),
+      workbench_data AS (
+        SELECT
+          client_id,
+          ad_group_id AS entity_id,
+          'workbench_default_adgroup_id' AS action_type,
+          NULL AS source,
+          report_date AS action_timestamp,
+          DEFAULT_BID AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY ad_group_id ORDER BY report_date DESC) AS wb_rank
+        FROM client_catalog.instacart_adv.ad_groups_metadata
+      ),
+      joined_data AS (
+        SELECT
+          COALESCE(kb.client_id, wb.client_id) AS client_id,
+          COALESCE(kb.entity_id, wb.entity_id) AS entity_id,
+          COALESCE(kb.action_type, wb.action_type) AS action_type,
+          COALESCE(kb.source, 'default') AS source,
+          COALESCE(kb.action_timestamp, wb.action_timestamp, CURRENT_TIMESTAMP) AS action_timestamp,
+          COALESCE(kb.base_bid, wb.base_bid) AS raw_base_bid
+        FROM
+          (SELECT * FROM adgroups_data WHERE rank = 1) kb
+        FULL OUTER JOIN
+          (SELECT * FROM workbench_data WHERE wb_rank = 1) wb
+        ON kb.entity_id = wb.entity_id
+      ),
+      keyword_data AS (
+        SELECT DISTINCT
+          a.ad_group_id,
+          CASE
+            WHEN a.bid_type = 'override' THEN 'Override bid Aggregate'
+            ELSE 'Default bid Aggregate'
+          END AS bid_type
+        FROM client_catalog.instacart_adv.keywords AS a
+        LEFT JOIN client_catalog.instacart_adv.linear_keywords AS d
+          ON a.campaign_id = d.campaign_id
+          AND a.ad_group_id = d.ad_group_id
+          AND a.keyword = d.keyword
+          AND a.report_date = d.report_date
+      )
+      SELECT
+        jd.client_id,
+        jd.entity_id,
+        jd.action_type,
+        jd.source,
+        jd.action_timestamp,
+        kd.bid_type,
+        CASE
+          WHEN kd.bid_type = 'Override bid Aggregate' THEN NULL
+          ELSE jd.raw_base_bid
+        END AS base_bid
+      FROM joined_data jd
+      LEFT JOIN keyword_data kd
+        ON jd.entity_id = kd.ad_group_id;

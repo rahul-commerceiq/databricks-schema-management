@@ -1,0 +1,21 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.all_client_sku
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: SKU
+        type: string
+        comment: "sku"
+      - name: RETAILER_SITE
+        type: string
+        comment: "retailer site"
+      

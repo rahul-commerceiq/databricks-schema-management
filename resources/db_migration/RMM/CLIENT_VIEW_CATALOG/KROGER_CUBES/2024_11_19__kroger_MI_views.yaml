@@ -1,0 +1,137 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_sku_data_pre_output as
+      select *  from client_catalog.kroger_cubes.sov_sku_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 2
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_sku_latest_metadata_pre_output as
+      select *  from client_catalog.kroger_cubes.sov_sku_latest_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 3
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_client_skus_list_pre_output as
+      select *  from client_catalog.kroger_cubes.sov_client_skus_list_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 4
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_search_term_metadata_pre_output as
+      select *  from client_catalog.kroger_cubes.sov_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 5
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_keyword_importance_pre_output as
+      select *  from client_catalog.kroger_cubes.sov_keyword_importance_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 6
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_cm_search_term_metadata_pre_output as
+      select *  from client_catalog.kroger_cubes.sov_cm_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 7
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_search_term_sku_mapping_core_output as
+      select *  from client_catalog.kroger_cubes.sov_search_term_sku_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 8
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_sku_data_core_output as
+      select *  from client_catalog.kroger_cubes.sov_sku_data_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 9
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_search_term_level_performance_core_output as
+      select *  from client_catalog.kroger_cubes.sov_search_term_level_performance_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 10
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_keyword_importance_post_output as
+      select *  from client_catalog.kroger_cubes.sov_keyword_importance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 11
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_search_term_sku_mapping_post_output as
+      select *  from client_catalog.kroger_cubes.sov_search_term_sku_mapping_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 12
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_search_term_metadata_post_output as
+      select *  from client_catalog.kroger_cubes.sov_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 13
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_sku_data_post_output as
+      select *  from client_catalog.kroger_cubes.sov_sku_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 14
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_search_term_level_performance_post_output as
+      select *  from client_catalog.kroger_cubes.sov_search_term_level_performance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 15
+    viewStatement:
+      create or replace view client_view_catalog.kroger_cubes.sov_cm_search_term_metadata_post_output as
+      select *  from client_catalog.kroger_cubes.sov_cm_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )

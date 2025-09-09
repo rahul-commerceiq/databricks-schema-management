@@ -1,0 +1,25 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.keyword_to_sku_mapping
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: RELEVANT_SKUS
+        type: ARRAY<STRING>
+        comment: "Relevant SKUs"
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: "Relevant Brands"
+      - name: feed_date
+        type: DATE
+        comment: "The date when the data was fed into the system"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Retailer Id"

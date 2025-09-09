@@ -1,0 +1,122 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.sponsored_ads_traffic
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: profile_id
+        type: DECIMAL(38,0)
+        comment: "profile Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: advertiser_id
+        type: STRING
+        comment: "advertiser Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: client_name
+        type: STRING
+        comment: "client name"
+        addNotNullConstraint: true
+  - id: 2
+    tableName: client_catalog.ams.sponsored_ads_conversions
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: profile_id
+        type: DECIMAL(38,0)
+        comment: "profile Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: advertiser_id
+        type: STRING
+        comment: "advertiser Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: client_name
+        type: STRING
+        comment: "client name"
+        addNotNullConstraint: true
+  - id: 3
+    tableName: client_catalog.ams.sponsored_ads_clickstream
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: profile_id
+        type: DECIMAL(38,0)
+        comment: "profile Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: advertiser_id
+        type: STRING
+        comment: "advertiser Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: client_name
+        type: STRING
+        comment: "client name"
+        addNotNullConstraint: true
+  - id: 4
+    tableName: client_catalog.ams.sponsored_ads_rich_media
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: profile_id
+        type: DECIMAL(38,0)
+        comment: "profile Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: advertiser_id
+        type: STRING
+        comment: "advertiser Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: client_name
+        type: STRING
+        comment: "client name"
+        addNotNullConstraint: true
+  - id: 5
+    tableName: client_catalog.ams.sponsored_ads_targets
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: profile_id
+        type: DECIMAL(38,0)
+        comment: "profile Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: advertiser_id
+        type: STRING
+        comment: "advertiser Id"
+        addNotNullConstraint: true
+        partitionColumn: true
+      - name: client_name
+        type: STRING
+        comment: "client name"
+        addNotNullConstraint: true

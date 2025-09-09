@@ -1,0 +1,79 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.datalake.pricing
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date the data was gathered from the retailer site
+        partitionColumn: true
+      - name: gather_timestamp
+        type: TIMESTAMP
+        comment: The time the data was gathered from the retailer site
+      - name: retailer_product_id
+        type: STRING
+        comment: A unique identifier for an SKU in a retailer
+      - name: retailer_group_id
+        type: STRING
+        comment: An identifier for a family of SKUs
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: price
+        type: decimal(38,2)
+        comment: The products price in the retailer currency
+      - name: price_per_unit
+        type: decimal(38,2)
+        comment: The unit price of the product
+      - name: subscription
+        type: STRING
+        comment: The subscription name for Amazon, e.g. savings percentage
+      - name: subscription_price
+        type: STRING
+        comment: The price of the subscription option
+      - name: parsed_price
+        type: decimal(38,2)
+        comment: The numerical value of the product price
+      - name: parsed_price_per_unit
+        type: decimal(38,2)
+        comment: The numerical value of the price per unit
+      - name: net_quantity
+        type: STRING
+        comment: The net quantity of the product
+      - name: parsed_net_quantity
+        type: decimal(38,2)
+        comment: The parsed net quantity from the retailer page
+      - name: parsed_currency
+        type: STRING
+        comment: The currency of the product price
+      - name: discount
+        type: decimal(38,2)
+        comment: The discount found on the retailers page
+      - name: original_price
+        type: decimal(38,2)
+        comment: The original price of the product on the retailers page
+      - name: buy_box_owner_name
+        type: STRING
+        comment: The name of the seller (1P or 3P) selling the product
+      - name: buy_box_type
+        type: STRING
+        comment: Whether the seller is 1st party (1P) or 3rd party (3P)
+      - name: actual_seller_type
+        type: STRING
+        comment: The historical seller type for the buy box
+      - name: labels
+        type: ARRAY<STRING>
+        comment: List of labels or tags found on the retailer site
+      - name: promotions
+        type: >-
+          ARRAY<STRUCT< promotionText :STRING, promotionType :STRING, discount
+          :decimal(38,2), originalPrice :decimal(38,2), promotionPrice :decimal(38,2),
+          promotionPricePerUnit :decimal(38,2) >>
+        comment: An array of promotions for the product with various details

@@ -1,0 +1,58 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_catalog.ams_cubes.campaigns_metadata_v2_view(
+        CAMPAIGN_ID,
+        CAMPAIGN_NAME,
+        CAMPAIGN_STATUS,
+        CAMPAIGN_TYPE,
+        CLIENT_ID,
+        CLIENTDETAILSID,
+        CREATIVE_TYPE,
+        END_DATE,
+        PORTFOLIO_ID,
+        PORTFOLIO_NAME,
+        PORTFOLIO_STATE,
+        PROFILE_ID,
+        PROFILE_NAME,
+        SERVING_STATUS,
+        START_DATE,
+        STATE_LATEST,
+        TACTIC,
+        TARGETING_TYPE,
+        BUDGET_AMOUNT,
+        DAILY_BUDGET,
+        SUGGESTED_BUDGET,
+        BASE_BUDGET,
+        IS_VALUE_FROM_BASE_LOGGER,
+        CURRENT_BUDGET
+      ) as
+      select
+        distinct campaign_id,
+        first_value(campaign_name)  over ( partition by campaign_id  order by   timestamp  ) as campaign_name,
+        first_value(campaign_status)  over (partition by campaign_id order by  timestamp  ) as campaign_status,
+        first_value(campaign_type)  over ( partition by campaign_id  order by   timestamp  ) as campaign_type,
+        first_value(client_id)  over ( partition by campaign_id  order by   timestamp  ) as client_id,
+        first_value(clientdetailsid)  over ( partition by campaign_id  order by    timestamp  ) as clientdetailsid,
+        first_value(creative_type)  over (  partition by campaign_id order by  timestamp ) as creative_type,
+        first_value(end_date)  over ( partition by campaign_id  order by   timestamp ) as end_date,
+        first_value(portfolio_id)  over ( partition by campaign_id  order by  timestamp ) as portfolio_id,
+        first_value(portfolio_name)  over ( partition by campaign_id order by  timestamp ) as portfolio_name,
+        first_value(portfolio_state) over (partition by campaign_id order by   timestamp  ) as portfolio_state,
+        first_value(profile_id)  over ( partition by campaign_id  order by   timestamp  ) as profile_id,
+        first_value(profile_name)  over (partition by campaign_id  order by   timestamp  ) as profile_name,
+        first_value(serving_status)  over ( partition by campaign_id  order by   timestamp  ) as serving_status,
+        first_value(start_date)  over ( partition by campaign_id order by   timestamp  ) as start_date,
+        first_value(state_latest)  over ( partition by campaign_id order by   timestamp  ) as state_latest,
+        first_value(tactic)  over (  partition by campaign_id  order by    timestamp  ) as tactic,
+        first_value(targeting_type)  over (  partition by campaign_id  order by    timestamp  ) as targeting_type,
+        first_value(budget_amount, True) over ( partition by campaign_id  order by  timestamp) as budget_amount,
+        first_value(daily_budget, False)  over ( partition by campaign_id order by  timestamp desc) as daily_budget,
+        first_value(suggested_budget, True)  over ( partition by campaign_id  order by  timestamp) as suggested_budget,
+        first_value(base_budget, False)  over ( partition by campaign_id  order by   timestamp desc ) as base_budget,
+        first_value(is_value_from_base_logger)  over ( partition by campaign_id order by timestamp ) as is_value_from_base_logger,
+        first_value(current_budget, False)  over (partition by campaign_id  order by timestamp desc) as current_budget 
+      from
+        client_catalog.ams_cubes.campaigns_metadata_v2
+      

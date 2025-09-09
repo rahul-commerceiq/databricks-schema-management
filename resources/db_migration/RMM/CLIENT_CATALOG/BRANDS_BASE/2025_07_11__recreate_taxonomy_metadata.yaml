@@ -1,0 +1,52 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.taxonomy_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) not null
+        comment: "client_id"
+      - name: retailer_id
+        type: DECIMAL(38, 0) not null
+        comment: "retailer_id"
+      - name: retailer
+        type: STRING
+        comment: "Only needed if global flag is false"
+      - name: entity_type
+        type: STRING
+        comment: "Only needed if global flag is false"
+      - name: dimension_column
+        type: STRING
+        comment: "Column in entity_taxonomy table for this dimension"
+      - name: dimension_label
+        type: STRING
+        comment: "Name of the taxonomy"
+      - name: dimension_type
+        type: STRING
+        comment: "user_defined, retailer_defined, ciq_defined"
+      - name: order
+        type: decimal(38,0)
+        comment: "Decide the order of local or global columns"
+      - name: global
+        type: BOOLEAN
+        comment: "True if taxonomy is global"
+      - name: is_deleted
+        type: BOOLEAN
+        comment: "True if taxonomy is global"
+      - name: created_by
+        type: STRING
+        comment: "Name of the user who created taxonomy (default value system)"
+      - name: last_update_by
+        type: STRING
+        comment: "Name of the user who last updated the taxonomy"
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Creation timestamp"
+      - name: last_update_timestamp
+        type: TIMESTAMP
+        comment: "Last update timestamp"
+      - name: dimension_source
+        type: VARCHAR(200)
+        comment: "dimension source"

@@ -1,0 +1,1045 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_IACOS_WEEKLY_TIMESLICE_UDF(RUNDATE DATE, clientId DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        WEEK_DATE DATE,
+        WEEK_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        IACOS_COST FLOAT,
+        IACOS_ORDERED_REVENUE FLOAT
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        week_ID,
+        iacos_cost,
+        iacos_ordered_revenue
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' WEEK '') AS "start",
+            date_trunc('WEEK',report_date) AS `start`,      
+            WEEKOFYEAR(`start`) as one,
+            WEEKOFYEAR(rundate) as two,
+            concat('WEEK_MINUS_', (two - one)) as `week_ID`,      
+            sum(cost) as iacos_cost,
+            sum(total_sales) as iacos_ordered_revenue
+          FROM
+            (
+              select
+                t1.asin,
+                t1.report_date,
+                t1.client_id,
+                t1.cost,
+                t2.total_sales
+              from
+                (
+                  select
+                    asin,
+                    report_date,
+                    client_id,
+                    sum(cost) as cost
+                  from
+                    (
+                      SELECT
+                        DISTINCT end_date,
+                        adgroup_id,
+                        attributedsales30d,
+                        attributedconversions1d,
+                        campaign_type,
+                        attributedSales1dSameSKU,
+                        campaign_state,
+                        client_id,
+                        attributedconversions7d,
+                        tactic,
+                        profile_name,
+                        campaign_name,
+                        bidplus,
+                        state_latest,
+                        portfolio_id,
+                        ad_serving_status,
+                        campaign_state_daily,
+                        attributedunitsordered14d,
+                        ordered_revenue,
+                        campaign_id,
+                        report_date,
+                        attributedunitsordered30d,
+                        attributedSalesNewToBrand14d,
+                        campaign_creation_date,
+                        cost,
+                        attributedconversions30d,
+                        attributedunitsordered1d,
+                        attributedSales7dSameSKU,
+                        attributedSales14dSameSKU,
+                        attributedsales7d,
+                        impressions,
+                        portfolio_name,
+                        attributedsales1d,
+                        search_text_id,
+                        attributedunitsordered7d,
+                        ad_id,
+                        serving_status,
+                        campaign_serving_status_daily,
+                        targeting_type,
+                        profile_id,
+                        clicks,
+                        attributedOrdersNewToBrand14d,
+                        asin,
+                        attributedsales14d,
+                        attributedUnitsOrderedNewToBrand14d,
+                        adgroup_name,
+                        attributedconversions14d,
+                        active_campaign
+                      FROM
+                        client_view_catalog.ams_cubes.campaigns_asin_workbench
+                      WHERE
+                        client_id = client_id
+                    )
+                  group by
+                    asin,
+                    report_date,
+                    client_id
+                ) t1
+                LEFT JOIN (
+                  select
+                    asin,
+                    report_date,
+                    client_id,
+                    sum(ordered_revenue) as total_sales
+                  from
+                    (
+                      SELECT
+                        DISTINCT total_review_count,
+                        client_id,
+                        organic_sales,
+                        ordered_revenue,
+                        brand,
+                        report_date,
+                        promotion_types,
+                        active_promo,
+                        image_url,
+                        units_at_amazon,
+                        client_offer_price,
+                        category_3_best_seller_rank,
+                        subscribe_and_save_price,
+                        subcategory,
+                        units_at_amazon_latest,
+                        promotion_types_daily,
+                        rep_oos,
+                        category_4_best_seller_rank,
+                        parent_manufacturer_code,
+                        sdd_glance_views,
+                        asin_name,
+                        change_in_traffic,
+                        amazon_subcategory,
+                        manufacturer_code,
+                        amazon_category,
+                        product_group,
+                        lbb_rate,
+                        unit_cogs,
+                        product_page_url,
+                        category_1_best_seller_rank,
+                        weighted_avg_bsr_rank,
+                        latest_offer_price,
+                        category_2_best_seller_rank,
+                        length_of_title,
+                        promotion_messages_daily,
+                        customer_orders,
+                        promotion_messages,
+                        category_4,
+                        category_3,
+                        category_2,
+                        category_1,
+                        avg_product_rating,
+                        sub_category_rank,
+                        change_in_conversion,
+                        asin,
+                        length_of_description,
+                        category,
+                        sub_category_better_worse,
+                        new_review_count
+                      FROM
+                        client_view_catalog.ams_cubes.campaigns_asin_workbench
+                      WHERE
+                        client_id = client_id
+                    )
+                  group by
+                    asin,
+                    report_date,
+                    client_id
+                ) t2 On t1.asin = t2.asin
+                and t1.report_date = t2.report_date
+            )
+          where
+            report_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 2
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_IACOS_QUATERLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        QTR_DATE DATE,
+        QTR_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        IACOS_COST FLOAT,
+        IACOS_ORDERED_REVENUE FLOAT
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        QUARTER_ID,
+        iacos_cost,
+        iacos_ordered_revenue
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' QUARTER '') AS "start",
+            date_trunc('QUARTER',report_date) AS `start`, 
+            QUARTER(`start`) as one,
+            QUARTER(rundate) as two,
+            concat('QUARTER_MINUS_', (two - one)) as QUARTER_ID,      
+            sum(cost) as iacos_cost,
+            sum(total_sales) as iacos_ordered_revenue
+          FROM
+            (
+              select
+                t1.asin,
+                t1.report_date,
+                t1.client_id,
+                t1.cost,
+                t2.total_sales
+              from
+                (
+                  select
+                    asin,
+                    report_date,
+                    client_id,
+                    sum(cost) as cost
+                  from
+                    (
+                      SELECT
+                        DISTINCT end_date,
+                        adgroup_id,
+                        attributedsales30d,
+                        attributedconversions1d,
+                        campaign_type,
+                        attributedSales1dSameSKU,
+                        campaign_state,
+                        client_id,
+                        attributedconversions7d,
+                        tactic,
+                        profile_name,
+                        campaign_name,
+                        bidplus,
+                        state_latest,
+                        portfolio_id,
+                        ad_serving_status,
+                        campaign_state_daily,
+                        attributedunitsordered14d,
+                        ordered_revenue,
+                        campaign_id,
+                        report_date,
+                        attributedunitsordered30d,
+                        attributedSalesNewToBrand14d,
+                        campaign_creation_date,
+                        cost,
+                        attributedconversions30d,
+                        attributedunitsordered1d,
+                        attributedSales7dSameSKU,
+                        attributedSales14dSameSKU,
+                        attributedsales7d,
+                        impressions,
+                        portfolio_name,
+                        attributedsales1d,
+                        search_text_id,
+                        attributedunitsordered7d,
+                        ad_id,
+                        serving_status,
+                        campaign_serving_status_daily,
+                        targeting_type,
+                        profile_id,
+                        clicks,
+                        attributedOrdersNewToBrand14d,
+                        asin,
+                        attributedsales14d,
+                        attributedUnitsOrderedNewToBrand14d,
+                        adgroup_name,
+                        attributedconversions14d,
+                        active_campaign
+                      FROM
+                        client_view_catalog.ams_cubes.campaigns_asin_workbench
+                      WHERE
+                        client_id = client_id
+                    )
+                  group by
+                    asin,
+                    report_date,
+                    client_id
+                ) t1
+                LEFT JOIN (
+                  select
+                    asin,
+                    report_date,
+                    client_id,
+                    sum(ordered_revenue) as total_sales
+                  from
+                    (
+                      SELECT
+                        DISTINCT total_review_count,
+                        client_id,
+                        organic_sales,
+                        ordered_revenue,
+                        brand,
+                        report_date,
+                        promotion_types,
+                        active_promo,
+                        image_url,
+                        units_at_amazon,
+                        client_offer_price,
+                        category_3_best_seller_rank,
+                        subscribe_and_save_price,
+                        subcategory,
+                        units_at_amazon_latest,
+                        promotion_types_daily,
+                        rep_oos,
+                        category_4_best_seller_rank,
+                        parent_manufacturer_code,
+                        sdd_glance_views,
+                        asin_name,
+                        change_in_traffic,
+                        amazon_subcategory,
+                        manufacturer_code,
+                        amazon_category,
+                        product_group,
+                        lbb_rate,
+                        unit_cogs,
+                        product_page_url,
+                        category_1_best_seller_rank,
+                        weighted_avg_bsr_rank,
+                        latest_offer_price,
+                        category_2_best_seller_rank,
+                        length_of_title,
+                        promotion_messages_daily,
+                        customer_orders,
+                        promotion_messages,
+                        category_4,
+                        category_3,
+                        category_2,
+                        category_1,
+                        avg_product_rating,
+                        sub_category_rank,
+                        change_in_conversion,
+                        asin,
+                        length_of_description,
+                        category,
+                        sub_category_better_worse,
+                        new_review_count
+                      FROM
+                        client_view_catalog.ams_cubes.campaigns_asin_workbench
+                      WHERE
+                        client_id = client_id
+                    )
+                  group by
+                    asin,
+                    report_date,
+                    client_id
+                ) t2 On t1.asin = t2.asin
+                and t1.report_date = t2.report_date
+            )
+          where
+            report_date between dateadd(QUARTER, -5, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin,report_date
+        )
+  - id: 3
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_CUBES.MERGE_JSON(json_string1 string, json_string2 string)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS $$
+      import json
+      json_string1 = json_string1 if json_string1 is not None else '{}'
+      json_string2 = json_string2 if json_string2 is not None else '{}'
+      json_dict1 = json.loads(json_string1)
+      json_dict2 = json.loads(json_string2)
+
+      result_json = json_dict1.copy()
+      result_json.update(json_dict2)
+      return json.dumps(result_json)
+      $$
+  - id: 4
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_SALESPERC_WEEKLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        WEEK_DATE DATE,
+        WEEK_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        SALES_PER_ATTRIBUTEDSALES14D DECIMAL(38, 2),
+        ORDERED_REVENUE FLOAT
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        week_ID,
+        sales_per_attributedsales14d,
+        ordered_revenue
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' WEEK '') AS "start",
+            date_trunc('WEEK',report_date) AS `start`, 
+            WEEKOFYEAR(`start`) as one,
+            WEEKOFYEAR(rundate) as two,
+            concat('WEEK_MINUS_', (two - one)) as week_ID,
+            sum(attributedsales14d) as sales_per_attributedsales14d,
+            sum(ordered_revenue) as ordered_revenue
+          FROM
+            (
+              SELECT
+                DISTINCT attributedsales14d,
+                asin,
+                ordered_revenue,
+                client_id,
+                report_date
+              FROM
+                client_view_catalog.ams_cubes.campaigns_asin_workbench
+              Where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 5
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_SALESPERC_QUATERLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        QTR_DATE DATE,
+        QTR_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        SALES_PER_ATTRIBUTEDSALES14D DECIMAL(38, 2),
+        ORDERED_REVENUE FLOAT
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        QUARTER_ID,
+        sales_per_attributedsales14d,
+        ordered_revenue
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' QUARTER '') AS "start",
+            date_trunc('QUARTER',report_date) AS `start`, 
+            QUARTER("start") as one,
+            QUARTER(rundate) as two,
+            concat('QUARTER_MINUS_', (two - one)) as QUARTER_ID,
+            sum(attributedsales14d) as sales_per_attributedsales14d,
+            sum(ordered_revenue) as ordered_revenue
+          FROM
+            (
+              SELECT
+                DISTINCT attributedsales14d,
+                asin,
+                ordered_revenue,
+                client_id,
+                report_date
+              FROM
+                client_view_catalog.ams_cubes.campaigns_asin_workbench
+              Where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(QUARTER, -5, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 6
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_SALESPERC_MONTHLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        MONTH_DATE DATE,
+        MONTH_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        SALES_PER_ATTRIBUTEDSALES14D DECIMAL(38, 2),
+        ORDERED_REVENUE FLOAT
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        month_ID,
+        sales_per_attributedsales14d,
+        ordered_revenue
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' MONTH '') AS "start",
+            date_trunc('MONTH',report_date) AS `start`, 
+            MONTH(`start`) as one,
+            MONTH(rundate) as two,
+            concat('MONTH_MINUS_', (two - one)) as month_ID,
+            sum(attributedsales14d) as sales_per_attributedsales14d,
+            sum(ordered_revenue) as ordered_revenue
+          FROM
+            (
+              SELECT
+                DISTINCT attributedsales14d,
+                asin,
+                ordered_revenue,
+                client_id,
+                report_date
+              FROM
+                client_view_catalog.ams_cubes.campaigns_asin_workbench
+              Where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(MONTH, -13, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 7
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_BRAND14_WEEKLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        WEEK_DATE DATE,
+        WEEK_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        BRAND14_ATTRIBUTEDSALES14D DECIMAL(38, 2),
+        ATTRIBUTEDSALES14D_WITH_CONDITION DECIMAL(38, 2),
+        BRAND14_ATTRIBUTEDSALESNEWTOBRAND14D DECIMAL(38, 2)
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        week_ID,
+        brand14_attributedsales14d,
+        attributedsales14d_with_condition,
+        brand14_attributedSalesNewToBrand14d
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' WEEK '') AS "start",
+            date_trunc('WEEK',report_date) AS `start`,
+            WEEKOFYEAR("start") as one,
+            WEEKOFYEAR(rundate) as two,
+            concat('WEEK_MINUS_', (two - one)) as week_ID,
+            sum(attributedsales14d) as brand14_attributedsales14d,
+            sum(
+              (
+                CASE
+                  WHEN attributedsalesnewtobrand14d is null THEN 0
+                  ELSE attributedsales14d
+                END
+              )
+            ) as attributedsales14d_with_condition,
+            sum(attributedSalesNewToBrand14d) as brand14_attributedSalesNewToBrand14d
+          FROM
+            (
+              SELECT
+                DISTINCT attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedunitsordered1d,
+                attributedSales14dSameSKU,
+                attributedsales1d,
+                ad_serving_status_daily,
+                ad_id,
+                serving_status,
+                targeting_type,
+                profile_id,
+                attributedOrdersNewToBrand14d,
+                adgroup_name,
+                active_campaign,
+                end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                attributedunitsordered14d,
+                campaign_state_daily,
+                ad_serving_status,
+                attributedSalesNewToBrand14d,
+                unit_cogs,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedSales7dSameSKU,
+                attributedsales7d,
+                portfolio_name,
+                impressions,
+                search_text_id,
+                attributedunitsordered7d,
+                campaign_serving_status_daily,
+                customer_orders,
+                clicks,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                attributedconversions14d
+              FROM
+                client_view_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(week, -53, date_trunc('week', rundate))
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 8
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_BRAND14_QUATERLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        QTR_DATE DATE,
+        QTR_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        BRAND14_ATTRIBUTEDSALES14D DECIMAL(38, 2),
+        ATTRIBUTEDSALES14D_WITH_CONDITION DECIMAL(38, 2),
+        BRAND14_ATTRIBUTEDSALESNEWTOBRAND14D DECIMAL(38, 2)
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        QUARTER_ID,
+        brand14_attributedsales14d,
+        attributedsales14d_with_condition,
+        brand14_attributedSalesNewToBrand14d
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' QUARTER '') AS "start",
+            date_trunc('QUARTER',report_date) AS `start`,
+            QUARTER(`start`) as one,
+            QUARTER(rundate) as two,
+            concat('QUARTER_MINUS_', (two - one)) as QUARTER_ID,
+            sum(attributedsales14d) as brand14_attributedsales14d,
+            sum(
+              (
+                CASE
+                  WHEN attributedsalesnewtobrand14d is null THEN 0
+                  ELSE attributedsales14d
+                END
+              )
+            ) as attributedsales14d_with_condition,
+            sum(attributedSalesNewToBrand14d) as brand14_attributedSalesNewToBrand14d
+          FROM
+            (
+              SELECT
+                DISTINCT attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedunitsordered1d,
+                attributedSales14dSameSKU,
+                attributedsales1d,
+                ad_serving_status_daily,
+                ad_id,
+                serving_status,
+                targeting_type,
+                profile_id,
+                attributedOrdersNewToBrand14d,
+                adgroup_name,
+                active_campaign,
+                end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                attributedunitsordered14d,
+                campaign_state_daily,
+                ad_serving_status,
+                attributedSalesNewToBrand14d,
+                unit_cogs,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedSales7dSameSKU,
+                attributedsales7d,
+                portfolio_name,
+                impressions,
+                search_text_id,
+                attributedunitsordered7d,
+                campaign_serving_status_daily,
+                customer_orders,
+                clicks,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                attributedconversions14d
+              FROM
+                client_view_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(QUARTER, -5, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 9
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_BRAND14_MONTHLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        MONTH_DATE DATE,
+        MONTH_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        BRAND14_ATTRIBUTEDSALES14D DECIMAL(38, 2),
+        ATTRIBUTEDSALES14D_WITH_CONDITION DECIMAL(38, 2),
+        BRAND14_ATTRIBUTEDSALESNEWTOBRAND14D DECIMAL(38, 2)
+      ) 
+      RETURN
+      select clientId,
+      asin,
+      `start`,
+      one,
+      month_ID,
+      brand14_attributedsales14d,
+      attributedsales14d_with_condition,
+      brand14_attributedSalesNewToBrand14d
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' MONTH '') AS "start",
+            date_trunc('MONTH',report_date) AS `start`,
+            MONTH(`start`) as one,
+            MONTH(rundate) as two,
+            concat('MONTH_MINUS_', (two - one)) as month_ID,
+            sum(attributedsales14d) as brand14_attributedsales14d,
+            sum(
+              (
+                CASE
+                  WHEN attributedsalesnewtobrand14d is null THEN 0
+                  ELSE attributedsales14d
+                END
+              )
+            ) as attributedsales14d_with_condition,
+            sum(attributedSalesNewToBrand14d) as brand14_attributedSalesNewToBrand14d
+          FROM
+            (
+              SELECT
+                DISTINCT attributedconversions1d,
+                campaign_type,
+                attributedSales1dSameSKU,
+                campaign_state,
+                client_id,
+                profile_name,
+                bidplus,
+                state_latest,
+                portfolio_id,
+                ordered_revenue,
+                campaign_id,
+                report_date,
+                attributedunitsordered30d,
+                attributedunitsordered1d,
+                attributedSales14dSameSKU,
+                attributedsales1d,
+                ad_serving_status_daily,
+                ad_id,
+                serving_status,
+                targeting_type,
+                profile_id,
+                attributedOrdersNewToBrand14d,
+                adgroup_name,
+                active_campaign,
+                end_date,
+                adgroup_id,
+                attributedsales30d,
+                attributedconversions7d,
+                tactic,
+                campaign_name,
+                attributedunitsordered14d,
+                campaign_state_daily,
+                ad_serving_status,
+                attributedSalesNewToBrand14d,
+                unit_cogs,
+                campaign_creation_date,
+                cost,
+                attributedconversions30d,
+                attributedSales7dSameSKU,
+                attributedsales7d,
+                portfolio_name,
+                impressions,
+                search_text_id,
+                attributedunitsordered7d,
+                campaign_serving_status_daily,
+                customer_orders,
+                clicks,
+                attributedsales14d,
+                asin,
+                attributedUnitsOrderedNewToBrand14d,
+                attributedconversions14d
+              FROM
+                client_view_catalog.ams_cubes.campaigns_asin_workbench
+              where
+                client_id = clientId
+            )
+          where
+            report_date between dateadd(MONTH, -13, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+  - id: 10
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_CUBES.AMS_CAMPAIGNS_ASIN_IACOS_MONTHLY_TIMESLICE_UDF(RUNDATE DATE, CLIENTID DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID DECIMAL(38, 0),
+        ASIN STRING,
+        MONTH_DATE DATE,
+        MONTH_NO DECIMAL(38, 0),
+        TIMEPERIOD STRING,
+        IACOS_COST FLOAT,
+        IACOS_ORDERED_REVENUE FLOAT
+      ) RETURN
+      select
+        clientId,
+        asin,
+        `start`,
+        one,
+        month_ID,
+        iacos_cost,
+        iacos_ordered_revenue
+      from
+        (
+          SELECT
+            asin,
+            --TIME_SLICE(report_date, 1, '' MONTH '') AS "start",
+            date_trunc('MONTH',report_date) AS `start`,
+            MONTH(`start`) as one,
+            MONTH(rundate) as two,
+            concat('MONTH_MINUS_', (two - one)) as month_ID,
+            sum(cost) as iacos_cost,
+            sum(total_sales) as iacos_ordered_revenue
+          FROM
+            (
+              select
+                t1.asin,
+                t1.report_date,
+                t1.client_id,
+                t1.cost,
+                t2.total_sales
+              from
+                (
+                  select
+                    asin,
+                    report_date,
+                    client_id,
+                    sum(cost) as cost
+                  from
+                    (
+                      SELECT
+                        DISTINCT end_date,
+                        adgroup_id,
+                        attributedsales30d,
+                        attributedconversions1d,
+                        campaign_type,
+                        attributedSales1dSameSKU,
+                        campaign_state,
+                        client_id,
+                        attributedconversions7d,
+                        tactic,
+                        profile_name,
+                        campaign_name,
+                        bidplus,
+                        state_latest,
+                        portfolio_id,
+                        ad_serving_status,
+                        campaign_state_daily,
+                        attributedunitsordered14d,
+                        ordered_revenue,
+                        campaign_id,
+                        report_date,
+                        attributedunitsordered30d,
+                        attributedSalesNewToBrand14d,
+                        campaign_creation_date,
+                        cost,
+                        attributedconversions30d,
+                        attributedunitsordered1d,
+                        attributedSales7dSameSKU,
+                        attributedSales14dSameSKU,
+                        attributedsales7d,
+                        impressions,
+                        portfolio_name,
+                        attributedsales1d,
+                        search_text_id,
+                        attributedunitsordered7d,
+                        ad_id,
+                        serving_status,
+                        campaign_serving_status_daily,
+                        targeting_type,
+                        profile_id,
+                        clicks,
+                        attributedOrdersNewToBrand14d,
+                        asin,
+                        attributedsales14d,
+                        attributedUnitsOrderedNewToBrand14d,
+                        adgroup_name,
+                        attributedconversions14d,
+                        active_campaign
+                      FROM
+                        client_view_catalog.ams_cubes.campaigns_asin_workbench
+                      WHERE
+                        client_id = client_id
+                    )
+                  group by
+                    asin,
+                    report_date,
+                    client_id
+                ) t1
+                LEFT JOIN (
+                  select
+                    asin,
+                    report_date,
+                    client_id,
+                    sum(ordered_revenue) as total_sales
+                  from
+                    (
+                      SELECT
+                        DISTINCT total_review_count,
+                        client_id,
+                        organic_sales,
+                        ordered_revenue,
+                        brand,
+                        report_date,
+                        promotion_types,
+                        active_promo,
+                        image_url,
+                        units_at_amazon,
+                        client_offer_price,
+                        category_3_best_seller_rank,
+                        subscribe_and_save_price,
+                        subcategory,
+                        units_at_amazon_latest,
+                        promotion_types_daily,
+                        rep_oos,
+                        category_4_best_seller_rank,
+                        parent_manufacturer_code,
+                        sdd_glance_views,
+                        asin_name,
+                        change_in_traffic,
+                        amazon_subcategory,
+                        manufacturer_code,
+                        amazon_category,
+                        product_group,
+                        lbb_rate,
+                        unit_cogs,
+                        product_page_url,
+                        category_1_best_seller_rank,
+                        weighted_avg_bsr_rank,
+                        latest_offer_price,
+                        category_2_best_seller_rank,
+                        length_of_title,
+                        promotion_messages_daily,
+                        customer_orders,
+                        promotion_messages,
+                        category_4,
+                        category_3,
+                        category_2,
+                        category_1,
+                        avg_product_rating,
+                        sub_category_rank,
+                        change_in_conversion,
+                        asin,
+                        length_of_description,
+                        category,
+                        sub_category_better_worse,
+                        new_review_count
+                      FROM
+                        client_view_catalog.ams_cubes.campaigns_asin_workbench
+                      WHERE
+                        client_id = client_id
+                    )
+                  group by
+                    asin,
+                    report_date,
+                    client_id
+                ) t2 On t1.asin = t2.asin
+                and t1.report_date = t2.report_date
+            )
+          where
+            report_date between dateadd(MONTH, -13, rundate)
+            and rundate
+          GROUP BY
+            `start`,
+            asin
+        )
+

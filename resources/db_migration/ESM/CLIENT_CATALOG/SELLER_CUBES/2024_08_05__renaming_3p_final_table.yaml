@@ -1,0 +1,266 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.seller_cubes.sku_data_timeseries
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "CLIENT_ID"
+      - name: ASIN
+        type: string
+        comment: "ASIN"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "CLIENTDETAILSID"
+      - name: FEED_DATE
+        type: date
+        comment: "FEED_DATE"
+      - name: METRIC_NAME
+        type: string
+        comment: "METRIC_NAME"
+      - name: LAST_WEEK
+        type: string
+        comment: "LAST_WEEK"
+      - name: LAST_2_WEEK
+        type: string
+        comment: "LAST_2_WEEK"
+      - name: LAST_30_DAYS
+        type: string
+        comment: "LAST_30_DAYS"
+      - name: LAST_MONTH
+        type: string
+        comment: "LAST_MONTH"
+      - name: MONTH_TO_DATE
+        type: string
+        comment: "MONTH_TO_DATE"
+      - name: LAST_QUARTER
+        type: string
+        comment: "LAST_QUARTER"
+      - name: QUARTER_TO_DATE
+        type: string
+        comment: "QUARTER_TO_DATE"
+      - name: WEEK_MINUS_1
+        type: string
+        comment: "WEEK_MINUS_1"
+      - name: WEEK_MINUS_2
+        type: string
+        comment: "WEEK_MINUS_2"
+      - name: WEEK_MINUS_3
+        type: string
+        comment: "WEEK_MINUS_3"
+      - name: WEEK_MINUS_4
+        type: string
+        comment: "WEEK_MINUS_4"
+      - name: WEEK_MINUS_5
+        type: string
+        comment: "WEEK_MINUS_5"
+      - name: WEEK_MINUS_6
+        type: string
+        comment: "WEEK_MINUS_6"
+      - name: WEEK_MINUS_7
+        type: string
+        comment: "WEEK_MINUS_7"
+      - name: WEEK_MINUS_8
+        type: string
+        comment: "WEEK_MINUS_8"
+      - name: WEEK_MINUS_9
+        type: string
+        comment: "WEEK_MINUS_9"
+      - name: WEEK_MINUS_10
+        type: string
+        comment: "WEEK_MINUS_10"
+      - name: WEEK_MINUS_11
+        type: string
+        comment: "WEEK_MINUS_11"
+      - name: WEEK_MINUS_12
+        type: string
+        comment: "WEEK_MINUS_12"
+      - name: WEEK_MINUS_13
+        type: string
+        comment: "WEEK_MINUS_13"
+      - name: WEEK_MINUS_14
+        type: string
+        comment: "WEEK_MINUS_14"
+      - name: WEEK_MINUS_15
+        type: string
+        comment: "WEEK_MINUS_15"
+      - name: WEEK_MINUS_16
+        type: string
+        comment: "WEEK_MINUS_16"
+      - name: WEEK_MINUS_17
+        type: string
+        comment: "WEEK_MINUS_17"
+      - name: WEEK_MINUS_18
+        type: string
+        comment: "WEEK_MINUS_18"
+      - name: WEEK_MINUS_19
+        type: string
+        comment: "WEEK_MINUS_19"
+      - name: WEEK_MINUS_20
+        type: string
+        comment: "WEEK_MINUS_20"
+      - name: WEEK_MINUS_21
+        type: string
+        comment: "WEEK_MINUS_21"
+      - name: WEEK_MINUS_22
+        type: string
+        comment: "WEEK_MINUS_22"
+      - name: WEEK_MINUS_23
+        type: string
+        comment: "WEEK_MINUS_23"
+      - name: WEEK_MINUS_24
+        type: string
+        comment: "WEEK_MINUS_24"
+      - name: WEEK_MINUS_25
+        type: string
+        comment: "WEEK_MINUS_25"
+        type: string
+      - name: WEEK_MINUS_26
+        type: string
+        comment: "WEEK_MINUS_26"
+      - name: WEEK_MINUS_27
+        type: string
+        comment: "WEEK_MINUS_27"
+      - name: WEEK_MINUS_28
+        type: string
+        comment: "WEEK_MINUS_28"
+      - name: WEEK_MINUS_29
+        type: string
+        comment: "WEEK_MINUS_29"
+      - name: WEEK_MINUS_30
+        type: string
+        comment: "WEEK_MINUS_30"
+      - name: WEEK_MINUS_31
+        type: string
+        comment: "WEEK_MINUS_31"
+      - name: WEEK_MINUS_32
+        type: string
+        comment: "WEEK_MINUS_32"
+      - name: WEEK_MINUS_33
+        type: string
+        comment: "WEEK_MINUS_33"
+      - name: WEEK_MINUS_34
+        type: string
+        comment: "WEEK_MINUS_34"
+      - name: WEEK_MINUS_35
+        type: string
+        comment: "WEEK_MINUS_35"
+      - name: WEEK_MINUS_36
+        type: string
+        comment: "WEEK_MINUS_36"
+      - name: WEEK_MINUS_37
+        type: string
+        comment: "WEEK_MINUS_37"
+      - name: WEEK_MINUS_38
+        type: string
+        comment: "WEEK_MINUS_38"
+      - name: WEEK_MINUS_39
+        type: string
+        comment: "WEEK_MINUS_39"
+      - name: WEEK_MINUS_40
+        type: string
+        comment: "WEEK_MINUS_40"
+      - name: WEEK_MINUS_41
+        type: string
+        comment: "WEEK_MINUS_41"
+      - name: WEEK_MINUS_42
+        type: string
+        comment: "WEEK_MINUS_42"
+      - name: WEEK_MINUS_43
+        type: string
+        comment: "WEEK_MINUS_43"
+      - name: WEEK_MINUS_44
+        type: string
+        comment: "WEEK_MINUS_44"
+      - name: WEEK_MINUS_45
+        type: string
+        comment: "WEEK_MINUS_45"
+      - name: WEEK_MINUS_46
+        type: string
+        comment: "WEEK_MINUS_46"
+      - name: WEEK_MINUS_47
+        type: string
+        comment: "WEEK_MINUS_47"
+      - name: WEEK_MINUS_48
+        type: string
+        comment: "WEEK_MINUS_48"
+      - name: WEEK_MINUS_49
+        type: string
+        comment: "WEEK_MINUS_49"
+      - name: WEEK_MINUS_50
+        type: string
+        comment: "WEEK_MINUS_50"
+      - name: WEEK_MINUS_51
+        type: string
+        comment: "WEEK_MINUS_51"
+      - name: WEEK_MINUS_52
+        type: string
+        comment: "WEEK_MINUS_52"
+      - name: MONTH_MINUS_1
+        type: string
+        comment: "MONTH_MINUS_1"
+      - name: MONTH_MINUS_2
+        type: string
+        comment: "MONTH_MINUS_2"
+      - name: MONTH_MINUS_3
+        type: string
+        comment: "MONTH_MINUS_3"
+      - name: MONTH_MINUS_4
+        type: string
+        comment: "MONTH_MINUS_4"
+      - name: MONTH_MINUS_5
+        type: string
+        comment: "MONTH_MINUS_5"
+      - name: MONTH_MINUS_6
+        type: string
+        comment: "MONTH_MINUS_6"
+      - name: MONTH_MINUS_7
+        type: string
+        comment: "MONTH_MINUS_7"
+      - name: MONTH_MINUS_8
+        type: string
+        comment: "MONTH_MINUS_8"
+      - name: MONTH_MINUS_9
+        type: string
+        comment: "MONTH_MINUS_9"
+      - name: MONTH_MINUS_10
+        type: string
+        comment: "MONTH_MINUS_10"
+      - name: MONTH_MINUS_11
+        type: string
+        comment: "MONTH_MINUS_11"
+      - name: MONTH_MINUS_12
+        type: string
+        comment: "MONTH_MINUS_12"
+      - name: QUARTER_MINUS_1
+        type: string
+        comment: "QUARTER_MINUS_1"
+      - name: QUARTER_MINUS_2
+        type: string
+        comment: "QUARTER_MINUS_2"
+      - name: QUARTER_MINUS_3
+        type: string
+        comment: "QUARTER_MINUS_3"
+      - name: QUARTER_MINUS_4
+        type: string
+        comment: "QUARTER_MINUS_4"
+      - name: LAST_4_WEEK
+        type: string
+        comment: "LAST_4_WEEK"
+      - name: YEAR_TO_DATE
+        type: string
+        comment: "YEAR_TO_DATE"
+      - name: WEEK_TO_DATE
+        type: string
+        comment: "WEEK_TO_DATE"
+      - name: LAST_13_WEEKS
+        type: string
+        comment: "LAST_13_WEEKS"
+      - name: LAST_26_WEEKS
+        type: string
+        comment: "LAST_26_WEEKS"
+      - name: LAST_52_WEEKS
+        type: string
+        comment: "LAST_52_WEEKS"

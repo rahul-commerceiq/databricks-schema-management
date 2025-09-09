@@ -1,0 +1,11 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_view_catalog.aramus_ds.keywords_weight as 
+        select *  from client_catalog.aramus_ds.keywords_weight
+  - id: 2
+    viewStatement: 
+     create or replace view client_view_catalog.aramus.search_keyword_report as 
+        select *  from client_catalog.aramus.search_keyword_report
+       

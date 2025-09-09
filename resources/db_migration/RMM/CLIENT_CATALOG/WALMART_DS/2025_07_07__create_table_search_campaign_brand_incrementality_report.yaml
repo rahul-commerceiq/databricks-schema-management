@@ -1,0 +1,64 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_ds.search_campaign_brand_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: decimal(18,0)
+        comment: 'Client ID'
+      - name: PROFILE_ID
+        type: decimal(18,0)
+        comment: 'Profile ID'
+      - name: CAMPAIGN_ID
+        type: decimal(18,0)
+        comment: 'Campaign ID'
+      - name: SEARCH
+        type: string
+        comment: 'Search Term'
+      - name: REPORT_DATE
+        type: date
+        comment: 'Date of Report'
+      - name: CLICKS
+        type: decimal(18,0)
+        comment: 'Number of Clicks'
+      - name: IMPRESSIONS
+        type: decimal(18,0)
+        comment: 'Number of Impressions'
+      - name: COST
+        type: decimal(18,2)
+        comment: 'Cost in USD'
+      - name: ATTRIBUTEDSALES14D
+        type: decimal(18,2)
+        comment: 'Attributed Sales in 14 Days'
+      - name: PORTFOLIO_ID
+        type: decimal(18,0)
+        comment: 'Portfolio ID'
+      - name: CAMPAIGN_TYPE
+        type: string
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: string
+        comment: 'Targeting Type'
+      - name: INCREMENTAL_FRACTION
+        type: decimal(18,2)
+        comment: 'Incremental Fraction'
+      - name: BRAND
+        type: string
+        comment: 'Brand Name'
+      - name: BRAND_IF
+        type: decimal(18,2)
+        comment: 'Brand Incremental Fraction'
+      - name: REPORT_TYPE
+        type: string
+        comment: 'Type of Report'
+      - name: REPORT_CALCULATION_TYPE
+        type: string
+        comment: 'Calculation Type'
+      - name: CREATION_DATE
+        type: timestamp
+        comment: 'Timestamp of Creation'
+      - name: ADDITIONAL_INFO
+        type: string
+        comment: 'Additional Information'

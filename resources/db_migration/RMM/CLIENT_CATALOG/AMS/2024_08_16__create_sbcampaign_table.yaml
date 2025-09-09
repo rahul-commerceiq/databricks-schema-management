@@ -1,0 +1,177 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.sbCampaignsReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: new_to_brand_sales_clicks
+        type: DECIMAL(38, 4)
+        comment: "Clicks on new-to-brand sales"
+      - name: viewability_rate
+        type: DECIMAL(38, 4)
+        comment: "Rate of viewability"
+      - name: purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks leading to purchases"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Views of the detail page"
+      - name: new_to_brand_sales_percentage
+        type: DECIMAL(38, 4)
+        comment: "Percentage of new-to-brand sales"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Number of units sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Total sales amount"
+      - name: cost_type
+        type: STRING
+        comment: "Type of cost"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: view_click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click-through rate for views"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_promoted
+        type: DECIMAL(38, 0)
+        comment: "Promoted purchases count"
+      - name: new_to_brand_detail_page_view_rate
+        type: DECIMAL(38, 4)
+        comment: "Rate of new-to-brand detail page views"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Total purchases count"
+      - name: campaign_id
+        type: STRING
+        comment: "Campaign identifier"
+      - name: new_to_brand_purchases_percentage
+        type: DECIMAL(38, 4)
+        comment: "Percentage of new-to-brand purchases"
+      - name: sales_promoted
+        type: DECIMAL(38, 4)
+        comment: "Amount of promoted sales"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: video_complete_views
+        type: DECIMAL(38, 0)
+        comment: "Complete video views count"
+      - name: sales_clicks
+        type: DECIMAL(38, 4)
+        comment: "Clicks leading to sales"
+      - name: video_first_quartile_views
+        type: DECIMAL(38, 0)
+        comment: "First quartile video views count"
+      - name: new_to_brand_purchases_rate
+        type: DECIMAL(38, 4)
+        comment: "Rate of new-to-brand purchases"
+      - name: units_sold_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks leading to units sold"
+      - name: branded_searches
+        type: DECIMAL(38, 0)
+        comment: "Count of branded searches"
+      - name: video_5_second_views
+        type: DECIMAL(38, 0)
+        comment: "5-second video views count"
+      - name: top_of_search_impression_share
+        type: DECIMAL(38, 4)
+        comment: "Top of search impression share"
+      - name: new_to_brand_ecp_detail_page_view
+        type: DECIMAL(38, 4)
+        comment: "eCP for new-to-brand detail page views"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Count of new-to-brand purchases"
+      - name: branded_searches_clicks
+        type: DECIMAL(38, 4)
+        comment: "Clicks on branded searches"
+      - name: new_to_brand_sales
+        type: DECIMAL(38, 4)
+        comment: "Amount of new-to-brand sales"
+      - name: new_to_brand_purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks leading to new-to-brand purchases"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: add_to_cart_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks on add-to-cart"
+      - name: video_unmutes
+        type: DECIMAL(38, 0)
+        comment: "Video unmutes count"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add-to-cart count"
+      - name: video_third_quartile_views
+        type: DECIMAL(38, 0)
+        comment: "Third quartile video views count"
+      - name: add_to_cart_rate
+        type: DECIMAL(38, 4)
+        comment: "Rate of add-to-cart actions"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: new_to_brand_detail_page_views_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks leading to new-to-brand detail page views"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Total impressions count"
+      - name: new_to_brand_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Count of new-to-brand units sold"
+      - name: viewable_impressions
+        type: DECIMAL(38, 0)
+        comment: "Viewable impressions count"
+      - name: detail_page_views_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks leading to detail page views"
+      - name: ecp_add_to_cart
+        type: DECIMAL(38, 4)
+        comment: "eCP for add-to-cart actions"
+      - name: new_to_brand_detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "New-to-brand detail page views count"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks count"
+      - name: video_midpoint_views
+        type: DECIMAL(38, 0)
+        comment: "Midpoint video views count"
+      - name: video_5_second_view_rate
+        type: DECIMAL(38, 4)
+        comment: "5-second video view rate"
+      - name: new_to_brand_units_sold_clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks leading to new-to-brand units sold"
+      - name: new_to_brand_units_sold_percentage
+        type: DECIMAL(38, 4)
+        comment: "Percentage of new-to-brand units sold"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+

@@ -1,0 +1,27 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+     CREATE OR REPLACE VIEW client_view_catalog.udap.retailer_client_details_view AS
+     SELECT
+       RETAILER_ID,
+       RETAILER_NAME,
+       SYSTEM,
+       CLIENT_NAME,
+       CLIENT_ID as CLIENTID,
+       CASE
+         WHEN REGION = 'US' THEN 'United States'
+         WHEN REGION = 'UK' THEN 'United Kingdom'
+         WHEN REGION = 'CA' THEN 'Canada'
+         WHEN REGION = 'FR' THEN 'France'
+         WHEN REGION = 'IT' THEN 'Italy'
+         WHEN REGION = 'DE' THEN 'Germany'
+         WHEN REGION = 'ES' THEN 'Spain'
+         WHEN REGION = 'MX' THEN 'Mexico'
+         WHEN REGION = 'NL' THEN 'Netherlands'
+         WHEN REGION = 'PL' THEN 'Poland'
+         ELSE REGION
+       END AS REGION,
+       SCHEMA_NAME,
+       IS_ACTIVE
+     FROM client_catalog.udap.retailer_client_details;

@@ -1,0 +1,252 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.traffic
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: EXPERIENCE_N
+        type: STRING
+        comment: "Experience name or code"
+      - name: GUEST_TARGET_ID
+        type: STRING
+        comment: "Guest target identifier"
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: MARKETING_CHANNEL_SEVEN_DAY_EXPIRY_N
+        type: STRING
+        comment: "Marketing channel with seven day expiry"
+      - name: VISIT_HIT_ID
+        type: DECIMAL(38,0)
+        comment: "Unique visit hit identifier"
+      - name: SESSION_ID
+        type: STRING
+        comment: "Session identifier"
+      - name: PURCHASE_ID
+        type: STRING
+        comment: "Purchase identifier"
+      - name: TOTAL_A
+        type: DECIMAL(38,10)
+        comment: "Total amount"
+      - name: UNIT_Q
+        type: DECIMAL(38,10)
+        comment: "Unit quantity"
+      - name: EVENT_TYPE_N
+        type: STRING
+        comment: "Event type name"
+      - name: PAGE_ID
+        type: STRING
+        comment: "Page identifier"
+      - name: PAGE_TYPE_N
+        type: STRING
+        comment: "Page type name"
+      - name: SEARCH_KEYWORD_N
+        type: STRING
+        comment: "Search keyword"
+      - name: AUTO_CORRECTED_SEARCH_KEY_WORD_N
+        type: STRING
+        comment: "Auto-corrected search keyword"
+      - name: FULFILLMENT_METHOD_N
+        type: STRING
+        comment: "Fulfillment method name"
+      - name: ENTRY_PAGE_TYPE_N
+        type: STRING
+        comment: "Entry page type name"
+      - name: BRAND_N
+        type: STRING
+        comment: "Brand name"
+      - name: BRAND_TYPE_N
+        type: STRING
+        comment: "Brand type name"
+      - name: UNPURCHASABLE_D
+        type: DATE
+        comment: "Date when item became unpurchasable"
+      - name: UNPURCHASABLE_DAYS
+        type: DECIMAL(38,0)
+        comment: "Number of unpurchasable days"
+      - name: NEW_PURCHASABILITY_STATUS
+        type: STRING
+        comment: "New purchasability status"
+      - name: NETWORK_EOH
+        type: DECIMAL(38,10)
+        comment: "Network end of hold quantity"
+      - name: INR_STORE_ON_Q
+        type: DECIMAL(38,0)
+        comment: "In-store on quantity"
+      - name: FC_OH_Q
+        type: DECIMAL(38,0)
+        comment: "Fulfillment center on hand quantity"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Partition date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+  - id: 2
+    tableName: client_catalog.target.return
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: RETURN_SLS_A
+        type: DECIMAL(38,10)
+        comment: "Returned sales amount"
+      - name: RETURN_REASON
+        type: STRING
+        comment: "Reason for return"
+      - name: BRAND_N
+        type: STRING
+        comment: "Brand name"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "SALE_D date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+  - id: 3
+    tableName: client_catalog.target.item
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: ITEM_TITLE
+        type: STRING
+        comment: "Item title"
+      - name: BRAND_N
+        type: STRING
+        comment: "Brand name"
+      - name: BRAND_TYPE_N
+        type: STRING
+        comment: "Brand type name"
+      - name: PRIMARY_VENDOR_ID
+        type: STRING
+        comment: "Primary vendor identifier"
+      - name: CATEGORY_N
+        type: STRING
+        comment: "Category name"
+      - name: RELATIONSHIP_TYPE_N
+        type: STRING
+        comment: "Relationship type name"
+      - name: LAUNCH_UTC_TS
+        type: TIMESTAMP
+        comment: "Launch timestamp (UTC)"
+      - name: IS_TARGET_OWNED_BRAND_F
+        type: BOOLEAN
+        comment: "Is Target owned brand flag"
+      - name: PARENT_TCIN_ARR
+        type: ARRAY<STRING>
+        comment: "Array of parent TCIN codes"
+      - name: MERCHANDISE_TYPE_N
+        type: STRING
+        comment: "Merchandise type name"
+      - name: PYRAMID_GROUP_N
+        type: STRING
+        comment: "Pyramid group name"
+      - name: DIVISION_ID
+        type: DECIMAL(38,0)
+        comment: "Division identifier"
+      - name: DIVISION_N
+        type: STRING
+        comment: "Division name"
+      - name: DEPARTMENT_ID
+        type: DECIMAL(38,0)
+        comment: "Department identifier"
+      - name: DEPARTMENT_N
+        type: STRING
+        comment: "Department name"
+      - name: CLASS_ID
+        type: DECIMAL(38,0)
+        comment: "Class identifier"
+      - name: CLASS_N
+        type: STRING
+        comment: "Class name"
+      - name: SUB_GROUP_N
+        type: STRING
+        comment: "Sub group name"
+      - name: SUB_CLASS_N
+        type: STRING
+        comment: "Sub class name"
+      - name: IS_MARKET_PLACE_F
+        type: BOOLEAN
+        comment: "Is marketplace flag"
+      - name: VENDOR_N
+        type: STRING
+        comment: "Vendor name"
+      - name: VENDOR_SELLER_ID
+        type: DECIMAL(38,0)
+        comment: "Vendor seller identifier"
+      - name: FULFILLMENT_LOCATION_C
+        type: STRING
+        comment: "Fulfillment location code"
+      - name: INTENDED_SELLING_CHANNELS_ARR
+        type: ARRAY<STRING>
+        comment: "Array of intended selling channels"
+      - name: GROUP_N
+        type: STRING
+        comment: "Group name"
+      - name: GROUP_ID
+        type: DECIMAL(38,0)
+        comment: "Group identifier"
+      - name: ITEM_TYPE_N
+        type: STRING
+        comment: "Item type name"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report date"
+  - id: 4
+    tableName: client_catalog.target.sales_line_item
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: UNIT_Q
+        type: DECIMAL(38,0)
+        comment: "Unit quantity"
+      - name: NET_SALES_A
+        type: DECIMAL(38,10)
+        comment: "Net sales amount"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "SALE_D date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"

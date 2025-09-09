@@ -1,0 +1,179 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_catalog.ams_cubes.keywords_metadata_v2_view(
+        KEYWORD_ID,
+        ADGROUP_ID,
+        CAMPAIGN_NAME,
+        CAMPAIGN_TYPE,
+        CLIENT_ID,
+        CLIENTDETAILSID,
+        BID_RANGE_START,
+        BID_RANGE_END,
+        BID_SUGGESTED,
+        START_DATE,
+        END_DATE,
+        KEYWORD_SERVING_STATUS_LATEST,
+        PREMIUM_BID_ADJUSTMENT,
+        CAMPAIGN_LAST_UPDATED_DATE,
+        SEARCH_TEXT_ID,
+        KEYWORD_TEXT,
+        MATCH_TYPE,
+        TACTIC,
+        TARGETING_TYPE,
+        KEYWORD_TYPE,
+        PROFILE_NAME,
+        CLIENT_FLAG,
+        CREATIVE_TYPE,
+        PORTFOLIO_ID,
+        PORTFOLIO_NAME,
+        PORTFOLIO_STATE,
+        BUDGET_AMOUNT,
+        BASE_BUDGET,
+        IS_VALUE_FROM_BASE_LOGGER,
+        ADGROUP_NAME,
+        LAST_BID_CHANGE_DATE,
+        CURRENT_BID,
+        BASE_BID,
+        BID,
+        STATE_LATEST
+      ) as
+      select
+        e2e_metadata.*,
+        realtime_metadata.base_bid,
+        realtime_metadata.bid,
+        realtime_metadata.state_latest
+      from
+        (
+          select
+            distinct keyword_id,
+            first_value(base_bid) over ( partition by keyword_id   order by  timestamp desc  ) as base_bid,
+            first_value(bid) over (partition by keyword_id order by  timestamp desc  ) as bid,
+            first_value(state_latest) over (  partition by keyword_id  order by   timestamp desc   ) as state_latest
+          from
+            client_catalog.ams_cubes.keywords_metadata_v2
+        ) realtime_metadata
+        left join (
+          select
+            keyword_id,
+            any_value(adgroup_id) as adgroup_id,
+            any_value(campaign_name) campaign_name,
+            any_value(campaign_type) campaign_type,
+            any_value(client_id) client_id,
+            any_value(clientdetailsid) clientdetailsid,
+            any_value(bid_range_start) bid_range_start,
+            any_value(bid_range_end) bid_range_end,
+            any_value(bid_suggested) bid_suggested,
+            any_value(start_date) start_date,
+            any_value(end_date) end_date,
+            any_value(keyword_serving_status_latest) keyword_serving_status_latest,
+            any_value(premium_bid_adjustment) premium_bid_adjustment,
+            any_value(campaign_last_updated_date) as campaign_last_updated_date,
+            any_value(search_text_id) search_text_id,
+            any_value(keyword_text) keyword_text,
+            any_value(match_type) match_type,
+            any_value(tactic) tactic,
+            any_value(targeting_type) targeting_type,
+            any_value(keyword_type) keyword_type,
+            any_value(profile_name) profile_name,
+            any_value(client_flag) client_flag,
+            any_value(creative_type) creative_type,
+            any_value(portfolio_id) portfolio_id,
+            any_value(portfolio_name) portfolio_name,
+            any_value(portfolio_state) portfolio_state,
+            any_value(budget_amount) budget_amount,
+            any_value(base_budget) base_budget,
+            any_value(is_value_from_base_logger) is_value_from_base_logger,
+            any_value(adgroup_name) adgroup_name,
+            any_value(last_bid_change_date) last_bid_change_date,
+            any_value(current_bid) current_bid
+          from
+            client_catalog.ams_cubes.keywords_metadata_v2
+          where
+            adgroup_id is not null
+          group by
+            keyword_id
+        ) e2e_metadata on (
+          realtime_metadata.keyword_id = e2e_metadata.keyword_id
+        )
+  - id: 2
+    viewStatement: 
+     create or replace view client_catalog.ams_cubes.campaigns_metadata_v2_view(
+        CAMPAIGN_ID,
+        CAMPAIGN_NAME,
+        CAMPAIGN_STATUS,
+        CAMPAIGN_TYPE,
+        CLIENT_ID,
+        CLIENTDETAILSID,
+        CREATIVE_TYPE,
+        END_DATE,
+        PORTFOLIO_ID,
+        PORTFOLIO_NAME,
+        PORTFOLIO_STATE,
+        PROFILE_ID,
+        PROFILE_NAME,
+        SERVING_STATUS,
+        START_DATE,
+        STATE_LATEST,
+        TACTIC,
+        TARGETING_TYPE,
+        BUDGET_AMOUNT,
+        DAILY_BUDGET,
+        SUGGESTED_BUDGET,
+        BASE_BUDGET,
+        IS_VALUE_FROM_BASE_LOGGER,
+        CURRENT_BUDGET
+      ) as
+      select
+        distinct campaign_id,
+        first_value(campaign_name)  over ( partition by campaign_id  order by   timestamp desc ) as campaign_name,
+        first_value(campaign_status)  over (partition by campaign_id order by  timestamp desc ) as campaign_status,
+        first_value(campaign_type)  over ( partition by campaign_id  order by   timestamp desc ) as campaign_type,
+        first_value(client_id)  over ( partition by campaign_id  order by   timestamp desc ) as client_id,
+        first_value(clientdetailsid)  over ( partition by campaign_id  order by    timestamp desc ) as clientdetailsid,
+        first_value(creative_type)  over (  partition by campaign_id order by  timestamp desc) as creative_type,
+        first_value(end_date)  over ( partition by campaign_id  order by   timestamp desc) as end_date,
+        first_value(portfolio_id)  over ( partition by campaign_id  order by  timestamp desc) as portfolio_id,
+        first_value(portfolio_name)  over ( partition by campaign_id order by  timestamp desc) as portfolio_name,
+        first_value(portfolio_state) over (partition by campaign_id order by   timestamp desc ) as portfolio_state,
+        first_value(profile_id)  over ( partition by campaign_id  order by   timestamp desc ) as profile_id,
+        first_value(profile_name)  over (partition by campaign_id  order by   timestamp desc ) as profile_name,
+        first_value(serving_status)  over ( partition by campaign_id  order by   timestamp desc ) as serving_status,
+        first_value(start_date)  over ( partition by campaign_id order by   timestamp desc ) as start_date,
+        first_value(state_latest)  over ( partition by campaign_id order by   timestamp desc ) as state_latest,
+        first_value(tactic)  over (  partition by campaign_id  order by    timestamp desc ) as tactic,
+        first_value(targeting_type)  over (  partition by campaign_id  order by    timestamp desc ) as targeting_type,
+        first_value(budget_amount) over ( partition by campaign_id  order by  timestamp desc) as budget_amount,
+        first_value(daily_budget)  over ( partition by campaign_id order by  timestamp desc) as daily_budget,
+        first_value(suggested_budget)  over ( partition by campaign_id  order by  timestamp desc) as suggested_budget,
+        first_value(base_budget)  over ( partition by campaign_id  order by   timestamp desc) as base_budget,
+        first_value(is_value_from_base_logger)  over ( partition by campaign_id order by timestamp desc) as is_value_from_base_logger,
+        first_value(current_budget)  over (partition by campaign_id  order by   timestamp desc) as current_budget
+      from
+        client_catalog.ams_cubes.campaigns_metadata_v2
+  - id: 3
+    viewStatement: 
+      create or replace view client_catalog.AMS_CUBES.CAMPAIGNS_BUDGET_COMBINED_V2_VIEW(
+        CAMPAIGN_ID,
+        BASE_BUDGET,
+        CAMPAIGN_STATUS,
+        CLIENT_ID
+      ) as
+      select
+        distinct campaign_id,
+        first_value(base_budget)  over ( partition by campaign_id order by  timestamp desc ) as base_budget,
+        first_value(campaign_status)  over ( partition by campaign_id  order by  timestamp desc) as campaign_status,
+        first_value(client_id)  over ( partition by campaign_id  order by    timestamp desc ) as client_id
+      from
+        client_catalog.ams_cubes.campaigns_budget_combined_V2        
+  - id: 4
+    viewStatement: 
+      create or replace view client_catalog.AMS_CUBES.KEYWORDS_BIDS_COMBINED_V2_VIEW(KEYWORD_ID, BASE_BID, STATUS, CLIENT_ID) as
+        select
+          distinct keyword_id,
+          first_value(base_bid)  over ( partition by keyword_id  order by   timestamp desc ) as base_bid,
+          first_value(status)  over (  partition by keyword_id  order by  timestamp desc ) as status,
+          first_value(client_id)  over (  partition by keyword_id  order by    timestamp desc ) as client_id
+        from
+          client_catalog.ams_cubes.KEYWORDS_BIDS_COMBINED_v2      

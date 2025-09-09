@@ -1,0 +1,42 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.efundamentals.gather_completeness
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: client_id
+        type: STRING
+        comment: "client_id"
+      - name: client_name
+        type: STRING
+        comment: "client_name"
+      - name: organisation_id
+        type: STRING
+        comment: "organisation_id"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: date
+        type: DATE
+        comment: "date"
+      - name: pageType
+        type: STRING
+        comment: "pageType"
+      - name: failure
+        type: BIGINT
+        comment: "failure"
+      - name: success
+        type: BIGINT
+        comment: "success"
+      - name: total
+        type: BIGINT
+        comment: "total"
+      - name: dedup
+        type: INTEGER
+        comment: "dedup"
+      
+
+      
+      
+      

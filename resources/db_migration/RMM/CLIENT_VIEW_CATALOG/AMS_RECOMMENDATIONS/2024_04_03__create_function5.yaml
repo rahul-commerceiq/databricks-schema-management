@@ -1,0 +1,56 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_RECOMMENDATIONS.BIDCHANGERECOMMENDATIONMESSAGE(CURRENTBID FLOAT, NEWBID FLOAT)
+      RETURNS string
+      LANGUAGE PYTHON
+      AS 
+      $$
+
+      if CURRENTBID is None or NEWBID is None:
+        return None
+      if NEWBID > CURRENTBID:
+        return "Increase bid to $" + str(NEWBID)
+      elif NEWBID < CURRENTBID:
+        return "Decrease bid to $" + str(NEWBID)
+      else:
+        return "No change required"
+      $$
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.PUBLIC.ARRAY_SIMILARITY_SCORE(A ARRAY<STRING>, B ARRAY<STRING>)
+      RETURNS FLOAT
+      LANGUAGE PYTHON
+      AS 
+      $$
+      
+      if len(A) == 0 or len(B) == 0:
+        return 0
+          
+      setA = set(A)
+      setB = set(B)
+          
+      intersection = setA.intersection(setB)
+      union = setA.union(setB)
+          
+      return round(len(intersection) / len(union), 2)
+      $$
+  - id: 3
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_CUBES.MERGE_JSON(json_string1 string, json_string2 string)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+
+      import json
+      json_string1 = json_string1 if json_string1 is not None else '{}'
+      json_string2 = json_string2 if json_string2 is not None else '{}'
+      json_dict1 = json.loads(json_string1)
+      json_dict2 = json.loads(json_string2)
+
+      result_json = json_dict1.copy()
+      result_json.update(json_dict2)
+      return json.dumps(result_json)
+      $$

@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.review_ratings_widget3_all_sku_level_breakdown_pit_v2
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "client id"
+      - name: ASIN
+        type: string
+        addNotNullConstraint: false
+        comment: "asin"
+      - name: FEED_DATE
+        type: timestamp
+        addNotNullConstraint: false
+        comment: "feed date"
+      - name: TITLE
+        type: string
+        addNotNullConstraint: false
+        comment: "title"
+      - name: IMAGE_URL
+        type: string
+        addNotNullConstraint: false
+        comment: "image url"
+      - name: LATEST_PRODUCT_PAGE_URL
+        type: string
+        addNotNullConstraint: false
+        comment: "latest product page url"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "clientdetailsid"

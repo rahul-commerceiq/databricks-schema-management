@@ -1,0 +1,72 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.content_compliance_recommendations_unified(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        client_id DECIMAL(38,0),
+        retailer_id DECIMAL(38,0),
+        product_id STRING,
+        title_score DECIMAL(32,4),
+        description_score DECIMAL(32,4),
+        total_score DECIMAL(32,4),
+        images_score DECIMAL(32,4),
+        bullet_points_score DECIMAL(32,4),
+        is_recommended BOOLEAN,
+        created_timestamp TIMESTAMP,
+        plan DECIMAL(32,4),
+        actuals DECIMAL(32,4),
+        forecast DECIMAL(32,4),
+        projected DECIMAL(32,4),
+        gap_to_plan DECIMAL(32,4),
+        period STRING,
+        retailer_gap_to_plan_contribution DECIMAL(32,4),
+        plan_start_date DATE,
+        plan_end_date DATE,
+        actuals_start_date DATE,
+        actuals_end_date DATE,
+        forecast_start_date DATE,
+        forecast_end_date DATE
+      )
+      RETURN 
+      WITH Filtered_CC AS (
+          SELECT *
+          FROM client_view_catalog.omni.content_compliance_recommendations
+          WHERE client_id = c_id      
+      ), Filtered_PGS AS (
+          SELECT *
+          FROM client_view_catalog.omni.plan_gap_summary
+          WHERE client_id = c_id     
+      )
+      SELECT 
+        CC.client_id,
+        CC.retailer_id,
+        CC.product_id,
+        CC.title_score,
+        CC.description_score,
+        CC.total_score,
+        CC.images_score,
+        CC.bullet_points_score,
+        CC.is_recommended,
+        CC.created_timestamp,
+        PGS.plan,
+        PGS.actuals,
+        PGS.forecast,
+        PGS.projected,
+        PGS.gap_to_plan,
+        PGS.period,
+        PGS.retailer_gap_to_plan_contribution,
+        PGS.plan_start_date,
+        PGS.plan_end_date,
+        PGS.actuals_start_date,
+        PGS.actuals_end_date,
+        PGS.forecast_start_date,
+        PGS.forecast_end_date
+      FROM 
+          Filtered_CC CC
+      INNER JOIN 
+          Filtered_PGS PGS
+      ON 
+          CC.product_id = PGS.product_id AND CC.retailer_id = PGS.retailer_id;

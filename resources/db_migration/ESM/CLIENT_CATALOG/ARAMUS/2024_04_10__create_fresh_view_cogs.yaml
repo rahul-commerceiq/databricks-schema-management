@@ -1,0 +1,65 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.fresh_sales_diagnostic_detail_shipped_cogs_view AS
+      (
+      select * from (
+      SELECT
+      parent_client_id as client_id,
+      ASIN,
+      PARENT_ASIN,
+      EAN,
+      ISBN13,
+      UPC,
+      PRODUCT_TITLE,
+      BRAND,
+      SUB_CATEGORY,
+      CATEGORY,
+      APPAREL_SIZE,
+      APPAREL_SIZE_WIDTH,
+      AUTHOR,
+      BINDING,
+      COLOR,
+      MODEL_STYLE,
+      SHIPPED_COGS,
+      SHIPPED_COGS_PERCENT_OF_TOTAL,
+      SHIPPED_COGS_PRIOR_PERIOD,
+      SHIPPED_COGS_LAST_YEAR,
+      SHIPPED_UNITS,
+      SHIPPED_UNITS_PERCENT_OF_TOTAL,
+      SHIPPED_UNITS_PRIOR_PERIOD,
+      SHIPPED_UNITS_LAST_YEAR,
+      SUBCATEGORY_SALES_RANK,
+      AVERAGE_SALES_PRICE,
+      AVERAGE_SALES_PRICE_PRIOR_PERIOD,
+      CHANGE_IN_IMPRESSIONS_PRIOR_PERIOD,
+      CHANGE_IN_IMPRESSIONS_LAST_YEAR,
+      DISPLAYED_IN_STOCK,
+      DISPLAYED_IN_STOCK_PERCENT_OF_TOTAL,
+      DISPLAYED_IN_STOCK_PRIOR_PERIOD,
+      FEED_DATE,
+      CREATION_DATE,
+      CLIENTDETAILSID,
+      TIME_STAMP
+      FROM (
+      SELECT
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin, vdfrv.FEED_DATE
+      ORDER BY acpcm.priority
+      ) as row_number
+      FROM
+      client_catalog.aramus.fresh_sales_diagnostic_detail_shipped_cogs vdfrv
+      LEFT JOIN
+      client_catalog.avc.avc_client_parent_child_mapping acpcm
+      ON
+      vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      ) AS subquery
+      WHERE
+      row_number = 1
+      )
+      );

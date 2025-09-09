@@ -1,0 +1,86 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: REPORT_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Report date"
+      - name: BID_SET_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the bid"
+      - name: BID_SET_ENTITY_NAME
+        type: STRING
+        comment: "Name of the bid"
+      - name: BID_SET_ENTITY_TYPE
+        type: STRING
+        comment: "keyword"
+      - name: BID_SET_ENTITY_DETAILS
+        type: STRING
+        comment: "content of the entity, for keyword it is keyword else product details or audience details"
+      - name: PARENT_BUDGET_DISTRIBUTION_ENTITY_ID
+        type: STRING
+        comment: "parent budget distribution entity id"
+      - name: BID
+        type: DECIMAL(18, 2)
+        comment: "Bid"
+      - name: SPEND
+        type: DECIMAL(18, 2)
+        comment: "Spend for the given day"
+      - name: SALES
+        type: DECIMAL(18, 2)
+        comment: "Ad Sales for the given day"
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 4)
+        comment: "Incremental Fraction for the given day"
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: "ROAS for the given day"
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: "iROAS for the given day"
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: "impressions for the given day"
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: "clicks for the given day"
+      - name: CONVERSIONS
+        type: DECIMAL(18, 0)
+        comment: "conversions for the given day"
+      - name: SALES_DICT
+        type: MAP<STRING, STRING>
+        comment: "Sales dict to store 1d, 7d and 14day data"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"
+      - name: PLACEMENT_WISE_DETAILS
+        type: STRING
+        comment: "Placement wise details"
+      - name: SEARCH_RANK_ON_RETAILER
+        type: INT
+        comment: "Search Frequency Rank on each retailer table"
+      - name: SEARCH_VOLUME_ON_RETAILER
+        type: INT
+        comment: "Search Volume Rank on each retailer table"
+      - name: TARGETING_MATCH_TYPE
+        type: STRING
+        comment: "Targetting match type"
+      - name: TARGETING_KEYWORD_TYPE
+        type: STRING
+        comment: "Targetting keyword type"
+      - name: RETAILER_SPECIFIC_BID_COLS
+        type: MAP<STRING, STRING>
+        comment: "Retailer specific bid cols"

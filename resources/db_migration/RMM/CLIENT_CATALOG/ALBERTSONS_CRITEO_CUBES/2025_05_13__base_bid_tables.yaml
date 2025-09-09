@@ -1,0 +1,76 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.albertsons_criteo_cubes.campaign_keyword_bid
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: BID
+        type: DECIMAL(38, 4)
+        comment: "Keyword Bid"
+
+  - id: 2
+    tableName: client_catalog.albertsons_criteo_cubes.campaign_ad_skus_bid
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+      - name: CAMPAIGN_PRODUCT_ID
+        type: STRING
+        comment: "Campaign Product Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: PRODUCT_BID_OVERRIDE
+        type: DECIMAL(38, 8)
+        comment: "Product Bid Override"
+
+  - id: 3
+    tableName: client_catalog.albertsons_criteo_cubes.campaign_line_items_bid_budget
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+      - name: LINE_ITEM_CAMPAIGN_ID
+        type: STRING
+        comment: "Line Item Campaign Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: "Target Bid"
+      - name: DAILY_PACING
+        type: DECIMAL(38, 8)
+        comment: "Daily Pacing"
+
+  - id: 4
+    tableName: client_catalog.albertsons_criteo_cubes.campaign_budget
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: "Budget"

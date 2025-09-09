@@ -1,0 +1,8 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_catalog.edm
+  - id: 2
+    schemaName: client_catalog.edm_derived
+  - id: 3
+    schemaName: client_catalog.edm_cubes

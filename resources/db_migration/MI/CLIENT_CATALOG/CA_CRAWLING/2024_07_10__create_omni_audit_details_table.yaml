@@ -1,0 +1,28 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.ca_crawling.omni_audit_details
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: ID
+        type: BIGINT
+        comment: "Id"
+      - name: TAXONOMY_ID
+        type: STRING
+        comment: "Taxonomy ID"
+      - name: NODE_ID
+        type: STRING
+        comment: "Node ID"
+      - name: NODE_TYPE
+        type: STRING
+        comment: "Node Type"
+      - name: RETAILER_ID
+        type: BIGINT
+        comment: "Retailer ID"
+      - name: CRAWL_STATUS
+        type: STRING
+        comment: "Crawl Status"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Created At"

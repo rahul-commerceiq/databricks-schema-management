@@ -1,0 +1,107 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.data_monitoring_metrics.temp_sl_assortment_completeness_day_level
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The name of the retailer
+      - name: date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: crawled_products
+        type: INTEGER
+        comment: The number of products crawled
+      - name: total_assortment
+        type: INTEGER
+        comment: The total number of products in the assortment
+      - name: coverage_pct
+        type: DECIMAL(38,2)
+        comment: The percentage of products that are in the assortment
+  - id: 2
+    tableName: common_catalog.data_monitoring_metrics.temp_ml_assortment_completeness
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The name of the retailer
+      - name: date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: crawled_products
+        type: INTEGER
+        comment: The number of products crawled
+      - name: total_assortment
+        type: INTEGER
+        comment: The total number of products in the assortment
+      - name: coverage_pct
+        type: DECIMAL(38,2)
+        comment: The percentage of products that are in the assortment
+  - id: 3
+    tableName: common_catalog.data_monitoring_metrics.store_coverage_assortment
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The name of the retailer
+      - name: date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: total_expected_stores
+        type: INTEGER
+        comment: The total number of expected stores
+      - name: stores_with_good_coverage
+        type: INTEGER
+        comment: The number of stores with good coverage
+      - name: coverage_pct
+        type: DECIMAL(38,2)
+        comment: The percentage of products that are in the assortment
+  - id: 4
+    tableName: common_catalog.data_monitoring_metrics.search_completeness_daily
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The name of the retailer
+      - name: date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: gathered_search_terms_count
+        type: INTEGER
+        comment: The total number of gathered search terms
+      - name: client_search_terms_count
+        type: INTEGER
+        comment: The number of client search terms
+      - name: coverage_pct
+        type: DECIMAL(38,2)
+        comment: The percentage of products that are in the assortment 
+      - name: missingTerms
+        type: ARRAY<STRING>
+        comment: The array of missing search terms
+
+  

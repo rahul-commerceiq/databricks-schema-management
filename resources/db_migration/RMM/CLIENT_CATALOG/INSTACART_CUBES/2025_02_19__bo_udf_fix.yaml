@@ -1,0 +1,1243 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE
+      or replace function client_catalog.instacart_cubes.budget_planner_dashboard_udf(c_id decimal(38, 0)) RETURNS TABLE (
+        CLIENT_ID int,
+        FEED_DATE Date,
+        PROFILE_ID String,
+        PROFILE_NAME String,
+        PORTFOLIO_ID String,
+        PORTFOLIO_NAME String,
+        PLANNED_BUDGET decimal(38, 10),
+        ACTUAL_SPEND decimal(38, 12),
+        MONTH String,
+        MONTH_NUMBER int,
+        YEAR int,
+        WEEK_NUMBER int,
+        WEEK String,
+        MAX_REPORT_DATE date,
+        PLANNED_BUDGET_TILL_DATE decimal(38, 10)
+      ) Return with z1 as (
+        SELECT
+          client_id,
+          entity_id AS portfolio_id,
+          entity_name AS portfolio_name,
+          related_entity_id AS profile_id,
+          related_entity_name AS profile_name,
+          feed_date,
+          sum(planned_budget) AS daily_budget
+        FROM
+          client_catalog.instacart_ds.budget_plan
+        WHERE
+          entity_type = 'PORTFOLIO'
+          AND related_entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+      ),
+      z2 as (
+        SELECT
+          client_id,
+          entity_id AS portfolio_id,
+          entity_name AS portfolio_name,
+          related_entity_id AS profile_id,
+          related_entity_name AS profile_name,
+          feed_date,
+          sum(planned_budget) AS daily_budget
+        FROM
+          client_catalog.instacart_ds.budget_plan_archive
+        WHERE
+          to_date(creation_time) like '%-12-31'
+          and year(creation_time) != year(current_date())
+          and entity_type = 'PORTFOLIO'
+          AND related_entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+      ),
+      z as(
+        SELECT
+          *
+        FROM
+          z1
+        union
+        all (
+          select
+            *
+          from
+            z2
+        )
+      ),
+      related_entity as (
+        select
+          distinct entity_id
+        FROM
+          client_catalog.instacart_ds.budget_plan
+        where
+          entity_type = 'PROFILE'
+          and client_id = c_id
+        union
+        select
+          distinct entity_id
+        FROM
+          client_catalog.instacart_ds.budget_plan_archive
+        where
+          to_date(creation_time) like '%-12-31'
+          and year(creation_time) != year(current_date())
+          and entity_type = 'PROFILE'
+          and client_id = c_id
+      ),
+      b as (
+        SELECT
+          *
+        FROM
+          client_catalog.instacart_cubes.actual_spend_details_for_a_year
+        WHERE
+          entity_id IS NOT NULL
+          and entity_type = 'PORTFOLIO'
+          and related_entity_id in (
+            select
+              *
+            from
+              related_entity
+          )
+          and client_id = c_id
+      ),
+      c as (
+        select
+          distinct client_id,
+          max_report_date
+        from
+          client_catalog.instacart_cubes.actual_spend_details_for_a_year
+        where
+          client_id = c_id
+      ),
+      d as (
+        select
+          distinct brand_name,BRAND_ID,portfolio_id,PORTFOLIO_NAME
+        from
+          client_catalog.instacart_cubes.instacart_brands_portfolio_sku_mapping
+        where
+          client_id = c_id
+      ),
+      b1 as (
+        select
+          distinct client_id,
+          null as portfolio_id,
+          'Rest' as portfolio_name,
+          entity_id as profile_id,
+          entity_name as profile_name,
+          feed_date,
+          0 as daily_budget
+        from
+          client_catalog.instacart_ds.budget_plan
+        WHERE
+          entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        union
+        select
+          distinct client_id,
+          null as portfolio_id,
+          'Rest' as portfolio_name,
+          entity_id as profile_id,
+          entity_name as profile_name,
+          feed_date,
+          0 as daily_budget
+        FROM
+          client_catalog.instacart_ds.budget_plan_archive
+        where
+          to_date(creation_time) like '%-12-31'
+          and year(creation_time) != year(current_date())
+          and entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+      ),
+      b12 as (
+        SELECT
+          *
+        FROM
+          client_catalog.instacart_cubes.actual_spend_details_for_a_year
+        WHERE
+          entity_id IS NULL
+          and entity_type = 'PORTFOLIO'
+          and client_id = c_id
+          and related_entity_id in (
+            select
+              *
+            from
+              related_entity
+          )
+      )
+      select
+        *
+      from
+        (
+          select
+            t1.client_id :: integer as client_id,
+            feed_date,
+            t1.profile_id,
+            d.brand_name as profile_name,
+            t1.portfolio_id,
+            d.portfolio_name,
+            planned_budget,
+            case
+              when feed_date > max_report_date then null
+              else actual_spend
+            end as actual_spend,
+            month,
+            month_number,
+            year,
+            week_number,
+            week,
+            max_report_date,
+            planned_budget_till_date
+          from
+            (
+              SELECT
+                DISTINCT coalesce(a.client_id, b.client_id) as client_id,
+                to_date(
+                  coalesce(a.feed_date, b.report_date)
+                ) as feed_date,
+                coalesce(a.profile_id, b.related_entity_id) as profile_id,
+                coalesce(a.portfolio_id, b.entity_id) as portfolio_id,
+                a.daily_budget as planned_budget,
+                b.actual_spend,
+                date_format(
+                  DATEADD(
+                    DAY,
+                    -(
+                      DAYOFMONTH(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) :: DATE
+                      ) -1
+                    ),
+                    TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                  ) :: DATE,
+                  'MM/dd/yyyy'
+                ) :: string AS MONTH,
+                MONTH(
+                  TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                ) AS MONTH_NUMBER,
+                YEAR(
+                  TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                ) AS YEAR,
+                WEEKOFYEAR(
+                  TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                ) AS WEEK_NUMBER,
+                date_format(
+                  MIN(
+                    TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                  ) OVER (
+                    PARTITION BY WEEKOFYEAR(
+                      TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                    ),
+                    YEAR(
+                      TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                    )
+                  ),
+                  'MM/dd/yyyy'
+                ) :: string AS WEEK,
+                c.max_report_date,
+                case
+                  when to_date(
+                    coalesce(a.feed_date, b.report_date)
+                  ) > c.max_report_date then null
+                  else a.daily_budget
+                end as planned_budget_till_date
+              FROM
+                (
+                  SELECT
+                    *
+                  FROM
+                    z
+                  WHERE
+                    portfolio_id IS NOT NULL
+                ) a full
+                outer join b ON a.profile_id = b.related_entity_id
+                AND a.portfolio_id = b.entity_id
+                AND to_Date(a.feed_Date) = to_Date(b.report_Date)
+                AND a.client_id = b.client_id
+                cross join c
+              ORDER BY
+                client_id,
+                feed_date
+            ) t1
+            left join d on t1.profile_id = d.brand_id
+            and t1.portfolio_id = d.portfolio_id
+        )
+      UNION
+      (
+        select
+          t1.client_id :: integer,
+          feed_date,
+          t1.profile_id,
+          d.brand_name as profile_name,
+          t1.portfolio_id,
+          coalesce(t1.portfolio_name, 'Rest') as portfolio_name,
+          planned_budget,
+          case
+            when feed_date > max_report_date then null
+            else actual_spend
+          end as actual_spend,
+          month,
+          month_number,
+          year,
+          week_number,
+          week,
+          max_report_date,
+          planned_budget_till_date
+        from
+          (
+            SELECT
+              DISTINCT coalesce(a.client_id, b12.client_id) as client_id,
+              to_date(
+                coalesce(a.feed_date, b12.report_date)
+              ) as feed_date,
+              coalesce(a.profile_id, b12.related_entity_id) as profile_id,
+              a.portfolio_id,
+              a.portfolio_name,
+              a.daily_budget as planned_budget,
+              b12.actual_spend,
+              date_format(
+                DATEADD(
+                  DAY,
+                  -(
+                    DAYOFMONTH(
+                      TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE)) :: DATE
+                    ) -1
+                  ),
+                  TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                ) :: DATE,
+                'MM/dd/yyyy'
+              ) :: string AS MONTH,
+              MONTH(
+                TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+              ) AS MONTH_NUMBER,
+              YEAR(
+                TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+              ) AS YEAR,
+              WEEKOFYEAR(
+                TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+              ) AS WEEK_NUMBER,
+              date_format(
+                MIN(
+                  TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                ) OVER (
+                  PARTITION BY WEEKOFYEAR(
+                    TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                  ),
+                  YEAR(
+                    TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                  )
+                ),
+                'MM/dd/yyyy'
+              ) :: string AS WEEK,
+              c.max_report_date,
+              case
+                when to_date(
+                  coalesce(a.feed_date, b12.report_date)
+                ) > c.max_report_date then null
+                else a.daily_budget
+              end as planned_budget_till_date
+            FROM
+              (
+                select
+                  distinct b1.client_id,
+                  b1.portfolio_id,
+                  b1.portfolio_name,
+                  b1.profile_id,
+                  b1.profile_name,
+                  b1.feed_date,
+                  coalesce(a.daily_budget, b1.daily_budget) as daily_budget
+                from
+                  (
+                    SELECT
+                      *
+                    FROM
+                      z
+                    WHERE
+                      portfolio_id IS NULL
+                  ) a
+                  right join b1 on a.feed_date = b1.feed_date
+                  and a.profile_id = b1.profile_id
+              ) a full
+              outer join b12 ON a.profile_id = b12.related_entity_id
+              AND to_Date(a.feed_Date) = to_Date(b12.report_Date)
+              AND a.client_id = b12.client_id
+              cross join c
+            ORDER BY
+              client_id,
+              feed_date
+          ) t1
+          left join d on t1.profile_id = d.brand_id
+      )
+      order by
+        feed_date desc;
+  - id: 2
+    functionDefinition: >
+      CREATE
+      OR REPLACE FUNCTION client_catalog.instacart_cubes.BUDGET_PLANNER_SUMMARY_CONSOLIDATION_udf(c_id DECIMAL(38, 0)) RETURNS TABLE(
+        CLIENT_ID int,
+        ENTITY_ID String,
+        ENTITY_NAME String,
+        PLANNED_BUDGET_YEAR_TO_DATE decimal(38, 10),
+        ACTUAL_SPEND_YEAR_TO_DATE decimal(38, 10),
+        PLANNED_BUDGET_QUARTER_TO_DATE decimal(38, 10),
+        ACTUAL_SPEND_QUARTER_TO_DATE decimal(38, 10),
+        PLANNED_BUDGET_MONTH_TO_DATE decimal(38, 10),
+        ACTUAL_SPEND_MONTH_TO_DATE decimal(38, 10),
+        ACTUAL_SPEND decimal(38, 10),
+        PLANNED_BUDGET decimal(38, 10),
+        FEED_DATE Date,
+        RELATED_ENTITY_ID String,
+        ENTITY_TYPE String
+      ) RETURN 
+
+
+      with z1 as (
+        SELECT
+          client_id,
+          entity_id AS portfolio_id,
+          entity_name AS portfolio_name,
+          related_entity_id AS profile_id,
+          related_entity_name AS profile_name,
+          feed_date,
+          sum(planned_budget) AS daily_budget
+        FROM
+          client_catalog.instacart_ds.budget_plan
+        WHERE
+          entity_type = 'PORTFOLIO'
+          AND related_entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+      ),
+      z2 as (
+        SELECT
+          client_id,
+          entity_id AS portfolio_id,
+          entity_name AS portfolio_name,
+          related_entity_id AS profile_id,
+          related_entity_name AS profile_name,
+          feed_date,
+          sum(planned_budget) AS daily_budget
+        FROM
+          client_catalog.instacart_ds.budget_plan_archive
+        WHERE
+          to_date(creation_time) like '%-12-31'
+          and year(creation_time) != year(current_date())
+          and entity_type = 'PORTFOLIO'
+          AND related_entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+      ),
+      z as(
+        SELECT
+          *
+        FROM
+          z1
+        union
+        all (
+          select
+            *
+          from
+            z2
+        )
+      ),
+      related_entity as (
+        select
+          distinct entity_id
+        FROM
+          client_catalog.instacart_ds.budget_plan
+        where
+          entity_type = 'PROFILE'
+          and client_id = c_id
+        union
+        select
+          distinct entity_id
+        FROM
+          client_catalog.instacart_ds.budget_plan_archive
+        where
+          to_date(creation_time) like '%-12-31'
+          and year(creation_time) != year(current_date())
+          and entity_type = 'PROFILE'
+          and client_id = c_id
+      ),
+      b as (
+        SELECT
+          *
+        FROM
+          client_catalog.instacart_cubes.actual_spend_details_for_a_year
+        WHERE
+          entity_id IS NOT NULL
+          and entity_type = 'PORTFOLIO'
+          and related_entity_id in (
+            select
+              *
+            from
+              related_entity
+          )
+          and client_id = c_id
+      ),
+      c as (
+        select
+          distinct client_id,
+          max_report_date
+        from
+          client_catalog.instacart_cubes.actual_spend_details_for_a_year
+        where
+          client_id = c_id
+      ),
+      d as (
+        select
+          distinct brand_name,BRAND_ID,portfolio_id,PORTFOLIO_NAME
+        from
+          client_catalog.instacart_cubes.instacart_brands_portfolio_sku_mapping
+        where
+          client_id = c_id
+      ),
+      b1 as (
+        select
+          distinct client_id,
+          null as portfolio_id,
+          'Rest' as portfolio_name,
+          entity_id as profile_id,
+          entity_name as profile_name,
+          feed_date,
+          0 as daily_budget
+        from
+          client_catalog.instacart_ds.budget_plan
+        WHERE
+          entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        union
+        select
+          distinct client_id,
+          null as portfolio_id,
+          'Rest' as portfolio_name,
+          entity_id as profile_id,
+          entity_name as profile_name,
+          feed_date,
+          0 as daily_budget
+        FROM
+          client_catalog.instacart_ds.budget_plan_archive
+        where
+          to_date(creation_time) like '%-12-31'
+          and year(creation_time) != year(current_date())
+          and entity_type = 'PROFILE'
+          and client_id = c_id
+        GROUP BY
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+      ),
+      b12 as (
+        SELECT
+          *
+        FROM
+          client_catalog.instacart_cubes.actual_spend_details_for_a_year
+        WHERE
+          entity_id IS NULL
+          and entity_type = 'PORTFOLIO'
+          and client_id = c_id
+          and related_entity_id in (
+            select
+              *
+            from
+              related_entity
+          )
+      ),
+      budget_dashboard as (select
+        *
+      from
+        (
+          select
+            t1.client_id :: integer as client_id,
+            feed_date,
+            t1.profile_id,
+            d.brand_name as profile_name,
+            t1.portfolio_id,
+            d.portfolio_name,
+            planned_budget,
+            case
+              when feed_date > max_report_date then null
+              else actual_spend
+            end as actual_spend,
+            month,
+            month_number,
+            year,
+            week_number,
+            week,
+            max_report_date,
+            planned_budget_till_date
+          from
+            (
+              SELECT
+                DISTINCT coalesce(a.client_id, b.client_id) as client_id,
+                to_date(
+                  coalesce(a.feed_date, b.report_date)
+                ) as feed_date,
+                coalesce(a.profile_id, b.related_entity_id) as profile_id,
+                coalesce(a.portfolio_id, b.entity_id) as portfolio_id,
+                a.daily_budget as planned_budget,
+                b.actual_spend,
+                date_format(
+                  DATEADD(
+                    DAY,
+                    -(
+                      DAYOFMONTH(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) :: DATE
+                      ) -1
+                    ),
+                    TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                  ) :: DATE,
+                  'MM/dd/yyyy'
+                ) :: string AS MONTH,
+                MONTH(
+                  TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                ) AS MONTH_NUMBER,
+                YEAR(
+                  TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                ) AS YEAR,
+                WEEKOFYEAR(
+                  TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                ) AS WEEK_NUMBER,
+                date_format(
+                  MIN(
+                    TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                  ) OVER (
+                    PARTITION BY WEEKOFYEAR(
+                      TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                    ),
+                    YEAR(
+                      TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                    )
+                  ),
+                  'MM/dd/yyyy'
+                ) :: string AS WEEK,
+                c.max_report_date,
+                case
+                  when to_date(
+                    coalesce(a.feed_date, b.report_date)
+                  ) > c.max_report_date then null
+                  else a.daily_budget
+                end as planned_budget_till_date
+              FROM
+                (
+                  SELECT
+                    *
+                  FROM
+                    z
+                  WHERE
+                    portfolio_id IS NOT NULL
+                ) a full
+                outer join b ON a.profile_id = b.related_entity_id
+                AND a.portfolio_id = b.entity_id
+                AND to_Date(a.feed_Date) = to_Date(b.report_Date)
+                AND a.client_id = b.client_id
+                cross join c
+              ORDER BY
+                client_id,
+                feed_date
+            ) t1
+            left join d on t1.profile_id = d.brand_id
+            and t1.portfolio_id = d.portfolio_id
+        )
+      UNION
+      (
+        select
+          t1.client_id :: integer,
+          feed_date,
+          t1.profile_id,
+          d.brand_name as profile_name,
+          t1.portfolio_id,
+          coalesce(t1.portfolio_name, 'Rest') as portfolio_name,
+          planned_budget,
+          case
+            when feed_date > max_report_date then null
+            else actual_spend
+          end as actual_spend,
+          month,
+          month_number,
+          year,
+          week_number,
+          week,
+          max_report_date,
+          planned_budget_till_date
+        from
+          (
+            SELECT
+              DISTINCT coalesce(a.client_id, b12.client_id) as client_id,
+              to_date(
+                coalesce(a.feed_date, b12.report_date)
+              ) as feed_date,
+              coalesce(a.profile_id, b12.related_entity_id) as profile_id,
+              a.portfolio_id,
+              a.portfolio_name,
+              a.daily_budget as planned_budget,
+              b12.actual_spend,
+              date_format(
+                DATEADD(
+                  DAY,
+                  -(
+                    DAYOFMONTH(
+                      TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE)) :: DATE
+                    ) -1
+                  ),
+                  TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                ) :: DATE,
+                'MM/dd/yyyy'
+              ) :: string AS MONTH,
+              MONTH(
+                TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+              ) AS MONTH_NUMBER,
+              YEAR(
+                TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+              ) AS YEAR,
+              WEEKOFYEAR(
+                TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+              ) AS WEEK_NUMBER,
+              date_format(
+                MIN(
+                  TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                ) OVER (
+                  PARTITION BY WEEKOFYEAR(
+                    TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                  ),
+                  YEAR(
+                    TO_DATE(COALESCE(A.FEED_DATE, B12.REPORT_DATE))
+                  )
+                ),
+                'MM/dd/yyyy'
+              ) :: string AS WEEK,
+              c.max_report_date,
+              case
+                when to_date(
+                  coalesce(a.feed_date, b12.report_date)
+                ) > c.max_report_date then null
+                else a.daily_budget
+              end as planned_budget_till_date
+            FROM
+              (
+                select
+                  distinct b1.client_id,
+                  b1.portfolio_id,
+                  b1.portfolio_name,
+                  b1.profile_id,
+                  b1.profile_name,
+                  b1.feed_date,
+                  coalesce(a.daily_budget, b1.daily_budget) as daily_budget
+                from
+                  (
+                    SELECT
+                      *
+                    FROM
+                      z
+                    WHERE
+                      portfolio_id IS NULL
+                  ) a
+                  right join b1 on a.feed_date = b1.feed_date
+                  and a.profile_id = b1.profile_id
+              ) a full
+              outer join b12 ON a.profile_id = b12.related_entity_id
+              AND to_Date(a.feed_Date) = to_Date(b12.report_Date)
+              AND a.client_id = b12.client_id
+              cross join c
+            ORDER BY
+              client_id,
+              feed_date
+          ) t1
+          left join d on t1.profile_id = d.brand_id
+      )
+      order by
+        feed_date desc
+      ),
+      budget_planner_summary as (
+        select
+          *
+        from
+          (
+            SELECT
+              DISTINCT a.client_id,
+              a.profile_id,
+              a.profile_name,
+              a.portfolio_id,
+              a.portfolio_name,
+              b.planned_budget as planned_budget_year_to_date,
+              b.actual_spend as actual_spend_year_to_date,
+              d.planned_budget as planned_budget_quarter_to_date,
+              d.actual_spend as actual_spend_quarter_to_date,
+              c.planned_budget as planned_budget_month_to_date,
+              c.actual_spend as actual_spend_month_to_date
+            FROM
+              (
+                SELECT
+                  DISTINCT client_id,
+                  profile_id,
+                  profile_name,
+                  portfolio_id,
+                  portfolio_name
+                FROM
+                  budget_dashboard
+                WHERE
+                  portfolio_id IS NOT NULL
+                GROUP BY
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+              ) a
+              LEFT JOIN (
+                SELECT
+                  DISTINCT client_id,
+                  profile_id,
+                  portfolio_id,
+                  sum(planned_budget) AS planned_budget,
+                  sum(actual_spend) AS actual_spend
+                FROM
+                  budget_dashboard
+                WHERE
+                  feed_date BETWEEN DATEADD(
+                    DAY,
+                    - DAYOFYEAR(MAX_REPORT_DATE :: DATE) + 1,
+                    MAX_REPORT_DATE :: DATE
+                  )
+                  AND MAX_REPORT_DATE
+                  AND portfolio_id IS NOT NULL
+                GROUP BY
+                  1,
+                  2,
+                  3
+              ) b ON a.client_id = b.client_id
+              AND a.profile_id = b.profile_id
+              AND a.portfolio_id = b.portfolio_id
+              LEFT JOIN (
+                SELECT
+                  DISTINCT client_id,
+                  profile_id,
+                  portfolio_id,
+                  sum(planned_budget) AS planned_budget,
+                  sum(actual_spend) AS actual_spend
+                FROM
+                  budget_dashboard
+                WHERE
+                  feed_date BETWEEN DATEADD(
+                    DAY,
+                    - DAYOFYEAR(MAX_REPORT_DATE :: DATE) + 1,
+                    MAX_REPORT_DATE :: DATE
+                  )
+                  AND MAX_REPORT_DATE
+                  AND portfolio_id IS NOT NULL
+                GROUP BY
+                  1,
+                  2,
+                  3
+              ) c ON a.client_id = c.client_id
+              AND a.profile_id = c.profile_id
+              AND a.portfolio_id = c.portfolio_id
+              LEFT JOIN (
+                SELECT
+                  DISTINCT client_id,
+                  profile_id,
+                  portfolio_id,
+                  sum(planned_budget) AS planned_budget,
+                  sum(actual_spend) AS actual_spend
+                FROM
+                  budget_dashboard
+                WHERE
+                  feed_date BETWEEN DATE_ADD(
+                    MONTH,
+                    -((MONTH(MAX_REPORT_DATE) - 1) % 3),
+                    DATE_TRUNC('MONTH', MAX_REPORT_DATE)
+                  )
+                  AND MAX_REPORT_DATE
+                  AND portfolio_id IS NOT NULL
+                GROUP BY
+                  1,
+                  2,
+                  3
+              ) d ON a.client_id = d.client_id
+              AND a.profile_id = d.profile_id
+              AND a.portfolio_id = d.portfolio_id
+          )
+        union
+        (
+          SELECT
+            DISTINCT a.client_id,
+            a.profile_id,
+            a.profile_name,
+            NULL AS portfolio_id,
+            NULL AS portfolio_name,
+            b.planned_budget as planned_budget_year_to_date,
+            b.actual_spend as actual_spend_year_to_date,
+            d.planned_budget as planned_budget_quarter_to_date,
+            d.actual_spend as actual_spend_quarter_to_date,
+            c.planned_budget as planned_budget_month_to_date,
+            c.actual_spend as actual_spend_month_to_date
+          FROM
+            (
+              SELECT
+                DISTINCT client_id,
+                profile_id,
+                profile_name
+              FROM
+                budget_dashboard
+              WHERE
+                portfolio_id IS NULL
+              GROUP BY
+                1,
+                2,
+                3
+            ) a
+            LEFT JOIN (
+              SELECT
+                DISTINCT client_id,
+                profile_id,
+                sum(planned_budget) AS planned_budget,
+                sum(actual_spend) AS actual_spend
+              FROM
+                budget_dashboard
+              WHERE
+                feed_date BETWEEN dateadd(
+                  day,
+                  - DAYOFYEAR(max_report_date :: date) + 1,
+                  max_report_date :: date
+                )
+                AND max_report_date
+                AND portfolio_id IS NULL
+              GROUP BY
+                1,
+                2
+            ) b ON a.client_id = b.client_id
+            AND a.profile_id = b.profile_id
+            LEFT JOIN (
+              SELECT
+                DISTINCT client_id,
+                profile_id,
+                sum(planned_budget) AS planned_budget,
+                sum(actual_spend) AS actual_spend
+              FROM
+                budget_dashboard
+              WHERE
+                feed_date BETWEEN dateadd(
+                  day,
+                  - DAYOFMONTH(max_report_date :: date) + 1,
+                  max_report_date :: date
+                )
+                AND max_report_date
+                AND portfolio_id IS NULL
+              GROUP BY
+                1,
+                2
+            ) c ON a.client_id = c.client_id
+            AND a.profile_id = c.profile_id
+            LEFT JOIN (
+              SELECT
+                DISTINCT client_id,
+                profile_id,
+                sum(planned_budget) AS planned_budget,
+                sum(actual_spend) AS actual_spend
+              FROM
+                budget_dashboard
+              WHERE
+                feed_date BETWEEN DATE_ADD(
+                  MONTH,
+                  -((MONTH(MAX_REPORT_DATE) - 1) % 3),
+                  DATE_TRUNC('MONTH', MAX_REPORT_DATE)
+                )
+                AND MAX_REPORT_DATE
+                AND portfolio_id IS NULL
+              GROUP BY
+                1,
+                2
+            ) d ON a.client_id = d.client_id
+            AND a.profile_id = d.profile_id
+        )
+        order by
+          client_id,
+          profile_id,
+          portfolio_id
+      ),
+      budget_summary_consolidation as (
+        select
+          *
+        from
+          (
+            SELECT
+              a.client_id,
+              cast(a.client_id as string) AS entity_id,
+              'Entire Business' AS entity_name,
+              a.planned_budget_year_to_date,
+              a.actual_spend_year_to_date,
+              a.planned_budget_quarter_to_date,
+              a.actual_spend_quarter_to_date,
+              a.planned_budget_month_to_date,
+              a.actual_spend_month_to_date,
+              b.actual_spend,
+              b.planned_budget,
+              b.feed_date,
+              NULL AS related_entity_id,
+              'ENTIRE_BUSINESS' AS entity_type
+            FROM
+              (
+                SELECT
+                  client_id,
+                  sum(planned_budget_year_to_date) AS planned_budget_year_to_date,
+                  sum(actual_spend_year_to_date) AS actual_spend_year_to_date,
+                  sum(planned_budget_quarter_to_date) AS planned_budget_quarter_to_date,
+                  sum(actual_spend_quarter_to_date) AS actual_spend_quarter_to_date,
+                  sum(planned_budget_month_to_date) AS planned_budget_month_to_date,
+                  sum(actual_spend_month_to_date) AS actual_spend_month_to_date
+                FROM
+                  budget_planner_summary
+                GROUP BY
+                  1
+              ) a
+              LEFT JOIN (
+                SELECT
+                  client_id,
+                  feed_date,
+                  sum(actual_spend) AS actual_spend,
+                  sum(planned_budget) AS planned_budget
+                FROM
+                  budget_dashboard
+                GROUP BY
+                  1,
+                  2
+                ORDER BY
+                  2
+              ) b on a.client_id = b.client_id
+            ORDER BY
+              a.client_id,
+              b.feed_date
+          )
+        union
+        (
+          SELECT
+            a.client_id,
+            a.profile_id AS entity_id,
+            a.profile_name AS entity_name,
+            a.planned_budget_year_to_date,
+            a.actual_spend_year_to_date,
+            a.planned_budget_quarter_to_date,
+            a.actual_spend_quarter_to_date,
+            a.planned_budget_month_to_date,
+            a.actual_spend_month_to_date,
+            b.actual_spend,
+            b.planned_budget,
+            b.feed_date,
+            cast(a.client_id as string) AS related_entity_id,
+            'PROFILE' AS entity_type
+          FROM
+            (
+              SELECT
+                client_id,
+                profile_id,
+                any_value(profile_name) AS profile_name,
+                sum(planned_budget_year_to_date) AS planned_budget_year_to_date,
+                sum(actual_spend_year_to_date) AS actual_spend_year_to_date,
+                sum(planned_budget_quarter_to_date) AS planned_budget_quarter_to_date,
+                sum(actual_spend_quarter_to_date) AS actual_spend_quarter_to_date,
+                sum(planned_budget_month_to_date) AS planned_budget_month_to_date,
+                sum(actual_spend_month_to_date) AS actual_spend_month_to_date
+              FROM
+                budget_planner_summary
+              GROUP BY
+                1,
+                2
+            ) a
+            LEFT JOIN (
+              SELECT
+                client_id,
+                profile_id,
+                feed_date,
+                sum(actual_spend) AS actual_spend,
+                sum(planned_budget) AS planned_budget
+              FROM
+                budget_dashboard
+              GROUP BY
+                1,
+                2,
+                3
+              ORDER BY
+                2
+            ) b ON a.profile_id = b.profile_id
+            and a.client_id = b.client_id
+          ORDER BY
+            a.client_id,
+            b.feed_date
+        )
+        union
+        (
+          SELECT
+            DISTINCT a.client_id,
+            a.portfolio_id AS entity_id,
+            a.portfolio_name AS entity_name,
+            a.planned_budget_year_to_date,
+            a.actual_spend_year_to_date,
+            a.planned_budget_quarter_to_date,
+            a.actual_spend_quarter_to_date,
+            a.planned_budget_month_to_date,
+            a.actual_spend_month_to_date,
+            b.actual_spend,
+            b.planned_budget,
+            b.feed_date,
+            a.profile_id AS related_entity_id,
+            'PORTFOLIO' AS entity_type
+          FROM
+            (
+              SELECT
+                client_id,
+                profile_id,
+                portfolio_id,
+                any_value(portfolio_name) AS portfolio_name,
+                sum(planned_budget_year_to_date) AS planned_budget_year_to_date,
+                sum(actual_spend_year_to_date) AS actual_spend_year_to_date,
+                sum(planned_budget_quarter_to_date) AS planned_budget_quarter_to_date,
+                sum(actual_spend_quarter_to_date) AS actual_spend_quarter_to_date,
+                sum(planned_budget_month_to_date) AS planned_budget_month_to_date,
+                sum(actual_spend_month_to_date) AS actual_spend_month_to_date
+              FROM
+                budget_planner_summary
+              WHERE
+                portfolio_id IS NOT NULL
+              GROUP BY
+                1,
+                2,
+                3
+            ) a
+            LEFT JOIN (
+              SELECT
+                profile_id,
+                portfolio_id,
+                feed_date,
+                sum(actual_spend) AS actual_spend,
+                sum(planned_budget) AS planned_budget
+              FROM
+                budget_dashboard
+              WHERE
+                portfolio_id IS NOT NULL
+              GROUP BY
+                1,
+                2,
+                3
+              ORDER BY
+                2
+            ) b ON a.profile_id = b.profile_id
+            AND a.portfolio_id = b.portfolio_id
+          ORDER BY
+            a.client_id,
+            b.feed_date
+        )
+        union
+        (
+          SELECT
+            DISTINCT a.client_id,
+            NULL AS entity_id,
+            'Rest' AS entity_name,
+            a.planned_budget_year_to_date,
+            a.actual_spend_year_to_date,
+            a.planned_budget_quarter_to_date,
+            a.actual_spend_quarter_to_date,
+            a.planned_budget_month_to_date,
+            a.actual_spend_month_to_date,
+            b.actual_spend,
+            b.planned_budget,
+            b.feed_date,
+            a.profile_id AS related_entity_id,
+            'PORTFOLIO' AS entity_type
+          FROM
+            (
+              SELECT
+                client_id,
+                profile_id,
+                'rest' AS portfolio_id,
+                sum(planned_budget_year_to_date) AS planned_budget_year_to_date,
+                sum(actual_spend_year_to_date) AS actual_spend_year_to_date,
+                sum(planned_budget_quarter_to_date) AS planned_budget_quarter_to_date,
+                sum(actual_spend_quarter_to_date) AS actual_spend_quarter_to_date,
+                sum(planned_budget_month_to_date) AS planned_budget_month_to_date,
+                sum(actual_spend_month_to_date) AS actual_spend_month_to_date
+              FROM
+                budget_planner_summary
+              WHERE
+                portfolio_id IS NULL
+              GROUP BY
+                1,
+                2,
+                3
+            ) a
+            LEFT JOIN (
+              SELECT
+                profile_id,
+                'rest' AS portfolio_id,
+                feed_date,
+                sum(actual_spend) AS actual_spend,
+                sum(planned_budget) AS planned_budget
+              FROM
+                budget_dashboard
+              WHERE
+                portfolio_id IS NULL
+              GROUP BY
+                1,
+                2,
+                3
+              ORDER BY
+                2
+            ) b ON a.profile_id = b.profile_id
+            AND a.portfolio_id = b.portfolio_id
+          ORDER BY
+            a.client_id,
+            b.feed_date
+        )
+      )
+      select
+        *
+      from
+        budget_summary_consolidation;

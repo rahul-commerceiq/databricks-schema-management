@@ -1,0 +1,68 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.dsa_computed_measure_scores
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: title_score
+        type: DECIMAL(32,4)
+        comment: "Score for the title measure group"
+      - name: description_score
+        type: DECIMAL(32,4)
+        comment: "Score for the description measure group"
+      - name: images_score
+        type: DECIMAL(32,4)
+        comment: "Score for the image measure group"
+      - name: bullet_points_score
+        type: DECIMAL(32,4)
+        comment: "Score for the bullet points measure group"
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the data was ingested"
+      - name: source_date
+        type: DATE
+        comment: "Date of the source data"
+      - name: miscellaneous_score
+        type: DECIMAL(32,4)
+        comment: "Score for the miscellaneous measure group"
+      - name: listing_score
+        type: DECIMAL(32,4)
+        comment: "Score for the listing measure group"
+      - name: buybox_availability_score 
+        type: DECIMAL(32,4)
+        comment: "Score for the buybox availability measure group"
+      - name: ratings_score
+        type: DECIMAL(32,4)
+        comment: "Score for the ratings measure group"
+      - name: reviews_score
+        type: DECIMAL(32,4)
+        comment: "Score for the reviews measure group"
+      - name: banner_score
+        type: DECIMAL(32,4)
+        comment: "Score for the banner measure group"
+      - name: shelf_share_score
+        type: DECIMAL(32,4)
+        comment: "Score for the shelf share measure group"
+      - name: category_search_score 
+        type: DECIMAL(32,4)
+        comment: "Score for the category search measure group"
+      - name: weighted_share_score
+        type: DECIMAL(32,4)
+        comment: "Score for the weighted share measure group"
+      - name: unweighted_share_score
+        type: DECIMAL(32,4)
+        comment: "Score for the unweighted share measure group"

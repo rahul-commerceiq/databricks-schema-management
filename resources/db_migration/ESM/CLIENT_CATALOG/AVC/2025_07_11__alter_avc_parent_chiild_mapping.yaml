@@ -1,0 +1,62 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.avc.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: retailer
+      type: VARCHAR(50)
+  - id: 2
+    tableName: client_catalog.avc.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: created_by
+      type: VARCHAR(50)
+  - id: 3
+    tableName: client_catalog.avc.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: updated_by
+      type: VARCHAR(50)
+  - id: 4
+    tableName: client_catalog.avc.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: created_at
+      type: TIMESTAMP
+  - id: 5
+    tableName: client_catalog.avc.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: updated_at
+      type: TIMESTAMP
+  - id: 6
+    tableName: client_catalog.aramus.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: retailer
+      type: VARCHAR(50)
+  - id: 7
+    tableName: client_catalog.aramus.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: created_at
+      type: TIMESTAMP
+  - id: 8
+    tableName: client_catalog.aramus.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: updated_at
+      type: TIMESTAMP
+  - id: 9
+    tableName: client_catalog.aramus.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: created_by
+      type: VARCHAR(50)
+  - id: 10
+    tableName: client_catalog.aramus.avc_client_parent_child_mapping
+    alterationType: add_column
+    column:
+      name: updated_by
+      type: VARCHAR(50)

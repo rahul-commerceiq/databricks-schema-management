@@ -1,0 +1,87 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.budget_pacing_multi_time_frame_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: LEVEL_1
+        type: STRING
+        comment: "Level 1 classification"
+      - name: LEVEL_2
+        type: STRING
+        comment: "Level 2 classification"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Feed date"
+      - name: duration_type
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of duration e.g., Last_Week, Last_2_Weeks etc."
+      - name: time_frame
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Time frame, possible values are CURRENT, PRIOR, and LAST_YEAR"
+      - name: planned_budget
+        type: STRING
+        comment: "Planned budget"
+      - name: spend_minus_planned
+        type: STRING
+        comment: "Difference between spend and planned budget"
+      - name: spends
+        type: STRING
+        comment: "Actual spend"
+      - name: attributedsales14d
+        type: STRING
+        comment: "Attributed sales in the last 14 days"
+      - name: attributedunitsordered14d
+        type: STRING
+        comment: "Attributed units ordered in the last 14 days"
+      - name: clicks
+        type: STRING
+        comment: "Number of clicks"
+      - name: attributedconversions14d
+        type: STRING
+        comment: "Attributed conversions in the last 14 days"
+      - name: ordered_revenue
+        type: STRING
+        comment: "Revenue from ordered items"
+      - name: cost
+        type: STRING
+        comment: "Cost of the items"
+      - name: attributedsales30d
+        type: STRING
+        comment: "Attributed sales in the last 30 days"
+      - name: impressions
+        type: STRING
+        comment: "Number of impressions"
+      - name: attributedSalesNewToBrand14d
+        type: STRING
+        comment: "Attributed sales new to brand in the last 14 days"
+      - name: attributedsales14d_with_condition
+        type: STRING
+        comment: "Attributed sales in the last 14 days with condition"
+      - name: attributedUnitsOrderedNewToBrand14d
+        type: STRING
+        comment: "Attributed units ordered new to brand in the last 14 days"
+      - name: attributedSales14dSameSKU
+        type: STRING
+        comment: "Attributed sales in the last 14 days for the same SKU"
+      - name: ineligible_days
+        type: STRING
+        comment: "Number of ineligible days"
+      - name: total_asin
+        type: STRING
+        comment: "Total ASINs"
+      - name: attributedOrdersNewToBrand14d
+        type: STRING
+        comment: "Attributed orders new to brand in the last 14 days"

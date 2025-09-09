@@ -1,0 +1,197 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.avc.vendor_purchase_order_history
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: creation_date
+        type: timestamp
+        comment: "creation date"
+      - name: purchase_order_number
+        type: string
+        comment: "po number"
+        addNotNullConstraint: true
+      - name: purchase_order_state
+        type: string
+        comment: "po state"
+      - name: purchase_order_date
+        type: timestamp
+        comment: "po date"
+      - name: purchase_order_changed_date
+        type: timestamp
+        comment: "po changed date"
+      - name: purchase_order_state_changed_date
+        type: timestamp
+        comment: "po state changed date"
+      - name: purchase_order_type
+        type: string
+        comment: "po type"
+      - name: payment_method
+        type: string
+        comment: "payment method"
+      - name: delivery_window
+        type: string
+        comment: "delivery window"
+      - name: ship_window
+        type: string
+        comment: "ship window"
+      - name: buying_party_id
+        type: string
+        comment: "buying party"
+      - name: selling_party_id
+        type: string
+        comment: "selling party"
+      - name: ship_to_party_id
+        type: string
+        comment: "ship to party"
+      - name: bill_to_party_id
+        type: string
+        comment: "bill to party"
+      - name: item_sequence_number
+        type: string
+        comment: "item seq no"
+      - name: amazon_product_identifier
+        type: string
+        comment: "asin"
+      - name: vendor_product_identifier
+        type: string
+        comment: "vendor id"
+      - name: ordered_quantity
+        type: int
+        comment: "ordered qty"
+      - name: unit_of_measure
+        type: string
+        comment: "unit_of_measure"
+      - name: unit_size
+        type: int
+        comment: "unit size"
+      - name: is_back_order_allowed
+        type: boolean
+        comment: "backorder allowed"
+      - name: net_cost_amount
+        type: decimal(38,2)
+        comment: "net cost"
+      - name: net_cost_currency
+        type: string
+        comment: "cost currency"
+      - name: list_price_amount
+        type: decimal(38,2)
+        comment: "list price"
+      - name: list_price_currency
+        type: string
+        comment: "price currency"
+      - name: additional_info
+        type: string
+        comment: "additional info fields"
+
+  - id: 2
+    tableName: client_catalog.avc.vendor_purchase_order_status_history
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: creation_date
+        type: timestamp
+        comment: "creation date"
+      - name: purchase_order_number
+        type: string
+        comment: "po number"
+        addNotNullConstraint: true
+      - name: purchase_order_status
+        type: string
+        comment: "po status"
+      - name: purchase_order_date
+        type: timestamp
+        comment: "po date"
+      - name: last_updated_date
+        type: timestamp
+        comment: "last updated"
+      - name: selling_party_id
+        type: string
+        comment: "selling party"
+      - name: ship_to_party_id
+        type: string
+        comment: "ship to party"
+      - name: item_sequence_number
+        type: string
+        comment: "item seq no"
+      - name: buyer_product_identifier
+        type: string
+        comment: "buyer id"
+      - name: vendor_product_identifier
+        type: string
+        comment: "vendor id"
+      - name: net_cost_amount
+        type: decimal(38,2)
+        comment: "net cost"
+      - name: net_cost_currency
+        type: string
+        comment: "cost currency"
+      - name: list_price_amount
+        type: decimal(38,2)
+        comment: "list price"
+      - name: list_price_currency
+        type: string
+        comment: "price currency"
+      - name: ordered_quantity_amount
+        type: int
+        comment: "ordered qty"
+      - name: ordered_quantity_unit_of_measure
+        type: string
+        comment: "ordered quantity unit of measure"
+      - name: ordered_quantity_unit_size
+        type: int
+        comment: "unit size"
+      - name: ordered_quantity_updated_date
+        type: timestamp
+        comment: "ordered qty update"
+      - name: confirmation_status
+        type: string
+        comment: "confirm status"
+      - name: accepted_quantity
+        type: int
+        comment: "accepted qty"
+      - name: accepted_quantity_unit_of_measure
+        type: string
+        comment: "accepted unit of measure"
+      - name: accepted_quantity_unit_size
+        type: int
+        comment: "accepted size"
+      - name: rejected_quantity
+        type: int
+        comment: "rejected qty"
+      - name: rejected_quantity_unit_of_measure
+        type: string
+        comment: "rejected quantity unit of measure"
+      - name: rejected_quantity_unit_size
+        type: int
+        comment: "rejected size"
+      - name: acknowledgement_date
+        type: timestamp
+        comment: "ack date"
+      - name: receive_status
+        type: string
+        comment: "receive status"
+      - name: received_quantity
+        type: int
+        comment: "received qty"
+      - name: received_quantity_unit_of_measure
+        type: string
+        comment: "received quantity unit of measure"
+      - name: received_quantity_unit_size
+        type: int
+        comment: "received size"
+      - name: last_receive_date
+        type: timestamp
+        comment: "last receive"
+      - name: additional_info
+        type: string
+        comment: "additional info fields"

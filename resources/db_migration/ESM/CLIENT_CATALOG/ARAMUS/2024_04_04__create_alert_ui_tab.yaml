@@ -1,0 +1,24 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.alert_ui_field
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: ID
+        type: BIGINT
+        autoIncrement: true
+        addNotNullConstraint: true
+        comment: "ID"
+      - name: UI_KEY
+        type: VARCHAR(100)
+        comment: "ui key"
+      - name: KEY_TYPE
+        type: VARCHAR(100)
+        comment: "key type"
+      - name: ALERT_TYPE_ID
+        type: decimal(38, 0)
+        comment: "ID"
+      - name: TABLE_FIELD
+        type: VARCHAR(100)
+        comment: "table field"

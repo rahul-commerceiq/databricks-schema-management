@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.platform_vector_index.rag_embeddings
+    tableMetaData:
+      team: "PLATFORM"
+    columns:
+      - name: id
+        type: string
+        addNotNullConstraint: true
+        comment: "Unique identifier"
+      - name: content
+        type: string
+        addNotNullConstraint: true
+        comment: "Raw chunk text"
+      - name: embedding
+        type: array<double>
+        addNotNullConstraint: true
+        comment: "OpenAI vector embedding"

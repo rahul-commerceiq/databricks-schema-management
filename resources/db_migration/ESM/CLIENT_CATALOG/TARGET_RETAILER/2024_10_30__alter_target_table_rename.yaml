@@ -1,0 +1,83 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName:  client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: ending_on_hand_cost_dollar
+      newName: ending_on_hand_cost
+  - id: 2
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: ending_on_hand_cost_dollar_ly
+      newName: ending_on_hand_cost_last_year
+  - id: 3
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: ordered_item_cost_dollar
+      newName: ordered_item_cost
+  - id: 4
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: modern_po_cost_dollar
+      newName: modern_po_cost
+  - id: 5
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: modern_po_retail_dollar
+      newName: modern_po_retail
+  - id: 6
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_cost_dollar
+      newName: vendor_receipt_cost
+  - id: 7
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_cost_dollar_last_year
+      newName: vendor_receipt_cost_last_year
+  - id: 8
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_retail_dollar
+      newName: vendor_receipt_retail
+  - id: 9
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_retail_dollar_last_year
+      newName: vendor_receipt_retail_last_year
+  - id: 10
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: store_ending_on_hand_dollar
+      newName: store_ending_on_hand_retail
+  - id: 11
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: store_ending_on_hand_dollar_last_year
+      newName: store_ending_on_hand_retail_last_year
+  - id: 12
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sell_through_percent_dollar
+      newName: sell_through_percent
+  - id: 13
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sell_through_percent_dollar_last_year
+      newName: sell_through_percent_last_year
+
+
+

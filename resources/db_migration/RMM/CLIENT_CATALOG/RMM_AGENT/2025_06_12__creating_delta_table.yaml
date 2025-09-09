@@ -1,0 +1,23 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.rmm_agent.delta_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: chunk_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the chunk"
+      - name: text
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Text content"
+      - name: source
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Source of the text"
+      - name: timestamp
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp of the entry"

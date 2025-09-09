@@ -1,0 +1,172 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.mondelez_data_integration.mondelez_spark_scorecard_v20
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: dedupe_key 
+        type: STRING
+        comment: "dedupe_key"
+      - name: scorecard_timestamp 
+        type: TIMESTAMP
+        comment: "scorecard_timestamp"
+      - name: date 
+        type: DATE
+        comment: "date"
+      - name: organisation_id 
+        type: STRING
+        comment: "organisation_id"
+      - name: region_name 
+        type: STRING
+        comment: "region_name"
+      - name: client_id 
+        type: STRING
+        comment: "client_id"
+      - name: client_name 
+        type: STRING
+        comment: "client_name"
+      - name: retailer_iso_code 
+        type: STRING
+        comment: "retailer_iso_code"
+      - name: retailer 
+        type: STRING
+        comment: "retailer"
+      - name: measure_group 
+        type: STRING
+        comment: "measure_group"
+      - name: measure_group_order 
+        type: INT
+        comment: "measure_group_order"
+      - name: measure 
+        type: STRING
+        comment: "measure"
+      - name: measure_display 
+        type: STRING
+        comment: "measure_display"
+      - name: measure_target 
+        type: DOUBLE
+        comment: "measure_target"
+      - name: measure_weighting 
+        type: DOUBLE
+        comment: "measure_weighting"
+      - name: score 
+        type: DOUBLE
+        comment: "score"
+      - name: score_pct 
+        type: DOUBLE
+        comment: "score_pct"
+      - name: maximum_score 
+        type: DOUBLE
+        comment: "maximum_score"
+      - name: gtin 
+        type: STRING
+        comment: "gtin"
+      - name: product_id 
+        type: STRING
+        comment: "product_id"
+      - name: product_name 
+        type: STRING
+        comment: "product_name"
+      - name: pdb_name 
+        type: STRING
+        comment: "pdb_name"
+      - name: product_image 
+        type: STRING
+        comment: "product_image"
+      - name: product_url 
+        type: STRING
+        comment: "product_url"
+      - name: manufacturer 
+        type: STRING
+        comment: "manufacturer"
+      - name: brand 
+        type: STRING
+        comment: "brand"
+      - name: sub_brand 
+        type: STRING
+        comment: "sub_brand"
+      - name: brand_measure_target 
+        type: DOUBLE
+        comment: "brand_measure_target"
+      - name: weight 
+        type: STRING
+        comment: "weight"
+      - name: id 
+        type: INT
+        comment: "id"
+      - name: order
+        type:  INT
+        comment: "`order"
+      - name: sponsored 
+        type: BOOLEAN
+        comment: "sponsored"
+      - name: journey 
+        type: STRING
+        comment: "journey"
+      - name: sku_group 
+        type: STRING
+        comment: "sku_group"
+      - name: department 
+        type: STRING
+        comment: "department"
+      - name: sub_department 
+        type: STRING
+        comment: "sub_department"
+      - name: category 
+        type: STRING
+        comment: "category"
+      - name: sub_category 
+        type: STRING
+        comment: "sub_category"
+      - name: category_page 
+        type: STRING
+        comment: "category_page"
+      - name: search_term 
+        type: STRING
+        comment: "search_term"
+      - name: search_term_weight 
+        type: DOUBLE
+        comment: "search_term_weight"
+      - name: use_search_term_weight 
+        type: INT
+        comment: "use_search_term_weight"
+      - name: retailer_product_id 
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_weighting 
+        type: DOUBLE
+        comment: "retailer_weighting"
+      - name: retailer_brand_weight 
+        type: DOUBLE
+        comment: "retailer_brand_weight"
+      - name: retailer_target 
+        type: DOUBLE
+        comment: "retailer_target"
+      - name: retailer_measure_target 
+        type: DOUBLE
+        comment: "retailer_measure_target"
+      - name: retailer_measure_weight 
+        type: DOUBLE
+        comment: "retailer_measure_weight"
+      - name: use_retailer_measure_weight 
+        type: INT
+        comment: "use_retailer_measure_weight"
+      - name: aggregation 
+        type: STRING
+        comment: "aggregation"
+      - name: data_resolution 
+        type: STRING
+        comment: "data_resolution"
+      - name: source 
+        type: STRING
+        comment: "source"
+      - name: assortment 
+        type: ARRAY<STRING>
+        comment: "assortment"
+      - name: scorecard_id 
+        type: INT
+        comment: "scorecard_id"
+      - name: scorecard_type 
+        type: STRING
+        comment: "scorecard_type"

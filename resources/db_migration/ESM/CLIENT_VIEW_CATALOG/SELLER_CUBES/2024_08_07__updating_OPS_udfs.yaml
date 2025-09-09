@@ -1,0 +1,148 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE or replace function client_view_catalog.seller_cubes.amazon_3p_sales_weekly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE ( client_id decimal(38, 0), ASIN string, week_date date, week_no decimal(38, 0), Timeperiod string, page_views decimal(38, 4), units_ordered decimal(38, 4), unit_conversion decimal(38, 4), ordered_product_sales decimal(38, 4), asp decimal(38, 4) ) RETURN
+      SELECT  clientId
+            ,asin
+            ,`start`
+            ,one
+            ,`week_ID`
+            ,PAGE_VIEWS
+            ,UNITS_ORDERED
+            ,UNIT_CONVERSION
+            ,ordered_product_sales
+            ,asp
+      FROM
+      (
+         SELECT  asin
+                ,CASE WHEN DAYOFWEEK(feed_date) = 1 THEN feed_date  ELSE DATE_SUB( DATE_TRUNC('week',feed_date),1 ) END AS `start`
+                ,CASE WHEN DAYOFWEEK(feed_date) = 1 AND WEEKOFYEAR(feed_date)+1 > 52 THEN 1
+                      WHEN DAYOFWEEK(feed_date) = 1 THEN WEEKOFYEAR(feed_date)+1  ELSE WEEKOFYEAR(feed_date) END        AS one
+                ,CASE WHEN DAYOFWEEK(rundate) = 1 AND WEEKOFYEAR(rundate)+1 > 52 THEN 1
+                      WHEN DAYOFWEEK(rundate) = 1 THEN WEEKOFYEAR(rundate)+1  ELSE WEEKOFYEAR(rundate) END              AS two
+                ,concat( "WEEK_MINUS_",(two - one) )                                                                    AS `week_ID`
+                ,SUM(PAGE_VIEWS)                                                                                        AS PAGE_VIEWS
+                ,SUM(UNITS_ORDERED)                                                                                     AS units_ordered
+                ,AVG(round((units_ordered/nullif(page_views,0))*100,2))                                                 AS unit_conversion
+                ,SUM(ORDERED_PRODUCT_SALES)                                                                             AS ordered_product_sales
+                ,AVG(ordered_product_sales/nullif(units_ordered,0))                                                     AS asp
+         FROM
+         (
+             SELECT  distinct asin
+                    ,CLIENT_ID
+                    ,feed_date
+                    ,PAGE_VIEWS
+                    ,UNIT_CONVERSION
+                    ,UNITS_ORDERED
+                    ,asp
+                    ,ORDERED_PRODUCT_SALES
+             FROM client_catalog.seller_cubes.sku_data
+             WHERE (CLIENT_ID = clientId)
+         )
+         WHERE feed_date BETWEEN DATEADD( week, -53, DATE_SUB( DATE_TRUNC('week', rundate), 1 ) ) AND rundate
+         GROUP BY  `start`
+                  ,one
+                  ,two
+                  ,asin
+      );
+  - id: 2
+    functionDefinition: >
+      create or replace function client_view_catalog.seller_cubes.amazon_3p_sales_monthly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+            client_id decimal(38, 0),
+            ASIN string,
+            month_date date,
+            month_no decimal(38, 0),
+            Timeperiod string,
+            page_views decimal(38, 4),
+            units_ordered decimal(38, 4),
+            unit_conversion decimal(38, 4),
+            ordered_product_sales decimal(38, 4),
+            asp decimal(38, 4)
+          ) RETURN
+
+
+
+
+      SELECT  clientId
+            ,asin
+            ,`start`
+            ,one
+            ,`month_ID`
+            ,PAGE_VIEWS
+            ,UNITS_ORDERED
+            ,UNIT_CONVERSION
+            ,ordered_product_sales
+            ,asp
+      FROM
+      (
+         SELECT  date_trunc('MONTH',FEED_DATE)                                                                                        AS `start`
+                ,MONTH(`start`)                                                                                                       AS one
+                ,MONTH(rundate)                                                                                                       AS two
+                ,concat("MONTH_MINUS_",(two-one))                                                                                     AS `month_ID`
+                ,asin
+                ,SUM(PAGE_VIEWS)                                                                                        AS PAGE_VIEWS
+                ,SUM(UNITS_ORDERED)                                                                                     AS units_ordered
+                ,AVG(round((units_ordered/nullif(page_views,0))*100,2))                                                 AS unit_conversion
+                ,SUM(ORDERED_PRODUCT_SALES)                                                                             AS ordered_product_sales
+                ,AVG(ordered_product_sales/nullif(units_ordered,0))                                                     AS asp
+         FROM
+         (
+             SELECT  distinct asin
+                    ,CLIENT_ID
+                    ,feed_date
+                    ,PAGE_VIEWS
+                    ,UNIT_CONVERSION
+                    ,UNITS_ORDERED
+                    ,asp
+                    ,ORDERED_PRODUCT_SALES
+             FROM client_catalog.seller_cubes.sku_data
+             WHERE (CLIENT_ID = clientId)
+         )
+         WHERE feed_date BETWEEN date_trunc('MONTH', dateadd(MONTH, -13, rundate)) AND rundate
+         GROUP BY  `start`
+                  ,asin
+      )
+      ;
+  - id: 3
+    functionDefinition: >
+      CREATE or replace function client_view_catalog.seller_cubes.amazon_3p_sales_qtr_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE ( client_id decimal(38, 0), ASIN string, qtr_date date, qtr_no decimal(38, 0), Timeperiod string, page_views decimal(38, 4), units_ordered decimal(38, 4), unit_conversion decimal(38, 4), ordered_product_sales decimal(38, 4), asp decimal(38, 4) ) RETURN
+      SELECT  clientId
+            ,asin
+            ,`start`
+            ,one
+            ,`QUARTER_ID`
+            ,PAGE_VIEWS
+            ,UNITS_ORDERED
+            ,UNIT_CONVERSION
+            ,ordered_product_sales
+            ,asp
+      FROM
+      (
+         SELECT  DATE_TRUNC("QUARTER",FEED_DATE)                        AS `start`
+                ,asin
+                ,QUARTER(`start`)                                       AS one
+                ,QUARTER(CURRENT_DATE)                                  AS two
+                ,CONCAT("QUARTER_MINUS_",(two - one))                   AS `QUARTER_ID`
+                ,SUM(PAGE_VIEWS)                                        AS PAGE_VIEWS
+                ,SUM(UNITS_ORDERED)                                     AS units_ordered
+                ,AVG(round((units_ordered/nullif(page_views,0))*100,2)) AS unit_conversion
+                ,SUM(ORDERED_PRODUCT_SALES)                             AS ordered_product_sales
+                ,AVG(ordered_product_sales/nullif(units_ordered,0))     AS asp
+         FROM
+         (
+             SELECT  DISTINCT asin
+                    ,client_id
+                    ,feed_date
+                    ,PAGE_VIEWS
+                    ,UNIT_CONVERSION
+                    ,UNITS_ORDERED
+                    ,asp
+                    ,ORDERED_PRODUCT_SALES
+             FROM CLIENT_CATALOG.seller_cubes.sku_data
+             WHERE (client_id = clientId)
+         )
+         WHERE feed_date BETWEEN DATE_TRUNC("QUARTER", DATEADD(QUARTER, -5, rundate)) AND rundate
+         GROUP BY  `start`
+                  ,asin
+      );

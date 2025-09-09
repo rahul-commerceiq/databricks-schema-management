@@ -1,0 +1,39 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_metrics_benchmark
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: content_score_benchmark
+        type: DECIMAL(32,4)
+        comment: "Retailer benchmark percentage for Content Score"
+      - name: dsh_benchmark
+        type: DECIMAL(32,4)
+        comment: "Retailer benchmark percentage for Digital Shelf health"
+      - name: availability_benchmark
+        type: DECIMAL(32,4)
+        comment: "Retailer benchmark percentage for Availability"
+      - name: reviews_ratings_benchmark
+        type: DECIMAL(32,4)
+        comment: "Retailer benchmark percentage for Review and Ratings"
+      - name: sov_benchmark
+        type: DECIMAL(32,4)
+        comment: "Retailer benchmark percentage for Share of Voice"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"
+      - name: modified_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Time of last modification"

@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.performance_metrics_campaigns_since_last_budget_change
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: profile_id
+        type: STRING
+        comment: "Profile ID"
+      - name: campaign_id
+        type: STRING
+        comment: "Campaign ID"
+      - name: since_last_budget_metrics
+        type: STRUCT<clicks DECIMAL(38,0), days BIGINT>
+        comment: "Clicks and days since last bid change"
+
+  - id: 2
+    tableName: client_catalog.ams_cubes.campaigns_performance_metric_data
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: STRING
+        comment: "Client ID"
+      - name: profile_id
+        type: DECIMAL(38,0)
+        comment: "Profile ID"
+      - name: campaign_id
+        type: DECIMAL(38,0)
+        comment: "Campaign ID"
+      - name: budget_change_date
+        type: TIMESTAMP
+        comment: "Timestamp of budget change"
+      - name: budget_ever_updated
+        type: BOOLEAN
+        comment: "Whether budget was ever updated"
+      - name: source
+        type: STRING
+        comment: "Data source"
+      - name: since_last_budget_metrics
+        type: STRUCT<clicks DECIMAL(38,0), days BIGINT>
+        comment: "Clicks and days since last bid change"

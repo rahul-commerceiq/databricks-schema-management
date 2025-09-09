@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.bf_analytics
+    forceDrop: true

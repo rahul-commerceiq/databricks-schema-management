@@ -1,0 +1,25 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.product_catalogue.graph_client_collection_configuration
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: positive_tags
+        type: ARRAY<MAP<string, string>>
+        comment: "List of positive tags for the client collection configuration"
+      - name: negative_tags
+        type: ARRAY<MAP<string, string>>
+        comment: "List of negative tags for the client collection configuration"
+      - name: client_id
+        type: STRING
+        comment: "Unique identifier for Client"
+      - name: collection_label
+        type: STRING
+        comment: "Label for the collection"
+      - name: collection_name
+        type: STRING
+        comment: "Name of the collection"
+      - name: universe_name
+        type: STRING
+        comment: "Name of the universe"

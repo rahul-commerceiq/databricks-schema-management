@@ -1,0 +1,86 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: advertiser_ids
+      type: ARRAY<INT>
+  - id: 2
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: brands
+      type: ARRAY<STRING>
+  - id: 3
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_adgroup_workbench
+    alterationType: add_column
+    column:
+      name: campaign_advertiser_ids
+      type: ARRAY<INT>
+  - id: 4
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_adgroup_workbench
+    alterationType: add_column
+    column:
+      name: campaign_brands
+      type: ARRAY<STRING>
+  - id: 5
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_sku_workbench
+    alterationType: add_column
+    column:
+      name: campaign_advertiser_ids
+      type: ARRAY<INT>
+  - id: 6
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_sku_workbench
+    alterationType: add_column
+    column:
+      name: campaign_brands
+      type: ARRAY<STRING>
+  - id: 7
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: advertiser_ids
+      type: ARRAY<INT>
+  - id: 8
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: brands
+      type: ARRAY<STRING>
+  - id: 9
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: campaign_advertiser_ids
+      type: ARRAY<INT>
+  - id: 10
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: campaign_brands
+      type: ARRAY<STRING>
+  - id: 11
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: campaign_advertiser_ids
+      type: ARRAY<INT>
+  - id: 12
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: campaign_brands
+      type: ARRAY<STRING>
+  - id: 13
+    tableName: client_catalog.kroger_cubes.es_campaign_filter_data
+    alterationType: add_column
+    column:
+      name: brands
+      type: ARRAY<STRING>
+  - id: 14
+    tableName: client_catalog.kroger_cubes.es_catalog_filter_data
+    alterationType: add_column
+    column:
+      name: brands
+      type: ARRAY<STRING>

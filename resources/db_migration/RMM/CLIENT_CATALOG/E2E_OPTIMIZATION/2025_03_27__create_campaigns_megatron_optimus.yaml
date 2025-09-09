@@ -1,0 +1,250 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.modified_campaigns_campaign_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: PROFILE_ID
+        type: DECIMAL(38, 0)
+        comment: "Profile ID"
+      - name: PROFILE_NAME
+        type: STRING
+        comment: "Profile Name"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: STATE
+        type: STRING
+        comment: "Campaign State"
+      - name: DAILY_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "Daily Budget"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: PREMIUM_BID_ADJUSTMENT
+        type: BOOLEAN
+        comment: "Premium Bid Adjustment"
+      - name: CAMPAIGN_CREATION_DATE
+        type: TIMESTAMP
+        comment: "Campaign Creation Date"
+      - name: CAMPAIGN_LAST_UPDATED_DATE
+        type: TIMESTAMP
+        comment: "Campaign Last Updated Date"
+      - name: SERVING_STATUS
+        type: STRING
+        comment: "Serving Status"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: CAMPAIGN_BUDGET
+        type: DECIMAL(38, 2)
+        comment: "Campaign Budget"
+      - name: PLACEMENT
+        type: STRING
+        comment: "Placement"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: BIDPLUS
+        type: BOOLEAN
+        comment: "Bid+ Enabled"
+      - name: COST
+        type: DECIMAL(38, 2)
+        comment: "Cost"
+      - name: ATTRIBUTEDCONVERSIONS1D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 1 Day"
+      - name: ATTRIBUTEDCONVERSIONS7D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 7 Day"
+      - name: ATTRIBUTEDCONVERSIONS14D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 14 Day"
+      - name: ATTRIBUTEDCONVERSIONS30D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 30 Day"
+      - name: ATTRIBUTEDCONVERSIONS1DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 1D Same SKU"
+      - name: ATTRIBUTEDCONVERSIONS7DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 7D Same SKU"
+      - name: ATTRIBUTEDCONVERSIONS14DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 14D Same SKU"
+      - name: ATTRIBUTEDCONVERSIONS30DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Conversions 30D Same SKU"
+      - name: ATTRIBUTEDUNITSORDERED1D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Units Ordered 1D"
+      - name: ATTRIBUTEDUNITSORDERED7D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Units Ordered 7D"
+      - name: ATTRIBUTEDUNITSORDERED14D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Units Ordered 14D"
+      - name: ATTRIBUTEDUNITSORDERED30D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Units Ordered 30D"
+      - name: ATTRIBUTEDSALES1D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 1D"
+      - name: ATTRIBUTEDSALES7D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 7D"
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 14D"
+      - name: ATTRIBUTEDSALES30D
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 30D"
+      - name: ATTRIBUTEDSALES1DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 1D Same SKU"
+      - name: ATTRIBUTEDSALES7DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 7D Same SKU"
+      - name: ATTRIBUTEDSALES14DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 14D Same SKU"
+      - name: ATTRIBUTEDSALES30DSAMESKU
+        type: DECIMAL(38, 2)
+        comment: "Attributed Sales 30D Same SKU"
+      - name: REPORT_DATE
+        type: TIMESTAMP
+        comment: "Report Date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Creation Timestamp"
+      - name: VERSION_ID
+        type: STRING
+        comment: "Version ID"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Client Details ID"
+      - name: ORDERED_REVENUE
+        type: DECIMAL(38, 2)
+        comment: "Ordered Revenue"
+      - name: UNIT_COGS
+        type: DECIMAL(38, 2)
+        comment: "Unit Cost of Goods Sold"
+      - name: CUSTOMER_ORDERS
+        type: DECIMAL(38, 0)
+        comment: "Customer Orders"
+      - name: YOUR_UNITS_AT_AMAZON_WAREHOUSES
+        type: DECIMAL(38, 0)
+        comment: "Units at Amazon Warehouses"
+      - name: YOUR_UNITS_AT_AMAZON_WAREHOUSES_LATEST
+        type: DECIMAL(38, 0)
+        comment: "Latest Units at Amazon Warehouses"
+      - name: PCOGS
+        type: DECIMAL(38, 2)
+        comment: "Product Cost of Goods Sold"
+      - name: CAMPAIGN_STATE_DAILY
+        type: STRING
+        comment: "Daily Campaign State"
+      - name: CAMPAIGN_SERVING_STATUS_DAILY
+        type: STRING
+        comment: "Daily Campaign Serving Status"
+      - name: STATE_LATEST
+        type: STRING
+        comment: "Latest State"
+      - name: PORTFOLIO_ID
+        type: DECIMAL(38, 0)
+        comment: "Portfolio ID"
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: "Portfolio Name"
+      - name: PORTFOLIO_STATE
+        type: STRING
+        comment: "Portfolio State"
+      - name: BUDGET_AMOUNT
+        type: DECIMAL(38, 2)
+        comment: "Budget Amount"
+      - name: ATTRIBUTEDORDERRATENEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Order Rate New to Brand (14D)"
+      - name: ATTRIBUTEDORDERSNEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Orders New to Brand (14D)"
+      - name: ATTRIBUTEDORDERSNEWTOBRANDPERCENTAGE14D
+        type: DECIMAL(38, 2)
+        comment: "Orders New to Brand % (14D)"
+      - name: ATTRIBUTEDSALESNEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Sales New to Brand (14D)"
+      - name: ATTRIBUTEDSALESNEWTOBRANDPERCENTAGE14D
+        type: DECIMAL(38, 2)
+        comment: "Sales New to Brand % (14D)"
+      - name: ATTRIBUTEDUNITSORDEREDNEWTOBRAND14D
+        type: DECIMAL(38, 2)
+        comment: "Units Ordered New to Brand (14D)"
+      - name: ATTRIBUTEDUNITSORDEREDNEWTOBRANDPERCENTAGE14D
+        type: DECIMAL(38, 2)
+        comment: "Units Ordered New to Brand % (14D)"
+      - name: CREATIVE_TYPE
+        type: STRING
+        comment: "Creative Type"
+      - name: TACTIC
+        type: STRING
+        comment: "Tactic"
+      - name: SUGGESTED_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "Suggested Budget"
+      - name: PERCENT_TIME_IN_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "Percent Time In Budget"
+      - name: ESTIMATED_MISSED_IMPRESSIONS_UPPER7D
+        type: DECIMAL(38, 10)
+        comment: "Estimated Missed Impressions Upper Bound (7D)"
+      - name: ESTIMATED_MISSED_CLICKS_UPPER7D
+        type: DECIMAL(38, 10)
+        comment: "Estimated Missed Clicks Upper Bound (7D)"
+      - name: ESTIMATED_MISSED_SALES_UPPER7D
+        type: DECIMAL(38, 10)
+        comment: "Estimated Missed Sales Upper Bound (7D)"
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: "Incremental Fraction"
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: "Incremental Sales"
+      - name: BASE_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "Base Budget"
+      - name: IS_VALUE_FROM_BASE_LOGGER
+        type: STRING
+        comment: "Flag from Base Logger"
+      - name: WEIGHTED_PERCENT_TIME_IN_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "Weighted Percent Time In Budget"
+      - name: CAMPAIGN_ID_VARCHAR
+        type: STRING
+        comment: "Campaign ID (String Format)"
+      - name: ORGANIC_SALES
+        type: DECIMAL(38, 10)
+        comment: "Organic Sales"
+      - name: ACOGS
+        type: DECIMAL(38, 2)
+        comment: "Average Cost of Goods Sold"

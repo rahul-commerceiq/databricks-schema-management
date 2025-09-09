@@ -1,0 +1,20 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_catalog.costco_criteo_ds
+  - id: 2
+    schemaName: client_catalog.albertsons_criteo_ds
+  - id: 3
+    schemaName: client_catalog.ulta_criteo_ds
+  - id: 4
+    schemaName: client_catalog.walgreen_criteo_ds
+  - id: 5
+    schemaName: client_catalog.asda_criteo_ds
+  - id: 6
+    schemaName: client_catalog.cvs_criteo_ds
+  - id: 7
+    schemaName: client_catalog.walmart_criteo_ds
+  - id: 8
+    schemaName: client_catalog.shipt_criteo_ds
+  - id: 9
+    schemaName: client_catalog.meijer_criteo_ds

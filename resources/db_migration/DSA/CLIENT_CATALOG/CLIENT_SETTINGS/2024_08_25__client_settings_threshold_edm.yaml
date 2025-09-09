@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.dsa_client_settings_threshold
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "Client identifier from copilot"
+      - name: retailer_id
+        type: decimal(38,0)
+        comment: "retailer identifier from copilot"
+      - name: measure
+        type: STRING
+        comment: "measure name"
+      - name: threshold
+        type: decimal(38,2)
+        comment: "threshold"

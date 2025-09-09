@@ -1,0 +1,22 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.core.core_client_location_store_metadata_v2
+    tableMetaData:
+      team: "dsa"
+    columns:
+      - name: store_id
+        type: STRING
+        comment: "store_id"
+      - name: post_code
+        type: STRING
+        comment: "post_code"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: client_id
+        type: STRING
+        comment: "client_id"
+      - name: location_group_name
+        type: STRING
+        comment: "location_group_name"

@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.chewy_cubes.sov_search_term_adv_data_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: AD_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Ad Spend'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: 'Attributedsales14D'

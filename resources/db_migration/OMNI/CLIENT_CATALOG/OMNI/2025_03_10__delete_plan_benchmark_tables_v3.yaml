@@ -1,0 +1,8 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_metrics_performance_plan
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.omni.product_metrics_performance_benchmark
+    forceDrop: true

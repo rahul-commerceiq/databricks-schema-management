@@ -1,0 +1,120 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.perf_vs_plan_sales_view AS
+      WITH historical_sales AS (
+      SELECT
+      pm.product_id,
+      pm.client_id,
+      pm.retailer_id,
+      pm.report_date,
+      MAX(CASE
+      WHEN pm.retailer_distribution_type = 'manufacturing' THEN pm.ordered_revenue
+      WHEN pm.retailer_distribution_type = 'sourcing' THEN pm.ordered_revenue
+      ELSE pm.ordered_revenue
+      END) AS ops_sales,
+      MAX(CASE
+      WHEN pm.retailer_distribution_type = 'manufacturing' THEN pm.shipped_revenue
+      WHEN pm.retailer_distribution_type = 'sourcing' THEN pm.shipped_revenue
+      ELSE pm.shipped_revenue
+      END) AS scogs_sales
+      FROM
+      client_catalog.edm.product_metrics pm
+      WHERE
+      pm.channel_originated = 'online'
+      GROUP BY
+      pm.product_id, pm.client_id, pm.retailer_id, pm.report_date
+      ),
+      forecasted_sales_ops AS (
+      SELECT
+      of.product_id,
+      of.client_id,
+      of.retailer_id,
+      of.report_date,
+      of.point_estimate AS projected_sales
+      FROM
+      client_catalog.omni.omni_forecasts_final of
+      WHERE
+      of.type = 'ops'
+      ),
+      forecasted_sales_scogs AS (
+      SELECT
+      of.product_id,
+      of.client_id,
+      of.retailer_id,
+      of.report_date,
+      of.point_estimate AS projected_sales
+      FROM
+      client_catalog.omni.omni_forecasts_final of
+      WHERE
+      of.type = 'scogs'
+      ),
+      plan_data AS (
+      SELECT
+      psd.PLAN_ID,
+      psd.sku AS product_id,
+      psd.client_id,
+      psd.retailer_id,
+      psd.PLAN_DATE AS report_date,
+      psd.METRIC_VALUE AS sales_plan,
+      psd.KPI
+      FROM
+      client_catalog.omni.plan_sku_level_decomposition psd
+      WHERE
+      psd.IS_PLAN_ACTIVE = TRUE
+      AND (psd.KPI = 'ops' OR psd.KPI = 'scogs')
+      ),
+      max_sales_date AS (
+      SELECT
+      hs.client_id,
+      hs.retailer_id,
+      MAX(hs.report_date) AS max_sales_date
+      FROM
+      historical_sales hs
+      GROUP BY
+      hs.client_id, hs.retailer_id
+      )
+      SELECT
+      pd.client_id,
+      pd.retailer_id,
+      pd.product_id,
+      CAST(pd.plan_id AS DECIMAL(38,0)) AS plan_id,
+      pd.KPI AS plan_kpi,
+      pd.report_date,
+      hs.report_date AS sales_date,
+      (CASE
+      WHEN pd.report_date > msd.max_sales_date THEN TRUE
+      ELSE FALSE
+      END) AS use_projected_sales,
+      CASE
+      WHEN pd.KPI = 'ops' THEN hs.ops_sales
+      WHEN pd.KPI = 'scogs' THEN hs.scogs_sales
+      ELSE NULL
+      END AS sales,
+      pd.sales_plan,
+      CASE
+      WHEN pd.KPI = 'ops' AND pd.report_date > msd.max_sales_date THEN fs_ops.projected_sales
+      WHEN pd.KPI = 'scogs' AND pd.report_date > msd.max_sales_date THEN fs_scogs.projected_sales
+      ELSE NULL
+      END AS projected_sales
+      FROM
+      plan_data pd
+      LEFT JOIN historical_sales hs
+      ON pd.client_id = hs.client_id
+      AND pd.retailer_id = hs.retailer_id
+      AND pd.product_id = hs.product_id
+      AND pd.report_date = hs.report_date
+      LEFT JOIN forecasted_sales_ops fs_ops
+      ON pd.client_id = fs_ops.client_id
+      AND pd.retailer_id = fs_ops.retailer_id
+      AND pd.product_id = fs_ops.product_id
+      AND pd.report_date = fs_ops.report_date
+      LEFT JOIN forecasted_sales_scogs fs_scogs
+      ON pd.client_id = fs_scogs.client_id
+      AND pd.retailer_id = fs_scogs.retailer_id
+      AND pd.product_id = fs_scogs.product_id
+      AND pd.report_date = fs_scogs.report_date
+      LEFT JOIN max_sales_date msd
+      ON pd.client_id = msd.client_id
+      AND pd.retailer_id = msd.retailer_id;

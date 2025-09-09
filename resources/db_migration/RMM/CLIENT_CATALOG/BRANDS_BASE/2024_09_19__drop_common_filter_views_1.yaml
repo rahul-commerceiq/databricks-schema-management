@@ -1,0 +1,8 @@
+DDLType: drop_view
+changeSets:
+  - id: 1
+    viewName: client_catalog.brands_cubes.common_filter_view
+  - id: 2
+    viewName: client_catalog.brands_base.campaigns_filter_table
+  - id: 3
+    viewName: client_catalog.walmart_cubes.campaigns_filter_table

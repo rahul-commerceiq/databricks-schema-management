@@ -1,0 +1,113 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.vault_iq.category_price_bands_data
+    tableMetaData:
+      team: "Vault IQ"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date of the data period"
+      - name: end_date
+        type: DATE
+        comment: "End date of the data period"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date of the price-volume-period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date of the price-volume-period"
+      - name: brand
+        type: STRING
+        comment: "Name of the brand"
+      - name: price_band
+        type: STRING
+        comment: "Price band of the product"
+      - name: brand_total_units
+        type: DECIMAL(38,0)
+        comment: "Total units sold for the brand"
+      - name: brand_total_sales
+        type: DECIMAL(38,2)
+        comment: "Total sales for the brand"
+      - name: price_band_total_units
+        type: DECIMAL(38,0)
+        comment: "Total units sold in the price band"
+      - name: price_band_total_sales
+        type: DECIMAL(38,2)
+        comment: "Total sales in the price band"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation used"
+  - id: 2
+    tableName: client_catalog.vault_iq.category_top_launches_data
+    tableMetaData:
+      team: "Vault IQ"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date of the data period"
+      - name: end_date
+        type: DATE
+        comment: "End date of the data period"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date of the price-volume-period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date of the price-volume-period"
+      - name: asin
+        type: STRING
+        comment: "Amazon Standard Identification Number"
+      - name: title
+        type: STRING
+        comment: "Title of the product"
+      - name: brand
+        type: STRING
+        comment: "Name of the brand"
+      - name: release_date
+        type: DATE
+        comment: "Release date of the product"
+      - name: asp
+        type: DECIMAL(38,2)
+        comment: "Average selling price of the product"
+      - name: total_sales
+        type: DECIMAL(38,2)
+        comment: "Total sales of the product"
+      - name: category_rank
+        type: DECIMAL(38,0)
+        comment: "Rank of the product in the category"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation used"

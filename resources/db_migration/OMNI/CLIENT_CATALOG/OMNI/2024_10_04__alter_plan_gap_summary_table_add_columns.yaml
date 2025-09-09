@@ -1,0 +1,30 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.plan_gap_summary
+    alterationType: add_column
+    column:
+      name: actuals_start_date
+      type: DATE
+      comment: "Starting date from which the actual data is considered. Between plan start date and end date"
+  - id: 2
+    tableName: client_catalog.omni.plan_gap_summary
+    alterationType: add_column
+    column:
+      name: actuals_end_date
+      type: DATE
+      comment: "End date till which the actual data is considered. Between plan start date and end date"
+  - id: 3
+    tableName: client_catalog.omni.plan_gap_summary
+    alterationType: add_column
+    column:
+      name: forecast_start_date
+      type: DATE
+      comment: "Starting date from which the forecast data is considered. Between plan start date and end date"
+  - id: 4
+    tableName: client_catalog.omni.plan_gap_summary
+    alterationType: add_column
+    column:
+      name: forecast_end_date
+      type: DATE
+      comment: "End date till which the forecast data is considered. Between plan start date and end date"

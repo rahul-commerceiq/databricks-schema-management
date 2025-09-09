@@ -1,0 +1,275 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.chewy_cubes.chewy_campaigns_campaigns_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: advertiser
+        type: STRING
+        comment: 'Advertiser'
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: id
+        type: STRING
+        comment: 'Id'
+      - name: campaign_type
+        type: STRING
+        comment: 'Campaign Type'
+      - name: report_date
+        type: DATE
+        comment: 'Report Date'
+      - name: campaign_name
+        type: STRING
+        comment: 'Campaign Name'
+      - name: campaign_start_date
+        type: DATE
+        comment: 'Campaign Start Date'
+      - name: campaign_end_date
+        type: DATE
+        comment: 'Campaign End Date'
+      - name: budget
+        type: DECIMAL(38, 4)
+        comment: 'Budget'
+      - name: budget_type
+        type: STRING
+        comment: 'Budget Type'
+      - name: campaign_status
+        type: STRING
+        comment: 'Campaign Status'
+      - name: ad_format
+        type: STRING
+        comment: 'Ad Format'
+      - name: bid_boost
+        type: DECIMAL(38, 4)
+        comment: 'Bid Boost'
+      - name: campaign_bid
+        type: DECIMAL(38, 4)
+        comment: 'Campaign Bid'
+      - name: spend
+        type: DECIMAL(38, 4)
+        comment: 'Spend'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: 'CTR'
+      - name: cpc
+        type: DECIMAL(38, 4)
+        comment: 'CPC'
+      - name: cvr_clicks
+        type: DECIMAL(38, 4)
+        comment: 'CVR Clicks'
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: 'eCPM'
+      - name: direct_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'Direct Units Sold'
+      - name: direct_sales
+        type: DECIMAL(38, 4)
+        comment: 'Direct Sales'
+      - name: direct_roas
+        type: DECIMAL(38, 4)
+        comment: 'Direct ROAS'
+      - name: ltv_units_sold
+        type: DECIMAL(38, 4)
+        comment: 'LTV Units Sold'
+      - name: ltv_sales
+        type: DECIMAL(38, 4)
+        comment: 'LTV Sales'
+      - name: ltv_roas
+        type: DECIMAL(38, 4)
+        comment: 'LTV ROAS'
+      - name: incremental_fraction
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+  - id: 2
+    tableName: client_catalog.chewy_cubes.chewy_campaigns_keywords_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: advertiser
+        type: STRING
+        comment: 'Advertiser'
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: campaign_type
+        type: STRING
+        comment: 'Campaign Type'
+      - name: ad_format
+        type: STRING
+        comment: 'Ad Format'
+      - name: report_date
+        type: DATE
+        comment: 'Report Date'
+      - name: campaign_name
+        type: STRING
+        comment: 'Campaign Name'
+      - name: keyword
+        type: STRING
+        comment: 'Keyword'
+      - name: keyword_id
+        type: STRING
+        comment: 'Keyword Id'
+      - name: keyword_status
+        type: STRING
+        comment: 'Keyword Status'
+      - name: keyword_category
+        type: STRING
+        comment: 'Keyword Category'
+      - name: keyword_match_type
+        type: STRING
+        comment: 'Keyword Match Type'
+      - name: bid_boost_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'Bid Boost Multiplier'
+      - name: spend
+        type: DECIMAL(38, 4)
+        comment: 'Spend'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: 'CTR'
+      - name: cpc
+        type: DECIMAL(38, 4)
+        comment: 'CPC'
+      - name: cvr_clicks
+        type: DECIMAL(38, 4)
+        comment: 'CVR Clicks'
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: 'eCPM'
+      - name: direct_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'Direct Units Sold'
+      - name: direct_sales
+        type: DECIMAL(38, 4)
+        comment: 'Direct Sales'
+      - name: direct_roas
+        type: DECIMAL(38, 4)
+        comment: 'Direct ROAS'
+      - name: ltv_units_sold
+        type: DECIMAL(38, 4)
+        comment: 'LTV Units Sold'
+      - name: ltv_sales
+        type: DECIMAL(38, 4)
+        comment: 'LTV Sales'
+      - name: ltv_roas
+        type: DECIMAL(38, 4)
+        comment: 'LTV ROAS'
+      - name: incremental_fraction
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+  - id: 3
+    tableName: client_catalog.chewy_cubes.chewy_campaigns_skus_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: advertiser
+        type: STRING
+        comment: 'Advertiser'
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: campaign_type
+        type: STRING
+        comment: 'Campaign Type'
+      - name: report_date
+        type: DATE
+        comment: 'Report Date'
+      - name: campaign_name
+        type: STRING
+        comment: 'Campaign Name'
+      - name: sku_name
+        type: STRING
+        comment: 'SKU Name'
+      - name: sku_image
+        type: STRING
+        comment: 'SKU Image'
+      - name: sku_id
+        type: STRING
+        comment: 'SKU Id'
+      - name: promoted_product_sku
+        type: DECIMAL(38, 0)
+        comment: 'Promoted Product SKU'
+      - name: sku_status
+        type: STRING
+        comment: 'SKU Status'
+      - name: campaign_status
+        type: STRING
+        comment: 'Campaign Status'
+      - name: ad_format
+        type: STRING
+        comment: 'Ad Format'
+      - name: promoted_product_bid
+        type: DECIMAL(38, 4)
+        comment: 'Promoted Product Bid'
+      - name: spend
+        type: DECIMAL(38, 4)
+        comment: 'Spend'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: 'CTR'
+      - name: cpc
+        type: DECIMAL(38, 4)
+        comment: 'CPC'
+      - name: cvr_clicks
+        type: DECIMAL(38, 4)
+        comment: 'CVR Clicks'
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: 'eCPM'
+      - name: direct_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'Direct Units Sold'
+      - name: direct_sales
+        type: DECIMAL(38, 4)
+        comment: 'Direct Sales'
+      - name: direct_roas
+        type: DECIMAL(38, 4)
+        comment: 'Direct ROAS'
+      - name: ltv_units_sold
+        type: DECIMAL(38, 4)
+        comment: 'LTV Units Sold'
+      - name: ltv_sales
+        type: DECIMAL(38, 4)
+        comment: 'LTV Sales'
+      - name: ltv_roas
+        type: DECIMAL(38, 4)
+        comment: 'LTV ROAS'

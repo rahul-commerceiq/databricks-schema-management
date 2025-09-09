@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.dsa_data_validation.input_config
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: bq_table_name
+        type: STRING
+        comment: "bq_table_name"
+      - name: dbx_table_name
+        type: STRING
+        comment: "dbx_table_name"
+      - name: Workflowname
+        type: STRING
+        comment: "Workflowname"
+      - name: bqFilter
+        type: STRING
+        comment: "bqFilter"
+      - name: dbxFilter
+        type: STRING
+        comment: "dbxFilter"
+      - name: bqExclude
+        type: STRING
+        comment: "bqExclude"
+      - name: dbxExclude
+        type: STRING
+        comment: "dbxExclude"
+      - name: recon_status
+        type: BOOLEAN
+        comment: "recon_status"
+      - name: recon_date
+        type: DATE
+        comment: "recon_date"
+      - name: recon_date_filter
+        type: DATE
+        comment: "recon_date_filter"
+        

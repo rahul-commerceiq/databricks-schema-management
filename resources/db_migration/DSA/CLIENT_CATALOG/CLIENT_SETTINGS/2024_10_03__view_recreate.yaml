@@ -1,0 +1,14 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW CLIENT_VIEW_CATALOG.CLIENT_SETTINGS.MEASURE_DEFINITIONS_VIEW AS
+      SELECT
+        *
+      EXCEPT
+        (parameters),
+        TO_JSON(
+          `client_view_catalog`.`CLIENT_SETTINGS`.`STRINGTOJSON`(parameters)
+        ) AS parameters
+      FROM
+        client_view_catalog.`client_settings`.`measure_definitions`

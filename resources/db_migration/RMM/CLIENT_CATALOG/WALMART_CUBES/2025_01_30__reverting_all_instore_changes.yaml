@@ -1,0 +1,322 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 2
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 3
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 4
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 5
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days
+  - id: 6
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: viewable_impressions
+  - id: 7
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: video_first_quartile_views
+  - id: 8
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: video_midpoint_views
+  - id: 9
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: video_third_quartile_views
+  - id: 10
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: video_complete_views
+  - id: 11
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: video_unmutes
+  - id: 12
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: video_5second_views
+  - id: 13
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ATTRIBUTED_SALES
+  - id: 14
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_UNITS_SOLD
+  - id: 15
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ATTRIBUTED_ORDERS
+  - id: 16
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_OTHER_SKU_SALES
+  - id: 17
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ADVERTISED_SKU_SALES
+  - id: 18
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 19
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 20
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 21
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 22
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days
+  - id: 23
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: viewable_impressions
+  - id: 24
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: video_first_quartile_views
+  - id: 25
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: video_midpoint_views
+  - id: 26
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: video_third_quartile_views
+  - id: 27
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: video_complete_views
+  - id: 28
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: video_unmutes
+  - id: 29
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: video_5second_views
+  - id: 30
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ATTRIBUTED_SALES
+  - id: 31
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_UNITS_SOLD
+  - id: 32
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ATTRIBUTED_ORDERS
+  - id: 33
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_OTHER_SKU_SALES
+  - id: 34
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ADVERTISED_SKU_SALES
+  - id: 35
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 36
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 37
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 38
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 39
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days
+  - id: 40
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ATTRIBUTED_SALES
+  - id: 41
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_UNITS_SOLD
+  - id: 42
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ATTRIBUTED_ORDERS
+  - id: 43
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_OTHER_SKU_SALES
+  - id: 44
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: drop_column
+    column:
+      name: ONLINE_ADVERTISED_SKU_SALES
+  - id: 45
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 46
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 47
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 48
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 49
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days
+  - id: 50
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 51
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 52
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 53
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 54
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days
+  - id: 55
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 56
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 57
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 58
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 59
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days
+  - id: 60
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_advertised_sales_14days
+  - id: 61
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_attributed_sales_14days
+  - id: 62
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_orders_14days
+  - id: 63
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_other_sales_14days
+  - id: 64
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: drop_column
+    column:
+      name: instore_units_sold_14days

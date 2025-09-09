@@ -1,0 +1,20 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE or replace VIEW client_view_catalog.brands_cubes.traffic_diagnostic_details (
+      CLIENT_ID,
+      ASIN,
+      SUBCATEGORY,
+      CATEGORY,
+      BRAND,
+      GLANCEVIEWS,
+      FEED_DATE,
+      CREATION_DATE,
+      REGION)
+      AS SELECT * FROM CLIENT_CATALOG.brands_cubes.traffic_diagnostic_details
+      WHERE CLIENT_ID IN (
+      SELECT DISTINCT b.child_client_id
+      FROM admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user()
+      );

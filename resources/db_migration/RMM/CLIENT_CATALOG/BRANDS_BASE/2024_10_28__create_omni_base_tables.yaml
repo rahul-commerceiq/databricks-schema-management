@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.omni_entity_base_values
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Retailer"
+      - name: entity_type
+        type: STRING
+        comment: "Entity Type like Campaign, Keyword, Lineitem, etc"
+      - name: entity_id
+        type: STRING
+        comment: "Entity ID"
+      - name: prev_value
+        type: DECIMAL(38, 10)
+        comment: "Prev Value"
+      - name: new_value
+        type: DECIMAL(38, 10)
+        comment: "New Value"                
+      - name: action_type
+        type: STRING
+        comment: "Action Type"
+      - name: action_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of action taken"

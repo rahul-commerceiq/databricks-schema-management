@@ -1,0 +1,125 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ds_base.theme_search_term_mapping
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: level
+        type: STRING
+        comment: "Entity at which theme search_term is calculated"
+      - name: level_value
+        type: STRING
+        comment: "Entity value at which theme search_term is calculated"
+      - name: cp_start_date
+        type: TIMESTAMP
+        comment: "Start Date for calculating theme search_term mapping"
+      - name: rundate
+        type: TIMESTAMP
+        comment: "rundate for calculating theme search_term mapping"                
+      - name: theme
+        type: STRING
+        comment: "Category or SubCategory Theme"
+      - name: search_term
+        type: STRING
+        comment: "Category or SubCategory search term"
+
+  - id: 2
+    tableName: client_catalog.ds_base.theme_percentage
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: level
+        type: STRING
+        comment: "Entity at which theme search_term is calculated"
+      - name: level_value
+        type: STRING
+        comment: "Entity value at which theme search_term is calculated"
+      - name: cp_start_date
+        type: TIMESTAMP
+        comment: "Start Date for calculating theme search_term mapping"
+      - name: rundate
+        type: TIMESTAMP
+        comment: "rundate for calculating theme search_term mapping"                
+      - name: theme
+        type: STRING
+        comment: "Category or SubCategory Theme"
+      - name: date_label
+        type: STRING
+        comment: "Month name used in calculating theme search_term mapping"
+      - name: date_label_value
+        type: DECIMAL(38,8)
+        comment: "Month value computed for theme search_term mapping"                
+
+
+  - id: 3
+    tableName: client_catalog.ds_base.trend_percentage
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: level
+        type: STRING
+        comment: "Entity at which theme search_term is calculated"
+      - name: level_value
+        type: STRING
+        comment: "Entity value at which theme search_term is calculated"
+      - name: cp_start_date
+        type: TIMESTAMP
+        comment: "Start Date for calculating theme search_term mapping"
+      - name: rundate
+        type: TIMESTAMP
+        comment: "rundate for calculating theme search_term mapping"                
+      - name: theme
+        type: STRING
+        comment: "Category or SubCategory Theme"
+      - name: date_label
+        type: STRING
+        comment: "Month name used in calculating theme search_term mapping"
+      - name: date_label_value
+        type: DECIMAL(38,8)
+        comment: "Month value computed for theme search_term mapping"   
+  - id: 4
+    tableName: client_catalog.ds_base.trend_brand_share
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: level
+        type: STRING
+        comment: "Entity at which theme search_term is calculated"
+      - name: level_value
+        type: STRING
+        comment: "Entity value at which theme search_term is calculated"
+      - name: cp_start_date
+        type: TIMESTAMP
+        comment: "Start Date for calculating theme search_term mapping"
+      - name: rundate
+        type: TIMESTAMP
+        comment: "rundate for calculating theme search_term mapping"                
+      - name: theme
+        type: STRING
+        comment: "Category or SubCategory Theme"
+      - name: brand
+        type: STRING
+        comment: "Category or SubCategory brand"
+      - name: client_flag
+        type: STRING
+        comment: "row level identifier to defion is client or comp"
+      - name: share
+        type: DECIMAL(38,8)
+        comment: "Category or SubCategory brand share"                      

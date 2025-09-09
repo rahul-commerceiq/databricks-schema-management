@@ -1,0 +1,19 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE VIEW common_catalog.efundamentals.input_client_brands AS WITH client_settings_brands AS (
+          SELECT 
+            * 
+          FROM client_catalog.client_settings.brands
+      )
+      SELECT 
+          DISTINCT
+          c.slug AS client_id,
+          bb.name AS brand,
+          mybrand=1 AS is_own_brand
+      FROM client_settings_brands b
+      INNER JOIN `client_catalog`.`client_settings`.`clients` c 
+          ON b.client_id = c.id
+      INNER JOIN `client_catalog`.`client_settings`.`buffered_brands` bb 
+          ON b.buffered_id = bb.id 

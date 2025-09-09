@@ -1,0 +1,122 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales_14d
+      type: DECIMAL(38,4)
+  - id: 2
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_units_sold_14d
+      type: DECIMAL(38,4)
+  - id: 3
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_orders
+      type: DECIMAL(38,4)
+  - id: 4
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_advertised_sku_sales
+      type: DECIMAL(38,4)
+  - id: 5
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_adgroup_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_other_sku_sales
+      type: DECIMAL(38,4)
+  - id: 6
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_units_sold_14d
+      type: DECIMAL(38,4)
+  - id: 7
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales_14d
+      type: DECIMAL(38,4)
+  - id: 8
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_orders
+      type: DECIMAL(38,4)
+  - id: 9
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_advertised_sku_sales
+      type: DECIMAL(38,4)
+  - id: 10
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_placement_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_other_sku_sales
+      type: DECIMAL(38,4)
+  - id: 11
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_units_sold_14d
+      type: DECIMAL(38,4)
+  - id: 12
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales_14d
+      type: DECIMAL(38,4)
+  - id: 13
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_orders
+      type: DECIMAL(38,4)
+  - id: 14
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_advertised_sku_sales
+      type: DECIMAL(38,4)
+  - id: 15
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_platform_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_other_sku_sales
+      type: DECIMAL(38,4)
+  - id: 16
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_units_sold
+      type: DECIMAL(38,4)
+  - id: 17
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales
+      type: DECIMAL(38,4)
+  - id: 18
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_attributed_orders
+      type: DECIMAL(38,4)
+  - id: 19
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_advertised_sku_sales
+      type: DECIMAL(38,4)
+  - id: 20
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench_v2
+    alterationType: add_column
+    column:
+      name: instore_other_sku_sales
+      type: DECIMAL(38,4)

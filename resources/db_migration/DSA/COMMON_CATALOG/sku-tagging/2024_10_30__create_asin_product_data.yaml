@@ -1,0 +1,39 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.asin_product_data
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: DATA_ID
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "data id"
+      - name: CREATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "time of downloading SKU"
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node id at which SKU was found"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"
+      - name: PRODUCT_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: PAGE_NO
+        type: STRING
+        comment: "page number where sku was found"
+      - name: RANK
+        type: STRING
+        comment: "rank on pdp page"

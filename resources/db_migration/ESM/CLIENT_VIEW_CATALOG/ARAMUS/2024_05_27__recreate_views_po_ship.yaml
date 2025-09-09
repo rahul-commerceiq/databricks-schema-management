@@ -1,0 +1,151 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.purchase_orders_history_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      PO,
+      VENDOR,
+      ORDER_URL,
+      ORDERED_ON,
+      SHIP_TO_LOCATION,
+      SHIP_WINDOW_START,
+      SHIP_WINDOW_END,
+      TOTAL_CASES,
+      TOTAL_COST,
+      CURRENCY,
+      YEAR,
+      creation_date,
+      PO_TYPE,
+      MONTH
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.po,
+      sdd.po_type,
+      sdd.creation_date,
+      sdd.client_id
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.aramus.purchase_orders_history sdd
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      )
+
+  - id: 2
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.shipment_tracker_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      ASN,
+      SHIPMENT_ID,
+      CARRIER_SCAC,
+      SHIP_MODE,
+      SHIPMENT_STATUS,
+      ESTIMATED_DELIVERY_DATE,
+      CARRIER_TRACKING_NUMBER,
+      REFERENCE_ID,
+      creation_date,
+      AVC_UI_SHIPMENT_STATUS,
+      POIDS,
+      ESTIMATED_DELIVERY_DATE_TIMESTAMP
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.asn,
+      sdd.shipment_id,
+      sdd.creation_date,
+      sdd.client_id
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.aramus.shipment_tracker sdd
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      )
+
+  - id: 3
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.purchase_orders_sku_level_details_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      PO,
+      MODEL_NUMBER,
+      ASIN,
+      VENDOR_EXTERNAL_ID,
+      TITLE,
+      EXPECTED_SHIP_DATE,
+      SHIP_DATE,
+      CASE_SIZE,
+      SUBMITTED_CASES,
+      ACCEPTED_CASES,
+      EXPECTED_CASES,
+      RECIEVED_CASES,
+      OUTSTANDING_CASES,
+      CASE_COST,
+      TOTAL_COST,
+      CASE_COST_CURRENCY,
+      TOTAL_COST_CURRENCY,
+      EXTERNAL_ID,
+      IS_BACKORDERED,
+      CREATION_DATE,
+      PO_TYPE
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.asin,
+      sdd.po,
+      sdd.po_type,
+      sdd.creation_date,
+      sdd.client_id
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.aramus.purchase_orders_sku_level_details sdd
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      )

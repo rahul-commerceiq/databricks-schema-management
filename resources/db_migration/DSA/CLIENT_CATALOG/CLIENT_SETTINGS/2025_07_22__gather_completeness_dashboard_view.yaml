@@ -1,0 +1,72 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.efundamentals.gather_completeness_dashboard_view AS
+      WITH exploded_clients AS (
+        SELECT
+          c.id AS client_id,
+          c.name AS client_name,
+          c.organisationID AS organisation_id,
+          r AS retailer
+        FROM
+          common_catalog.efundamentals.client c
+          LATERAL VIEW OUTER explode(c.config.retailers) t AS r
+      ),
+      final_deduped AS (
+        SELECT
+          ec.client_id,
+          ec.client_name,
+          ec.organisation_id,
+          ec.retailer,
+          s.date,
+          s.pageType,
+          s.failure,
+          s.success,
+          s.total,
+          1 AS dedup
+        FROM
+          exploded_clients ec
+          LEFT JOIN (
+            SELECT
+              retailer,
+              date,
+              pageType,
+              failure,
+              success,
+              total,
+              insertTimestamp
+            FROM (
+              SELECT
+                *,
+                ROW_NUMBER() OVER (
+                  PARTITION BY
+                    retailer,
+                    date,
+                    pageType,
+                    insertTimestamp
+                  ORDER BY
+                    insertTimestamp DESC
+                ) AS rn
+              FROM
+                common_catalog.efundamentals.gather_stats
+            ) ranked_stats
+            WHERE
+              rn = 1
+          ) s ON ec.retailer = s.retailer
+      )
+      SELECT 
+        cm.COPILOT_CLIENT_ID AS client_id,
+        fd.client_id AS client_slug,
+        fd.client_name,
+        fd.organisation_id,
+        fd.retailer,
+        fd.date,
+        fd.pageType,
+        fd.failure,
+        fd.success,
+        fd.total,
+        fd.dedup
+      FROM 
+        final_deduped fd
+        JOIN client_catalog.udap.client_mapping cm ON fd.client_id = cm.DSA_CLIENT_ID;

@@ -1,0 +1,54 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE or replace VIEW client_view_catalog.brands_base.inventory_health_merged (
+      CLIENT_ID,
+      ASIN,
+      PARENT_ASIN,
+      EAN,
+      ISBN13,
+      UPC,
+      PRODUCT_TITLE,
+      BRAND,
+      BRAND_CODE,
+      SUBCATEGORY,
+      CATEGORY,
+      APPAREL_SIZE,
+      APPAREL_SIZE_WIDTH,
+      AUTHOR_OR_ARTIST,
+      BINDING,
+      COLOR,
+      COLOR_COUNT,
+      LIST_PRICE,
+      MODEL_OR_STYLE_NUMBER,
+      PRODUCT_GROUP,
+      RELEASE_DATE,
+      NET_RECEIVED,
+      NET_RECEIVED_UNITS,
+      SELL_THROUGH_RATE,
+      OPEN_PURCHASE_ORDER_QUANTITY,
+      SELLABLE_ON_HAND_INVENTORY,
+      SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+      SELLABLE_ON_HAND_UNITS,
+      UNSELLABLE_ON_HAND_INVENTORY,
+      UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+      UNSELLABLE_ON_HAND_UNITS,
+      AGED_90_PLUS_DAYS_SELLABLE_INVENTORY,
+      AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE,
+      AGED_90_PLUS_DAYS_SELLABLE_UNITS,
+      UNHEALTHY_INVENTORY,
+      UNHEALTHY_INVENTORY_TRAILING_30_DAY_AVERAGE,
+      UNHEALTHY_UNITS,
+      REPLENISHMENT_CATEGORY,
+      FEED_DATE,
+      CREATION_DATE,
+      CLIENTDETAILSID,
+      DISTRIBUTOR_TYPE,
+      REGION)
+      AS SELECT *  FROM CLIENT_CATALOG.BRANDS_BASE.INVENTORY_HEALTH_MERGED
+      WHERE CLIENT_ID IN (
+      SELECT DISTINCT b.child_client_id
+      FROM admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user()
+      );

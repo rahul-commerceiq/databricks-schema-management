@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.benchmarking
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Dummy Client Id"
+        partitionColumn: true
+      - name: EXPERIENCE_N
+        type: STRING
+        comment: "Experience name or code"
+      - name: PYRAMID_N
+        type: STRING
+        comment: "Pyramid name"
+      - name: DEPARTMENT_N
+        type: STRING
+        comment: "department name"
+      - name: CLASS_N
+        type: STRING
+        comment: "Class name"
+      - name: PRODUCT_DETAIL_PAGE_VISITS_Q
+        type: DECIMAL(38,0)
+        comment: "product detail page visits"
+      - name: ORDERS_Q
+        type: DECIMAL(38,0)
+        comment: "Orders count"
+      - name: TRAFFIC_DEMAND_A
+        type: DECIMAL(38,10)
+        comment: "Traffic demand amount"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Partition date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"

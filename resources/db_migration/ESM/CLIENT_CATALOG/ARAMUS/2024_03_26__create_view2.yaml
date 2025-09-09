@@ -1,0 +1,47 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.shipment_tracker_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      ASN,
+      SHIPMENT_ID,
+      CARRIER_SCAC,
+      SHIP_MODE,
+      SHIPMENT_STATUS,
+      ESTIMATED_DELIVERY_DATE,
+      CARRIER_TRACKING_NUMBER,
+      REFERENCE_ID,
+      creation_date,
+      AVC_UI_SHIPMENT_STATUS,
+      POIDS,
+      ESTIMATED_DELIVERY_DATE_TIMESTAMP
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.asn,
+      sdd.shipment_id,
+      sdd.creation_date
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      aramus.shipment_tracker sdd
+      inner join aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      )
+

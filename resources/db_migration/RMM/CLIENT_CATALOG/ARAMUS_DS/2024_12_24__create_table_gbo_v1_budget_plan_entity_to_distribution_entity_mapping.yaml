@@ -1,0 +1,32 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_to_distribution_entity_mapping
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Daily run date"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the budget plan entity"
+      - name: LIST_ACTIVE_BUDGET_DISTRIBUTION_ENTITY_IDS
+        type: ARRAY<STRING>
+        comment: "List of all active budget distribution entity ids "
+      - name: BUDGET_DISTRIBUTION_ENTITY_TYPE
+        type: STRING
+        comment: "Type of the Budget Distribution Entity"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"

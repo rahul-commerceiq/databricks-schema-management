@@ -1,0 +1,108 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_metadata
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Retailer specific unique product identifier"
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Link of retailer website"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the data as provided by data source"
+      - name: image_url
+        type: STRING
+        comment: "Image url of product on retailer live page"
+      - name: product_url
+        type: STRING
+        comment: "product url on the retailer page"
+      - name: product_title
+        type: STRING
+        comment: "Name of the product on the retailer page"
+      - name: retailer_brand
+        type: STRING
+        comment: "product brand info"
+      - name: retailer_category
+        type: STRING
+        comment: "product category info"
+      - name: retailer_subcategory
+        type: STRING
+        comment: "product subcategory info"
+      - name: retailer_distribution_type
+        type: STRING
+        comment: "Retailer defined distribution of product Ex: Sourcing/Manufacturing"
+      - name: internal_sku_number
+        type: STRING
+        comment: "Client internal identification of the product"
+      - name: upc
+        type: STRING
+        comment: "UPC barcode number"
+      - name: ean
+        type: STRING
+        comment: "EAN barcode number"
+      - name: model_number
+        type: STRING
+        comment: "product model number"
+      - name: manufacturer_code
+        type: STRING
+        comment: "product manufacturer code"
+      - name: parent_manufacturer_code
+        type: STRING
+        comment: "product parent manufacturer code"
+      - name: country
+        type: STRING
+        comment: "country"
+      - name: currency
+        type: STRING
+        comment: "currency"
+      - name: replenishment_code
+        type: STRING
+        comment: "product replenishment code"
+      - name: parent_product_id
+        type: STRING
+        comment: "parent product id"
+      - name: external_id
+        type: STRING
+        comment: "external id"
+      - name: released_date
+        type: TIMESTAMP
+        comment: "Listing date of product as per retailer"
+      - name: list_price
+        type: DOUBLE
+        comment: "client listed price on retailer page"
+      - name: product_group
+        type: STRING
+        comment: "product group"
+      - name: catalog_number
+        type: STRING
+        comment: "product catalog number"
+      - name: brand_code
+        type: STRING
+        comment: "product brand code"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified (updated) in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"
+
+

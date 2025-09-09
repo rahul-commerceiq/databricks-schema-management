@@ -1,0 +1,6 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_catalog.target_criteo_ds
+  - id: 2
+    schemaName: client_catalog.bestbuy_criteo_ds

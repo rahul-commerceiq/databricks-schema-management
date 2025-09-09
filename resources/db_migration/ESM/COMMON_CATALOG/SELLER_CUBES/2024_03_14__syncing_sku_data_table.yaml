@@ -1,0 +1,26 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.seller_cubes.sku_data
+    alterationType: add_column
+    column:
+      name: FBA_MINIMUM_INVENTORY_LEVEL
+      type: string
+  - id: 2
+    tableName: common_catalog.seller_cubes.sku_data
+    alterationType: add_column
+    column:
+      name: FBA_INVENTORY_LEVEL_HEALTH_STATUS
+      type: string
+  - id: 3
+    tableName: common_catalog.seller_cubes.sku_data
+    alterationType: add_column
+    column:
+      name: RECOMMENDED_SHIP_IN_QUANTITY
+      type: decimal(38,0)
+  - id: 4
+    tableName: common_catalog.seller_cubes.sku_data
+    alterationType: add_column
+    column:
+      name: RECOMMENDED_SHIP_IN_DATE
+      type: date

@@ -1,0 +1,44 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.content_compliance_recommendations
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: title_score
+        type: DECIMAL(32,4)
+        comment: "Score for the title measure group"
+      - name: description_score
+        type: DECIMAL(32,4)
+        comment: "Score for the description measure group"
+      - name: images_score
+        type: DECIMAL(32,4)
+        comment: "Score for the images measure group"
+      - name: bullet_points_score
+        type: DECIMAL(32,4)
+        comment: "Score for the bullet points measure group"
+      - name: total_score
+        type: DECIMAL(32,4)
+        comment: "Total Score for all the measure group"
+      - name: source
+        type: STRING
+        comment: "Source of the recommendation Eg: DSA, ESM, etc..."
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the data was ingested"
+      - name: source_date
+        type: DATE
+        comment: "Date of the source data"

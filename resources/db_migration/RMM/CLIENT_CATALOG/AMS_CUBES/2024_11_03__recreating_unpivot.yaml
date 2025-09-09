@@ -1,0 +1,171 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create
+      or replace view client_catalog.ams_cubes.keyword_campaigns_workbench_v2_py_unpivot_qtr as (
+      SELECT
+      *
+      FROM
+      client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_py_data_qtr UNPIVOT(
+      metric_value FOR metric IN (
+      attributedorders1d, attributedorders7d,
+      attributedsales14d, attributedsales1d,
+      attributedsales7d, attributedsalesnewtobrand14d,
+      bid, attributedordersnewtobrand14d,
+      attributedunitsorderednewtobrand14d,
+      attributedorders14d, total_impressions,
+      attributedsales1dsamesku, attributedsales14dsamesku,
+      incremental_fraction, attributedunitsordered1d_keyword,
+      attributedunitsordered7d_keyword,
+      attributedunitsordered14d_keyword,
+      organic_page_1_count, sb_page_1_count,
+      sp_page_1_count, spend, total_clicks,
+      total_organic_page_1_count, total_sb_page_1_count,
+      total_sp_page_1_count
+      )
+      )
+      ORDER BY
+      timeperiod NULLS LAST
+      );
+  - id: 2
+    viewStatement:
+      create
+      or replace view client_catalog.ams_cubes.keyword_campaigns_workbench_v2_py_unpivot as (
+      SELECT
+      *
+      FROM
+      client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_py_data UNPIVOT(
+      metric_value FOR metric IN (
+      attributedorders1d, attributedorders7d,
+      attributedsales14d, attributedsales1d,
+      attributedsales7d, attributedsalesnewtobrand14d,
+      bid, attributedordersnewtobrand14d,
+      attributedunitsorderednewtobrand14d,
+      attributedorders14d, total_impressions,
+      attributedsales1dsamesku, attributedsales14dsamesku,
+      incremental_fraction, attributedunitsordered1d_keyword,
+      attributedunitsordered7d_keyword,
+      attributedunitsordered14d_keyword,
+      organic_page_1_count, sb_page_1_count,
+      sp_page_1_count, spend, total_clicks,
+      total_organic_page_1_count, total_sb_page_1_count,
+      total_sp_page_1_count
+      )
+      )
+      ORDER BY
+      timeperiod NULLS LAST
+      );
+  - id: 3
+    viewStatement:
+      create
+      or replace view client_catalog.ams_cubes.keyword_campaigns_workbench_v2_unpivot as (
+      select
+      *
+      from
+      client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_data UNPIVOT(
+      metric_value FOR metric IN (
+      attributedorders1d, attributedorders7d,
+      attributedsales14d, attributedsales1d,
+      attributedsales7d, attributedsalesnewtobrand14d,
+      bid, attributedordersnewtobrand14d,
+      attributedunitsorderednewtobrand14d,
+      attributedorders14d, total_impressions,
+      attributedsales1dsamesku, attributedsales14dsamesku,
+      incremental_fraction, attributedunitsordered1d_keyword,
+      attributedunitsordered7d_keyword,
+      attributedunitsordered14d_keyword,
+      organic_page_1_count, sb_page_1_count,
+      sp_page_1_count, spend, total_clicks,
+      total_organic_page_1_count, total_sb_page_1_count,
+      total_sp_page_1_count
+      )
+      )
+      ORDER BY
+      timeperiod
+      );
+  - id: 4
+    viewStatement:
+      create
+      or replace view client_catalog.ams_cubes.keyword_campaigns_workbench_v2_unpivot_qtr as (
+      SELECT
+      *
+      FROM
+      client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_data_qtr UNPIVOT(
+      metric_value FOR metric IN (
+      attributedorders1d, attributedorders7d,
+      attributedsales14d, attributedsales1d,
+      attributedsales7d, attributedsalesnewtobrand14d,
+      bid, attributedordersnewtobrand14d,
+      attributedunitsorderednewtobrand14d,
+      attributedorders14d, total_impressions,
+      attributedsales1dsamesku, attributedsales14dsamesku,
+      incremental_fraction, attributedunitsordered1d_keyword,
+      attributedunitsordered7d_keyword,
+      attributedunitsordered14d_keyword,
+      organic_page_1_count, sb_page_1_count,
+      sp_page_1_count, spend, total_clicks,
+      total_organic_page_1_count, total_sb_page_1_count,
+      total_sp_page_1_count
+      )
+      )
+      ORDER BY
+      timeperiod NULLS LAST
+      );
+  - id: 5
+    viewStatement:
+      create
+      or replace view client_catalog.ams_cubes.keyword_campaigns_workbench_v2_py_unpivot_monthly as (
+      SELECT
+      *
+      FROM
+      client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_py_data_monthly UNPIVOT(
+      metric_value FOR metric IN (
+      attributedorders1d, attributedorders7d,
+      attributedsales14d, attributedsales1d,
+      attributedsales7d, attributedsalesnewtobrand14d,
+      bid, attributedordersnewtobrand14d,
+      attributedunitsorderednewtobrand14d,
+      attributedorders14d, total_impressions,
+      attributedsales1dsamesku, attributedsales14dsamesku,
+      incremental_fraction, attributedunitsordered1d_keyword,
+      attributedunitsordered7d_keyword,
+      attributedunitsordered14d_keyword,
+      organic_page_1_count, sb_page_1_count,
+      sp_page_1_count, spend, total_clicks,
+      total_organic_page_1_count, total_sb_page_1_count,
+      total_sp_page_1_count
+      )
+      )
+      ORDER BY
+      timeperiod NULLS LAST
+      );
+  - id: 6
+    viewStatement:
+      create
+      or replace view client_catalog.ams_cubes.keyword_campaigns_workbench_v2_unpivot_monthly as (
+      SELECT
+      *
+      FROM
+      client_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_data_monthly UNPIVOT(
+      metric_value FOR metric IN (
+      attributedorders1d, attributedorders7d,
+      attributedsales14d, attributedsales1d,
+      attributedsales7d, attributedsalesnewtobrand14d,
+      bid, attributedordersnewtobrand14d,
+      attributedunitsorderednewtobrand14d,
+      attributedorders14d, total_impressions,
+      attributedsales1dsamesku, attributedsales14dsamesku,
+      incremental_fraction, attributedunitsordered1d_keyword,
+      attributedunitsordered7d_keyword,
+      attributedunitsordered14d_keyword,
+      organic_page_1_count, sb_page_1_count,
+      sp_page_1_count, spend, total_clicks,
+      total_organic_page_1_count, total_sb_page_1_count,
+      total_sp_page_1_count
+      )
+      )
+      ORDER BY
+      timeperiod NULLS LAST
+      )
+      ;

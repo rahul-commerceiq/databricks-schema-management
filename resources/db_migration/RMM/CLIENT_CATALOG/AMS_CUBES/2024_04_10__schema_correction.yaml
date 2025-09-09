@@ -1,0 +1,67 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.media_plan_input
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "client id"
+      - name: ID
+        type: BIGINT
+        autoIncrement: true
+        enableCustomAutoIncrement : true
+        autoIncrementStartWith : 1000
+        autoIncrementBy : 1
+        comment: "ID"
+      - name: MEDIA_PLAN_ID
+        type: DECIMAL(38, 0)
+        comment: "Media Plan Id"
+      - name: NAME
+        type: STRING
+        comment: "Name"
+      - name: OUTPUT_START_DATE
+        type: DATE
+        comment: "Output Start Date"
+      - name: OUTPUT_END_DATE
+        type: DATE
+        comment: "Output End Date"
+      - name: SALES_GOAL
+        type: STRING
+        comment: "Sales Goal"
+      - name: SALES_GOAL_LEVEL
+        type: STRING
+        comment: "Sales Goal Level"
+      - name: IS_DRAFTED
+        type: BOOLEAN DEFAULT TRUE
+        comment: "Is Drafted"
+      - name: ADSALES_PERCENTAGE
+        type: DECIMAL(38, 0)
+        comment: "Adsales Percentage"
+      - name: ROAS_PERCENTAGE
+        type: DECIMAL(38, 0)
+        comment: "Roas Percentage"
+      - name: NTB_SALES_PERCENTAGE
+        type: DECIMAL(38, 0)
+        comment: "Ntb Sales Percentage"
+      - name: YOY_GROWTH_PERCENTAGE
+        type: DECIMAL(38, 0)
+        comment: "Yoy Growth Percentage"
+      - name: MODULUS_TRIGGER_TIME
+        type: TIMESTAMP
+        comment: "Modulus Trigger Time"
+      - name: TOTAL_MODULUS_TRIGGERS
+        type: DECIMAL(38, 0)
+        comment: "Total Modulus Triggers"
+      - name: STRATEGY
+        type: STRING
+        comment: "Strategy"
+      - name: PLANS
+        type: STRING
+        comment: "Plans"
+      - name: CONFIGS
+        type: STRING
+        comment: "Configs"
+
+        

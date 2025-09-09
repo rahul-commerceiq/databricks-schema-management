@@ -1,0 +1,16 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.client_settings.weights_targets
+    alterationType: add_column
+    column:
+      name: measure_group_id
+      type: INTEGER
+      comment: 'Measure group ID of the scorecard'
+  - id: 2
+    tableName: client_catalog.client_settings.weights_targets
+    alterationType: add_column
+    column:
+      name: category_id
+      type: INTEGER
+      comment: 'Category ID of the category selected'

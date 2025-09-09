@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.aramus.omni_adv_client_details
+    alterationType: add_column
+    column:
+      name: GBO_ENABLED
+      type: BOOLEAN NOT NULL
+      comment: "GBO Enabled"

@@ -1,0 +1,50 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_cubes.campaigns_realtime_metadata
+    alterationType: add_column
+    column:
+      name: TIMESTAMP
+      type: TIMESTAMP
+  - id: 2
+    tableName: client_catalog.instacart_cubes.keywords_realtime_metadata
+    alterationType: add_column
+    column:
+      name: TIMESTAMP
+      type: TIMESTAMP
+  - id: 3
+    tableName: client_catalog.instacart_cubes.products_realtime_metadata
+    alterationType: add_column
+    column:
+      name: TIMESTAMP
+      type: TIMESTAMP
+  - id: 4
+    tableName: client_catalog.instacart_cubes.adgroups_realtime_metadata
+    alterationType: add_column
+    column:
+      name: TIMESTAMP
+      type: TIMESTAMP
+  - id: 5
+    tableName: client_catalog.instacart_cubes.campaigns_realtime_metadata
+    alterationType: add_column
+    column:
+      name: SOURCE
+      type: STRING
+  - id: 6
+    tableName: client_catalog.instacart_cubes.keywords_realtime_metadata
+    alterationType: add_column
+    column:
+      name: SOURCE
+      type: STRING
+  - id: 7
+    tableName: client_catalog.instacart_cubes.products_realtime_metadata
+    alterationType: add_column
+    column:
+      name: SOURCE
+      type: STRING
+  - id: 8
+    tableName: client_catalog.instacart_cubes.adgroups_realtime_metadata
+    alterationType: add_column
+    column:
+      name: SOURCE
+      type: STRING

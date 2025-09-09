@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.temp.task_audit
+    alterationType: add_column
+    column:
+      name: TASK.clients
+      type: ARRAY<STRUCT<id STRING, universe STRING, account STRING>>
+      comment: 'This column contains date value derived from timestamp field, used for partitioning'

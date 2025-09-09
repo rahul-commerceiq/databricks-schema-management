@@ -1,0 +1,20 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.llm_service.generated_data_insights
+    tableMetaData:
+      team: "LLM_SERVICE"
+    columns:
+      - name: prompt_id
+        type: INT
+        nullable: false
+        comment: "prompt id"
+      - name: prompt
+        type: string
+        comment: "Instruction used to prompt LLMs"
+      - name: data
+        type: string
+        comment: "Data used to generate insights"
+      - name: generated_insights
+        type: string
+        comment: "AI generated insights"

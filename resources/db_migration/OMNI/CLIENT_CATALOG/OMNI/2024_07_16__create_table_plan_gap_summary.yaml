@@ -1,0 +1,77 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.plan_gap_summary
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: plan_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the plan"
+      - name: plan_kpi
+        type: STRING
+        addNotNullConstraint: true
+        comment: "KPI - Stands for Key Performance Indicator- representing the metric name for which the client sets goals"
+      - name: plan
+        type: DECIMAL(32,4)
+        comment: "Aggregated value of Plan in the given time interval"
+      - name: actuals
+        type: DECIMAL(32,4)
+        comment: "Aggregated value of actuals - ops | scogs in the given time interval"
+      - name: forecast
+        type: DECIMAL(32,4)
+        comment: "Aggregated value of forecast - ops | scogs in the given time interval"
+      - name: projected
+        type: DECIMAL(32,4)
+        comment: "Sum of actuals and forecast values"
+      - name: gap_to_plan
+        type: DECIMAL(32,4)
+        comment: "Gap between plan and projected in the given time interval"
+      - name: retailer_gap_to_plan_contribution
+        type: DECIMAL(32,2)
+        comment: "Product contribution to overall retailer gap_to_plan"
+      - name: plan_start_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Targeted plan starting date for the aggregation"
+      - name: plan_end_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Targeted plan end date for the aggregation"
+      - name: actuals_start_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Starting date from which the actual data is considered. Between plan start date and end date"
+      - name: actuals_end_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "End date till which the actual data is considered. Between plan start date and end date"
+      - name: forecast_start_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Starting date from which the forecast data is considered. Between plan start date and end date"
+      - name: forecast_end_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "End date till which the forecast data is considered. Between plan start date and end date"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the plan data was ingested"
+
+
+
+

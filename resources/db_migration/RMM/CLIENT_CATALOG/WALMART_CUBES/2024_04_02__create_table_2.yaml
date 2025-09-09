@@ -1,0 +1,215 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.sov_search_term_metadata_intraday_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+  - id: 2
+    tableName: client_catalog.walmart_cubes.sov_search_term_adv_data_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: KEYWORD_ID
+        type: DECIMAL(38, 0)
+        comment: 'Keyword Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: AD_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Ad Spend'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: 'Attributedsales14D'
+  - id: 3
+    tableName: client_catalog.walmart_cubes.sov_search_term_brand_mapping_intraday_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 4
+    tableName: client_catalog.walmart_cubes.keywords_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: STATE
+        type: STRING
+        comment: 'State'
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: 'Keyword Text'
+      - name: KEYWORD_CATEGORY
+        type: STRING
+        comment: 'Keyword Category'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+  - id: 5
+    tableName: client_catalog.walmart_cubes.adgroups_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+  - id: 6
+    tableName: client_catalog.walmart_cubes.sba_email_review_status_changed_skus
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Adgroup Id'
+      - name: ITEM_ID
+        type: DECIMAL(38, 0)
+        comment: 'Item Id'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: ITEM_IMAGE_URL
+        type: STRING
+        comment: 'Item Image Url'
+      - name: ADITEM_NAME
+        type: STRING
+        comment: 'Aditem Name'
+      - name: REVIEW_STATUS
+        type: STRING
+        comment: 'Review Status'
+      - name: REVIEW_REASON
+        type: STRING
+        comment: 'Review Reason'
+      - name: ITEM_PAGE_URL
+        type: STRING
+        comment: 'Item Page Url'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'

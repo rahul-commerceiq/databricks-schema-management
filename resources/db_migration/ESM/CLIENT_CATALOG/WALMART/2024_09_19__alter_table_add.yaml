@@ -1,0 +1,408 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: add_column
+    column:
+      name: vendor_number_9_digit
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 2
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: add_column
+    column:
+      name: future_effective_date
+      type: date
+      addNotNullConstraint: false
+  - id: 3
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: add_column
+    column:
+      name: future_vendor_pack_cost_amount
+      type: decimal(32,4)
+      addNotNullConstraint: false
+  - id: 4
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: add_column
+    column:
+      name: manufacturing_company_id
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 5
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: add_column
+    column:
+      name: available_to_sell_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 6
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: add_column
+    column:
+      name: on_hand_unit_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 7
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: manufacturing_company_id
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 8
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_upc_number
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 9
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: walmart_upc_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 10
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_cube_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 11
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_cube_uom_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 12
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_sequence_number
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 13
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_department_number
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 14
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_case_pack_code
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 15
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_case_pack_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 16
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_height_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 17
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_length_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 18
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 19
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_weight_format_code
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 20
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_weight_format_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 21
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_weight_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 22
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: vendor_pack_width_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 23
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_cube_uom_code
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 24
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_cube_uom_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 25
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_cubic_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 26
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 27
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_height_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 28
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_length_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 29
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_upc_format_code
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 30
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_upc_format_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 31
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_weight_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 32
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_weight_uom_code
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 33
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_weight_uom_description
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 34
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_pack_width_quantity
+      type: varchar(100)
+      addNotNullConstraint: false
+  - id: 35
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: buyer_order_each_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 36
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: buyer_order_each_quantity_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 37
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: buyer_order_warehouse_pack_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 38
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: buyer_order_warehouse_pack_quantity_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 39
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: out_of_stock_case_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 40
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: out_of_stock_case_quantity_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 41
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: out_of_stock_each_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 42
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: out_of_stock_each_quantity_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 43
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: staple_stock_ship_warehouse_pack_quantity_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 44
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: staple_stock_ship_warehouse_pack_quantity_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 45
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_packs_staple_stock_on_order_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 46
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: warehouse_packs_staple_stock_on_order_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 47
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: on_hand_warehouse_inventory_in_units_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 48
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: on_hand_warehouse_inventory_in_units_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 49
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: on_order_warehouse_quantity_in_units_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 50
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: on_order_warehouse_quantity_in_units_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 51
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: shipped_warehouse_quantity_to_store_in_units_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 52
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: shipped_warehouse_quantity_to_store_in_units_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 53
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: staple_stock_order_warehouse_quantity_in_units_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 54
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: staple_stock_order_warehouse_quantity_in_units_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 55
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: staple_stock_ship_warehouse_quantity_in_units_last_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 56
+    tableName: client_catalog.walmart.luminate_dc_metrics
+    alterationType: add_column
+    column:
+      name: staple_stock_ship_warehouse_quantity_in_units_this_year
+      type: decimal(32,0)
+      addNotNullConstraint: false
+  - id: 57
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: online_fulfilled_digital_penetration_last_year
+      type: decimal(10,4)
+      addNotNullConstraint: false
+  - id: 58
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: online_originated_digital_penetration_last_year
+      type: decimal(10,4)
+      addNotNullConstraint: false

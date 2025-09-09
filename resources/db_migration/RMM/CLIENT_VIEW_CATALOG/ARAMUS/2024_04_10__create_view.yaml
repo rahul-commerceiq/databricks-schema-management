@@ -1,0 +1,6 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_view_catalog.ARAMUS.OMNI_RETAILER_INFO
+      as  select *  from client_catalog.ARAMUS.OMNI_RETAILER_INFO

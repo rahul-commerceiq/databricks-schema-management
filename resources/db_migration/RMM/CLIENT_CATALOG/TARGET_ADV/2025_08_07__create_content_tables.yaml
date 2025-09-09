@@ -1,0 +1,79 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.content_health
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: PRODUCT_TITLE_T
+        type: STRING
+        comment: "Product title"
+      - name: RELATIONSHIP_TYPE_C
+        type: STRING
+        comment: "Relationship type code"
+      - name: RELATIONSHIP_TYPE_N
+        type: STRING
+        comment: "Relationship type name"
+      - name: ITEM_STATUS_N
+        type: STRING
+        comment: "Item status name"
+      - name: ATTRIBUTE_NAME
+        type: STRING
+        comment: "Attribute name"
+      - name: ATTRIBUTE_FLAG
+        type: STRING
+        comment: "Attribute flag"
+      - name: ATTRIBUTE_CONTENT
+        type: STRING
+        comment: "Attribute content"
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: BRAND_N
+        type: STRING
+        comment: "Brand name"
+      - name: ITEM_BRAND_TYPE_NAME
+        type: STRING
+        comment: "Item brand type name"
+      - name: PROCESS_D
+        type: STRING
+        comment: "Process date"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report date"
+  - id: 2
+    tableName: client_catalog.target.sales
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: BRAND_ID
+        type: DECIMAL(38,0)
+        comment: "Brand identifier"
+        partitionColumn: true
+      - name: TCIN
+        type: STRING
+        comment: "Product TCIN code"
+      - name: UNIT_Q
+        type: DECIMAL(38,0)
+        comment: "Unit quantity"
+      - name: NET_SALES_A
+        type: DECIMAL(38,10)
+        comment: "Net sales amount"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "SALE_D date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"

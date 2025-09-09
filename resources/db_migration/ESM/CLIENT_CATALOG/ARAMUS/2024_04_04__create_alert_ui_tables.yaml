@@ -1,0 +1,57 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.client_alert_ui_field_mapping
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ID
+        type: BIGINT
+        addNotNullConstraint: true
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        comment: "id"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: KEY_ORDER
+        type: decimal(38,0)
+        comment: "key order"
+      - name: IS_ACTIVE
+        type: boolean
+        comment: "is active"
+      - name: UI_FIELD_ID
+        type: decimal(38,0)
+        comment: "ui field id"
+  - id: 2
+    tableName: client_catalog.aramus.alert_ui_field
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: ID
+        type: BIGINT
+        addNotNullConstraint: true
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+        comment: "id"
+      - name: UI_KEY
+        type: string
+        comment: "ui key"
+      - name: KEY_TYPE
+        type: string
+        comment: "key type"
+      - name: ALERT_TYPE_ID
+        type: decimal(38,0)
+        comment: "alert type"
+      - name: TABLE_FIELD
+        type: string
+        comment: "table field"
+      
+        

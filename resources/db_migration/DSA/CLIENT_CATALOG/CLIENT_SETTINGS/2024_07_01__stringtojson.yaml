@@ -1,0 +1,37 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_catalog.client_settings.stringtojson(JSON_STR STRING)
+        returns STRUCT<
+      include3P: BOOLEAN,
+      threshold: FLOAT,
+      threshold2: FLOAT,
+      retailer_threshold: ARRAY<STRUCT<
+        retailer: STRING,
+        threshold: FLOAT,
+        threshold2: FLOAT
+        >>,
+      targets: ARRAY<STRUCT<
+        brand: STRING,
+        category: STRING,
+        search_terms: ARRAY<STRING>,
+        target_shelves: ARRAY<STRING>
+        >>
+        >
+        language python
+        AS $$
+        import json
+        def string_to_json(JSON_STR):
+          if JSON_STR is None or len(JSON_STR) < 7:
+            return None
+          try:
+            json_obj = json.loads(JSON_STR)
+            json_obj1 = json.loads(json_obj)
+            return json_obj1
+          except json.JSONDecodeError:
+            return None
+
+          result = string_to_json(JSON_STR)
+          return result
+        $$

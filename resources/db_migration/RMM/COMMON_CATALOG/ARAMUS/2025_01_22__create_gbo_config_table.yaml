@@ -1,0 +1,50 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.aramus.client_gbo_details
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Clientid"
+      - name: RETAILER
+        type: STRING NOT NULL
+        comment: "Retailer"
+      - name: CLIENT
+        type: STRING NOT NULL
+        comment: "Client"
+      - name: GBO_ENABLED
+        type: BOOLEAN NOT NULL
+        comment: "Goal based Optimizer Enabled"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "Additional Info"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0) NOT NULL DEFAULT 0
+        comment: "Retailer Id"
+
+  - id: 2
+    tableName: common_catalog.brands_cubes.level_info
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER
+        type: STRING NOT NULL
+        comment: "Retailer"
+      - name: LEVEL_1
+        type: STRING NOT NULL
+        comment: "Level 1"
+      - name: LEVEL_2
+        type: STRING
+        comment: "Level 2"
+      - name: LEVEL_3
+        type: STRING
+        comment: "Level 3"
+      - name: LEVEL_4
+        type: STRING
+        comment: "Level 4"
+      - name: LEVEL_5
+        type: STRING
+        comment: "Level 5"
+

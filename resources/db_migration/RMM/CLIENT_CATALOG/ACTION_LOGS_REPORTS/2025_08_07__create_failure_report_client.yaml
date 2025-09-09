@@ -1,0 +1,52 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.actions.failure_report_client
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: actionType
+        type: STRING
+        comment: "Type of action performed"
+      - name: ciqFailures
+        type: BIGINT
+        comment: "Count of CIQ failures"
+      - name: ciqValidationFailures
+        type: BIGINT
+        comment: "Count of CIQ validation failures"
+      - name: clientName
+        type: STRING
+        comment: "Name of the client"
+      - name: creationDate
+        type: STRING
+        comment: "Date when the report was created"
+      - name: maxReportDate
+        type: STRING
+        comment: "Maximum date in the reporting period"
+      - name: minReportDate
+        type: STRING
+        comment: "Minimum date in the reporting period"
+      - name: retailer
+        type: STRING
+        comment: "Retailer name"
+      - name: retailerServerFailures
+        type: BIGINT
+        comment: "Count of retailer server failures"
+      - name: retailerValidationFailures
+        type: BIGINT
+        comment: "Count of retailer validation failures"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: throttlingFailures
+        type: BIGINT
+        comment: "Count of throttling failures"
+      - name: totalFailures
+        type: BIGINT
+        comment: "Total number of failures"
+      - name: uncategorizedFailures
+        type: BIGINT
+        comment: "Count of uncategorized failures"

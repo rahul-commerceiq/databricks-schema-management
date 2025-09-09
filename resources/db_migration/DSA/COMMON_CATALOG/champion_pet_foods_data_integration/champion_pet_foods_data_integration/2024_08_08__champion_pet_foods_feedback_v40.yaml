@@ -1,0 +1,36 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.champion_pet_foods_data_integration.champion_pet_foods_feedback_v40
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "gathered_timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "insert_timestamp"
+      - name: feedback_avg_rating
+        type: DOUBLE
+        comment: "feedback_avg_rating"
+      - name: feedback_comment_count
+        type: INT
+        comment: "feedback_comment_count"
+      - name: feedback_recommendation
+        type: INT
+        comment: "feedback_recommendation"
+      - name: row_num
+        type: INT
+        comment: "row_num"
+
+      

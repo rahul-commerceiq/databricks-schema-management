@@ -1,0 +1,107 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_bis_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 2
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_bis_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 3
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_quantity_bis_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 4
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_quantity_bis_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 5
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_sfs_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 6
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_sfs_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 7
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_quantity_sfs_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 8
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_delivery_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 9
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_delivery_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 10
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_quantity_delivery_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 11
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_quantity_delivery_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 12
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_pickup_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 13
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_sales_pickup_this_year
+      type: varchar(50)
+      addNotNullConstraint: false
+
+  - id: 14
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: pos_quantity_pickup_last_year
+      type: varchar(50)
+      addNotNullConstraint: false
+  - id: 15
+    tableName: client_catalog.edm.product_metrics
+    alterationType: drop_column
+    column:
+      name: order_channel
+

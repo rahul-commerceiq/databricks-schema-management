@@ -1,0 +1,20 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.content_compliance_recommendations
+    alterationType: add_column
+    column:
+        name: is_recommended
+        type: BOOLEAN
+  - id: 2
+    tableName: client_catalog.omni.availability_recommendations
+    alterationType: add_column
+    column:
+      name: is_recommended
+      type: BOOLEAN
+  - id: 3
+    tableName: client_catalog.omni.content_efficacy_recommendations
+    alterationType: add_column
+    column:
+      name: is_recommended
+      type: BOOLEAN

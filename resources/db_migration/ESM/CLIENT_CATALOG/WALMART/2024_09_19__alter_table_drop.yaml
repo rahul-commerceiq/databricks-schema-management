@@ -1,0 +1,622 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name:  all_links_store_item_id
+  - id: 2
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: backroom_scale_indicator
+  - id: 3
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: brand_family_id
+  - id: 4
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: brand_family_name
+  - id: 5
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: brand_owner_id
+  - id: 6
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: brand_owner_name
+  - id: 7
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: buyer_id
+  - id: 8
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: buyer_name
+  - id: 9
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: buying_region_code
+  - id: 10
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: buying_region_description
+  - id: 11
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: current_lowest_ship_method
+  - id: 12
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: cvi_have_it_indicator
+  - id: 13
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: cancel_when_out_indicator
+  - id: 14
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: case_upc_number
+  - id: 15
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: current_price_display_code
+  - id: 16
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: item_status_change_date
+  - id: 17
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: current_s2h_ship_charge
+  - id: 18
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: customer_average_rating_value
+  - id: 19
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: dc_drug_enforcement_agency_indicator
+  - id: 20
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: customer_rating_count
+  - id: 21
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: electronic_security_tag_indicator
+  - id: 22
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: estimated_out_of_stock_date
+  - id: 23
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: item_cube_quantity
+  - id: 24
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: item_cube_unit_of_measure_description
+  - id: 25
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: license_description
+  - id: 26
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: license_code
+  - id: 27
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: mercury_indicator
+  - id: 28
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: offer_end_date
+  - id: 29
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: offer_start_date
+  - id: 30
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: order_sizing_factory_quantity
+  - id: 31
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: pallet_height_quantity
+  - id: 32
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: pallet_upc_number
+  - id: 33
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: pallet_ti_quantity
+  - id: 34
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: part_of_bundle_y_n
+  - id: 35
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: product_cost_direct_store_vendor_amount
+  - id: 36
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: product_cost_own_amount
+  - id: 37
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: put_eligibility_indicator
+  - id: 38
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: replenishment_subtype_code
+  - id: 39
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: replenishment_subtype_description
+  - id: 40
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: replenishment_unit_indicator
+  - id: 41
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: s2h_eligibility_indicator
+  - id: 42
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: sell_quantity
+  - id: 43
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shelf_label_requirement_indicator
+  - id: 44
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: signing_description
+  - id: 45
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: item_cost_amount
+  - id: 46
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: store_item_id
+  - id: 47
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: unit_cost_amount
+  - id: 48
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: warehouse_alignment_type_code
+  - id: 49
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: warehouse_alignment_type_description
+  - id: 50
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: order_channel_name
+  - id: 51
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: service_channel
+  - id: 52
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: vendor_minimum_order_quantity
+  - id: 53
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: aur_yoy_percentage
+  - id: 54
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: aur_yoy
+  - id: 55
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: aur_last_year
+  - id: 56
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: aur_this_year
+  - id: 57
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_gmv_amt_yoy_percentage
+  - id: 58
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_gmv_amt_yoy
+  - id: 59
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_gmv_amount_last_year
+  - id: 60
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_qty_yoy_percentage
+  - id: 61
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_gmv_amount_this_year
+  - id: 62
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_qty_yoy
+  - id: 63
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_net_sales_amt_yoy_percentage
+  - id: 64
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: auth_based_net_sales_amt_yoy
+  - id: 65
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: add_to_cart
+  - id: 66
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: cancel_cost
+  - id: 67
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: contract_cost
+  - id: 68
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: cost_sales
+  - id: 69
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: prod_margin_yoy_percentage
+  - id: 70
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: prod_margin_yoy
+  - id: 71
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: prod_margin_last_year
+  - id: 72
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: prod_margin_this_year
+  - id: 73
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shpd_based_gmv_amt_yoy_percentage
+  - id: 74
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shpd_based_gmv_amt_yoy
+  - id: 75
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shipped_based_gmv_amount_last_year
+  - id: 76
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shipped_based_gmv_amount_this_year
+  - id: 77
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shpd_based_net_sales_amt_yoy_percentage
+  - id: 78
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shpd_based_net_sales_amt_yoy
+  - id: 79
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shpd_based_qty_yoy_percentage
+  - id: 80
+    tableName: client_catalog.walmart.luminate_ecomm_sales
+    alterationType: drop_column
+    column:
+      name: shpd_based_qty_yoy
+  - id: 81
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: address_country_code
+  - id: 82
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: city_name
+  - id: 83
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: distribution_center_name
+  - id: 84
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: distribution_center_number
+  - id: 85
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: geographic_region_code
+  - id: 86
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: operational_company_code
+  - id: 87
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: state_or_province_code
+  - id: 88
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: ship_node_organization_code
+  - id: 89
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: street_address_of_the_location
+  - id: 90
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: zip_code_or_postal_code
+  - id: 91
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: brand_class_description
+  - id: 92
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: cvi_have_it_indicator
+  - id: 93
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: receipt_in_progress_quantity
+  - id: 94
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: work_in_progress_quantity
+  - id: 95
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: trouble_quantity
+  - id: 96
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: current_lowest_ship_method
+  - id: 97
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: current_price_display_code
+  - id: 98
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: current_s2h_ship_charge
+  - id: 99
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: customer_average_rating_value
+  - id: 100
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: customer_rating_count
+  - id: 101
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: available_to_sell_retail_amount
+  - id: 102
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: on_hand_retail_amount
+  - id: 103
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: on_hand_cost_amount
+  - id: 104
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: offer_end_date
+  - id: 105
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: offer_start_date
+  - id: 106
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: part_of_bundle
+  - id: 107
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: product_cost_direct_store_vendor_amount
+  - id: 108
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: product_cost_own_amount
+  - id: 109
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: put_eligibility_indicator
+  - id: 110
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: s2h_eligibility_indicator
+  - id: 111
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: walmart_product_id
+  - id: 112
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: latitude_degree
+  - id: 113
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: longitude_degree
+  - id: 114
+    tableName: client_catalog.walmart.luminate_ecomm_inventory
+    alterationType: drop_column
+    column:
+      name: available_to_sell_cost_amount
+  - id: 115
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: drop_column
+    column:
+      name: repl_instock_percentage_last_year_eop
+  - id: 116
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: drop_column
+    column:
+      name: repl_instock_percentage_this_year_eop
+  - id: 117
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: drop_column
+    column:
+      name: store_on_hand_quantity_last_year_eop
+  - id: 118
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: drop_column
+    column:
+      name: store_on_hand_quantity_this_year_eop
+  - id: 119
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: drop_column
+    column:
+      name: store_on_hand_retail_last_year_eop
+  - id: 120
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: drop_column
+    column:
+      name: store_on_hand_retail_this_year_eop
+  - id: 121
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: drop_column
+    column:
+      name: store_type_description
+  - id: 122
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: drop_column
+    column:
+      name: total_eop
+  - id: 123
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: drop_column
+    column:
+      name: eow_total_bop
+  - id: 124
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: drop_column
+    column:
+      name: eow_total_eop

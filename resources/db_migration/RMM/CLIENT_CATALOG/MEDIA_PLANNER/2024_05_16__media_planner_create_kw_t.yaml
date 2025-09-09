@@ -1,0 +1,64 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: CLIENT_CATALOG.ams_cubes.media_planner_keyword_type_level_distribution_and_forecast
+    tableMetaData:
+      team: "Media Planner"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Client ID"
+      - name: MEDIA_PLAN_ID
+        type: DECIMAL(38,0)
+        comment: "Media Plan ID"
+      - name: MODULUS_TRIGGER_TIME
+        type: TIMESTAMP
+        comment: "Modulus Trigger Time"
+      - name: IDENTIFIER
+        type: STRING
+        comment: "Identifier"
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer"
+      - name: DIMENSION
+        type: STRING
+        comment: "Dimension"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Campaign Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: BUDGET_REQUIRED
+        type: DECIMAL(38,4)
+        comment: "Budget Required"
+      - name: PERCENTAGE_CHANGE
+        type: DECIMAL(38,4)
+        comment: "Percentage Change"
+      - name: PERCENTAGE_OPS_GOAL
+        type: DECIMAL(38,4)
+        comment: "Percentage Ops Goal"
+      - name: OPS
+        type: DECIMAL(38,4)
+        comment: "Ops"
+      - name: SHIPPED_COGS
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs"
+      - name: PERCENTAGE_YOY_ORGANIC_SALES_GROWTH
+        type: DECIMAL(38,4)
+        comment: "Percentage YoY Organic Sales Growth"
+      - name: ORGANIC_SALES
+        type: DECIMAL(38,4)
+        comment: "Organic Sales"
+      - name: AD_SALES
+        type: DECIMAL(38,4)
+        comment: "Ad Sales"
+      - name: PERCENTAGE_YOY_ROAS_GROWTH
+        type: DECIMAL(38,4)
+        comment: "Percentage YoY ROAS Growth"
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: "ROAS"
+      - name: SCENARIO
+        type: STRING
+        comment: "Scenario"

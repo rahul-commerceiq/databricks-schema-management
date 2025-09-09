@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_poc_constraints
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: retailer_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "retailer_id"
+      - name: client_id
+        type: LONG
+        comment: "client_id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "creation_timestamp"
+      - name: LEVEL_1
+        type: STRING
+        comment: 'Level 1'
+      - name: LEVEL_2
+        type: STRING
+        comment: 'Level 2'
+      - name: PLAN_TYPE
+        type: STRING
+        comment: 'Plan Type'
+      - name: LEVEL_KEY
+        type: STRING
+        comment: 'Level Key'
+      - name: GOAL_INFO
+        type: MAP<STRING,STRING>
+        comment: "goal info column for storing other info in JSON format"
+      - name: CONSTRAINTS_INFO
+        type: MAP<STRING,STRING>
+        comment: "constraints info column for storing constraints info in JSON format"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING,STRING>
+        comment: "additional info column for storing other info in JSON format"

@@ -1,0 +1,72 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.rmm_monitoring_logs.e2e_events
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: system
+        type: STRING
+        comment: "System name"
+
+      - name: type
+        type: STRING
+        comment: "Type"
+
+      - name: clientName
+        type: STRING
+        comment: "Client name"
+
+      - name: retailer
+        type: STRING
+        comment: "Retailer name"
+
+      - name: client_id
+        type: BIGINT
+        partitionColumn: true
+        comment: "Client ID"
+
+      - name: retailer_id
+        type: BIGINT
+        partitionColumn: true
+        comment: "Retailer ID"
+
+      - name: uniqueIdentifier
+        type: STRING
+        comment: "Unique identifier for the E2E run"
+
+      - name: payload
+        type: STRING
+        comment: "Raw JSON payload"
+
+      - name: status
+        type: STRING
+        comment: "Processing status"
+
+      - name: parentEventId
+        type: STRING
+        comment: "E2E event id"
+
+      - name: runDate
+        type: STRING
+        comment: "Run date"
+
+      - name: eventName
+        type: STRING
+        comment: "Event name"
+
+      - name: eventTime
+        type: STRING
+        comment: "Event timestamp with Timezone"
+
+      - name: component
+        type: STRING
+        comment: "Component name"
+
+      - name: eventId
+        type: STRING
+        comment: "Event unique identifier"
+
+      - name: created_at
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Creation timestamp"

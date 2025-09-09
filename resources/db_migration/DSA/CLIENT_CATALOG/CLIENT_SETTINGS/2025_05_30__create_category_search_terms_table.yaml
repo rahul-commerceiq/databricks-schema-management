@@ -1,0 +1,22 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.client_settings.category_search_terms
+    tableMetaData:
+      team: "SAAS"
+    columns:
+      - name: CLIENT_ID
+        type: BIGINT
+        comment: "Identifier for the client"
+      - name: SEARCH_TERM_ID
+        type: BIGINT
+        comment: "Identifier for the Search term"
+      - name: CATEGORY_ID
+        type: BIGINT
+        comment: "Identifier for the category"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last updated"

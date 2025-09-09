@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.BRANDS_ANALYTICS.CDP_JSP_GOALS
+    tableMetaData:
+      team: "RMM ANALYTICS"
+    columns:
+      - name: FEED_DATE
+        type: DATE
+        comment: "FEED DATE"
+      - name: RETAILER_NAME
+        type: VARCHAR(255)
+        comment: "RETAILER NAME"
+      - name: CLIENT_ID
+        type: BIGINT
+        comment: "CLIENT ID"
+      - name: CLIENT_NAME
+        type: VARCHAR(255)
+        comment: "CLIENT NAME"
+      - name: DIMENSION
+        type: VARCHAR(255)
+        comment: "DIMENSION"
+      - name: DIMENSION_VALUE
+        type: VARCHAR(255)
+        comment: "DIMENSION VALUE"
+      - name: PRIMARY_OBJECTIVE_METRIC
+        type: VARCHAR(255)
+        comment: "PRIMARY OBJECTIVE METRIC"
+      - name: PRIMARY_OBJECTIVE_VALUE
+        type: FLOAT
+        comment: "PRIMARY OBJECTIVE VALUE"
+      - name: OPERATOR
+        type: VARCHAR(50)
+        comment: "OPERATOR"
+      - name: EXTRA_COL1
+        type: VARCHAR(255)
+        comment: "EXTRA COL 1"
+      - name: EXTRA_COL2
+        type: VARCHAR(255)
+        comment: "EXTRA COL 2"

@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.strategy_info
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "client_id"
+      - name: retailer
+        type: VARCHAR(255)
+        comment: "retailer"
+      - name: strategy_unique_id
+        type: VARCHAR(255)
+        comment: "strategy unique id"
+      - name: strategy_type
+        type: VARCHAR(255)
+        comment: "type of strategy"
+      - name: strategy_status
+        type: VARCHAR(255)
+        comment: "strategy status"
+      - name: timezone
+        type: VARCHAR(255)
+        comment: "timezone of the strategy"
+      - name: set_of_entities
+        type: STRING
+        comment: "set_of_entities"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "time when the strategy got created or updated"

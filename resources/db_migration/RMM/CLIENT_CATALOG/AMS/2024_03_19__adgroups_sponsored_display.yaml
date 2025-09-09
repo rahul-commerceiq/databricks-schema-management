@@ -1,0 +1,136 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.adgroups_sponsored_display_remarketing_report_history
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: decimal(38, 0) not null
+        comment: "client_id"
+      - name: profile_id
+        type: string
+        comment: "profile_id"
+      - name: campaign_id
+        type: decimal(38, 0)
+        comment: "campaign_id"
+      - name: campaign_name
+        type: string
+        comment: "campaign_name"
+      - name: impressions
+        type: decimal(38, 0)
+        comment: "impressions"
+      - name: clicks
+        type: decimal(38, 0)
+        comment: "clicks"
+      - name: cost
+        type: decimal(38, 10)
+        comment: "cost"
+      - name: currency
+        type: string
+        comment: "currency"
+      - name: attributedconversions1d
+        type: decimal(38, 10)
+        comment: "attributedconversions1d"
+      - name: attributedconversions7d
+        type: decimal(38, 10)
+        comment: "attributedconversions7d"
+      - name: attributedconversions14d
+        type: decimal(38, 10)
+        comment: "attributedconversions14d"
+      - name: attributedconversions30d
+        type: decimal(38, 10)
+        comment: "attributedconversions30d"
+      - name: attributedconversions1dsamesku
+        type: decimal(38, 10)
+        comment: "attributedconversions1dsamesku"
+      - name: attributedconversions7dsamesku
+        type: decimal(38, 10)
+        comment: "attributedconversions7dsamesku"
+      - name: attributedconversions14dsamesku
+        type: decimal(38, 10)
+        comment: "attributedconversions14dsamesku"
+      - name: attributedconversions30dsamesku
+        type: decimal(38, 10)
+        comment: "attributedconversions30dsamesku"
+      - name: attributedunitsordered1d
+        type: decimal(38, 10)
+        comment: "attributedunitsordered1d"
+      - name: attributedunitsordered7d
+        type: decimal(38, 10)
+        comment: "attributedunitsordered7d"
+      - name: attributedunitsordered14d
+        type: decimal(38, 10)
+        comment: "attributedunitsordered14d"
+      - name: attributedunitsordered30d
+        type: decimal(38, 10)
+        comment: "attributedunitsordered30d"
+      - name: attributedsales1d
+        type: decimal(38, 10)
+        comment: "attributedsales1d"
+      - name: attributedsales7d
+        type: decimal(38, 10)
+        comment: "attributedsales7d"
+      - name: attributedsales14d
+        type: decimal(38, 10)
+        comment: "attributedsales14d"
+      - name: attributedsales30d
+        type: decimal(38, 10)
+        comment: "attributedsales30d"
+      - name: attributedsales1dsamesku
+        type: decimal(38, 10)
+        comment: "attributedsales1dsamesku"
+      - name: attributedsales7dsamesku
+        type: decimal(38, 10)
+        comment: "attributedsales7dsamesku"
+      - name: attributedsales14dsamesku
+        type: decimal(38, 10)
+        comment: "attributedsales14dsamesku"
+      - name: attributedsales30dsamesku
+        type: decimal(38, 10)
+        comment: "attributedsales30dsamesku"
+      - name: adgroup_id
+        type: string
+        comment: "adgroup_id"
+      - name: adgroup_name
+        type: string
+        comment: "adgroup_name"
+      - name: tactic
+        type: string
+        comment: "tactic"
+      - name: report_date
+        type: date
+        comment: "report_date"
+      - name: version_id
+        type: string
+        comment: "version_id"
+      - name: creation_timestamp
+        type: timestamp default cast(current_timestamp() as timestamp)
+        comment: "creation_timestamp"
+      - name: viewimpressions
+        type: decimal(38, 10)
+        comment: "viewimpressions"
+      - name: viewattributedconversions14d
+        type: decimal(38, 10)
+        comment: "viewattributedconversions14d"
+      - name: viewattributedsales14d
+        type: decimal(38, 10)
+        comment: "viewattributedsales14d"
+      - name: viewattributedunitsordered14d
+        type: decimal(38, 10)
+        comment: "viewattributedunitsordered14d"
+      - name: viewattributeddetailpageview14d
+        type: decimal(38, 10)
+        comment: "viewattributeddetailpageview14d"
+      - name: attributeddetailpageview14d
+        type: decimal(38, 10)
+        comment: "attributeddetailpageview14d"
+      - name: viewattributedordersnewtobrand14d
+        type: decimal(38, 10)
+        comment: "viewattributedordersnewtobrand14d"
+      - name: viewattributedsalesnewtobrand14d
+        type: decimal(38, 10)
+        comment: "viewattributedsalesnewtobrand14d"
+      - name: viewattributedunitsorderednewtobrand14d
+        type: decimal(38, 10)
+        comment: "viewattributedunitsorderednewtobrand14d"

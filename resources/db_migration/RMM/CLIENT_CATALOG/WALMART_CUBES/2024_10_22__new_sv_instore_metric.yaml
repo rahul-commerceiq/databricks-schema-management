@@ -1,0 +1,190 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: instore_advertised_sales_14days
+      type: DECIMAL(38,4)
+  - id: 2
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales_14days
+      type: DECIMAL(38,4)
+  - id: 3
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: instore_orders_14days
+      type: DECIMAL(38,4)
+  - id: 4
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: instore_other_sales_14days
+      type: DECIMAL(38,4)
+  - id: 5
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: instore_units_sold_14day
+      type: DECIMAL(38,4)
+  - id: 6
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: instore_advertised_sales_14days
+      type: DECIMAL(38,4)
+  - id: 7
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales_14days
+      type: DECIMAL(38,4)
+  - id: 8
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: instore_orders_14days
+      type: DECIMAL(38,4)
+  - id: 9
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: instore_other_sales_14days
+      type: DECIMAL(38,4)
+  - id: 10
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: instore_units_sold_14day
+      type: DECIMAL(38,4)
+  - id: 11
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: add_column
+    column:
+      name: instore_advertised_sales_14days
+      type: DECIMAL(38,4)
+  - id: 12
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: add_column
+    column:
+      name: instore_attributed_sales_14days
+      type: DECIMAL(38,4)
+  - id: 13
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: add_column
+    column:
+      name: instore_orders_14days
+      type: DECIMAL(38,4)
+  - id: 14
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: add_column
+    column:
+      name: instore_other_sales_14days
+      type: DECIMAL(38,4)
+  - id: 15
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_skus_workbench
+    alterationType: add_column
+    column:
+      name: instore_units_sold_14day
+      type: DECIMAL(38,4)
+  - id: 16
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: viewable_impressions
+      type: DECIMAL(38, 0)
+      comment: 'Viewable Impressions'
+  - id: 17
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: video_first_quartile_views
+      type: DECIMAL(38, 0)
+      comment: 'Video First Quartile Views'
+  - id: 18
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: video_midpoint_views
+      type: DECIMAL(38, 0)
+      comment: 'Video Midpoint Views'
+  - id: 19
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: video_third_quartile_views
+      type: DECIMAL(38, 0)
+      comment: 'Video Third Quartile Views'
+  - id: 20
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: video_complete_views
+      type: DECIMAL(38, 0)
+      comment: 'Video Complete Views'
+  - id: 21
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: video_unmutes
+      type: DECIMAL(38, 0)
+      comment: 'Video Unmutes'
+  - id: 22
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+    alterationType: add_column
+    column:
+      name: video_5second_views
+      type: DECIMAL(38, 0)
+      comment: 'Video 5-Second Views'
+  - id: 23
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: viewable_impressions
+      type: DECIMAL(38, 0)
+      comment: 'Viewable Impressions'
+  - id: 24
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: video_first_quartile_views
+      type: DECIMAL(38, 0)
+      comment: 'Video First Quartile Views'
+  - id: 25
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: video_midpoint_views
+      type: DECIMAL(38, 0)
+      comment: 'Video Midpoint Views'
+  - id: 26
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: video_third_quartile_views
+      type: DECIMAL(38, 0)
+      comment: 'Video Third Quartile Views'
+  - id: 27
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: video_complete_views
+      type: DECIMAL(38, 0)
+      comment: 'Video Complete Views'
+  - id: 28
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: video_unmutes
+      type: DECIMAL(38, 0)
+      comment: 'Video Unmutes'
+  - id: 29
+    tableName: client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+    alterationType: add_column
+    column:
+      name: video_5second_views
+      type: DECIMAL(38, 0)
+      comment: 'Video 5-Second Views'

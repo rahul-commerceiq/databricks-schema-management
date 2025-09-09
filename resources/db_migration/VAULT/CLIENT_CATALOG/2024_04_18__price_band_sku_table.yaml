@@ -1,0 +1,59 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.vault_iq.category_sku_price_bands_data
+    tableMetaData:
+      team: "Vault IQ"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the category"
+      - name: retailer_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: start_date
+        type: DATE
+        comment: "Start date of the data period"
+      - name: end_date
+        type: DATE
+        comment: "End date of the data period"
+      - name: pvp_start_date
+        type: DATE
+        comment: "Start date of the price-volume-period"
+      - name: pvp_end_date
+        type: DATE
+        comment: "End date of the price-volume-period"
+      - name: brand
+        type: STRING
+        comment: "Name of the brand"
+      - name: client_flag
+        type: STRING
+        comment: "Name of the brand"
+      - name: product_id
+        type: STRING
+        comment: "SKU"
+      - name: price_band
+        type: STRING
+        comment: "Price band of the product"
+      - name: band_order
+        type: DECIMAL(38,0)
+        comment: "Price band order number"
+      - name: total_units
+        type: DECIMAL(38,0)
+        comment: "Total units sold for the brand"
+      - name: total_sales
+        type: DECIMAL(38,2)
+        comment: "Total sales for the brand"
+      - name: compute_type
+        type: STRING
+        comment: "Type of computation used"

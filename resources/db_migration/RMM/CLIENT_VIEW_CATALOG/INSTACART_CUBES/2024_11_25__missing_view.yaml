@@ -1,0 +1,119 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.es_campaign_filter_data as
+      select *  from client_catalog.instacart_cubes.es_campaign_filter_data
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 2
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_ad_groups_fact_table_strategy_builder as
+      select *  from client_catalog.instacart_cubes.instacart_ad_groups_fact_table_strategy_builder
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 3
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_campaigns_adgroup_workbench as
+      select *  from client_catalog.instacart_cubes.instacart_campaigns_adgroup_workbench
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 4
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_campaigns_fact_table_strategy_builder as
+      select *  from client_catalog.instacart_cubes.instacart_campaigns_fact_table_strategy_builder
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 5
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_campaigns_keyword_workbench as
+      select *  from client_catalog.instacart_cubes.instacart_campaigns_keyword_workbench
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 6
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_campaigns_workbench as
+      select *  from client_catalog.instacart_cubes.instacart_campaigns_workbench
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 7
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_keywords_fact_table_strategy_builder as
+      select *  from client_catalog.instacart_cubes.instacart_keywords_fact_table_strategy_builder
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 8
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_page_wise_min_max_feed_dates as
+      select *  from client_catalog.instacart_cubes.instacart_page_wise_min_max_feed_dates
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 9
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_products_fact_table_strategy_builder as
+      select *  from client_catalog.instacart_cubes.instacart_products_fact_table_strategy_builder
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 10
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_sku_catalog as
+      select *  from client_catalog.instacart_cubes.instacart_sku_catalog
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 11
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.instacart_uncategorized_ad_skus_workbench as
+      select *  from client_catalog.instacart_cubes.instacart_uncategorized_ad_skus_workbench
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 12
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.keywords_realtime_metadata as
+      select *  from client_catalog.instacart_cubes.keywords_realtime_metadata
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 13
+    viewStatement:
+      create or replace view client_view_catalog.instacart_cubes.products_realtime_metadata as
+      select *  from client_catalog.instacart_cubes.products_realtime_metadata
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )

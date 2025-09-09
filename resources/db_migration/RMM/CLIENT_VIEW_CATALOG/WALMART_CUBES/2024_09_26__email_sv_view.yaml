@@ -1,0 +1,48 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_view_catalog.walmart_cubes.sbv_email_review_status_changed_campaigns as
+      select *  from client_catalog.walmart_cubes.sbv_email_review_status_changed_campaigns
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 2
+    viewStatement:
+      create or replace view client_view_catalog.walmart_cubes.sbv_email_latest_adgroup_review_status as
+      select *  from client_catalog.walmart_cubes.sbv_email_latest_adgroup_review_status
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 3
+    viewStatement:
+      create or replace view client_view_catalog.walmart_cubes.sbv_email_review_status_changed_keywords as
+      select *  from client_catalog.walmart_cubes.sbv_email_review_status_changed_keywords
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 4
+    viewStatement:
+      create or replace view client_view_catalog.walmart_cubes.sbv_email_review_status_changed_skus as
+      select *  from client_catalog.walmart_cubes.sbv_email_review_status_changed_skus
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 5
+    viewStatement:
+      create or replace view client_view_catalog.walmart_cubes.sbv_email_review_status_changed_media as
+      select *  from client_catalog.walmart_cubes.sbv_email_review_status_changed_media
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+

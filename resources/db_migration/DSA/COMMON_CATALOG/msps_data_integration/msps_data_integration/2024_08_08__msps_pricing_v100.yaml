@@ -1,0 +1,85 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.msps_data_integration.msps_pricing_v100
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer_product_id 
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id 
+        type: STRING
+        comment: "retailer_group_id"
+      - name: retailer 
+        type: STRING
+        comment: "retailer"
+      - name: gathered_timestamp 
+        type: TIMESTAMP
+        comment: "gathered_timestamp"
+      - name: insert_timestamp 
+        type: TIMESTAMP
+        comment: "insert_timestamp"
+      - name: net_quantity 
+        type: DOUBLE
+        comment: "net_quantity"
+      - name: price 
+        type: DOUBLE
+        comment: "price"
+      - name: price_per_unit 
+        type: DOUBLE
+        comment: "price_per_unit"
+      - name: promotion_text 
+        type: STRING
+        comment: "promotion_text"
+      - name: image_count 
+        type: INT
+        comment: "image_count"
+      - name: subscription 
+        type: STRING
+        comment: "subscription"
+      - name: subscription_price 
+        type: STRING
+        comment: "subscription_price"
+      - name: parsed_price 
+        type: DOUBLE
+        comment: "parsed_price"
+      - name: parsed_price_per_unit 
+        type: DOUBLE
+        comment: "parsed_price_per_unit"
+      - name: parsed_net_quantity 
+        type: DOUBLE
+        comment: "parsed_net_quantity"
+      - name: parsed_currency 
+        type: STRING
+        comment: "parsed_currency"
+      - name: promotion_type 
+        type: STRING
+        comment: "promotion_type"
+      - name: discount 
+        type: DOUBLE
+        comment: "discount"
+      - name: original_price 
+        type: DOUBLE
+        comment: "original_price"
+      - name: promotion_price 
+        type: DOUBLE
+        comment: "promotion_price"
+      - name: promotion_price_per_unit 
+        type: DOUBLE
+        comment: "promotion_price_per_unit"
+      - name: buy_box_owner_name 
+        type: STRING
+        comment: "buy_box_owner_name"
+      - name: buy_box_type 
+        type: STRING
+        comment: "buy_box_type"
+      - name: actual_seller_type 
+        type: STRING
+        comment: "actual_seller_type"
+      - name: labels 
+        type: ARRAY<STRING>
+        comment: "labels"
+      - name: row_num 
+        type: INT
+        comment: "row_num"

@@ -1,0 +1,90 @@
+DDLType: create_table
+changeSets:
+
+  - id: 1
+    tableName: common_catalog.ds_node_gather.retailers
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: retailer_id
+        type: BIGINT
+        autoIncrement: true
+        comment: "Unique identifier for each tuple"
+      - name: name
+        type: STRING
+        comment: "Retailer Name"
+
+  - id: 2
+    tableName: common_catalog.ds_node_gather.node_data
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: node_data_id
+        type: BIGINT
+        autoIncrement: true
+        comment: "Unique identifier for each tuple"
+      - name: created_date
+        type: TIMESTAMP
+        comment: "Time when the record was created"
+      - name: updated_date
+        type: TIMESTAMP
+        comment: "Time when the record was updated"
+      - name: retailer_id
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Retailer ID for the node"
+      - name: name
+        type: STRING
+        comment: "Name of the node"
+      - name: url
+        type: STRING
+        comment: "URL of the node"
+      - name: node_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Node ID of the node"
+      - name: node_path
+        type: STRING
+        comment: "Node path of the node"
+      - name: node_leaf
+        type: STRING
+        comment: "Name of the leaf node"
+      - name: page_no
+        type: STRING
+        comment: "Total page numbers available for the node"
+
+  - id: 3
+    tableName: common_catalog.ds_node_gather.asin_data
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: data_id
+        type: BIGINT
+        autoIncrement: true
+        comment: "Unique identifier for each tuple"
+      - name: created_date
+        type: TIMESTAMP
+        comment: "Time when the record was created"
+      - name: node_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Node ID of the node"
+      - name: retailer_id
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Retailer ID for the node"
+      - name: title
+        type: STRING
+        comment: "Title of the product"
+      - name: image_url
+        type: STRING
+        comment: "Image URL of the product"
+      - name: product_id
+        type: STRING
+        comment: "Product ID of the product"
+      - name: page_no
+        type: STRING
+        comment: "Page number of the product"
+      - name: rank
+        type: STRING
+        comment: "Rank of the product"

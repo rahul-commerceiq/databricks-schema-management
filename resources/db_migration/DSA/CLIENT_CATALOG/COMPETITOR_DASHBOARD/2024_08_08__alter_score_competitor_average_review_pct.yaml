@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.competitor_dashboard.score_competitor_average_review_pct
+    alterationType: add_column
+    column:
+      name: measure_type
+      type: STRING
+      comment: 'measure type'

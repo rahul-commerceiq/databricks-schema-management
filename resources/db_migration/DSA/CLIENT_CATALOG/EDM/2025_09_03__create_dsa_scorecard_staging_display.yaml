@@ -1,0 +1,213 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.dsa_scorecard_staging_display
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: dedupe_key
+        type: STRING
+        comment: "Dedupe key"
+      - name: scorecard_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of the scorecard"
+      - name: date
+        type: DATE
+        comment: "Date of the record"
+      - name: organisation_id
+        type: STRING
+        comment: "ID of the organisation"
+      - name: region_name
+        type: STRING
+        comment: "Region name"
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "Client ID"
+        partitionColumn: true
+      - name: client_dsa
+        type: STRING
+        comment: "Client DSA"
+      - name: client_name
+        type: STRING
+        comment: "Client name"
+      - name: retailer_iso_code
+        type: STRING
+        comment: "Retailer ISO code"
+      - name: retailer_group_name
+        type: STRING
+        comment: "Retailer group name"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        comment: "Retailer ID"
+      - name: retailer_dsa
+        type: STRING
+        comment: "Retailer DSA"
+      - name: measure_group
+        type: STRING
+        comment: "Measure group"
+      - name: measure_group_order
+        type: INT
+        comment: "Measure group order"
+      - name: measure
+        type: STRING
+        comment: "Measure"
+      - name: measure_type
+        type: STRING
+        comment: "Type of the measure"
+      - name: measure_display
+        type: STRING
+        comment: "Display version of the measure"
+      - name: measure_target
+        type: DECIMAL(38,2)
+        comment: "Target value of the measure"
+      - name: score_pct
+        type: DECIMAL(38,2)
+        comment: "Score percentage"
+      - name: maximum_score
+        type: DECIMAL(38,2)
+        comment: "Maximum possible score"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: product_id
+        type: STRING
+        comment: "Product ID"
+      - name: product_name
+        type: STRING
+        comment: "Name of the product"
+      - name: pdb_name
+        type: STRING
+        comment: "PDB name"
+      - name: product_image
+        type: STRING
+        comment: "Image URL of the product"
+      - name: product_url
+        type: STRING
+        comment: "Product URL"
+      - name: market_weight
+        type: DECIMAL(38,2)
+        comment: "Market weight"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer name"
+      - name: brand_group_name
+        type: STRING
+        comment: "Brand group name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: sub_brand
+        type: STRING
+        comment: "Sub-brand name"
+      - name: brand_measure_target
+        type: DECIMAL(38,2)
+        comment: "Brand measure target value"
+      - name: weight
+        type: STRING
+        comment: "Weight of the product"
+      - name: id
+        type: INT
+        comment: "Internal ID"
+      - name: order
+        type: INT
+        comment: "Order value"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Is sponsored"
+      - name: journey
+        type: STRING
+        comment: "Customer journey"
+      - name: sku_group
+        type: STRING
+        comment: "SKU group"
+      - name: department
+        type: STRING
+        comment: "Department name"
+      - name: sub_department
+        type: STRING
+        comment: "Sub-department name"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: sub_category
+        type: STRING
+        comment: "Sub-category name"
+      - name: category_page
+        type: STRING
+        comment: "Category page"
+      - name: search_term
+        type: STRING
+        comment: "Search term"
+      - name: use_search_term_weight
+        type: INT
+        comment: "Use search term weight flag"
+      - name: retailer_product_id
+        type: STRING
+        comment: "Retailer product ID"
+      - name: retailer_target
+        type: DECIMAL(38,2)
+        comment: "Retailer level target"
+      - name: retailer_measure_target
+        type: DECIMAL(38,2)
+        comment: "Retailer measure target"
+      - name: use_retailer_measure_weight
+        type: INT
+        comment: "Use retailer measure weight flag"
+      - name: aggregation
+        type: STRING
+        comment: "Aggregation method"
+      - name: data_resolution
+        type: STRING
+        comment: "Data resolution level"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: assortment
+        type: ARRAY<STRING>
+        comment: "Assortment list"
+      - name: scorecard_id
+        type: INT
+        comment: "Scorecard ID"
+      - name: scorecard_type
+        type: STRING
+        comment: "Scorecard type"
+        partitionColumn: true
+      - name: seller_type
+        type: STRING
+        comment: "Seller Type of product"
+      - name: measure_weighting
+        type: FLOAT
+        comment: "Measure weighting factor"
+      - name: search_term_weight
+        type: FLOAT
+        comment: "Weight of the search term"
+      - name: retailer_weighting
+        type: FLOAT
+        comment: "Retailer weighting factor"
+      - name: retailer_brand_weight
+        type: FLOAT
+        comment: "Retailer brand weighting"
+      - name: retailer_measure_weight
+        type: FLOAT
+        comment: "Retailer measure weighting"
+      - name: score
+        type: FLOAT
+        comment: "Calculated score value"
+      - name: search_group
+        type: ARRAY<STRING>
+        comment: "Associated search groups"
+      - name: source_measure
+        type: STRING
+        comment: "Identifier for the source measure"
+      - name: measure_group_weighting
+        type: FLOAT
+        comment: "Weighting for the measure group"
+      - name: measure_group_target
+        type: FLOAT
+        comment: "Target for the measure group"
+      - name: category_weighting
+        type: FLOAT
+        comment: "Weighting for the category"
+      - name: category_target
+        type: FLOAT
+        comment: "Target for the category"

@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.fresh_zipcode_metrics
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ZIP
+        type: string
+        comment: "zip"
+      - name: CITY
+        type: string
+        comment: "city"
+      - name: STATE
+        type: string
+        comment: "state"
+      - name: SHIPPED_REVENUE
+        type: decimal(38,4)
+        comment: "shipped revenue"
+      - name: SHIPPED_UNITS
+        type: decimal(38,0)
+        comment: "shipped units"
+      - name: FEED_DATE
+        type: date
+        comment: "feed date"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: R_NUM
+        type: decimal(38,0)
+        comment: "row num"

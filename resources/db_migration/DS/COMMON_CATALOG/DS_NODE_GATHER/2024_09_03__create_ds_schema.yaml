@@ -1,0 +1,5 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: common_catalog.ds_node_gather
+    

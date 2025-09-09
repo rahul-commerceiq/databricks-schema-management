@@ -1,0 +1,22 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE FUNCTION common_catalog.efundamentals.STANDARD_WEIGHTED_RANK_SCORE(rank INT)
+          RETURNS FLOAT
+          LANGUAGE SQL
+          NOT DETERMINISTIC
+          CONTAINS SQL
+          RETURN (
+            CASE
+              WHEN rank <= 1 THEN 4
+              WHEN rank <= 6 THEN 3
+              WHEN rank <= 11 THEN 2.25
+              WHEN rank <= 16 THEN 1.69
+              WHEN rank <= 21 THEN 1.27
+              WHEN rank <= 26 THEN 0.95
+              WHEN rank <= 31 THEN 0.71
+              WHEN rank <= 36 THEN 0.53
+              WHEN rank <= 41 THEN 0.3
+              ELSE 0
+            END );

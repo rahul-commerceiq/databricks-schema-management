@@ -1,0 +1,61 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.mars_unified_integration.mars_keyword_title_test_v10
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: refresh_timestamp
+        type: TIMESTAMP
+        comment: "refresh timestamp"
+      - name: retailer
+        type: STRING
+        comment: "retailer id"
+      - name: product_id
+        type: STRING
+        comment: "product_id"
+      - name: gtin
+        type: STRING
+        comment: "gtin"
+      - name: retailer_product_title
+        type: STRING
+        comment: "retailer product title"
+      - name: gold_standard_product_title
+        type: STRING
+        comment: "gold standard product title"
+      - name: product_url
+        type: STRING
+        comment: "product url"
+      - name: score
+        type: FLOAT
+        comment: "score"
+      - name: bucket1
+        type: STRING
+        comment: "bucket1"
+      - name: bucket2
+        type: STRING
+        comment: "bucket2"
+      - name: bucket3
+        type: STRING
+        comment: "bucket3"
+      - name: bucket4
+        type: STRING
+        comment: "bucket4"
+      - name: bucket5
+        type: STRING
+        comment: "bucket5"
+      - name: bucket6
+        type: STRING
+        comment: "bucket6"
+      - name: bucket7
+        type: STRING
+        comment: "bucket7"
+      - name: bucket8
+        type: STRING
+        comment: "bucket8"
+      - name: failed_buckets
+        type: STRING
+        comment: "failed_buckets"
+      - name: failed_words
+        type: STRING
+        comment: "failed_words"

@@ -1,0 +1,239 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.predicted_oos_client_no_po
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: ALERTNAME
+        type: string
+        comment: "alert name"
+      - name: FEED_DATE
+        type: date
+        comment: "date"
+      - name: ASIN
+        type: string
+        comment: "asin"
+      - name: BRAND
+        type: string
+        comment: "brand"
+      - name: CATEGORY
+        type: string
+        comment: "category"
+      - name: SUBCATEGORY
+        type: string
+        comment: "sub category"
+      - name: TITLE
+        type: string
+        comment: "title"
+      - name: IMAGE_URL
+        type: string
+        comment: "image url"
+      - name: COGS
+        type: decimal(18,2)
+        comment: "cogs"
+      - name: AVG_DAILY_UNITS_LAST4WEEKS
+        type: decimal(38,0)
+        comment: "average daily units last 4 weeks"
+      - name: CURRENT_UNITS_ON_HAND
+        type: decimal(38,0)
+        comment: "current units on hand"
+      - name: NEXT_PO_EXPECTED_SHIPDATE
+        type: timestamp
+        comment: "next po expected ship date"
+      - name: DAYSOFSUPPLY
+        type: decimal(38,0)
+        comment: "days of supply"
+      - name: EXPECTED_PO_UNITS
+        type: decimal(38,0)
+        comment: "expected po units"
+      - name: NUMBER_OF_OPEN_POS
+        type: decimal(38,0)
+        comment: "number of open pos"
+      - name: OOS_TYPE
+        type: string
+        comment: "oos type"
+      - name: ELASTICITY_VALUE
+        type: decimal(18,2)
+        comment: "elasticity value"
+      - name: ELASTICITY_BUCKET
+        type: string
+        comment: "elasticity bucket"
+      - name: CURRENT_OFFER_PRICE
+        type: decimal(18,2)
+        comment: "current offer price"
+      - name: PRICE_CHANGE_FLAG
+        type: string
+        comment: "price change flag"
+      - name: PRICE_DROP_PERC
+        type: decimal(18,2)
+        comment: "price drop percentage"
+      - name: HERO_ASIN_FLAG
+        type: string
+        comment: "hero asin flag"
+      - name: PRIORITY_ORDER
+        type: decimal(38,0)
+        comment: "priority order"
+      - name: DAYS_IN_THIS_LIST
+        type: decimal(38,0)
+        comment: "days in this list"
+      - name: LAST_APPEARED_ON
+        type: timestamp
+        comment: "last appeared on"
+      - name: UNIT_VELOCITY
+        type: decimal(38,0)
+        comment: "unit velocity"
+      - name: REPLENISHMENT_CODE
+        type: string
+        comment: "replenishment code"
+      - name: RATING
+        type: decimal(18,1)
+        comment: "ratings"
+      - name: REVIEWS
+        type: decimal(18,0)
+        comment: "reviews"
+      - name: OFFER_PRICE_TREND
+        type: string
+        comment: "offer price trend"
+      - name: PROMO_TIMELINE_TREND
+        type: string
+        comment: "promo timeline trend"
+      - name: UNIT_SALES_TREND
+        type: string
+        comment: "unit sales trend"
+      - name: PRODUCT_URL
+        type: string
+        comment: "product url"
+      - name: OPEN_PO_QUANTITY
+        type: decimal(18,0)
+        comment: "open po quantity"
+      - name: TOTAL_ON_HAND_AND_ORDERED_INVENTORY
+        type: decimal(18,0)
+        comment: "total on hand and ordered inventory"
+      - name: WEEKLY_AVG_SHIPPED_UNITS
+        type: decimal(18,0)
+        comment: "weekly average shipped units"
+      - name: WEEKS_OF_COVERAGE
+        type: decimal(18,2)
+        comment: "weeks of coverage"
+      - name: OPPORUNITY_TO_BUY
+        type: decimal(18,0)
+        comment: "opporunity to buy"
+      - name: SKU_NO
+        type: string
+        comment: sku number"
+      - name: INTERNAL_KEY
+        type: string
+        comment: "internal key"
+      - name: BC_ASIN_LIST
+        type: string
+        comment: "bc asin list"
+      - name: BC_ASIN_TITLE_LIST
+        type: string
+        comment: "bc asin title list"
+      - name: UNITS_LEFT_FROM_PI
+        type: string
+        comment: "units left from pi"
+      - name: AVG_NEXT_4WEEKS_FORECAST
+        type: decimal(18,0)
+        comment: "average next 4 weeks forecast"
+      - name: AVG_WEEKLY_UNITS_SOLD_4WEEKS
+        type: decimal(18,0)
+        comment: "average weekly units sold 4 weeks"
+      - name: PO_COUNT_LAST_30DAYS
+        type: decimal(18,0)
+        comment: "po count last 30 days"
+      - name: EARLIEST_SHIP_DATE
+        type: timestamp
+        comment: "earliest ship date"
+      - name: REP_CODE
+        type: string
+        comment: "rep code"
+  - id: 2
+    tableName: client_catalog.dvt.impact_content_authority
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: ID
+        type: decimal(38,0)
+        comment: "id"
+        addNotNullConstraint: true
+      - name: IMPACT
+        type: decimal(38,4)
+        comment: "impact"
+  - id: 3
+    tableName: client_catalog.brands_base.question_data_archive
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: COMP_SKU
+        type: string
+        comment: "comp sku"
+      - name: COMP_NAME
+        type: string
+        comment: "comp name"
+      - name: QUESTION_KEY
+        type: string
+        comment: "question key"
+      - name: PRODUCT_URL
+        type: string
+        comment: "product url"
+      - name: PAGE_NUMBER
+        type: decimal(38,0)
+        comment: "page number"
+      - name: CRAWLED_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "crawled page count"
+      - name: TOTAL_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "total page count"
+      - name: MAX_PAGES
+        type: decimal(38,0)
+        comment: "max pages"
+      - name: ERROR_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "error page count"
+      - name: QUEUED_PAGE_COUNT
+        type: decimal(38,0)
+        comment: "queued page count"
+      - name: QUESTION
+        type: string
+        comment: "question"
+      - name: ANSWER
+        type: string
+        comment: "answer"
+      - name: ANSWER_DATE
+        type: timestamp
+        comment: "answer date"
+      - name: VOTE_COUNT
+        type: decimal(38,0)
+        comment: "vote count"
+      - name: ANSWERS_COUNT
+        type: decimal(38,0)
+        comment: "answers count"
+      - name: SCRAPE_DATE
+        type: timestamp
+        comment: "scrape date"
+      - name: SCRAPER_STATUS
+        type: string
+        comment: "scrape status"
+      - name: FEED_DATE
+        type: timestamp
+        comment: "feed date"
+      - name: QUESTION_LINK
+        type: string
+        comment: "question link"

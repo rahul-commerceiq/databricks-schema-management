@@ -1,0 +1,91 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.procter_and_gamble_data_integration.procter_and_gamble_pricing_v80
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer_product_id
+        type: STRING
+        comment:  "retailer product id"
+      - name: retailer_group_id
+        type: STRING
+        comment:  "retailer group id"
+      - name: retailer
+        type: STRING
+        comment:  "retailer"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment:  "gathered timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment:  "insert timestamp"
+      - name: retailer_product_name
+        type: STRING
+        comment:  "retailer product name"
+      - name: net_quantity 
+        type: STRING
+        comment:  "net quantity"
+      - name: price
+        type: STRING
+        comment:  "price"
+      - name: price_per_unit
+        type: STRING
+        comment:  "price per unit"
+      - name: promotion_text
+        type: STRING
+        comment:  "promotion text"
+      - name: image_count
+        type: INT
+        comment:  "image count"
+      - name: out_of_stock
+        type: STRING
+        comment:  "out of stock"
+      - name: subscription
+        type: STRING
+        comment:  "subscription"
+      - name: subscription_price
+        type: STRING
+        comment:  "subscription price"
+      - name: parsed_price
+        type: DOUBLE
+        comment:  "parsed price"
+      - name: parsed_price_per_unit
+        type: DOUBLE
+        comment:  "parsed price per unit"
+      - name: parsed_net_quantity
+        type: DOUBLE
+        comment:  "parsed net quantity"
+      - name: parsed_currency
+        type: STRING
+        comment:  "parsed currency"
+      - name: promotion_type
+        type: STRING
+        comment:  "promotion type"
+      - name: discount
+        type: DOUBLE
+        comment:  "discount"
+      - name: original_price
+        type: DOUBLE
+        comment:  "original price"
+      - name: promotion_price
+        type: DOUBLE
+        comment:  "promotion price"
+      - name: promotion_price_per_unit
+        type: DOUBLE
+        comment:  "promotion price per unit"
+      - name: buy_box_owner_name
+        type: STRING
+        comment:  "buy box owner name"
+      - name: buy_box_type
+        type: STRING
+        comment:  "buy box type"
+      - name: actual_seller_type
+        type: STRING
+        comment:  "actual seller type"
+      - name: labels
+        type: ARRAY<STRING>
+        comment:  "labels"
+      - name: country
+        type: STRING
+        comment:  "country"

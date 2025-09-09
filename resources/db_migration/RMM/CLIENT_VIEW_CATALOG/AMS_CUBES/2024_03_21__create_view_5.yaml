@@ -1,0 +1,265 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: |
+      create or replace view client_catalog.AMS_CUBES.BUDGET_PLANNER_DASHBOARD_VIEW_V2 as
+      WITH level_data AS (
+        SELECT
+          client_id,
+          level_number,
+          LEVEL_NAME AS level_type
+        FROM
+          client_catalog.ams_cubes.level_config
+        WHERE
+          level_number = (
+            SELECT
+              MAX(level_number)
+            FROM
+              client_catalog.ams_cubes.level_config
+          )
+      ),
+      view_data AS (
+        SELECT
+          level_data.*,
+          bp.feed_date AS FEED_DATE,
+          bp.level_1 AS LEVEL1_NAME,
+          bp.level_2 AS LEVEL2_NAME,
+          bp.level_3 AS LEVEL3_NAME,
+          bp.level_4 AS LEVEL4_NAME,
+          bp.level_5 AS LEVEL5_NAME,
+          bp.level_key AS LEVEL_ID,
+          bosp.spends AS ACTUAL_SPEND,
+          bp.planned_budget AS PLANNED_BUDGET,
+          bosp.pcogs AS PCOGS,
+          DATE_FORMAT(DATE_TRUNC('MONTH', bp.feed_date), 'MM/dd/yyyy') AS MONTH,
+          EXTRACT(
+            MONTH
+            FROM
+              bp.feed_date
+          ) AS MONTH_NUMBER,
+          EXTRACT(
+            YEAR
+            FROM
+              bp.feed_date
+          ) AS YEAR,
+          EXTRACT(
+            WEEK
+            FROM
+              bp.feed_date
+          ) AS WEEK_NUMBER,
+          (
+            SELECT
+              MIN(MAX_FEED_DATE)
+            FROM
+              client_catalog.brands_cubes.page_wise_min_max_feed_dates
+            WHERE
+              page = 'budget_planner_dashboard'
+              AND clientdetailsid = level_data.client_id
+          ) AS MAX_REPORT_DATE,
+          CASE
+            WHEN bp.feed_date > (
+              SELECT
+                MAX(MAX_FEED_DATE)
+              FROM
+                client_catalog.brands_cubes.page_wise_min_max_feed_dates
+              WHERE
+                page = 'budget_planner_dashboard'
+                AND clientdetailsid = level_data.client_id
+            ) THEN NULL
+            ELSE bp.planned_budget
+          END AS PLANNED_BUDGET_TILL_DATE
+        FROM
+          level_data
+          INNER JOIN client_catalog.aramus_ds.omni_budget_plan AS bp ON level_data.CLIENT_ID = bp.client_id
+          LEFT JOIN client_catalog.aramus_ds.budget_optimizer_level_spend_weights AS bosp ON bosp.client_id = level_data.CLIENT_ID
+          AND bosp.level_key = bp.level_key
+          AND bosp.feed_date = bp.feed_date
+      ),
+      view_data2 AS (
+        SELECT
+          view_data.*,
+          DATE_FORMAT(
+            min(to_date(feed_date)) OVER (PARTITION BY week_number, view_data.year),
+            'MM/dd/yyyy'
+          ) AS week
+        FROM
+          view_data
+      ),
+      combined_data as (
+        select
+          client_id :: integer AS CLIENT_ID,
+          feed_date,
+          level_number,
+          level_type,
+          level1_name,
+          level2_name,
+          level3_name,
+          level4_name,
+          level5_name,
+          level_id,
+          sum(ACTUAL_SPEND) as ACTUAL_SPEND,
+          sum(planned_budget) as planned_budget,
+          sum(pcogs) as pcogs,
+          any_value(month) as month,
+          any_value(month_number) as month_number,
+          any_value(year) as year,
+          any_value(week_number) as week_number,
+          any_value(week) as week,
+          any_value(max_report_date) as max_report_date,
+          sum(PLANNED_BUDGET_TILL_DATE) as PLANNED_BUDGET_TILL_DATE
+        from
+          view_data2
+        where
+          level_type is not null
+          and level_number is not null
+        group by
+          client_id,
+          feed_date,
+          level_number,
+          level_type,
+          level1_name,
+          level2_name,
+          level3_name,
+          level4_name,
+          level5_name,
+          level_id
+      )
+      SELECT
+        DISTINCT CLIENT_ID :: integer AS CLIENT_ID,
+        FEED_DATE,
+        LEVEL_ID,
+        LEVEL1_NAME,
+        LEVEL2_NAME,
+        LEVEL3_NAME,
+        LEVEL4_NAME,
+        LEVEL5_NAME,
+        LEVEL_TYPE,
+        LEVEL_NUMBER,
+        ACTUAL_SPEND,
+        PLANNED_BUDGET,
+        PCOGS,
+        MONTH,
+        MONTH_NUMBER,
+        YEAR,
+        WEEK_NUMBER,
+        WEEK,
+        MAX_REPORT_DATE,
+        PLANNED_BUDGET_TILL_DATE
+      FROM
+        combined_data
+  - id: 2
+    viewStatement:
+      create or replace view client_catalog.AMS_CUBES.CAMPAIGNS_BUDGET_COMBINED_V2_VIEW as 
+        (select distinct campaign_id, first_value(base_budget) IGNORE NULLS over (partition by campaign_id order by timestamp desc) 
+        as base_budget, first_value(campaign_status) IGNORE NULLS over (partition by campaign_id order by timestamp desc) as campaign_status, first_value(client_id) 
+        IGNORE NULLS over (partition by campaign_id order by timestamp desc) as client_id from client_catalog.ams_cubes.campaigns_budget_combined_V2)
+  - id: 3
+    viewStatement:
+      create or replace view client_catalog.AMS_CUBES.KEYWORDS_BIDS_COMBINED_V2_VIEW as 
+      (select distinct keyword_id, first_value(base_bid) IGNORE NULLS over (partition by keyword_id order by timestamp desc) as base_bid, first_value(status) 
+      IGNORE NULLS over (partition by keyword_id order by timestamp desc) as status, first_value(client_id) IGNORE NULLS over (partition by keyword_id order by timestamp desc) 
+      as client_id from client_catalog.ams_cubes.KEYWORDS_BIDS_COMBINED_v2)
+  - id: 4
+    viewStatement:
+      create or replace view client_catalog.DSP.LINE_ITEMS_METADATA_VIEW as 
+        (select LINE_ITEMS.CLIENT_ID, LINE_ITEMS.LINE_ITEM_ID, LINE_ITEMS.LINE_ITEM_TYPE, LINE_ITEMS.LINE_ITEM_NAME, LINE_ITEMS.SUPPLY_SOURCE_TARGETING, LINE_ITEMS.START_DATETIME, LINE_ITEMS.END_DATETIME, LINE_ITEMS.DELIVERY_STATUS, LINE_ITEMS.ORDER_ID, LINE_ITEMS.REPORT_DATE, SS_ID 
+        FROM client_Catalog.DSP.LINE_ITEMS_METADATA LINE_ITEMS LATERAL VIEW EXPLODE (LINE_ITEMS.SUPPLY_SOURCE_TARGETING) as SS_ID)
+  - id: 5
+    viewStatement:
+      create or replace view client_catalog.DSP.LINE_ITEMS_SEGMENT_METADATA_VIEW as 
+        (select LINE_ITEMS.CLIENT_ID, LINE_ITEMS.LINE_ITEM_ID, LINE_ITEMS.LINE_ITEM_TYPE, LINE_ITEMS.LINE_ITEM_NAME, LINE_ITEMS.SEGMENT_TARGETING_GROUP, LINE_ITEMS.START_DATETIME, LINE_ITEMS.END_DATETIME, LINE_ITEMS.DELIVERY_STATUS, LINE_ITEMS.ORDER_ID, LINE_ITEMS.REPORT_DATE, SEGMENT_ID 
+        FROM client_catalog.DSP.LINE_ITEMS_METADATA AS LINE_ITEMS LATERAL VIEW EXPLODE(LINE_ITEMS.SEGMENT_TARGETING_GROUP) as SEGMENT_ID)
+  - id: 6
+    viewStatement:
+      create or replace view client_catalog.AMS_CUBES.CAMPAIGNS_METADATA_V2_VIEW as 
+        select distinct campaign_id, 
+        first_value(campaign_name) ignore nulls over (partition by campaign_id order by timestamp desc) as campaign_name,
+        first_value(campaign_status) ignore nulls over (partition by campaign_id order by timestamp desc) as campaign_status,
+        first_value(campaign_type) ignore nulls over (partition by campaign_id order by timestamp desc) as campaign_type, 
+        first_value(client_id) ignore nulls over (partition by campaign_id order by timestamp desc) as client_id, 
+        first_value(clientdetailsid) ignore nulls over (partition by campaign_id order by timestamp desc) as clientdetailsid, 
+        first_value(creative_type) ignore nulls over (partition by campaign_id order by timestamp desc) as creative_type, 
+        first_value(end_date) ignore nulls over (partition by campaign_id order by timestamp desc) as end_date, 
+        first_value(portfolio_id) ignore nulls over (partition by campaign_id order by timestamp desc) as portfolio_id, 
+        first_value(portfolio_name) ignore nulls over (partition by campaign_id order by timestamp desc) as portfolio_name, 
+        first_value(portfolio_state) ignore nulls over (partition by campaign_id order by timestamp desc) as portfolio_state, 
+        first_value(profile_id) ignore nulls over (partition by campaign_id order by timestamp desc) as profile_id, 
+        first_value(profile_name) ignore nulls over (partition by campaign_id order by timestamp desc) as profile_name, 
+        first_value(serving_status) ignore nulls over (partition by campaign_id order by timestamp desc) as serving_status, 
+        first_value(start_date) ignore nulls over (partition by campaign_id order by timestamp desc) as start_date, 
+        first_value(state_latest) ignore nulls over (partition by campaign_id order by timestamp desc) as state_latest, 
+        first_value(tactic) ignore nulls over (partition by campaign_id order by timestamp desc) as tactic, 
+        first_value(targeting_type) ignore nulls over (partition by campaign_id order by timestamp desc) as targeting_type, 
+        first_value(budget_amount) ignore nulls over (partition by campaign_id order by timestamp desc) as budget_amount, 
+        first_value(daily_budget) ignore nulls over (partition by campaign_id order by timestamp desc) as daily_budget, 
+        first_value(suggested_budget) ignore nulls over (partition by campaign_id order by timestamp desc) as suggested_budget, 
+        first_value(base_budget) ignore nulls over (partition by campaign_id order by timestamp desc) as base_budget, 
+        first_value(is_value_from_base_logger) ignore nulls over (partition by campaign_id order by timestamp desc) as is_value_from_base_logger, 
+        first_value(current_budget) ignore nulls over (partition by campaign_id order by timestamp desc) as current_budget 
+        from client_catalog.ams_cubes.campaigns_metadata_v2
+  - id: 7
+    viewStatement:
+      create or replace view client_catalog.AMS_CUBES.KEYWORDS_METADATA_V2_VIEW as 
+        select distinct keyword_id, 
+        first_value(adgroup_id) ignore nulls over (partition by keyword_id order by timestamp desc) as adgroup_id, 
+        first_value(campaign_name) ignore nulls over (partition by keyword_id order by timestamp desc) as campaign_name, 
+        first_value(campaign_type) ignore nulls over (partition by keyword_id order by timestamp desc) as campaign_type, 
+        first_value(client_id) ignore nulls over (partition by keyword_id order by timestamp desc) as client_id, 
+        first_value(clientdetailsid) ignore nulls over (partition by keyword_id order by timestamp desc) as clientdetailsid, 
+        first_value(bid) ignore nulls over (partition by keyword_id order by timestamp desc) as bid, 
+        first_value(bid_range_start) ignore nulls over (partition by keyword_id order by timestamp desc) as bid_range_start, 
+        first_value(bid_range_end) ignore nulls over (partition by keyword_id order by timestamp desc) as bid_range_end, 
+        first_value(bid_suggested) ignore nulls over (partition by keyword_id order by timestamp desc) as bid_suggested, 
+        first_value(start_date) ignore nulls over (partition by keyword_id order by timestamp desc) as start_date, 
+        first_value(end_date) ignore nulls over (partition by keyword_id order by timestamp desc) as end_date, 
+        first_value(premium_bid_adjustment) ignore nulls over (partition by keyword_id order by timestamp desc) as premium_bid_adjustment,
+        first_value(campaign_last_updated_date) ignore nulls over (partition by keyword_id order by timestamp desc) as campaign_last_updated_date, 
+        first_value(search_text_id) ignore nulls over (partition by keyword_id order by timestamp desc) as search_text_id, 
+        first_value(keyword_text) ignore nulls over (partition by keyword_id order by timestamp desc) as keyword_text, 
+        first_value(match_type) ignore nulls over (partition by keyword_id order by timestamp desc) as match_type, 
+        first_value(tactic) ignore nulls over (partition by keyword_id order by timestamp desc) as tactic, 
+        first_value(targeting_type) ignore nulls over (partition by keyword_id order by timestamp desc) as targeting_type, 
+        first_value(keyword_type) ignore nulls over (partition by keyword_id order by timestamp desc) as keyword_type, 
+        first_value(profile_name) ignore nulls over (partition by keyword_id order by timestamp desc) as profile_name, 
+        first_value(client_flag) ignore nulls over (partition by keyword_id order by timestamp desc) as client_flag, 
+        first_value(creative_type) ignore nulls over (partition by keyword_id order by timestamp desc) as creative_type, 
+        first_value(portfolio_id) ignore nulls over (partition by keyword_id order by timestamp desc) as portfolio_id, 
+        first_value(state_latest) ignore nulls over (partition by keyword_id order by timestamp desc) as state_latest, 
+        first_value(keyword_serving_status_latest) ignore nulls over (partition by keyword_id order by timestamp desc) as keyword_serving_status_latest, 
+        first_value(portfolio_name) ignore nulls over (partition by keyword_id order by timestamp desc) as portfolio_name, 
+        first_value(portfolio_state) ignore nulls over (partition by keyword_id order by timestamp desc) as portfolio_state, 
+        first_value(budget_amount) ignore nulls over (partition by keyword_id order by timestamp desc) as budget_amount, 
+        first_value(base_budget) ignore nulls over (partition by keyword_id order by timestamp desc) as base_budget, 
+        first_value(base_bid) ignore nulls over (partition by keyword_id order by timestamp desc) as base_bid, 
+        first_value(is_value_from_base_logger) ignore nulls over (partition by keyword_id order by timestamp desc) as is_value_from_base_logger, first_value(adgroup_name) ignore nulls over (partition by keyword_id order by timestamp desc) as adgroup_name, 
+        first_value(last_bid_change_date) ignore nulls over (partition by keyword_id order by timestamp desc) as last_bid_change_date, first_value(current_bid) ignore nulls over (partition by keyword_id order by timestamp desc) as current_bid 
+        from client_catalog.ams_cubes.keywords_metadata_v2
+  - id: 8
+    viewStatement:
+        CREATE
+        OR REPLACE VIEW client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PIVOT_QTR as (
+          SELECT
+            client_id,
+            metric,
+            level_1,
+            level_2,
+            `QUARTER_TO_DATE` as QUATER_TO_DATE,
+            `QUARTER_MINUS_1` as QUATER_MINUS_1,
+            `QUARTER_MINUS_2` as QUATER_MINUS_2,
+            `QUARTER_MINUS_3` as QUATER_MINUS_3,
+            `QUARTER_MINUS_4` as QUATER_MINUS_4,
+            `QUARTER_MINUS_5` as QUATER_MINUS_5
+          FROM
+            client_catalog.ams_cubes.budget_reporting_campaign_unpivot_qtr PIVOT(
+              sum(metric_value) FOR timeperiod IN (
+                'QUARTER_TO_DATE',
+                'QUARTER_MINUS_1',
+                'QUARTER_MINUS_2',
+                'QUARTER_MINUS_3',
+                'QUARTER_MINUS_4',
+                'QUARTER_MINUS_5'
+              )
+            )
+          ORDER BY
+            METRIC
+        )

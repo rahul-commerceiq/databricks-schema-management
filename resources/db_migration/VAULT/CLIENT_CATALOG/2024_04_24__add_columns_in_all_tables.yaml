@@ -1,0 +1,62 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.vault_iq.deck_content
+    alterationType: add_column
+    column:
+      name: category_name
+      type: STRING
+  - id: 2
+    tableName: client_catalog.vault_iq.category_level_market_share_computed_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 3
+    tableName: client_catalog.vault_iq.category_retailer_level_market_share_computed_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 4
+    tableName: client_catalog.vault_iq.category_brand_movers_market_share_computed_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 5
+    tableName: client_catalog.vault_iq.category_brand_level_data_computed_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 6
+    tableName: client_catalog.vault_iq.category_brand_strength_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 7
+    tableName: client_catalog.vault_iq.category_theme_brand_share_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 8
+    tableName: client_catalog.vault_iq.category_price_bands_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 9
+    tableName: client_catalog.vault_iq.category_top_launches_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING
+  - id: 10
+    tableName: client_catalog.vault_iq.category_sku_price_bands_data
+    alterationType: add_column
+    column:
+      name: category_level
+      type: STRING

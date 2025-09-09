@@ -1,0 +1,56 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_view_catalog.target_cubes.campaign_keyword_workbench as
+      select *  from client_catalog.target_cubes.campaign_keyword_workbench
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 2
+    viewStatement:
+      create or replace view client_view_catalog.target_cubes.campaign_search_term_workbench as
+      select *  from client_catalog.target_cubes.campaign_search_term_workbench
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 3
+    viewStatement:
+      create or replace view client_view_catalog.target_cubes.product_line_item_latest as
+      select *  from client_catalog.target_cubes.product_line_item_latest
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 4
+    viewStatement:
+      create or replace view client_view_catalog.target_cubes.page_wise_min_max_feed_dates as
+      select *  from client_catalog.target_cubes.page_wise_min_max_feed_dates
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 5
+    viewStatement:
+      create or replace view client_view_catalog.target_cubes.criteo_search_terms_fact_table_custom_strategy_builder as
+      select *  from client_catalog.target_cubes.criteo_search_terms_fact_table_custom_strategy_builder
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 6
+    viewStatement:
+      create or replace view client_view_catalog.target_cubes.criteo_keywords_fact_table_custom_strategy_builder as
+      select *  from client_catalog.target_cubes.criteo_keywords_fact_table_custom_strategy_builder
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )

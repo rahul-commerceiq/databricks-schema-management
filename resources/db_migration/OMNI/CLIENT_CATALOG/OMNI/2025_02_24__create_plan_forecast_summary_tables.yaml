@@ -1,0 +1,69 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_metrics_performance_plan
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: client_id
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: feed_date
+        type: DATE
+        comment: "Unique identifier for feed_date"
+      - name: channel_originated
+        type: STRING
+        comment: "channel originated"
+      - name: retailer_distribution_type
+        type: STRING
+        comment: "Retailer defined distribution of product Ex: Sourcing/Manufacturing"
+      - name: metric_name
+        type: STRING
+        partitionColumn: true
+        comment: "metric name"
+      - name: metric_value
+        type: DECIMAL(38,0)
+        comment: "metric value plan/forecast/actuals"
+  - id: 2
+    tableName: client_catalog.omni.product_metrics_performance_benchmark
+    tableMetaData:
+        team: OMNI
+    columns:
+        - name: product_id
+          type: STRING
+          addNotNullConstraint: true
+          comment: "Unique identifier for product"
+        - name: client_id
+          type: DECIMAL(38,0)
+          partitionColumn: true
+          addNotNullConstraint: true
+          comment: "Unique identifier for Client"
+        - name: retailer_id
+          type: DECIMAL(38,0)
+          partitionColumn: true
+          addNotNullConstraint: true
+          comment: "Unique identifier for retailer"
+        - name: report_date
+          type: DATE
+          comment: "Unique identifier for report date"
+        - name: metric_name
+          type: STRING
+          partitionColumn: true
+          comment: "metric name"
+        - name: metric_value
+          type: DECIMAL(38,0)
+          comment: "metric value plan/forecast/actuals"
+        - name: benchmark_value
+          type: DECIMAL(38,0)
+          comment: "benchmark value"

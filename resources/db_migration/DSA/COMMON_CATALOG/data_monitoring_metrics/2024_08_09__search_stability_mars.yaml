@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.data_monitoring_metrics.search_stability_mars
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: clientId
+        type: STRING
+        comment: "clientId"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: metricName
+        type: STRING
+        comment: "metricName"
+      - name: metricValue
+        type: DOUBLE
+        comment: "metricValue"
+      - name: gatherTimestamp
+        type: TIMESTAMP
+        comment: "gatherTimestamp"
+      - name: sourceTableOwner
+        type: STRING
+        comment: "sourceTableOwner"
+      - name: metricType
+        type: STRING
+        comment: "metricType"
+      - name: insertTimestamp
+        type: TIMESTAMP
+        comment: "insertTimestamp"

@@ -1,0 +1,66 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.occ_sku_title_recommendations
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"   
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"  
+      - name: RUN_ID
+        type: DECIMAL(38, 0)
+        comment: "Run id for the category"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category for which recommendations are generated"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date on which recommendations are generated"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp of the entry"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "SKU for which recommendations are generated"
+      - name: SKU_TITLE
+        type: STRING
+        comment: "SKU title for which recommendations are generated"
+      - name: SEARCH_TERMS_ADDED
+        type: ARRAY<STRING>
+        comment: "List of search terms recommended to be incorporated in sku title"
+      - name: RECOMMENDATION_RANK
+        type: DECIMAL(38, 0)
+        comment: "Recommendation rank at sku level"
+      - name: RECOMMENDED_SKU_TITLE
+        type: STRING
+        comment: "Recommended SKU title after incorporating suggested search terms"
+      - name: RECOMMENDATION_EXPLANATION
+        type: MAP<STRING, STRING>
+        comment: "Reasoning of why the search terms were suggested to be incorporated in SKU title"
+      - name: RECOMMENDATION_METADATA
+        type: MAP<STRING, STRING>
+        comment: "Changes done to the original SKU title"
+      - name: SEARCH_TERM_METADATA
+        type: MAP<STRING, STRING>
+        comment: "Search terms properties"
+      - name: SKU_METADATA
+        type: MAP<STRING, STRING>
+        comment: "SKU properties"
+      - name: RELEVANCE_METADATA
+        type: MAP<STRING, STRING>
+        comment: "Relevance result of search term with each SKU properties"
+      - name: LLM_RESPONSE_METADATA
+        type: MAP<STRING, STRING>
+        comment: "LLM output of relevance check between search terms and SKU properties"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional Information" 

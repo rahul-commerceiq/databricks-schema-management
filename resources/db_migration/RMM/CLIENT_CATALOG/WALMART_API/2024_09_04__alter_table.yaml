@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 2
+    tableName: client_catalog.walmart_api.sponsored_video_profile_details
+    alterationType: add_column
+    column:
+      name: VIDEO_PROFILE_STATUS
+      type: STRING
+      comment: 'Status of video profile uploaded to ad group'

@@ -1,0 +1,131 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_order_forecast
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "walmart luminate client id"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which order forecast report was ingested"
+      - name: sugg_order_dt
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which order forecast was created"
+      - name: order_place_dt
+        type: DATE
+        comment: "The date that the order should be placed with the vendor."
+      - name: sched_arvl_dt
+        type: DATE
+        comment: "The shipment date recommended for the order to be delivered on time. This can be from the vendor or DC."
+      - name: store_dc_type
+        type: STRING
+        comment: "Identifies whether the business unit is a store or DC."
+      - name: store_nbr
+        type: STRING
+        comment: "The number that is assigned to a specific Distribution Center (DC)/Store"
+      - name: order_each_qty
+        type: INT
+        comment: "Units ordered, derived from vendor pack order quantity and vendor pack qty."
+      - name: dc_nbr
+        type: STRING
+        comment: "The number that is assigned to a specific Distribution Center (DC)"
+      - name: dc_nm
+        type: STRING
+        comment: "The name of the Distribution Center (DC). "
+      - name: dc_city_name
+        type: STRING
+        comment: "It is the name of the city in which the Distribution Center (DC) resides."
+      - name: state_province_code
+        type: STRING
+        comment: "The state or province code in which the Distribution Center (DC) or store resides."
+      - name: street_address_of_the_location
+        type: STRING
+        comment: "Street address of the warehouse location"
+      - name: dc_zip_code_or_postal_code
+        type: STRING
+        comment: "This is an identifier for geographic area for the purpose of delivering mail."
+      - name: store_nm
+        type: STRING
+        comment: "The most used store identifier. It is an essential store attribute for reporting."
+      - name: city_name
+        type: STRING
+        comment: "This is the name of the city in which the Distribution Center/store resides."
+      - name: state_or_province_code
+        type: STRING
+        comment: "The state or province code in which the Distribution Center (DC) or store resides."
+      - name: store_type_description
+        type: STRING
+        comment: "The descriptive text of the code identifying the type of physical building. G - General Office, R - Regular (Walmart), W – Warehouse"
+      - name: zip_code_or_postal_code
+        type: STRING
+        comment: "This is an identifier for geographic area for the purpose of delivering mail."
+      - name: region_nm
+        type: STRING
+        comment: "This is the name of the region for reporting."
+      - name: region_number
+        type: STRING
+        comment: "This is the number assigned to region. Regions are defined from 0 to 99"
+      - name: base_unit_retail_amount
+        type: DECIMAL(32,4)
+        comment: "The default selling price of an item and not the actual selling price."
+      - name: brand_nm
+        type: STRING
+        comment: "The brand name of an item supplied by the supplier during the item setup process. It is the name that the product is known, is displayed on the walmart.com website and is a necessary component of the search functionality."
+      - name: brand_id
+        type: STRING
+        comment: "A unique numeric identifier for the primary description of the product"
+      - name: catalog_item_id
+        type: STRING
+        comment: "walmart luminate catalog item id"
+      - name: item_name
+        type: STRING
+        comment: "The product long name, if available. If not, it takes the default short desc1. "
+      - name: item_order_eff_dt
+        type: DATE
+        comment: "This is the Date that an item becomes orderable at the store."
+      - name: item_replenishment_indicator
+        type: STRING
+        comment: "An item is replenishable if the item type is replenishable (33, 37, 11, 20, 22, 40 42 and 50) and the Item Replenishment Indicator is a “1”. If the indicator is set to a “0”, the stores will not be able to order this item."
+      - name: item_status_cd
+        type: STRING
+        comment: "The status of an item. Valid values are A=Active, I=Inactive, or D=Delete."
+      - name: item_type_code
+        type: STRING
+        comment: "The type of replenishment the item will typically use."
+      - name: product_description
+        type: STRING
+        comment: "Internationalized text descriptions of the product."
+      - name: mds_fam_id
+        type: STRING
+        comment: "Store Item ID"
+      - name: unit_cost_amount
+        type: DECIMAL(32,4)
+        comment: "Cost of the item from vendor. It is calculated as Warehouse Pack Unit Cost/ Warehouse Pack Quantity"
+      - name: wm_item_nbr
+        type: STRING
+        comment: "Walmart-assigned number to a specific piece of merchandise. It is the number that will be used on any purchase orders because its vendor specific. There may be multiple Item Numbers (ITEM_NBR) created for a single UPC."
+      - name: wm_upc_nbr
+        type: STRING
+        comment: "The Universal Product Code (UPC) number that is used to create a base item, and the base item is used to group all variant items. If the item is a base, then UPC and Base UPC will be the same. If the item is a variant, then UPC will be different from Base UPC."
+      - name: vendor_name
+        type: STRING
+        comment: "vendor name"
+      - name: vendor_number
+        type: STRING
+        comment: "vendor number"
+      - name: vendor_number_9_digit
+        type: STRING
+        comment: "9-digit Vendor Number is made up of: 6-digit Vendor Number, 2-digit Vendor Department Number, and 1-digit Vendor Sequence Number."
+      - name: vendor_stock_id
+        type: STRING
+        comment: "The vendors item number or a Walmart generated Vendor Stock ID. A vendor abbreviation is added to the Vendors item number to uniquely identify an item of merchandise."
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "creation time"

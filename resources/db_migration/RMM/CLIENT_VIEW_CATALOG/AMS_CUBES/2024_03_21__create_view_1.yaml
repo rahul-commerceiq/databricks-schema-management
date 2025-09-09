@@ -1,0 +1,594 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PIVOT AS (
+        SELECT
+          client_id,
+          metric,
+          asin,
+          `WEEK_MINUS_29` as WEEK_MINUS_29,
+          `WEEK_MINUS_33` as WEEK_MINUS_33,
+          `WEEK_MINUS_22` as WEEK_MINUS_22,
+          `WEEK_MINUS_40` as WEEK_MINUS_40,
+          `WEEK_MINUS_37` as WEEK_MINUS_37,
+          `WEEK_MINUS_16` as WEEK_MINUS_16,
+          `WEEK_MINUS_20` as WEEK_MINUS_20,
+          `WEEK_MINUS_8`as WEEK_MINUS_8,
+          `WEEK_MINUS_36` as WEEK_MINUS_36,
+          `WEEK_MINUS_3`as WEEK_MINUS_3,
+          `WEEK_MINUS_13` as WEEK_MINUS_13,
+          `WEEK_MINUS_19` as WEEK_MINUS_19,
+          `WEEK_MINUS_26` as WEEK_MINUS_26,
+          `WEEK_MINUS_4`as WEEK_MINUS_4,
+          `WEEK_MINUS_43` as WEEK_MINUS_43,
+          `WEEK_MINUS_14` as WEEK_MINUS_14,
+          `WEEK_MINUS_30` as WEEK_MINUS_30,
+          `WEEK_MINUS_1`as WEEK_MINUS_1,
+          `WEEK_MINUS_17` as WEEK_MINUS_17,
+          `WEEK_MINUS_35` as WEEK_MINUS_35,
+          `WEEK_MINUS_24` as WEEK_MINUS_24,
+          `WEEK_MINUS_7`as WEEK_MINUS_7,
+          `WEEK_MINUS_2`as WEEK_MINUS_2,
+          `WEEK_TO_DATE`as WEEK_TO_DATE,
+          `WEEK_MINUS_18` as WEEK_MINUS_18,
+          `WEEK_MINUS_42` as WEEK_MINUS_42,
+          `WEEK_MINUS_44` as WEEK_MINUS_44,
+          `WEEK_MINUS_49` as WEEK_MINUS_49,
+          `WEEK_MINUS_39` as WEEK_MINUS_39,
+          `WEEK_MINUS_52` as WEEK_MINUS_52,
+          `WEEK_MINUS_53` as WEEK_MINUS_53,
+          `WEEK_MINUS_34` as WEEK_MINUS_34,
+          `WEEK_MINUS_25` as WEEK_MINUS_25,
+          `WEEK_MINUS_32` as WEEK_MINUS_32,
+          `WEEK_MINUS_38` as WEEK_MINUS_38,
+          `WEEK_MINUS_21` as WEEK_MINUS_21,
+          `WEEK_MINUS_10` as WEEK_MINUS_10,
+          `WEEK_MINUS_31` as WEEK_MINUS_31,
+          `WEEK_MINUS_6`as WEEK_MINUS_6,
+          `WEEK_MINUS_5`as WEEK_MINUS_5,
+          `WEEK_MINUS_9`as WEEK_MINUS_9,
+          `WEEK_MINUS_27` as WEEK_MINUS_27,
+          `WEEK_MINUS_23` as WEEK_MINUS_23,
+          `WEEK_MINUS_48` as WEEK_MINUS_48,
+          `WEEK_MINUS_45` as WEEK_MINUS_45,
+          `WEEK_MINUS_51` as WEEK_MINUS_51,
+          `WEEK_MINUS_47` as WEEK_MINUS_47,
+          `WEEK_MINUS_41` as WEEK_MINUS_41,
+          `WEEK_MINUS_11` as WEEK_MINUS_11,
+          `WEEK_MINUS_15` as WEEK_MINUS_15,
+          `WEEK_MINUS_46` as WEEK_MINUS_46,
+          `WEEK_MINUS_28` as WEEK_MINUS_28,
+          `WEEK_MINUS_12` as WEEK_MINUS_12,
+          `WEEK_MINUS_50` as WEEK_MINUS_50
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_asin_unpivot PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'WEEK_MINUS_29',
+              'WEEK_MINUS_33',
+              'WEEK_MINUS_22',
+              'WEEK_MINUS_40',
+              'WEEK_MINUS_37',
+              'WEEK_MINUS_16',
+              'WEEK_MINUS_20',
+              'WEEK_MINUS_8',
+              'WEEK_MINUS_36',
+              'WEEK_MINUS_3',
+              'WEEK_MINUS_13',
+              'WEEK_MINUS_19',
+              'WEEK_MINUS_26',
+              'WEEK_MINUS_4',
+              'WEEK_MINUS_43',
+              'WEEK_MINUS_14',
+              'WEEK_MINUS_30',
+              'WEEK_MINUS_1',
+              'WEEK_MINUS_17',
+              'WEEK_MINUS_35',
+              'WEEK_MINUS_24',
+              'WEEK_MINUS_7',
+              'WEEK_MINUS_2',
+              'WEEK_TO_DATE',
+              'WEEK_MINUS_18',
+              'WEEK_MINUS_42',
+              'WEEK_MINUS_44',
+              'WEEK_MINUS_49',
+              'WEEK_MINUS_39',
+              'WEEK_MINUS_52',
+              'WEEK_MINUS_53',
+              'WEEK_MINUS_34',
+              'WEEK_MINUS_25',
+              'WEEK_MINUS_32',
+              'WEEK_MINUS_38',
+              'WEEK_MINUS_21',
+              'WEEK_MINUS_10',
+              'WEEK_MINUS_31',
+              'WEEK_MINUS_6',
+              'WEEK_MINUS_5',
+              'WEEK_MINUS_9',
+              'WEEK_MINUS_27',
+              'WEEK_MINUS_23',
+              'WEEK_MINUS_48',
+              'WEEK_MINUS_45',
+              'WEEK_MINUS_51',
+              'WEEK_MINUS_47',
+              'WEEK_MINUS_41',
+              'WEEK_MINUS_11',
+              'WEEK_MINUS_15',
+              'WEEK_MINUS_46',
+              'WEEK_MINUS_28',
+              'WEEK_MINUS_12',
+              'WEEK_MINUS_50'
+            )
+          ) 
+        ORDER BY
+          METRIC
+      )
+  - id: 2
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PIVOT_MONTHLY as (
+        SELECT
+          client_id,
+          metric,
+          asin,
+          `MONTH_MINUS_2` as MONTH_MINUS_2,
+          `MONTH_MINUS_6` as MONTH_MINUS_6,
+          `MONTH_MINUS_1` as MONTH_MINUS_1,
+          `MONTH_MINUS_9` as MONTH_MINUS_9,
+          `MONTH_MINUS_5` as MONTH_MINUS_5,
+          `MONTH_MINUS_8` as MONTH_MINUS_8,
+          `MONTH_MINUS_4` as MONTH_MINUS_4,
+          `MONTH_MINUS_7` as MONTH_MINUS_7,
+          `MONTH_MINUS_3` as MONTH_MINUS_3,
+          `MONTH_TO_DATE` as MONTH_TO_DATE,
+          `MONTH_MINUS_10` as MONTH_MINUS_10,
+          `MONTH_MINUS_11` as MONTH_MINUS_11,
+          `MONTH_MINUS_12` as MONTH_MINUS_12,
+          `MONTH_MINUS_13` as MONTH_MINUS_13
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_asin_unpivot_monthly PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'MONTH_MINUS_2',
+              'MONTH_MINUS_6',
+              'MONTH_MINUS_1',
+              'MONTH_MINUS_9',
+              'MONTH_MINUS_5',
+              'MONTH_MINUS_8',
+              'MONTH_MINUS_4',
+              'MONTH_MINUS_7',
+              'MONTH_MINUS_3',
+              'MONTH_TO_DATE',
+              'MONTH_MINUS_10',
+              'MONTH_MINUS_11',
+              'MONTH_MINUS_12',
+              'MONTH_MINUS_13'
+            )
+          ) 
+        ORDER BY
+          METRIC
+      )
+  - id: 3
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.AMS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT_QTR as (
+        SELECT
+          client_id,
+          metric,
+          asin,
+          `QUARTER_TO_DATE` as QUATER_TO_DATE,
+          `QUARTER_MINUS_1` as QUATER_MINUS_1,
+          `QUARTER_MINUS_2` as QUATER_MINUS_2,
+          `QUARTER_MINUS_3` as QUATER_MINUS_3,
+          `QUARTER_MINUS_4` as QUATER_MINUS_4,
+          `QUARTER_MINUS_5` as QUATER_MINUS_5
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_asin_unpivot_qtr PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'QUARTER_TO_DATE',
+              'QUARTER_MINUS_1',
+              'QUARTER_MINUS_2',
+              'QUARTER_MINUS_3',
+              'QUARTER_MINUS_4',
+              'QUARTER_MINUS_5'
+            )
+          ) 
+        ORDER BY
+          METRIC
+      )
+  - id: 4
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PY_PIVOT as (
+        SELECT
+          client_id,
+          metric,
+          asin,
+          `WEEK_MINUS_29` as WEEK_MINUS_29,
+          `WEEK_MINUS_33` as WEEK_MINUS_33,
+          `WEEK_MINUS_22` as WEEK_MINUS_22,
+          `WEEK_MINUS_40` as WEEK_MINUS_40,
+          `WEEK_MINUS_37` as WEEK_MINUS_37,
+          `WEEK_MINUS_16` as WEEK_MINUS_16,
+          `WEEK_MINUS_20` as WEEK_MINUS_20,
+          `WEEK_MINUS_8`as WEEK_MINUS_8,
+          `WEEK_MINUS_36` as WEEK_MINUS_36,
+          `WEEK_MINUS_3`as WEEK_MINUS_3,
+          `WEEK_MINUS_13` as WEEK_MINUS_13,
+          `WEEK_MINUS_19` as WEEK_MINUS_19,
+          `WEEK_MINUS_26` as WEEK_MINUS_26,
+          `WEEK_MINUS_4`as WEEK_MINUS_4,
+          `WEEK_MINUS_43` as WEEK_MINUS_43,
+          `WEEK_MINUS_14` as WEEK_MINUS_14,
+          `WEEK_MINUS_30` as WEEK_MINUS_30,
+          `WEEK_MINUS_1`as WEEK_MINUS_1,
+          `WEEK_MINUS_17` as WEEK_MINUS_17,
+          `WEEK_MINUS_35` as WEEK_MINUS_35,
+          `WEEK_MINUS_24` as WEEK_MINUS_24,
+          `WEEK_MINUS_7`as WEEK_MINUS_7,
+          `WEEK_MINUS_2`as WEEK_MINUS_2,
+          `WEEK_TO_DATE`as WEEK_TO_DATE,
+          `WEEK_MINUS_18` as WEEK_MINUS_18,
+          `WEEK_MINUS_42` as WEEK_MINUS_42,
+          `WEEK_MINUS_44` as WEEK_MINUS_44,
+          `WEEK_MINUS_49` as WEEK_MINUS_49,
+          `WEEK_MINUS_39` as WEEK_MINUS_39,
+          `WEEK_MINUS_52` as WEEK_MINUS_52,
+          `WEEK_MINUS_53` as WEEK_MINUS_53,
+          `WEEK_MINUS_34` as WEEK_MINUS_34,
+          `WEEK_MINUS_25` as WEEK_MINUS_25,
+          `WEEK_MINUS_32` as WEEK_MINUS_32,
+          `WEEK_MINUS_38` as WEEK_MINUS_38,
+          `WEEK_MINUS_21` as WEEK_MINUS_21,
+          `WEEK_MINUS_10` as WEEK_MINUS_10,
+          `WEEK_MINUS_31` as WEEK_MINUS_31,
+          `WEEK_MINUS_6`as WEEK_MINUS_6,
+          `WEEK_MINUS_5`as WEEK_MINUS_5,
+          `WEEK_MINUS_9`as WEEK_MINUS_9,
+          `WEEK_MINUS_27` as WEEK_MINUS_27,
+          `WEEK_MINUS_23` as WEEK_MINUS_23,
+          `WEEK_MINUS_48` as WEEK_MINUS_48,
+          `WEEK_MINUS_45` as WEEK_MINUS_45,
+          `WEEK_MINUS_51` as WEEK_MINUS_51,
+          `WEEK_MINUS_47` as WEEK_MINUS_47,
+          `WEEK_MINUS_41` as WEEK_MINUS_41,
+          `WEEK_MINUS_11` as WEEK_MINUS_11,
+          `WEEK_MINUS_15` as WEEK_MINUS_15,
+          `WEEK_MINUS_46` as WEEK_MINUS_46,
+          `WEEK_MINUS_28` as WEEK_MINUS_28,
+          `WEEK_MINUS_12` as WEEK_MINUS_12,
+          `WEEK_MINUS_50` as WEEK_MINUS_50
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_asin_py_unpivot PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'WEEK_MINUS_29',
+              'WEEK_MINUS_33',
+              'WEEK_MINUS_22',
+              'WEEK_MINUS_40',
+              'WEEK_MINUS_37',
+              'WEEK_MINUS_16',
+              'WEEK_MINUS_20',
+              'WEEK_MINUS_8',
+              'WEEK_MINUS_36',
+              'WEEK_MINUS_3',
+              'WEEK_MINUS_13',
+              'WEEK_MINUS_19',
+              'WEEK_MINUS_26',
+              'WEEK_MINUS_4',
+              'WEEK_MINUS_43',
+              'WEEK_MINUS_14',
+              'WEEK_MINUS_30',
+              'WEEK_MINUS_1',
+              'WEEK_MINUS_17',
+              'WEEK_MINUS_35',
+              'WEEK_MINUS_24',
+              'WEEK_MINUS_7',
+              'WEEK_MINUS_2',
+              'WEEK_TO_DATE',
+              'WEEK_MINUS_18',
+              'WEEK_MINUS_42',
+              'WEEK_MINUS_44',
+              'WEEK_MINUS_49',
+              'WEEK_MINUS_39',
+              'WEEK_MINUS_52',
+              'WEEK_MINUS_53',
+              'WEEK_MINUS_34',
+              'WEEK_MINUS_25',
+              'WEEK_MINUS_32',
+              'WEEK_MINUS_38',
+              'WEEK_MINUS_21',
+              'WEEK_MINUS_10',
+              'WEEK_MINUS_31',
+              'WEEK_MINUS_6',
+              'WEEK_MINUS_5',
+              'WEEK_MINUS_9',
+              'WEEK_MINUS_27',
+              'WEEK_MINUS_23',
+              'WEEK_MINUS_48',
+              'WEEK_MINUS_45',
+              'WEEK_MINUS_51',
+              'WEEK_MINUS_47',
+              'WEEK_MINUS_41',
+              'WEEK_MINUS_11',
+              'WEEK_MINUS_15',
+              'WEEK_MINUS_46',
+              'WEEK_MINUS_28',
+              'WEEK_MINUS_12',
+              'WEEK_MINUS_50'
+            )
+          )
+        ORDER BY
+          METRIC
+      )
+  - id: 5
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PY_PIVOT_MONTHLY as (
+        SELECT
+          client_id,
+          metric,
+          asin,
+          `MONTH_MINUS_2` as MONTH_MINUS_2,
+          `MONTH_MINUS_6` as MONTH_MINUS_6,
+          `MONTH_MINUS_1` as MONTH_MINUS_1,
+          `MONTH_MINUS_9` as MONTH_MINUS_9,
+          `MONTH_MINUS_5` as MONTH_MINUS_5,
+          `MONTH_MINUS_8` as MONTH_MINUS_8,
+          `MONTH_MINUS_4` as MONTH_MINUS_4,
+          `MONTH_MINUS_7` as MONTH_MINUS_7,
+          `MONTH_MINUS_3` as MONTH_MINUS_3,
+          `MONTH_TO_DATE` as MONTH_TO_DATE,
+          `MONTH_MINUS_10` as MONTH_MINUS_10,
+          `MONTH_MINUS_11` as MONTH_MINUS_11,
+          `MONTH_MINUS_12` as MONTH_MINUS_12,
+          `MONTH_MINUS_13` as MONTH_MINUS_13
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_asin_py_unpivot_monthly PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'MONTH_MINUS_2',
+              'MONTH_MINUS_6',
+              'MONTH_MINUS_1',
+              'MONTH_MINUS_9',
+              'MONTH_MINUS_5',
+              'MONTH_MINUS_8',
+              'MONTH_MINUS_4',
+              'MONTH_MINUS_7',
+              'MONTH_MINUS_3',
+              'MONTH_TO_DATE',
+              'MONTH_MINUS_10',
+              'MONTH_MINUS_11',
+              'MONTH_MINUS_12',
+              'MONTH_MINUS_13'
+            )
+          )
+        ORDER BY
+          METRIC
+      )
+  - id: 6
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_ASIN_PY_PIVOT_QTR as (
+        SELECT
+          client_id,
+          metric,
+          asin,
+          `QUARTER_TO_DATE` as QUATER_TO_DATE,
+          `QUARTER_MINUS_1` as QUATER_MINUS_1,
+          `QUARTER_MINUS_2` as QUATER_MINUS_2,
+          `QUARTER_MINUS_3` as QUATER_MINUS_3,
+          `QUARTER_MINUS_4` as QUATER_MINUS_4,
+          `QUARTER_MINUS_5` as QUATER_MINUS_5
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_asin_py_unpivot_qtr PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'QUARTER_TO_DATE',
+              'QUARTER_MINUS_1',
+              'QUARTER_MINUS_2',
+              'QUARTER_MINUS_3',
+              'QUARTER_MINUS_4',
+              'QUARTER_MINUS_5'
+            )
+          )
+        ORDER BY
+          METRIC
+      )
+  - id: 7
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_PIVOT as (
+        SELECT
+          client_id,
+          metric,
+          level_1,
+          level_2,
+          `WEEK_MINUS_29` as WEEK_MINUS_29,
+          `WEEK_MINUS_33` as WEEK_MINUS_33,
+          `WEEK_MINUS_22` as WEEK_MINUS_22,
+          `WEEK_MINUS_40` as WEEK_MINUS_40,
+          `WEEK_MINUS_37` as WEEK_MINUS_37,
+          `WEEK_MINUS_16` as WEEK_MINUS_16,
+          `WEEK_MINUS_20` as WEEK_MINUS_20,
+          `WEEK_MINUS_8`as WEEK_MINUS_8,
+          `WEEK_MINUS_36` as WEEK_MINUS_36,
+          `WEEK_MINUS_3`as WEEK_MINUS_3,
+          `WEEK_MINUS_13` as WEEK_MINUS_13,
+          `WEEK_MINUS_19` as WEEK_MINUS_19,
+          `WEEK_MINUS_26` as WEEK_MINUS_26,
+          `WEEK_MINUS_4`as WEEK_MINUS_4,
+          `WEEK_MINUS_43` as WEEK_MINUS_43,
+          `WEEK_MINUS_14` as WEEK_MINUS_14,
+          `WEEK_MINUS_30` as WEEK_MINUS_30,
+          `WEEK_MINUS_1`as WEEK_MINUS_1,
+          `WEEK_MINUS_17` as WEEK_MINUS_17,
+          `WEEK_MINUS_35` as WEEK_MINUS_35,
+          `WEEK_MINUS_24` as WEEK_MINUS_24,
+          `WEEK_MINUS_7`as WEEK_MINUS_7,
+          `WEEK_MINUS_2`as WEEK_MINUS_2,
+          `WEEK_TO_DATE`as WEEK_TO_DATE,
+          `WEEK_MINUS_18` as WEEK_MINUS_18,
+          `WEEK_MINUS_42` as WEEK_MINUS_42,
+          `WEEK_MINUS_44` as WEEK_MINUS_44,
+          `WEEK_MINUS_49` as WEEK_MINUS_49,
+          `WEEK_MINUS_39` as WEEK_MINUS_39,
+          `WEEK_MINUS_52` as WEEK_MINUS_52,
+          `WEEK_MINUS_53` as WEEK_MINUS_53,
+          `WEEK_MINUS_34` as WEEK_MINUS_34,
+          `WEEK_MINUS_25` as WEEK_MINUS_25,
+          `WEEK_MINUS_32` as WEEK_MINUS_32,
+          `WEEK_MINUS_38` as WEEK_MINUS_38,
+          `WEEK_MINUS_21` as WEEK_MINUS_21,
+          `WEEK_MINUS_10` as WEEK_MINUS_10,
+          `WEEK_MINUS_31` as WEEK_MINUS_31,
+          `WEEK_MINUS_6`as WEEK_MINUS_6,
+          `WEEK_MINUS_5`as WEEK_MINUS_5,
+          `WEEK_MINUS_9`as WEEK_MINUS_9,
+          `WEEK_MINUS_27` as WEEK_MINUS_27,
+          `WEEK_MINUS_23` as WEEK_MINUS_23,
+          `WEEK_MINUS_48` as WEEK_MINUS_48,
+          `WEEK_MINUS_45` as WEEK_MINUS_45,
+          `WEEK_MINUS_51` as WEEK_MINUS_51,
+          `WEEK_MINUS_47` as WEEK_MINUS_47,
+          `WEEK_MINUS_41` as WEEK_MINUS_41,
+          `WEEK_MINUS_11` as WEEK_MINUS_11,
+          `WEEK_MINUS_15` as WEEK_MINUS_15,
+          `WEEK_MINUS_46` as WEEK_MINUS_46,
+          `WEEK_MINUS_28` as WEEK_MINUS_28,
+          `WEEK_MINUS_12` as WEEK_MINUS_12,
+          `WEEK_MINUS_50` as WEEK_MINUS_50
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_unpivot PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'WEEK_MINUS_29',
+              'WEEK_MINUS_33',
+              'WEEK_MINUS_22',
+              'WEEK_MINUS_40',
+              'WEEK_MINUS_37',
+              'WEEK_MINUS_16',
+              'WEEK_MINUS_20',
+              'WEEK_MINUS_8',
+              'WEEK_MINUS_36',
+              'WEEK_MINUS_3',
+              'WEEK_MINUS_13',
+              'WEEK_MINUS_19',
+              'WEEK_MINUS_26',
+              'WEEK_MINUS_4',
+              'WEEK_MINUS_43',
+              'WEEK_MINUS_14',
+              'WEEK_MINUS_30',
+              'WEEK_MINUS_1',
+              'WEEK_MINUS_17',
+              'WEEK_MINUS_35',
+              'WEEK_MINUS_24',
+              'WEEK_MINUS_7',
+              'WEEK_MINUS_2',
+              'WEEK_TO_DATE',
+              'WEEK_MINUS_18',
+              'WEEK_MINUS_42',
+              'WEEK_MINUS_44',
+              'WEEK_MINUS_49',
+              'WEEK_MINUS_39',
+              'WEEK_MINUS_52',
+              'WEEK_MINUS_53',
+              'WEEK_MINUS_34',
+              'WEEK_MINUS_25',
+              'WEEK_MINUS_32',
+              'WEEK_MINUS_38',
+              'WEEK_MINUS_21',
+              'WEEK_MINUS_10',
+              'WEEK_MINUS_31',
+              'WEEK_MINUS_6',
+              'WEEK_MINUS_5',
+              'WEEK_MINUS_9',
+              'WEEK_MINUS_27',
+              'WEEK_MINUS_23',
+              'WEEK_MINUS_48',
+              'WEEK_MINUS_45',
+              'WEEK_MINUS_51',
+              'WEEK_MINUS_47',
+              'WEEK_MINUS_41',
+              'WEEK_MINUS_11',
+              'WEEK_MINUS_15',
+              'WEEK_MINUS_46',
+              'WEEK_MINUS_28',
+              'WEEK_MINUS_12',
+              'WEEK_MINUS_50'
+            )
+          )
+        ORDER BY
+          METRIC
+      )
+  - id: 8
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_PIVOT_MONTHLY as (
+        SELECT
+          client_id,
+          metric,
+          level_1,
+          level_2,
+          `MONTH_MINUS_2` as MONTH_MINUS_2,
+          `MONTH_MINUS_6` as MONTH_MINUS_6,
+          `MONTH_MINUS_1` as MONTH_MINUS_1,
+          `MONTH_MINUS_9` as MONTH_MINUS_9,
+          `MONTH_MINUS_5` as MONTH_MINUS_5,
+          `MONTH_MINUS_8` as MONTH_MINUS_8,
+          `MONTH_MINUS_4` as MONTH_MINUS_4,
+          `MONTH_MINUS_7` as MONTH_MINUS_7,
+          `MONTH_MINUS_3` as MONTH_MINUS_3,
+          `MONTH_TO_DATE` as MONTH_TO_DATE,
+          `MONTH_MINUS_10` as MONTH_MINUS_10,
+          `MONTH_MINUS_11` as MONTH_MINUS_11,
+          `MONTH_MINUS_12` as MONTH_MINUS_12,
+          `MONTH_MINUS_13` as MONTH_MINUS_13
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_unpivot_monthly PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'MONTH_MINUS_2',
+              'MONTH_MINUS_6',
+              'MONTH_MINUS_1',
+              'MONTH_MINUS_9',
+              'MONTH_MINUS_5',
+              'MONTH_MINUS_8',
+              'MONTH_MINUS_4',
+              'MONTH_MINUS_7',
+              'MONTH_MINUS_3',
+              'MONTH_TO_DATE',
+              'MONTH_MINUS_10',
+              'MONTH_MINUS_11',
+              'MONTH_MINUS_12',
+              'MONTH_MINUS_13'
+            )
+          )
+        ORDER BY
+          METRIC
+      )
+  - id: 9
+    viewStatement: 
+      CREATE
+      OR REPLACE VIEW client_catalog.ams_cubes.AMS_CAMPAIGNS_PIVOT_QTR as (
+        SELECT
+          client_id,
+          metric,
+          level_1,
+          level_2,
+          `QUARTER_TO_DATE` as QUATER_TO_DATE,
+          `QUARTER_MINUS_1` as QUATER_MINUS_1,
+          `QUARTER_MINUS_2` as QUATER_MINUS_2,
+          `QUARTER_MINUS_3` as QUATER_MINUS_3,
+          `QUARTER_MINUS_4` as QUATER_MINUS_4,
+          `QUARTER_MINUS_5` as QUATER_MINUS_5
+        FROM
+          client_catalog.ams_cubes.ams_campaigns_unpivot_qtr PIVOT(
+            sum(metric_value) FOR timeperiod IN (
+              'QUARTER_TO_DATE',
+              'QUARTER_MINUS_1',
+              'QUARTER_MINUS_2',
+              'QUARTER_MINUS_3',
+              'QUARTER_MINUS_4',
+              'QUARTER_MINUS_5'
+            )
+          )
+        ORDER BY
+          METRIC
+      )
+  

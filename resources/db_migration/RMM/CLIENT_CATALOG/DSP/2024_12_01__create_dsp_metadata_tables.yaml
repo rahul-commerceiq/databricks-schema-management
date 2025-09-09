@@ -1,0 +1,443 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.dspCampaignsList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: budget_caps
+        type: ARRAY<STRUCT<amount DECIMAL(38, 10), currency_code STRING, recurrence_time_period STRING>>
+        comment: "Budget Caps"
+      - name: campaign_id
+        type: STRING
+        comment: "Campaign Id"
+      - name: creation_date_time
+        type: TIMESTAMP
+        comment: "Campaign Creation Date and Time"
+      - name: comments
+        type: STRING
+        comment: "Comments on the campaign"
+      - name: delivery_status
+        type: STRING
+        comment: "Campaign delivery status"
+      - name: end_date_time
+        type: TIMESTAMP
+        comment: "Campaign End Date and Time"
+      - name: fees
+        type: STRUCT<agency_fee_percentage DECIMAL(38, 10)>
+        comment: "Campaign Fees"
+      - name: flights
+        type: ARRAY<STRUCT<budget_amount DECIMAL(38, 10), currency_code STRING, end_date_time TIMESTAMP, flight_id STRING, start_date_time TIMESTAMP>>
+        comment: "Campaign Flights"
+      - name: frequencies
+        type: ARRAY<STRUCT<frequency_type STRING, max_impressions INT, time_unit STRING, time_unit_count INT, level_type STRING>>
+        comment: "Frequency Cap Settings"
+      - name: last_updated_date_time
+        type: TIMESTAMP
+        comment: "Last Updated Date and Time"
+      - name: name
+        type: STRING
+        comment: "Campaign Name"
+      - name: optimization
+        type: STRUCT<automate_bid_allocation BOOLEAN, automate_budget_allocation BOOLEAN, automated_ad_group_creation_settings STRUCT<performance_plus STRUCT<inventory_types ARRAY<STRING>>>, bid_strategy STRING, goal_setting STRUCT<target_kpi DECIMAL(38, 10), goal STRING, kpi STRING, currency_code STRING>>
+        comment: "Optimization settings"
+      - name: purchase_order_number
+        type: STRING
+        comment: "Purchase Order Number"
+      - name: start_date_time
+        type: TIMESTAMP
+        comment: "Campaign Start Date and Time"
+      - name: state
+        type: STRING
+        comment: "Campaign State"
+      - name: targets_amazon_deal
+        type: BOOLEAN
+        comment: "Indicates if the campaign targets Amazon deals"
+  - id: 2
+    tableName: client_catalog.dsp.dspAdgroupsList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: adgroup_id
+        type: STRING
+        comment: "Ad Group Id"
+      - name: comments
+        type: STRING
+        comment: "Comments on the Ad Group"
+      - name: advertised_product_category_ids
+        type: ARRAY<STRING>
+        comment: "Advertised Product Category IDs"
+      - name: bid
+        type: STRUCT<base_bid DECIMAL(10, 8), max_average_cpm DECIMAL(10, 8), currency_code STRING>
+        comment: "Bid settings"
+      - name: budget_amount
+        type: DECIMAL(10, 8)
+        comment: "Budget Amount"
+      - name: budget_caps
+        type: ARRAY<STRUCT<amount DECIMAL(10, 8), recurrence_time_period STRING, currency_code STRING>>
+        comment: "Budget caps for the Ad Group"
+      - name: campaign_id
+        type: STRING
+        comment: "Campaign Id"
+      - name: purchase_order_number
+        type: STRING
+        comment: "Purchase Order Number"
+      - name: creation_date_time
+        type: TIMESTAMP
+        comment: "Creation Date and Time"
+      - name: creative_rotation_type
+        type: STRING
+        comment: "Creative Rotation Type"
+      - name: delivery_status
+        type: STRING
+        comment: "Delivery Status"
+      - name: end_date_time
+        type: TIMESTAMP
+        comment: "End Date and Time"
+      - name: fees
+        type: ARRAY<STRUCT<third_party_provider STRING, add_to_budget_spent_amount BOOLEAN, fee_type STRING, fee_value DECIMAL(10, 8), fee_value_type STRING, currency_code STRING>>
+        comment: "Fees associated with the Ad Group"
+      - name: frequencies
+        type: ARRAY<STRUCT<max_impressions DECIMAL(10, 8), level_type STRING, time_unit_count DECIMAL(10, 8), time_unit STRING, frequency_type STRING>>
+        comment: "Frequency settings"
+      - name: inventory_type
+        type: STRING
+        comment: "Inventory Type"
+      - name: last_updated_date_time
+        type: TIMESTAMP
+        comment: "Last Updated Date and Time"
+      - name: name
+        type: STRING
+        comment: "Ad Group Name"
+      - name: optimization
+        type: STRUCT<automate_budget_allocation BOOLEAN, bid_strategy STRING>
+        comment: "Optimization settings"
+      - name: pacing
+        type: STRUCT<catch_up_boost_percentage DECIMAL(10,8), delivery_profile STRING>
+        comment: "Pacing settings"
+      - name: start_date_time
+        type: TIMESTAMP
+        comment: "Start Date and Time"
+      - name: state
+        type: STRING
+        comment: "Ad Group State"
+      - name: targeting_settings
+        type: STRUCT<site_language STRING, video_completion_tier STRING, amazon_viewability STRUCT<include_unmeasurable_impressions BOOLEAN, viewability_tier STRING>, time_zone_type STRING, default_audience_targeting_match_type STRING, user_location STRING, user_location_signal STRING, targeted_pg_deal_id STRING, enable_language_targeting BOOLEAN>
+        comment: "Targeting settings for the Ad Group"
+  - id: 3
+    tableName: client_catalog.dsp.dspAdCreativesList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: ad_creative_id
+        type: STRING
+        comment: "Ad Creative Id"
+      - name: created_date_time
+        type: TIMESTAMP
+        comment: "Creation Date and Time of the Ad Creative"
+      - name: last_updated_date_time
+        type: TIMESTAMP
+        comment: "Last Updated Date and Time of the Ad Creative"
+      - name: name
+        type: STRING
+        comment: "Ad Creative Name"
+      - name: language
+        type: STRING
+        comment: "Language of the Ad Creative"
+      - name: country
+        type: STRING
+        comment: "Country associated with the Ad Creative"
+      - name: external_id
+        type: STRING
+        comment: "External Id"
+      - name: hosted_type
+        type: STRING
+        comment: "Hosted Type"
+      - name: accessibility_text
+        type: STRING
+        comment: "Accessibility Text"
+      - name: ad_creative_attributes
+        type: ARRAY<STRING>
+        comment: "Ad Creative Attributes"
+      - name: ad_creative_format_properties
+        type: VARIANT
+        comment: "Ad Creative Format Properties"
+      - name: ad_choices_position
+        type: STRING
+        comment: "Ad Choices Position"
+      - name: ad_creative_categories
+        type: ARRAY<STRING>
+        comment: "Ad Creative Categories"
+      - name: additional_html
+        type: STRING
+        comment: "Additional HTML content for the Ad Creative"
+  - id: 4
+    tableName: client_catalog.dsp.dspAdvertisedProductCategories_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: id
+        type: STRING
+        comment: "Category Id"
+      - name: name
+        type: STRING
+        comment: "Category Name"
+      - name: parent_id
+        type: STRING
+        comment: "Parent Category Id"
+  - id: 5
+    tableName: client_catalog.dsp.dspInventorySourceDealsList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: id
+        type: STRING
+        comment: "Category Id"
+      - name: name
+        type: STRING
+        comment: "Category Name"
+      - name: inventory_type
+        type: STRING
+        comment: "Inventory Type"
+      - name: deal_price
+        type: STRUCT<amount DECIMAL(10, 8), currency STRING, price_type STRING>
+        comment: "Deal Price Details"
+      - name: deal_budget
+        type: STRUCT<amount DECIMAL(10, 8), currency STRING>
+        comment: "Deal Budget Details"
+      - name: deal_status
+        type: STRING
+        comment: "Status of the Deal"
+      - name: marketplace_deal
+        type: BOOLEAN
+        comment: "Indicates if the deal is a marketplace deal"
+      - name: recommended_deal
+        type: BOOLEAN
+        comment: "Indicates if the deal is recommended"
+      - name: external_deal_id
+        type: STRING
+        comment: "External Deal Id"
+      - name: deal_type
+        type: STRING
+        comment: "Type of the Deal"
+      - name: publisher_name
+        type: STRING
+        comment: "Name of the Publisher"
+      - name: start_date_time
+        type: TIMESTAMP
+        comment: "Deal Start Date and Time"
+      - name: end_date_time
+        type: TIMESTAMP
+        comment: "Deal End Date and Time"
+      - name: exchange_id
+        type: STRING
+        comment: "Exchange Id"
+      - name: targeted_pg_deal
+        type: STRING
+        comment: "Targeted PG Deal"
+  - id: 6
+    tableName: client_catalog.dsp.dspCreativeAssociationsList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: ad_creative_id
+        type: STRING
+        comment: "Ad Creative Id"
+      - name: ad_group_id
+        type: STRING
+        comment: "Ad Group Id"
+      - name: ad_creative_name
+        type: STRING
+        comment: "Ad Creative Name"
+      - name: state
+        type: STRING
+        comment: "State of the association"
+      - name: creative_association_status
+        type: STRING
+        comment: "Status of the Creative Association"
+      - name: ad_experiences
+        type: ARRAY<STRUCT<ad_experience STRING, association_moderation_status STRING>>
+        comment: "Ad Experiences Details"
+      - name: end_date
+        type: TIMESTAMP
+        comment: "End Date of the association"
+      - name: weight
+        type: DECIMAL(10, 8)
+        comment: "Weight of the association"
+      - name: start_date
+        type: TIMESTAMP
+        comment: "Start Date of the association"
+      - name: extended_data
+        type: VARIANT
+        comment: "Extended Data"
+  - id: 7
+    tableName: client_catalog.dsp.dspAudienceSegmentList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: audience_id
+        type: STRING
+        comment: "Audience Id"
+      - name: audience_name
+        type: STRING
+        comment: "Audience Name"
+      - name: description
+        type: STRING
+        comment: "Audience Segment Description"
+      - name: category
+        type: STRING
+        comment: "Audience Segment Category"
+      - name: sub_category
+        type: STRING
+        comment: "Audience Segment Sub Category"
+      - name: create_date
+        type: TIMESTAMP
+        comment: "Audience Segment Creation Date"
+      - name: update_date
+        type: TIMESTAMP
+        comment: "Audience Segment Update Date"
+      - name: status
+        type: STRING
+        comment: "Audience Segment Status"
+      - name: forecasts
+        type: STRUCT<inventory_forecasts STRUCT<all VARIANT>>
+        comment: "Forecast data for inventory"
+      - name: fees
+        type: ARRAY<STRUCT<amount DECIMAL(10, 2), currency STRING, scale DECIMAL(10, 2), fee_calculation_type STRING, impression_supply_type STRING>>
+        comment: "Fees associated with the audience segment"
+      - name: provider_id
+        type: STRING
+        comment: "Provider Id"

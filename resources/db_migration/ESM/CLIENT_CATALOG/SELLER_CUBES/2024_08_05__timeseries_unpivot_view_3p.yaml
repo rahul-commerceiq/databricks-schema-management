@@ -1,0 +1,20 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_unpivot as (
+      select
+      *
+      from
+      client_catalog.seller_cubes.amazon_3p_sales_timeslice_data UNPIVOT(
+      metric_value FOR metric IN (
+      page_views,
+      units_ordered,
+      unit_conversion,
+      ordered_revenue,
+      asp
+      )
+      )
+      ORDER BY
+      timeperiod
+      );

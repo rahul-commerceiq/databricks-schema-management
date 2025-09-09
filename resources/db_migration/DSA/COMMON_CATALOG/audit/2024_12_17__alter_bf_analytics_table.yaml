@@ -1,0 +1,40 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.bf_analytics
+    alterationType: add_column
+    column:
+      name: ip_pool
+      type: STRING
+      comment: 'name of the pool the ip address belongs to'
+  - id: 2
+    tableName: common_catalog.audit.bf_analytics
+    alterationType: add_column
+    column:
+      name: user_agent_override
+      type: STRING
+      comment: 'user agent override'
+  - id: 3
+    tableName: common_catalog.audit.bf_analytics
+    alterationType: add_column
+    column:
+      name: execution_time
+      type: DECIMAL(38, 0)
+      addNotNullConstraint: true
+      comment: 'time taken from start of the session'
+  - id: 4
+    tableName: common_catalog.audit.bf_analytics
+    alterationType: add_column
+    column:
+      name: updated_at
+      type: TIMESTAMP
+      addNotNullConstraint: true
+      comment: 'timestamp of analytics object update'
+  - id: 5
+    tableName: common_catalog.audit.bf_analytics
+    alterationType: add_column
+    column:
+      name: version
+      type: decimal(38,0)
+      addNotNullConstraint: true
+      comment: 'schema version'

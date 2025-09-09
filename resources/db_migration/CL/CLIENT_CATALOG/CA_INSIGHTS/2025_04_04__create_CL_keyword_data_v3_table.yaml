@@ -1,0 +1,41 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ca_insights.keywords_search_volume_data_v3
+    tableMetaData:
+      team: "CL"
+    columns:
+      - name: SEARCH_TERM
+        type: STRING NOT NULL
+        comment: "Search term for which the volume is present"
+      - name: AVG_VOLUME_YEAR
+        type: DECIMAL(38, 4)
+        comment: "Expected average volume for the year"
+      - name: VOLUME
+        type: DECIMAL(38, 4)
+        comment: "Expected volume for the search term on a month"
+      - name: AVG_DAILY_VOLUME
+        type: DECIMAL(38, 4)
+        comment: "Avg volume for the search term on a day"
+      - name: SEARCH_VOLUME_DATE
+        type: DATE
+        comment: "Date for which the volume is present"
+      - name: DATA_FREQUENCY
+        type: STRING
+        comment: "Frequency of the data(current value is monthly)"
+      - name: CMP
+        type: DECIMAL(38, 4)
+        comment: "CMP for the search term"
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: "CPC for the search term"
+      - name: CREATED_DATE
+        type: DATE
+        comment: "Record creation date"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer ID for which the search term volume is present"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID for which the search term volume is present"
+

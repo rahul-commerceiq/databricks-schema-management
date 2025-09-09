@@ -1,0 +1,26 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: tcin
+      type: STRING
+      addNotNullConstraint: false
+      comment: "The unique sequence of random numbers assigned to all goods/services at Target. The TCIN is used to identify an item at Target as well as to retrieve information of the said item at any point in the items lifecycle"
+  - id: 2
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: title
+      type: STRING
+      addNotNullConstraint: false
+      comment: "product title"
+  - id: 3
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: ordered_item_cost_dollar
+      type: DECIMAL(32,4)
+      addNotNullConstraint: false
+      comment: "Represents what is ordered from the vendor at cost"

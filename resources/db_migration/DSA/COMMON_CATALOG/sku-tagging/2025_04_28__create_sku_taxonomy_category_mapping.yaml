@@ -1,0 +1,29 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: >
+      CREATE or REPLACE VIEW common_catalog.sku_tagging.sku_taxonomy_category_mapping_mv
+      AS
+      WITH taxonomy_cte AS (
+        SELECT
+          ft.client_id,
+          ft.retailer_id,
+          ft.product_id,
+          COALESCE(NULLIF(cat.NODE_PATH, ''), 'null') AS ds_final_category
+        FROM `common_catalog`.`sku_tagging`.`sku_taxonomy_status_flag_table` ft
+        LEFT JOIN `common_catalog`.`sku_tagging`.`taxonomy_uuid` cat
+          ON ft.category1_id = cat.node_uuid
+      )
+      SELECT
+        t.client_id,
+        t.retailer_id,
+        t.product_id,
+        t.ds_final_category,
+        c.category        AS core_category,
+        c.sub_category    AS core_sub_category
+      FROM taxonomy_cte t
+      JOIN `common_catalog`.`core`.`core_client_products` c
+        ON t.client_id   = c.client_id
+       AND t.retailer_id = c.retailer
+       AND t.product_id  = c.product_id
+      ORDER BY t.ds_final_category, c.category;

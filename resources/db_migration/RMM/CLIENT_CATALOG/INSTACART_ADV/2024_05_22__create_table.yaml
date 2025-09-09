@@ -1,0 +1,592 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_adv.ad_groups_backup
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 2
+    tableName: client_catalog.instacart_adv.campaigns_backup
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 3
+    tableName: client_catalog.instacart_adv.linear_campaigns_backup
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 4
+    tableName: client_catalog.instacart_adv.linear_products_backup
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 5
+    tableName: client_catalog.instacart_adv.linear_ad_groups_backup
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 6
+    tableName: client_catalog.instacart_adv.products_backup
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 7
+    tableName: client_catalog.brands_cubes.remcc_all_base_table
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: INTERNAL_CATEGORIZATION_LEVEL
+        type: STRING
+        comment: 'Internal Categorization Level'
+      - name: INTERNAL_CATEGORIZATION
+        type: STRING
+        comment: 'Internal Categorization'
+      - name: OPS
+        type: DECIMAL(38,4)
+        comment: 'Ops'
+      - name: DS_GLANCE_VIEWS
+        type: DECIMAL(38,4)
+        comment: 'Ds Glance Views'
+      - name: CUSTOMER_ORDERS
+        type: DECIMAL(38,4)
+        comment: 'Customer Orders'
+      - name: ORDERED_COGS
+        type: DECIMAL(38,4)
+        comment: 'Ordered Cogs'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: DSP_CUSTOMER_ORDERS
+        type: DECIMAL(30, 0)
+        comment: 'Dsp Customer Orders'
+      - name: LBB
+        type: DECIMAL(38,4)
+        comment: 'Lbb'
+      - name: REP
+        type: DECIMAL(38,4)
+        comment: 'Rep'
+      - name: OVERALL_CONTENT_SCORE
+        type: DECIMAL(38,4)
+        comment: 'Overall Content Score'
+      - name: ASP
+        type: DECIMAL(38,4)
+        comment: 'Asp'
+      - name: CONVERSION
+        type: DECIMAL(38,4)
+        comment: 'Conversion'
+      - name: CPC
+        type: DECIMAL(38,4)
+        comment: 'Cpc'
+      - name: ORGANIC_CLICKS
+        type: DECIMAL(38,4)
+        comment: 'Organic Clicks'
+      - name: OPS_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Ops Pvp Per'
+      - name: DS_GLANCE_VIEWS_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Ds Glance Views Pvp Per'
+      - name: ORDERED_COGS_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Ordered Cogs Pvp Per'
+      - name: AD_SPEND_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend Pvp Per'
+      - name: CLICKS_PVP_PER
+        type: DECIMAL(38, 2)
+        comment: 'Clicks Pvp Per'
+      - name: CPC_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Cpc Pvp Per'
+      - name: CUSTOMER_ORDERS_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Customer Orders Pvp Per'
+      - name: DSP_CUSTOMER_ORDERS_PVP_PER
+        type: DECIMAL(38, 2)
+        comment: 'Dsp Customer Orders Pvp Per'
+      - name: LBB_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Lbb Pvp Per'
+      - name: REP_OOS_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Rep Oos Pvp Per'
+      - name: OVERALL_CONTENT_SCORE_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Overall Content Score Pvp Per'
+      - name: CONVERSION_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Conversion Pvp Per'
+      - name: ASP_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Asp Pvp Per'
+      - name: ORGANIC_CLICKS_PVP_PER
+        type: DECIMAL(38,4)
+        comment: 'Organic Clicks Pvp Per'
+      - name: PRE_OPS
+        type: DECIMAL(38,4)
+        comment: 'Pre Ops'
+      - name: PRE_CUSTOMER_ORDERS
+        type: DECIMAL(38,4)
+        comment: 'Pre Customer Orders'
+      - name: ORGANIC_SOV_PAGE_1
+        type: DECIMAL(38,4)
+        comment: 'Organic Sov Page 1'
+      - name: ORGANIC_SOV_PAGE_1_PVP
+        type: DECIMAL(38,4)
+        comment: 'Organic Sov Page 1 Pvp'
+      - name: ORGANIC_SOV_PAGE_1_DIFF
+        type: DECIMAL(38,4)
+        comment: 'Organic Sov Page 1 Diff'
+      - name: SPONSORED_SOV_PAGE_1
+        type: DECIMAL(38,4)
+        comment: 'Sponsored Sov Page 1'
+      - name: SPONSORED_SOV_PAGE_1_PVP
+        type: DECIMAL(38,4)
+        comment: 'Sponsored Sov Page 1 Pvp'
+      - name: SPONSORED_SOV_PAGE_1_DIFF
+        type: DECIMAL(38,4)
+        comment: 'Sponsored Sov Page 1 Diff'
+      - name: CANNED_DATES
+        type: STRING
+        comment: 'Canned Dates'
+      - name: START_DATE
+        type: DATE
+        comment: 'Start Date'
+      - name: END_DATE
+        type: DATE
+        comment: 'End Date'
+      - name: INSERT_DATE
+        type: TIMESTAMP
+        comment: 'Insert Date'

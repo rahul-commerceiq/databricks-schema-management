@@ -1,0 +1,4 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_view_catalog.omni

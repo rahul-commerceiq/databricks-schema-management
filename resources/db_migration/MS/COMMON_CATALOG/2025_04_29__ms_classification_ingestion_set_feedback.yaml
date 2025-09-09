@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.ms_classification_ingestion_set_feedback
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: CATEGORY_ALIAS
+        type: STRING
+        addNotNullConstraint: true
+        comment: "final category from feedback"
+      - name: FEEDBACK_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "date when feedback was added for the SKU"
+      - name: FEEDBACK_REVIEWER
+        type: STRING
+        addNotNullConstraint: true
+        comment: "name of the feedback reviewer"        
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING,STRING>
+        comment: "additional info column for storing other info in JSON format"

@@ -1,0 +1,59 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Daily run date"
+      - name: BUDGET_DISTRIBUTION_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the budget distribution entity (BDE)"
+      - name: BUDGET_DISTRIBUTION_ENTITY_NAME
+        type: STRING
+        comment: "Name of the BDE"
+      - name: BUDGET_DISTRIBUTION_ENTITY_TYPE
+        type: STRING
+        comment: "Type of the BDE"
+      - name: OVERALL_SKU_LIST
+        type: ARRAY<STRING>
+        comment: "Overall SKU list"
+      - name: BUDGET_ENTITY_TYPE_HAS_SKU
+        type: BOOLEAN
+        comment: "Budget entity type has SKU"
+      - name: ACTIVE_SKU_LIST
+        type: ARRAY<STRING>
+        comment: "Active SKU list"
+      - name: BUDGET_ENTITY_DISPLAY_TYPE
+        type: STRING
+        comment: "SP/SB/SD"
+      - name: BUDGET_ENTITY_TARGETING_MODE
+        type: STRING
+        comment: "AUTO/MANUAL"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "GENERIC/CLIENT_BRANDED"
+      - name: TACTIC
+        type: STRING
+        comment: "PRODUCT TARGETING/AUDIENCE TARGETING "
+      - name: CREATIVE_TYPE
+        type: STRING
+        comment: "Creative type"
+      - name: START_DATE
+        type: DATE
+        comment: "START DATE OF THE CAMPAIGN "
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"

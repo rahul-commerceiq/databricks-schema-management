@@ -1,0 +1,21 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.common_taxonomy_config
+    alterationType: drop_column
+    column:
+      name: filters
+  - id: 2
+    tableName: client_catalog.brands_base.common_taxonomy_config
+    alterationType: add_column
+    column:
+      name: filter_conditions
+      type: MAP<STRING, STRING>
+  - id: 3
+    tableName: client_catalog.brands_base.common_taxonomy_config
+    alterationType: add_column
+    column:
+      name: internal_metadata
+      type: STRING
+      comment: "metadata which is being used on backend side"
+

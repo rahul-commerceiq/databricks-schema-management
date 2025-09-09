@@ -1,0 +1,16 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.ams_cubes.budget_planner_dashboard_view_cm(
+        LEVEL_ID,
+        LEVEL1_NAME,
+        LEVEL_TYPE,
+        FEED_DATE,
+        PLANNED_BUDGET_TILL_DATE,
+        ACTUAL_SPEND,
+        CLIENT_ID,
+        MONTH,
+        YEAR,
+        WEEK
+      ) as SELECT SPLIT_PART(LEVEL_ID, ':', 1) AS level_id, LEVEL1_NAME as LEVEL1_NAME, LEVEL_TYPE as LEVEL_TYPE, feed_date as FEED_DATE, planned_budget_till_date as PLANNED_BUDGET_TILL_DATE, actual_spend as ACTUAL_SPEND, CLIENT_ID as CLIENT_ID, month as MONTH, YEAR as YEAR, WEEK as WEEK FROM client_catalog.ams_cubes.budget_planner_dashboard_view_v2;

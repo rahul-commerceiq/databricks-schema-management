@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.actions.action_logs_failure_summary
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer"
+      - name: REPORT_DATE
+        type: STRING
+        comment: "Report Date"
+      - name: SOURCE
+        type: STRING
+        comment: "Source"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: CLIENT_NAME
+        type: STRING
+        comment: "Client Name"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "Action Type"
+      - name: THROTTLING_ERROR
+        type: INT
+        comment: "count of Throttling Error"
+      - name: BUSINESS_LOGIC_FAILURE
+        type: INT
+        comment: "count of Business Logic Failure"
+      - name: INTERNAL_LOGIC_FAILURE
+        type: INT
+        comment: "count of Internal Logic Failure"
+      - name: RETAILER_SERVER_ERROR
+        type: INT
+        comment: "count of Retailer Server Error"
+      - name: UN_CATEGORISED
+        type: INT
+        comment: "count of Un-Categorised"

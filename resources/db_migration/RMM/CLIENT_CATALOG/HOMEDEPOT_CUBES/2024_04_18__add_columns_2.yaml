@@ -1,0 +1,16 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.sainsbury_citrus_cubes.sov_search_term_brand_mapping_core_output
+    alterationType: add_column
+    column:
+      name: SKU
+      type: STRING
+  - id: 2
+    tableName: client_catalog.homedepot_cubes.sov_search_term_brand_mapping_core_output
+    alterationType: add_column
+    column:
+      name: SKU
+      type: STRING 
+
+

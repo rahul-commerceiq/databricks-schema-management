@@ -1,0 +1,37 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.efundamentals.walmart_sku
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: gather_timestamp
+        type: TIMESTAMP
+        comment: "gather timestamp"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "insert timestamp"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: internal_product_id
+        type: STRING
+        comment: "internal product id"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer product id"
+      - name: retailer_product_name
+        type: STRING
+        comment: "retailer product name"
+      - name: fulfillment_method
+        type: STRING
+        comment: "fulfillment method"
+      - name: store_id
+        type: STRING
+        comment: "store id"
+      - name: available_in_store
+        type: BOOLEAN
+        comment: "available in store"
+      - name: published_on_search
+        type: BOOLEAN
+        comment: "published on search" 

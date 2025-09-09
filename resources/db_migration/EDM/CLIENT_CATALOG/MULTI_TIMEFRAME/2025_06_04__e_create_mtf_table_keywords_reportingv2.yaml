@@ -1,0 +1,190 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.keyword_multi_time_frame_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: keyword_id
+        type: DECIMAL(38,0)
+        comment: "Keyword ID"
+      - name: campaign_id
+        type: DECIMAL(38,0)
+        comment: "Campaign ID"
+      - name: feed_date
+        type: DATE
+        comment: "Feed date"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for the retailer"
+      - name: duration_type
+        type: VARCHAR(50)
+        comment: "Type of duration e.g., Last_Week, Last_2_Weeks etc."
+      - name: time_frame
+        type: VARCHAR(50)
+        comment: "Type of time frames, possible values are CURRENT, PRIOR, and LAST_YEAR"
+      - name: METRIC_NAME
+        type: VARCHAR(50)
+        comment: "Metric name"
+      - name: PercentageSalesNewToBrand14d
+        type: DECIMAL(38,2)
+        comment: "Percentage sales new to brand over 14 days"
+      - name: acos_14d
+        type: DECIMAL(38,2)
+        comment: "ACoS over 14 days"
+      - name: acos_1d
+        type: DECIMAL(38,2)
+        comment: "ACoS over 1 day"
+      - name: acos_7d
+        type: DECIMAL(38,2)
+        comment: "ACoS over 7 days"
+      - name: attributedSales7dSameSKU
+        type: DECIMAL(38,2)
+        comment: "Attributed sales over 7 days for the same SKU"
+      - name: attributedorders14d
+        type: DECIMAL(38,2)
+        comment: "Attributed orders over 14 days"
+      - name: attributedorders1d
+        type: DECIMAL(38,2)
+        comment: "Attributed orders over 1 day"
+      - name: attributedorders7d
+        type: DECIMAL(38,2)
+        comment: "Attributed orders over 7 days"
+      - name: attributedordersnewtobrand14d
+        type: DECIMAL(38,2)
+        comment: "Attributed orders new to brand over 14 days"
+      - name: attributedsales14d
+        type: DECIMAL(38,2)
+        comment: "Attributed sales over 14 days"
+      - name: attributedsales14dsamesku
+        type: DECIMAL(38,2)
+        comment: "Attributed sales over 14 days for the same SKU"
+      - name: attributedsales1d
+        type: DECIMAL(38,2)
+        comment: "Attributed sales over 1 day"
+      - name: attributedsales1dsamesku
+        type: DECIMAL(38,2)
+        comment: "Attributed sales over 1 day for the same SKU"
+      - name: attributedsales7d
+        type: DECIMAL(38,2)
+        comment: "Attributed sales over 7 days"
+      - name: attributedsalesnewtobrand14d
+        type: DECIMAL(38,2)
+        comment: "Attributed sales new to brand over 14 days"
+      - name: attributedunitsordered14d_keyword
+        type: DECIMAL(38,2)
+        comment: "Attributed units ordered over 14 days by keyword"
+      - name: attributedunitsordered1d_keyword
+        type: DECIMAL(38,2)
+        comment: "Attributed units ordered over 1 day by keyword"
+      - name: attributedunitsordered7d_keyword
+        type: DECIMAL(38,2)
+        comment: "Attributed units ordered over 7 days by keyword"
+      - name: attributedunitsorderednewtobrand14d
+        type: DECIMAL(38,2)
+        comment: "Attributed units ordered new to brand over 14 days by keyword"
+      - name: bid
+        type: DECIMAL(38,2)
+        comment: "Bid amount"
+      - name: conversions_1d
+        type: DECIMAL(38,2)
+        comment: "Conversions over 1 day"
+      - name: conversions_7d
+        type: DECIMAL(38,2)
+        comment: "Conversions over 7 days"
+      - name: incremental_fraction
+        type: DECIMAL(38,2)
+        comment: "Incremental fraction"
+      - name: iroas
+        type: DECIMAL(38,2)
+        comment: "Incremental ROAS"
+      - name: kw_clicks
+        type: DECIMAL(38,2)
+        comment: "Keyword clicks"
+      - name: kw_conversions_14d
+        type: DECIMAL(38,2)
+        comment: "Keyword conversions over 14 days"
+      - name: kw_cpc
+        type: DECIMAL(38,2)
+        comment: "Keyword cost per click"
+      - name: kw_ctr
+        type: DECIMAL(38,2)
+        comment: "Keyword click-through rate"
+      - name: kw_halo_sales_1_day
+        type: DECIMAL(38,2)
+        comment: "Keyword halo sales over 1 day"
+      - name: kw_halo_sales_7_day
+        type: DECIMAL(38,2)
+        comment: "Keyword halo sales over 7 days"
+      - name: kw_impressions
+        type: DECIMAL(38,2)
+        comment: "Keyword impressions"
+      - name: kw_is
+        type: DECIMAL(38,2)
+        comment: "Keyword impression share"
+      - name: kw_orders_14d
+        type: DECIMAL(38,2)
+        comment: "Keyword orders over 14 days"
+      - name: kw_orders_7d
+        type: DECIMAL(38,2)
+        comment: "Keyword orders over 7 days"
+      - name: kw_paid_sales_14d
+        type: DECIMAL(38,2)
+        comment: "Keyword paid sales over 14 days"
+      - name: kw_roi
+        type: DECIMAL(38,2)
+        comment: "Keyword return on investment"
+      - name: kw_spend
+        type: DECIMAL(38,2)
+        comment: "Keyword spend"
+      - name: kw_units_14d
+        type: DECIMAL(38,2)
+        comment: "Keyword units over 14 days"
+      - name: kw_units_1d
+        type: DECIMAL(38,2)
+        comment: "Keyword units over 1 day"
+      - name: kw_units_7d
+        type: DECIMAL(38,2)
+        comment: "Keyword units over 7 days"
+      - name: organic_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Organic page 1 count"
+      - name: sb_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Sponsored brand page 1 count"
+      - name: share_of_sponsered_brand_search
+        type: DECIMAL(38,2)
+        comment: "Share of sponsored brand search"
+      - name: share_of_sponsered_search
+        type: DECIMAL(38,2)
+        comment: "Share of sponsored search"
+      - name: sp_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Sponsored product page 1 count"
+      - name: spend
+        type: DECIMAL(38,2)
+        comment: "Total spend"
+      - name: total_clicks
+        type: DECIMAL(38,2)
+        comment: "Total clicks"
+      - name: total_impressions
+        type: DECIMAL(38,2)
+        comment: "Total impressions"
+      - name: total_organic_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Total organic page 1 count"
+      - name: total_sb_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Total sponsored brand page 1 count"
+      - name: total_sp_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Total sponsored product page 1 count"
+      - name: total_total_sb_page_1_count
+        type: DECIMAL(38,2)
+        comment: "Total of total sponsored brand page 1 count"
+
+

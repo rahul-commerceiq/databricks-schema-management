@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_citrus_cubes.sov_sku_data_intraday_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SEARCH_TERM
+        type: STRING
+        comment: "Search Term"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: "Listing Rank"
+      - name: LISTING_TYPE
+        type: STRING
+        comment: "Listing Type"
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: "Listing Page"
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: "Zipcode"
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: "Zipcode Region"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer Id"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: "Crawl Hour"
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: "Overall Listing Rank"

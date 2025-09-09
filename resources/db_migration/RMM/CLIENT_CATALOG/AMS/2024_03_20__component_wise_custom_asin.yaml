@@ -1,0 +1,22 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.component_wise_custom_asin_to_profile_mapping
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: decimal(38, 0) not null
+        comment: "client_id"
+      - name: asin
+        type: string
+        comment: "asin"
+      - name: profile_id
+        type: string
+        comment: "profile_id"
+      - name: profile_name
+        type: string
+        comment: "profile_name"
+      - name: component
+        type: string
+        comment: "component"

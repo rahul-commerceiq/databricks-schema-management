@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.newell_data_integration.newell_store_availability_v70
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "date"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: store_id
+        type: STRING
+        comment: "store_id"
+      - name: store_name
+        type: STRING
+        comment: "store_name"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: last_seen
+        type: DATE
+        comment: "last_seen"
+      - name: days_since_last_gather
+        type: INT
+        comment: "days_since_last_gather"
+      - name: status
+        type: STRING
+        comment: "status"
+      - name: seller_name
+        type: STRING
+        comment: "seller_name"
+      - name: seller_type
+        type: STRING
+        comment: "seller_type"
+      - name: row_number
+        type: INT
+        comment: "row_number"

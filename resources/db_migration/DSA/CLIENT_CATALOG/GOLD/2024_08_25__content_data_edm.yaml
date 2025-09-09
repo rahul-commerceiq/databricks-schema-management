@@ -1,0 +1,45 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.dsa_gold_standard_content
+    tableMetaData:
+      team: "DSA" 
+    columns:
+      - name: client_id
+        type: decimal(38,0)
+        comment: "Client identifier from copilot"
+        partitionColumn: true
+      - name: client_dsa
+        type: STRING
+        comment: "Client identifier from dsa"
+      - name: date
+        type: TIMESTAMP
+        comment: "Timestamp of the record"
+      - name: secondaryImages
+        type: ARRAY<STRING>
+        comment: "List of secondary images associated with the content"
+      - name: imap
+        type: decimal(38,2)
+        comment: "IMAP score for the content"
+      - name: title_keywords
+        type: STRING
+        comment: "Keywords from the title of the content"
+      - name: product_id
+        type: STRING
+        comment: "Unique identifier for the product"
+      - name: retailer_id
+        type: decimal(38,0)
+        comment: "Retailer_id from copilot"
+        partitionColumn: true
+      - name: retailer_dsa
+        type: STRING
+        comment: "Retailer name from DSA"
+      - name: array_images
+        type: ARRAY<STRING>
+        comment: "List of images related to the content"
+      - name: bullet_points
+        type: ARRAY<STRING>
+        comment: "List of bullet points describing the content"
+      - name: array_names
+        type: ARRAY<STRING>
+        comment: "List of names associated with the content"

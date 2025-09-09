@@ -1,0 +1,76 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Daily run date"
+      - name: REPORT_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date for which performance data resides"
+      - name: BUDGET_DISTRIBUTION_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the budget distribution entity (BDE)"
+      - name: BUDGET_DISTRIBUTION_ENTITY_NAME
+        type: STRING
+        comment: "Name of the BDE"
+      - name: BUDGET_DISTRIBUTION_ENTITY_TYPE
+        type: STRING
+        comment: "Type of the BDE"
+      - name: BUDGET
+        type: DECIMAL(18, 2)
+        comment: "Base budget for the given day"
+      - name: SPEND
+        type: DECIMAL(18, 2)
+        comment: "Spend for the given day"
+      - name: SALES
+        type: DECIMAL(18, 2)
+        comment: "Ad Sales for the given day"
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 4)
+        comment: "Incremental Fraction for the given day"
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: "ROAS for the given day"
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: "iROAS for the given day"
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: "impressions for the given day"
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: "clicks for the given day"
+      - name: CONVERSIONS
+        type: DECIMAL(18, 0)
+        comment: "conversions for the given day"
+      - name: SALES_DICT
+        type: MAP<STRING, STRING>
+        comment: "Sales dict to store 1d, 7d and 14 day data"
+      - name: BUDGET_USAGE_INFO
+        type: MAP<STRING, STRING>
+        comment: "Any extra information to be stored for calcualting the usage pattern"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Column to store additional info"
+      - name: PLACEMENT_WISE_DETAILS
+        type: STRING
+        comment: "Store placement wise details"
+      - name: RETAILER_SPECIFIC_COLS
+        type: MAP<STRING, STRING>
+        comment: "RETAILER Specific Columns at a feed_date level and BDE level can we stored here"
+

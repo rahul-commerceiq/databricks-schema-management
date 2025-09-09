@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_cubes.sov_sku_level_performance_core_output
+    alterationType: add_column
+    column:
+      name: TAGS
+      type: STRING
+      comment: "Tags"

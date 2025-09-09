@@ -1,0 +1,45 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.avc.subscribe_and_save_quarterly_report
+    tableMetaData:
+      team: "esm"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Client ID of the partition"
+      - name: ASIN
+        type: STRING
+        comment: "Amazon Standard Identification Number"
+      - name: NOT_DELIVERED_DUE_TO_OOS
+        type: DECIMAL(38,0)
+        comment: "Number of subscriptions not delivered due to out of stock"
+      - name: SHIPPED_SUBSCRIPTION_UNITY
+        type: DECIMAL(38,0)
+        comment: "Number of subscriptions shipped"
+      - name: TOTAL_SUBSCRIPTIONS_REVENUE
+        type: DECIMAL(20,2)
+        comment: "Total revenue from subscriptions"
+      - name: REVENUE_PENETRATION
+        type: DECIMAL(20,2)
+        comment: "Revenue penetration percentage"
+      - name: ACTIVE_SUBSCRIPTIONS
+        type: DECIMAL(38,0)
+        comment: "Number of active subscriptions"
+      - name: CURRENCY
+        type: STRING
+        comment: "Currency code for revenue values"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start date of the reporting period"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End date of the reporting period"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Date when the feed was generated"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"

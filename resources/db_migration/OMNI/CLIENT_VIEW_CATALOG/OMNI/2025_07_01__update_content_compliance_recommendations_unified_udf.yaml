@@ -1,0 +1,134 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.content_compliance_recommendations_unified(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        client_id DECIMAL(38,0),
+        retailer_id DECIMAL(38,0),
+        plan_summary_id STRING,
+        product_id STRING,
+        title_score DECIMAL(32,4),
+        description_score DECIMAL(32,4),
+        total_score DECIMAL(32,4),
+        images_score DECIMAL(32,4),
+        bullet_points_score DECIMAL(32,4),
+        retailer_title STRING,
+        pim_title STRING,
+        retailer_images ARRAY<STRING>,
+        pim_images ARRAY<STRING>,
+        retailer_description STRING,
+        pim_description STRING,
+        retailer_bullet_points ARRAY<STRING>,
+        pim_bullet_points ARRAY<STRING>,
+        metadata STRUCT<
+          measure_groups ARRAY<
+              STRUCT<
+                  measure_group_name STRING,
+                  measure_details ARRAY<
+                      STRUCT<
+                          measure STRING,
+                          score DECIMAL(32,4),
+                          original_score DECIMAL(32,4),
+                          measure_target DECIMAL(32,4),
+                          measure_display STRING
+                      >
+                  >
+              >
+          >
+        >,
+        retailer_product_url STRING,
+        retailer_screenshot_url STRING, 
+        is_recommended BOOLEAN,
+        created_timestamp TIMESTAMP,
+        plan DECIMAL(32,4),
+        actuals DECIMAL(32,4),
+        forecast DECIMAL(32,4),
+        projected DECIMAL(32,4),
+        gap_to_plan DECIMAL(32,4),
+        period STRING,
+        retailer_gap_to_plan_contribution DECIMAL(32,4),
+        retailer_plan_contribution DECIMAL(32,4),
+        plan_start_date DATE,
+        plan_end_date DATE,
+        actuals_start_date DATE,
+        actuals_end_date DATE,
+        forecast_start_date DATE,
+        forecast_end_date DATE
+      )
+      RETURN 
+      WITH Filtered_PGS AS (
+          SELECT *
+          FROM client_view_catalog.omni.plan_gap_summary
+          WHERE client_id = c_id AND period = "current_quarter"
+      ),
+      Filtered_Recommendations AS (
+          SELECT * FROM client_view_catalog.omni.content_compliance_recommendations WHERE client_id = c_id
+      ),
+      Retailer_Summary AS (
+          SELECT 
+          retailer_id,
+          plan_summary_id
+          FROM (
+              SELECT 
+              retailer_id,
+              plan_summary_id,
+              max(created_timestamp) AS latest_created_time,
+              ROW_NUMBER() OVER (PARTITION BY retailer_id ORDER BY MAX(created_timestamp) DESC) AS rank
+              FROM Filtered_Recommendations
+              GROUP BY retailer_id, plan_summary_id
+          ) Reco_Lookup
+          WHERE rank = 1
+      ),
+      Latest_Reco AS (
+          SELECT 
+          FR.*
+          FROM Filtered_Recommendations FR
+          JOIN Retailer_Summary RS
+          ON FR.retailer_id = RS.retailer_id AND FR.plan_summary_id = RS.plan_summary_id
+      )
+      SELECT 
+        CC.client_id,
+        CC.retailer_id,
+        CC.plan_summary_id,
+        CC.product_id,
+        CC.title_score,
+        CC.description_score,
+        CC.total_score,
+        CC.images_score,
+        CC.bullet_points_score,
+        CC.retailer_title,
+        CC.pim_title,
+        CC.retailer_images,
+        CC.pim_images,
+        CC.retailer_description,
+        CC.pim_description,
+        CC.retailer_bullet_points,
+        CC.pim_bullet_points,
+        CC.metadata,
+        CC.retailer_product_url,
+        CC.retailer_screenshot_url,
+        CC.is_recommended,
+        CC.created_timestamp,
+        PGS.plan,
+        PGS.actuals,
+        PGS.forecast,
+        PGS.projected,
+        PGS.gap_to_plan,
+        PGS.period,
+        PGS.retailer_gap_to_plan_contribution,
+        PGS.retailer_plan_contribution,
+        PGS.plan_start_date,
+        PGS.plan_end_date,
+        PGS.actuals_start_date,
+        PGS.actuals_end_date,
+        PGS.forecast_start_date,
+        PGS.forecast_end_date
+      FROM 
+          Latest_Reco CC
+      INNER JOIN 
+          Filtered_PGS PGS
+      ON 
+          PGS.client_id = CC.client_id AND PGS.retailer_id = CC.retailer_id AND PGS.product_id = CC.product_id  AND PGS.plan_summary_id = CC.plan_summary_id;

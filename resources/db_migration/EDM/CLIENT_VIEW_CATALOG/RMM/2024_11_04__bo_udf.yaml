@@ -1,0 +1,104 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.EDM_DERIVED.BO_DASHBOARD_UDF (
+                    C_ID DECIMAL(38, 0)
+                  ) RETURNS TABLE(
+                    CLIENT_ID INT,
+                    FEED_DATE DATE,
+                    LEVEL_ID STRING,
+                    LEVEL1_NAME STRING,
+                    LEVEL2_NAME STRING,
+                    LEVEL3_NAME STRING,
+                    LEVEL4_NAME STRING,
+                    LEVEL5_NAME STRING,
+                    LEVEL_TYPE STRING,
+                    LEVEL_NUMBER STRING,
+                    ACTUAL_SPEND DECIMAL(38,12),
+                    PLANNED_BUDGET DECIMAL(38,10),
+                    PCOGS DECIMAL(38,12),
+                    MONTH STRING,
+                    MONTH_NUMBER INT,
+                    YEAR INT,
+                    WEEK_NUMBER INT,
+                    WEEK STRING,
+                    MAX_REPORT_DATE DATE,
+                    PLANNED_BUDGET_TILL_DATE DECIMAL(38,10),
+                    RETAILER_ID INT
+                  )
+                  RETURN WITH  
+                    VIEW_DATA AS (
+                      SELECT
+                      CLIENT_ID,
+                      FEED_DATE,
+                      CAST(LEVEL_ID AS STRING) AS LEVEL_ID,
+                      LEVEL1_NAME,
+                      LEVEL2_NAME,
+                      LEVEL3_NAME,
+                      LEVEL4_NAME,
+                      LEVEL5_NAME,
+                      LEVEL_TYPE,
+                      LEVEL_NUMBER,
+                      ACTUAL_SPEND,
+                      PLANNED_BUDGET,
+                      PCOGS,
+                      MONTH,
+                      MONTH_NUMBER,
+                      YEAR,
+                      WEEK_NUMBER,
+                      WEEK,
+                      MAX_REPORT_DATE,
+                      PLANNED_BUDGET_TILL_DATE, 
+                      RETAILER_ID
+                      FROM  CLIENT_VIEW_CATALOG.WALMART_CUBES.BO_DASHBOARD_MAPPER_VIEW WHERE CLIENT_ID=C_ID
+                    UNION ALL
+                    SELECT
+                      CLIENT_ID,
+                      FEED_DATE,
+                      LEVEL_ID,
+                      LEVEL1_NAME,
+                      LEVEL2_NAME,
+                      LEVEL3_NAME,
+                      LEVEL4_NAME,
+                      LEVEL5_NAME,
+                      LEVEL_TYPE,
+                      LEVEL_NUMBER,
+                      ACTUAL_SPEND,
+                      PLANNED_BUDGET,
+                      PCOGS,
+                      MONTH,
+                      MONTH_NUMBER,
+                      YEAR,
+                      WEEK_NUMBER,
+                      WEEK,
+                      MAX_REPORT_DATE,
+                      PLANNED_BUDGET_TILL_DATE, 
+                      4 AS RETAILER_ID
+                      FROM CLIENT_CATALOG.AMS_CUBES.BUDGET_PLANNER_DASHBOARD_VIEW_V2 WHERE CLIENT_ID=C_ID
+                    )
+                    SELECT
+                      CLIENT_ID :: INTEGER AS CLIENT_ID,
+                      FEED_DATE,
+                      LEVEL_ID,
+                      LEVEL1_NAME,
+                      LEVEL2_NAME,
+                      LEVEL3_NAME,
+                      LEVEL4_NAME,
+                      LEVEL5_NAME,
+                      LEVEL_TYPE,
+                      LEVEL_NUMBER,
+                      ACTUAL_SPEND,
+                      PLANNED_BUDGET,
+                      PCOGS,
+                      MONTH,
+                      MONTH_NUMBER,
+                      YEAR,
+                      WEEK_NUMBER,
+                      WEEK,
+                      MAX_REPORT_DATE,
+                      PLANNED_BUDGET_TILL_DATE, 
+                      RETAILER_ID
+                      FROM
+                      VIEW_DATA;
+      

@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.edm.testing_final_beta
+    alterationType: add_column
+    column:
+      name: sub_category_2xx
+      type: STRING

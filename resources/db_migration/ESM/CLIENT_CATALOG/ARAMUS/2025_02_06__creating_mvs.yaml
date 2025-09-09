@@ -1,0 +1,1002 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.product_catalog_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        SELECT DISTINCT
+          *
+        FROM
+          (
+            SELECT
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              PRODUCT_TITLE,
+              PARENT_ASIN,
+              ISBN13,
+              EAN,
+              UPC,
+              RELEASE_DATE,
+              LIST_PRICE,
+              BINDING,
+              AUTHOR_OR_ARTIST,
+              SITB_ENABLED,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              PRODUCT_GROUP,
+              REPLENISHMENT_CODE,
+              REPLENISHMENT_CATEGORY,
+              MODEL_OR_STYLE_NUMBER,
+              COLOR,
+              COLOR_COUNT,
+              BRAND_CODE,
+              BRAND,
+              PUBLISHER_CODE,
+              MANUFACTURER_CODE,
+              PARENT_MANUFACTURER_CODE,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID,
+              PREP_INSTRUCTIONS_REQUIRED
+            FROM
+              (
+                SELECT
+                  SDD.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+                  ACPCM.PRIORITY,
+                  ROW_NUMBER() OVER (
+                      PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID), SDD.ASIN, SDD.FEED_DATE
+                      ORDER BY ACPCM.PRIORITY
+                    ) AS ROW_NUMBER
+                FROM
+                  client_catalog.ARAMUS.PRODUCT_CATALOG SDD
+                    LEFT JOIN
+                      client_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING ACPCM
+                      ON SDD.client_id = ACPCM.CHILD_CLIENT_ID
+              )
+            WHERE
+              ROW_NUMBER = 1
+          );
+  - id: 2
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.shipment_tracker_materialized_view_v2
+        PARTITIONED BY (CLIENT_ID) AS
+        (
+          select DISTINCT
+            *
+          from
+            (
+              select
+                parent_client_id as CLIENT_ID,
+                parent_client_id as CLIENTDETAILSID,
+                ASN,
+                SHIPMENT_ID,
+                CARRIER_SCAC,
+                SHIP_MODE,
+                SHIPMENT_STATUS,
+                ESTIMATED_DELIVERY_DATE,
+                CARRIER_TRACKING_NUMBER,
+                REFERENCE_ID,
+                creation_date,
+                AVC_UI_SHIPMENT_STATUS,
+                POIDS,
+                ESTIMATED_DELIVERY_DATE_TIMESTAMP
+              from
+                (
+                  select
+                    sdd.*,
+                    acpcm.priority,
+                    COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                    ROW_NUMBER() OVER (
+                        partition by sdd.asn, sdd.shipment_id, sdd.creation_date, sdd.client_id
+                        order by acpcm.priority
+                      ) as row_number
+                  from
+                    client_catalog.aramus.shipment_tracker sdd
+                      left join
+                        client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                        on sdd.client_id = acpcm.CHILD_CLIENT_ID
+                )
+              where
+                row_number = 1
+            )
+        );
+  - id: 3
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.sourcing_product_catalog_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        (
+          select
+            *
+          from
+            (
+              SELECT
+                parent_client_id as CLIENT_ID,
+                ASIN,
+                PRODUCT_TITLE,
+                PARENT_ASIN,
+                ISBN13,
+                EAN,
+                UPC,
+                RELEASE_DATE,
+                LIST_PRICE,
+                BINDING,
+                AUTHOR_OR_ARTIST,
+                SITB_ENABLED,
+                APPAREL_SIZE,
+                APPAREL_SIZE_WIDTH,
+                PRODUCT_GROUP,
+                REPLENISHMENT_CODE,
+                REPLENISHMENT_CATEGORY,
+                MODEL_OR_STYLE_NUMBER,
+                COLOR,
+                COLOR_COUNT,
+                BRAND_CODE,
+                BRAND,
+                PUBLISHER_CODE,
+                FEED_DATE,
+                CREATION_DATE,
+                CLIENTDETAILSID,
+                PREP_INSTRUCTIONS_REQUIRED
+              FROM
+                (
+                  SELECT
+                    vdfrv.*,
+                    COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+                    acpcm.priority,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin, vdfrv.FEED_DATE
+                        ORDER BY acpcm.priority
+                      ) as row_number
+                  FROM
+                    client_catalog.aramus.sourcing_product_catalog vdfrv
+                      LEFT JOIN
+                        client_catalog.avc.avc_client_parent_child_mapping acpcm
+                        ON vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+                ) AS subquery
+              WHERE
+                row_number = 1
+            )
+        );
+  - id: 4
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.catalog_listing_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        SELECT
+          DISTINCT *
+        FROM
+          (
+            SELECT
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              ASIN_NAME,
+              YOUR_UNITS_AT_AMAZON_WAREHOUSES,
+              EXTERNAL_ID,
+              RELEASED,
+              LIST_PRICE,
+              PRODUCT_GROUP,
+              CATEGORY,
+              SUBCATEGORY,
+              MODEL_NUMBER,
+              CATALOG_NUMBER,
+              REPLENISHMENT_CODE,
+              PAGE_VIEW_RANK,
+              BRAND_CODE,
+              CURRENCY,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID
+            FROM
+              (
+                SELECT
+                  SDD.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+                  ACPCM.PRIORITY,
+                  ROW_NUMBER() OVER (
+                    PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID),
+                    SDD.ASIN,
+                    SDD.FEED_DATE
+                    ORDER BY
+                      ACPCM.PRIORITY
+                  ) AS ROW_NUMBER
+                FROM
+                  client_catalog.ARAMUS.CATALOG_LISTING SDD
+                  LEFT JOIN client_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING ACPCM ON SDD.client_id = ACPCM.CHILD_CLIENT_ID
+              )
+            WHERE
+              ROW_NUMBER = 1
+          );
+  - id: 5
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.sales_diagnostic_details_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              AUTHOR,
+              BINDING,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              ASIN,
+              PRODUCT_TITLE,
+              EAN,
+              ISBN13,
+              PARENT_ASIN,
+              UPC,
+              COLOR,
+              MODEL_STYLE,
+              CATEGORY,
+              SUB_CATEGORY,
+              BRAND,
+              ORDERED_REVENUE,
+              ORDERED_REVENUE_PERCENT_OF_TOTAL,
+              ORDERED_REVENUE_PRIOR_PERIOD_PERCENT_CHANGE,
+              ORDERED_REVENUE_PRIOR_YEAR_PERCENT_CHANGE,
+              ORDERED_UNITS,
+              ORDERED_UNITS_PERCENT_OF_TOTAL,
+              ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE,
+              ORDERED_UNITS_PRIOR_YEAR_PERCENT_CHANGE,
+              SUB_CATEGORY_RANK,
+              SUB_CATEGORY_BETTER_WORSE,
+              AVERAGE_SELLING_PRICE_ORDERED_UNITS,
+              AVERAGE_SELLING_PRICE_PRIOR_PERIOD_PERCENT_CHANGE,
+              GLANCEVIEWS_PRIOR_PERIOD_PERCENT_CHANGE,
+              GLANCEVIEWS_PRIOR_YEAR_PERCENT_CHANGE,
+              REP_OOS,
+              REP_OOS_PERCENT_OF_TOTAL,
+              REP_OOS_PRIOR_PERIOD_PERCENT_CHANGE,
+              LOSTBUYBOX,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID,
+              GLANCEVIEWS,
+              CONVERSION_RATE
+            from
+              (
+                select
+                  vdfrv.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id), vdfrv.asin, vdfrv.FEED_DATE
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.SALES_DIAGNOSTIC_DETAILS vdfrv
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 6
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.sourcing_sales_diagnostic_shipped_cogs_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              PARENT_ASIN,
+              EAN,
+              ISBN13,
+              UPC,
+              PRODUCT_TITLE,
+              BRAND,
+              SUBCATEGORY,
+              CATEGORY,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              AUTHOR_OR_ARTIST,
+              BINDING,
+              COLOR,
+              MODEL_OR_STYLE_NUMBER,
+              SHIPPED_COGS,
+              SHIPPED_COGS_PERC_OF_TOTAL,
+              SHIPPED_COGS_PRIOR_PERIOD,
+              SHIPPED_COGS_LAST_YEAR,
+              SHIPPED_UNITS,
+              SHIPPED_UNITS_PERC_OF_TOTAL,
+              SHIPPED_UNITS_PRIOR_PERIOD,
+              SHIPPED_UNITS_LAST_YEAR,
+              CUSTOMER_RETURNS,
+              FREE_REPLACEMENTS,
+              AVERAGE_SALES_PRICE,
+              AVERAGE_SALES_PRICE_PRIOR_PERIOD,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID
+            from
+              (
+                select
+                  sdd.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID), sdd.asin, sdd.feed_date
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.sourcing_sales_diagnostic_shipped_cogs sdd
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 7
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.sourcing_sales_diagnostic_shipped_revenue_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              PARENT_ASIN,
+              EAN,
+              ISBN13,
+              UPC,
+              PRODUCT_TITLE,
+              BRAND,
+              SUBCATEGORY,
+              CATEGORY,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              AUTHOR_OR_ARTIST,
+              BINDING,
+              COLOR,
+              MODEL_OR_STYLE_NUMBER,
+              SHIPPED_REVENUE,
+              SHIPPED_REVENUE_PERC_OF_TOTAL,
+              SHIPPED_REVENUE_PRIOR_PERIOD,
+              SHIPPED_REVENUE_LAST_YEAR,
+              SHIPPED_UNITS,
+              SHIPPED_UNITS_PERC_OF_TOTAL,
+              SHIPPED_UNITS_PRIOR_PERIOD,
+              SHIPPED_UNITS_LAST_YEAR,
+              CUSTOMER_RETURNS,
+              FREE_REPLACEMENTS,
+              AVERAGE_SALES_PRICE,
+              AVERAGE_SALES_PRICE_PRIOR_PERIOD,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID
+            from
+              (
+                select
+                  sdd.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID), sdd.asin, sdd.feed_date
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.sourcing_sales_diagnostic_shipped_revenue sdd
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 8
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.unit_cogs_from_po_materialized_view
+        PARTITIONED BY (CLIENT_ID, ORDERED_ON) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              PARENT_CLIENT_ID as CLIENTDETAILSID,
+              UNIT_COGS,
+              FEED_DATE,
+              PO,
+              PO_TYPE,
+              CASE_COST,
+              CASE_SIZE,
+              ORDERED_ON
+            from
+              (
+                select
+                  sdd.*,
+                  acpcm.priority,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                  ROW_NUMBER() OVER (
+                      partition by
+                        COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID),
+                        sdd.asin,
+                        sdd.po,
+                        sdd.po_type,
+                        sdd.feed_date
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.unit_cogs_from_po sdd
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 9
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.forecast_and_inventory_planning_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              AUTHOR,
+              BINDING,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              ASIN,
+              EAN,
+              ISBN,
+              UPC,
+              COLOR,
+              MODEL_STYLE,
+              CATEGORY,
+              BRAND,
+              REPOOS,
+              REPOOS_PRIOR_PERIOD_PERCENTCHANGE,
+              REPOOS_PERCENT_OF_TOTAL,
+              ORDERED_UNITS,
+              ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE,
+              OPEN_PURCHASE_ORDER_QUANTITY,
+              OPEN_PURCHASE_ORDER_QUANTITY_PRIOR_PERIOD_PERCENT_CHANGE,
+              UNFILLED_CUSTOMER_ORDERED_UNITS,
+              ORDERED_UNITS_01,
+              ORDERED_UNITS_02,
+              ORDERED_UNITS_03,
+              ORDERED_UNITS_04,
+              ORDERED_UNITS_05,
+              ORDERED_UNITS_06,
+              ORDERED_UNITS_07,
+              ORDERED_UNITS_08,
+              ORDERED_UNITS_09,
+              ORDERED_UNITS_10,
+              ORDERED_UNITS_11,
+              ORDERED_UNITS_12,
+              ORDERED_UNITS_13,
+              MEAN_FORECAST_WEEK_01,
+              MEAN_FORECAST_WEEK_02,
+              MEAN_FORECAST_WEEK_03,
+              MEAN_FORECAST_WEEK_04,
+              MEAN_FORECAST_WEEK_05,
+              MEAN_FORECAST_WEEK_06,
+              MEAN_FORECAST_WEEK_07,
+              MEAN_FORECAST_WEEK_08,
+              MEAN_FORECAST_WEEK_09,
+              MEAN_FORECAST_WEEK_10,
+              MEAN_FORECAST_WEEK_11,
+              MEAN_FORECAST_WEEK_12,
+              MEAN_FORECAST_WEEK_13,
+              MEAN_FORECAST_WEEK_14,
+              MEAN_FORECAST_WEEK_15,
+              MEAN_FORECAST_WEEK_16,
+              MEAN_FORECAST_WEEK_17,
+              MEAN_FORECAST_WEEK_18,
+              MEAN_FORECAST_WEEK_19,
+              MEAN_FORECAST_WEEK_20,
+              MEAN_FORECAST_WEEK_21,
+              MEAN_FORECAST_WEEK_22,
+              MEAN_FORECAST_WEEK_23,
+              MEAN_FORECAST_WEEK_24,
+              MEAN_FORECAST_WEEK_25,
+              MEAN_FORECAST_WEEK_26,
+              P_70_FORECAST_WEEK_01,
+              P_70_FORECAST_WEEK_02,
+              P_70_FORECAST_WEEK_03,
+              P_70_FORECAST_WEEK_04,
+              P_70_FORECAST_WEEK_05,
+              P_70_FORECAST_WEEK_06,
+              P_70_FORECAST_WEEK_07,
+              P_70_FORECAST_WEEK_08,
+              P_70_FORECAST_WEEK_09,
+              P_70_FORECAST_WEEK_10,
+              P_70_FORECAST_WEEK_11,
+              P_70_FORECAST_WEEK_12,
+              P_70_FORECAST_WEEK_13,
+              P_70_FORECAST_WEEK_14,
+              P_70_FORECAST_WEEK_15,
+              P_70_FORECAST_WEEK_16,
+              P_70_FORECAST_WEEK_17,
+              P_70_FORECAST_WEEK_18,
+              P_70_FORECAST_WEEK_19,
+              P_70_FORECAST_WEEK_20,
+              P_70_FORECAST_WEEK_21,
+              P_70_FORECAST_WEEK_22,
+              P_70_FORECAST_WEEK_23,
+              P_70_FORECAST_WEEK_24,
+              P_70_FORECAST_WEEK_25,
+              P_70_FORECAST_WEEK_26,
+              P_80_FORECAST_WEEK_01,
+              P_80_FORECAST_WEEK_02,
+              P_80_FORECAST_WEEK_03,
+              P_80_FORECAST_WEEK_04,
+              P_80_FORECAST_WEEK_05,
+              P_80_FORECAST_WEEK_06,
+              P_80_FORECAST_WEEK_07,
+              P_80_FORECAST_WEEK_08,
+              P_80_FORECAST_WEEK_09,
+              P_80_FORECAST_WEEK_10,
+              P_80_FORECAST_WEEK_11,
+              P_80_FORECAST_WEEK_12,
+              P_80_FORECAST_WEEK_13,
+              P_80_FORECAST_WEEK_14,
+              P_80_FORECAST_WEEK_15,
+              P_80_FORECAST_WEEK_16,
+              P_80_FORECAST_WEEK_17,
+              P_80_FORECAST_WEEK_18,
+              P_80_FORECAST_WEEK_19,
+              P_80_FORECAST_WEEK_20,
+              P_80_FORECAST_WEEK_21,
+              P_80_FORECAST_WEEK_22,
+              P_80_FORECAST_WEEK_23,
+              P_80_FORECAST_WEEK_24,
+              P_80_FORECAST_WEEK_25,
+              P_80_FORECAST_WEEK_26,
+              P_90_FORECAST_WEEK_01,
+              P_90_FORECAST_WEEK_02,
+              P_90_FORECAST_WEEK_03,
+              P_90_FORECAST_WEEK_04,
+              P_90_FORECAST_WEEK_05,
+              P_90_FORECAST_WEEK_06,
+              P_90_FORECAST_WEEK_07,
+              P_90_FORECAST_WEEK_08,
+              P_90_FORECAST_WEEK_09,
+              P_90_FORECAST_WEEK_10,
+              P_90_FORECAST_WEEK_11,
+              P_90_FORECAST_WEEK_12,
+              P_90_FORECAST_WEEK_13,
+              P_90_FORECAST_WEEK_14,
+              P_90_FORECAST_WEEK_15,
+              P_90_FORECAST_WEEK_16,
+              P_90_FORECAST_WEEK_17,
+              P_90_FORECAST_WEEK_18,
+              P_90_FORECAST_WEEK_19,
+              P_90_FORECAST_WEEK_20,
+              P_90_FORECAST_WEEK_21,
+              P_90_FORECAST_WEEK_22,
+              P_90_FORECAST_WEEK_23,
+              P_90_FORECAST_WEEK_24,
+              P_90_FORECAST_WEEK_25,
+              P_90_FORECAST_WEEK_26,
+              WEEKS_ON_HAND,
+              OVERALL_VENDOR_LEAD_TIME,
+              AVAILABLE_INVENTORY,
+              AVAILABLE_INVENTORY_PRIOR_PERIOD_PERCENT_CHANGE,
+              RECEIVE_FILL_RATE_PERCENT,
+              PRODUCT_TITLE,
+              SUBCATEGORY,
+              REPLENISHMENT_CATEGORY,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID
+            from
+              (
+                select
+                  vdfrv.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin, vdfrv.FEED_DATE
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.forecast_and_inventory_planning vdfrv
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 10
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.product_details_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select distinct
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              ASIN_NAME,
+              BRAND,
+              INVENTORY_OWNERSHIP,
+              ID_TYPE,
+              EXTERNAL_ID,
+              PRODUCT_GROUP,
+              RELEASED,
+              UNITS_SHIPPED,
+              FREE_REPLACEMENTS,
+              SHIPPED_COGS,
+              UNITS_AT_AMAZON,
+              SELLABLE_ON_HAND_COST,
+              UNSELLABLE_UNITS_AT_AMAZON,
+              UNSELLABLE_ON_HAND_COST,
+              VENDOR_UNITS_RECEIVED,
+              OPEN_PO_QTY,
+              CUSTOMER_RETURNS,
+              CATEGORY,
+              SUBCATEGORY,
+              MODEL_NUMBER,
+              CATALOG_NUMBER,
+              REPLENISHMENT_CODE,
+              BRAND_CODE,
+              CURRENCY,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID,
+              PARENT_ASIN,
+              CUSTOMER_ORDERS,
+              UNFILLED_CUSTOMER_ORDERS,
+              INVENTORY_TURNS,
+              SELL_THROUGH_RATE,
+              STYLE_NUMBER,
+              COLOR,
+              COLOR_COUNT,
+              ORDERED_PRODUCT_SALES,
+              UNIT_COGS
+            FROM
+              (
+                select
+                  sdd.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID), sdd.asin, sdd.feed_date
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.product_details sdd
+                    LEFT join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on sdd.client_id = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 11
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.inventory_health_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              PARENT_ASIN,
+              EAN,
+              ISBN13,
+              UPC,
+              PRODUCT_TITLE,
+              BRAND,
+              BRAND_CODE,
+              SUBCATEGORY,
+              CATEGORY,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              AUTHOR_OR_ARTIST,
+              BINDING,
+              COLOR,
+              COLOR_COUNT,
+              LIST_PRICE,
+              MODEL_OR_STYLE_NUMBER,
+              PRODUCT_GROUP,
+              RELEASE_DATE,
+              NET_RECEIVED,
+              NET_RECEIVED_UNITS,
+              SELL_THROUGH_RATE,
+              OPEN_PURCHASE_ORDER_QUANTITY,
+              SELLABLE_ON_HAND_INVENTORY,
+              SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              SELLABLE_ON_HAND_UNITS,
+              UNSELLABLE_ON_HAND_INVENTORY,
+              UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              UNSELLABLE_ON_HAND_UNITS,
+              AGED_90_PLUS_DAYS_SELLABLE_INVENTORY,
+              AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              AGED_90_PLUS_DAYS_SELLABLE_UNITS,
+              UNHEALTHY_INVENTORY,
+              UNHEALTHY_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              UNHEALTHY_UNITS,
+              REPLENISHMENT_CATEGORY,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID
+            from
+              (
+                select
+                  vdfrv.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id), vdfrv.asin, vdfrv.FEED_DATE
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.INVENTORY_HEALTH vdfrv
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 12
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.sourcing_inventory_health_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              ASIN,
+              PARENT_ASIN,
+              EAN,
+              ISBN13,
+              UPC,
+              PRODUCT_TITLE,
+              BRAND,
+              BRAND_CODE,
+              SUBCATEGORY,
+              CATEGORY,
+              APPAREL_SIZE,
+              APPAREL_SIZE_WIDTH,
+              AUTHOR_OR_ARTIST,
+              BINDING,
+              COLOR,
+              COLOR_COUNT,
+              LIST_PRICE,
+              MODEL_OR_STYLE_NUMBER,
+              PRODUCT_GROUP,
+              RELEASE_DATE,
+              NET_RECEIVED,
+              NET_RECEIVED_UNITS,
+              SELL_THROUGH_RATE,
+              OPEN_PURCHASE_ORDER_QUANTITY,
+              SELLABLE_ON_HAND_INVENTORY,
+              SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              SELLABLE_ON_HAND_UNITS,
+              UNSELLABLE_ON_HAND_INVENTORY,
+              UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              UNSELLABLE_ON_HAND_UNITS,
+              AGED_90_PLUS_DAYS_SELLABLE_INVENTORY,
+              AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE,
+              AGED_90_PLUS_DAYS_SELLABLE_UNITS,
+              REPLENISHMENT_CATEGORY,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID
+            from
+              (
+                select
+                  sdd.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID), sdd.asin, sdd.feed_date
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.sourcing_inventory_health sdd
+                    left join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 13
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.traffic_diagnostic_materialized_view
+        PARTITIONED BY (CLIENT_ID, FEED_DATE) AS
+        select DISTINCT
+          *
+        from
+          (
+            select
+              PARENT_CLIENT_ID as CLIENT_ID,
+              AUTHOR,
+              BINDING,
+              APPAREL_SIZE,
+              ASIN,
+              PRODUCT_TITLE,
+              EAN,
+              ISBN,
+              PARENT_ASIN,
+              UPC,
+              COLOR,
+              MODEL_STYLE,
+              CATEGORY,
+              SUBCATEGORY,
+              BRAND,
+              PERCENTAGE_OF_TOTAL_GVS,
+              CHANGE_IN_GV_PRIOR_PERIOD,
+              CHANGE_IN_GV_LAST_YEAR,
+              UNIQUE_VISITORS_PRIOR_PERIOD,
+              UNIQUE_VISITORS_LAST_YEAR,
+              CHANGE_IN_CONVERSION_PRIOR_PERIOD,
+              CHANGE_IN_CONVERSION_LAST_YEAR,
+              FAST_TRACK_GLANCE_VIEW,
+              FAST_TRACK_GLANCE_VIEW_PRIOR_PERIOD,
+              FAST_TRACK_GLANCE_VIEW_LAST_YEAR,
+              FEED_DATE,
+              CREATION_DATE,
+              PARENT_CLIENT_ID as CLIENTDETAILSID,
+              GLANCEVIEWS
+            from
+              (
+                select
+                  vdfrv.*,
+                  COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+                  acpcm.priority,
+                  ROW_NUMBER() OVER (
+                      partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin, vdfrv.FEED_DATE
+                      order by acpcm.priority
+                    ) as row_number
+                from
+                  client_catalog.aramus.TRAFFIC_DIAGNOSTIC vdfrv
+                    LEFT join
+                      client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                      on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+              )
+            where
+              row_number = 1
+          );
+  - id: 14
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.purchase_orders_history_materialized_view
+        PARTITIONED BY (CLIENT_ID, ORDERED_ON) AS
+        (
+          SELECT DISTINCT
+            sdd.PARENT_CLIENT_ID as CLIENT_ID,
+            sdd.PARENT_CLIENT_ID as CLIENTDETAILSID,
+            sdd.PO,
+            sdd.VENDOR,
+            sdd.ORDER_URL,
+            sdd.ORDERED_ON,
+            sdd.SHIP_TO_LOCATION,
+            sdd.SHIP_WINDOW_START,
+            sdd.SHIP_WINDOW_END,
+            sdd.TOTAL_CASES,
+            sdd.TOTAL_COST,
+            sdd.CURRENCY,
+            sdd.YEAR,
+            sdd.creation_date,
+            sdd.PO_TYPE,
+            sdd.MONTH
+          FROM
+            (
+              SELECT
+                sdd.*,
+                acpcm.priority,
+                COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) AS PARENT_CLIENT_ID
+              FROM
+                client_catalog.aramus.purchase_orders_history sdd
+                  LEFT JOIN
+                    client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                    ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+            ) AS sdd
+              LEFT JOIN
+                (
+                  SELECT
+                    sdd_inner.PO,
+                    sdd_inner.PO_TYPE,
+                    sdd_inner.creation_date,
+                    sdd_inner.CLIENT_ID,
+                    MIN(acpcm.priority) AS min_priority
+                  FROM
+                    client_catalog.aramus.purchase_orders_history sdd_inner
+                      LEFT JOIN
+                        client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                        ON sdd_inner.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+                  GROUP BY
+                    sdd_inner.PO,
+                    sdd_inner.PO_TYPE,
+                    sdd_inner.creation_date,
+                    sdd_inner.CLIENT_ID
+                ) AS sdd_min_priority
+                ON
+                  sdd.PO = sdd_min_priority.PO
+                  AND sdd.PO_TYPE = sdd_min_priority.PO_TYPE
+                  AND sdd.creation_date = sdd_min_priority.creation_date
+                  AND sdd.CLIENT_ID = sdd_min_priority.CLIENT_ID
+                  AND sdd.priority = sdd_min_priority.min_priority
+        );
+  - id: 15
+    viewStatement:
+        CREATE OR REPLACE MATERIALIZED VIEW client_catalog.aramus.purchase_orders_sku_level_details_materialized_view
+        PARTITIONED BY (CLIENT_ID) AS
+        (
+          SELECT DISTINCT
+            sdd.PARENT_CLIENT_ID as CLIENT_ID,
+            sdd.PARENT_CLIENT_ID as CLIENTDETAILSID,
+            sdd.PO,
+            sdd.MODEL_NUMBER,
+            sdd.ASIN,
+            sdd.VENDOR_EXTERNAL_ID,
+            sdd.TITLE,
+            sdd.EXPECTED_SHIP_DATE,
+            sdd.SHIP_DATE,
+            sdd.CASE_SIZE,
+            sdd.SUBMITTED_CASES,
+            sdd.ACCEPTED_CASES,
+            sdd.EXPECTED_CASES,
+            sdd.RECIEVED_CASES,
+            sdd.OUTSTANDING_CASES,
+            sdd.CASE_COST,
+            sdd.TOTAL_COST,
+            sdd.CASE_COST_CURRENCY,
+            sdd.TOTAL_COST_CURRENCY,
+            sdd.EXTERNAL_ID,
+            sdd.IS_BACKORDERED,
+            sdd.CREATION_DATE,
+            sdd.PO_TYPE
+          FROM
+            (
+              SELECT
+                sdd.*,
+                acpcm.priority,
+                COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) AS PARENT_CLIENT_ID
+              FROM
+                client_catalog.aramus.purchase_orders_sku_level_details sdd
+                  LEFT JOIN
+                    client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                    ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+            ) AS sdd
+              LEFT JOIN
+                (
+                  SELECT
+                    sdd_inner.ASIN,
+                    sdd_inner.PO,
+                    sdd_inner.PO_TYPE,
+                    sdd_inner.creation_date,
+                    sdd_inner.CLIENT_ID,
+                    MIN(acpcm.priority) AS min_priority
+                  FROM
+                    client_catalog.aramus.purchase_orders_sku_level_details sdd_inner
+                      LEFT JOIN
+                        client_catalog.aramus.avc_client_parent_child_mapping acpcm
+                        ON sdd_inner.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+                  GROUP BY
+                    sdd_inner.ASIN,
+                    sdd_inner.PO,
+                    sdd_inner.PO_TYPE,
+                    sdd_inner.creation_date,
+                    sdd_inner.CLIENT_ID
+                ) AS sdd_min_priority
+                ON
+                  sdd.ASIN = sdd_min_priority.ASIN
+                  AND sdd.PO = sdd_min_priority.PO
+                  AND sdd.PO_TYPE = sdd_min_priority.PO_TYPE
+                  AND sdd.creation_date = sdd_min_priority.creation_date
+                  AND sdd.CLIENT_ID = sdd_min_priority.CLIENT_ID
+                  AND sdd.priority = sdd_min_priority.min_priority
+        );

@@ -1,0 +1,50 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_native_adv.adgroups
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: client_id
+        type: decimal(38, 0)
+        comment: 'Client Id'
+        partitionColumn: true
+      - name: campaign_id
+        type: decimal(38, 0)
+        comment: 'Campaign Id'
+      - name: adgroup_id
+        type: decimal(38,0)
+        comment: 'Adgroup Id'
+      - name: adgroup_name
+        type: string
+        comment: 'Adgroup Name'
+      - name: adgroup_status
+        type: string
+        comment: 'Adgroup Status'
+      - name: start_date
+        type: timestamp
+        comment: 'Start Date'
+      - name: end_date
+        type: timestamp
+        comment: 'End Date'
+      - name: budget_type
+        type: string
+        comment: 'Budget Type'
+      - name: budget_amount
+        type: string
+        comment: 'Budget Amount'
+      - name: base_bid
+        type: decimal(38,4)
+        comment: 'Base Bid'
+      - name: entities
+        type: array<struct<id string, useBaseBid string, bidAmount string, deleted string>>
+        comment: 'Entities'
+      - name: targets
+        type: array<struct<id decimal(38,0), values decimal(38,0), type string>>
+        comment: 'Targets'
+      - name: report_date
+        type: date
+        comment: 'Report Date'
+      - name: creation_timestamp
+        type: timestamp
+        comment: 'Creation Timestamp'

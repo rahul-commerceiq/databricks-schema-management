@@ -1,0 +1,77 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.sku_taxonomy_status_flag_table
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: account_id
+        type: STRING
+        comment: "Account ID"
+        partitionColumn: true
+      - name: client_id
+        type: STRING
+        comment: "Client ID"
+      - name: product_id
+        type: STRING
+        comment: "Product ID"
+      - name: retailer_id
+        type: STRING
+        comment: "Retailer ID"
+      - name: universe
+        type: STRING
+        comment: "Universe"
+      - name: brand_process_flag
+        type: BOOLEAN
+        comment: "Brand Process Flag"
+      - name: top_brand_flag
+        type: BOOLEAN
+        comment: "Top Brand Flag"
+      - name: customer_brand_flag
+        type: BOOLEAN
+        comment: "Customer Brand Flag"
+      - name: ds_brand
+        type: STRING
+        comment: "DS Brand"
+      - name: ds_sub_brand
+        type: STRING
+        comment: "DS Sub Brand"
+      - name: product_tagging_flag
+        type: BOOLEAN
+        comment: "Product Tagging Flag"
+      - name: is_brand_tag_processed
+        type: BOOLEAN
+        comment: "Is Brand Tag Processed"
+      - name: category1_id
+        type: STRING
+        comment: "Category 1 ID"
+      - name: category2_id
+        type: STRING
+        comment: "Category 2 ID"
+      - name: category3_id
+        type: STRING
+        comment: "Category 3 ID"
+      - name: category1_alias
+        type: STRING
+        comment: "Category 1 Alias"
+      - name: category2_alias
+        type: STRING
+        comment: "Category 2 Alias"
+      - name: category3_alias
+        type: STRING
+        comment: "Category 3 Alias"
+      - name: confidence_band_on_category1
+        type: STRING
+        comment: "Confidence Band on Category 1"
+      - name: is_product_tag_processed
+        type: BOOLEAN
+        comment: "Is Product Tag Processed"
+      - name: updated_at
+        type: TIMESTAMP
+        comment: "Updated At"
+      - name: created_at
+        type: TIMESTAMP
+        comment: "Created At"
+      - name: source_of_update
+        type: STRING
+        comment: "Source of Update"

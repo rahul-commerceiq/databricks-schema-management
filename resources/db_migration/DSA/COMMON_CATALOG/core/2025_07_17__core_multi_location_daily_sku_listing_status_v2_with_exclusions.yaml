@@ -1,0 +1,127 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.core.core_multi_location_daily_sku_listing_status_v2_with_exclusions
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+      - name: store_id
+        type: STRING
+        comment: Unique identifier for a retailer store
+      - name: store_name
+        type: STRING
+        comment: The name of the store
+      - name: product_id
+        type: STRING
+        comment: Unique identifier for the product
+      - name: group_id
+        type: STRING
+        comment: Identifier for a family/group of products
+      - name: last_seen
+        type: DATE
+        comment: The last date the product was seen
+      - name: last_seen_in_stock
+        type: DATE
+        comment: The last date the product was seen in stock
+      - name: gathered_out_of_stock
+        type: STRING
+        comment: Whether the product was gathered out of stock
+      - name: extract_price
+        type: STRING
+        comment: The extracted price as text from the retailer page
+      - name: extract_price_per_unit
+        type: STRING
+        comment: The extracted price per unit as text from the retailer page
+      - name: extract_net_quantity
+        type: STRING
+        comment: The extracted net quantity as text from the retailer page
+      - name: promotion_text
+        type: STRING
+        comment: The raw text of a promotion found on the retailer page
+      - name: promotion_type
+        type: STRING
+        comment: The type of promotion found on the retailer page
+      - name: promotion_price
+        type: decimal(38,2)
+        comment: The promotional price of the product
+      - name: promotion_price_per_unit
+        type: decimal(38,2)
+        comment: The promotional price per unit of the product
+      - name: discount
+        type: decimal(38,2)
+        comment: The discount amount found on the retailer page
+      - name: price
+        type: decimal(38,2)
+        comment: The numerical value of the product price
+      - name: price_per_unit
+        type: decimal(38,2)
+        comment: The unit price of the product as observed on the retailer site
+      - name: per_unit
+        type: STRING
+        comment: The unit name (e.g., per oz, per lb)
+      - name: net_quantity
+        type: decimal(38,2)
+        comment: The net quantity/weight of the product
+      - name: currency
+        type: STRING
+        comment: The currency identified in the product price
+      - name: original_price
+        type: decimal(38,2)
+        comment: The original price of a product found on the retailer page
+      - name: seller_name
+        type: STRING
+        comment: The name of the 1st/3rd party seller within the retailer
+      - name: seller_type
+        type: STRING
+        comment: The type of seller (1P or 3P)
+      - name: date
+        type: DATE
+        comment: The date of the record
+      - name: days_since_last_gather
+        type: INTEGER
+        comment: Number of days since the last data gather
+      - name: days_since_last_gather_in_stock
+        type: INTEGER
+        comment: Number of days since the last in-stock data gather
+      - name: join_key
+        type: STRING
+        comment: Join key for data linking
+      - name: join_key_short
+        type: STRING
+        comment: Short version of the join key
+      - name: previous_status
+        type: STRING
+        comment: The previous status of the product
+      - name: oos_count
+        type: INTEGER
+        comment: Count of out-of-stock occurrences
+      - name: delisted_count
+        type: INTEGER
+        comment: Count of delisted occurrences
+      - name: gathered_oos_count
+        type: INTEGER
+        comment: Count of gathered out-of-stock occurrences
+      - name: modality_ship
+        type: BOOLEAN
+        comment: Whether shipping modality is available
+      - name: modality_deliver
+        type: BOOLEAN
+        comment: Whether delivery modality is available
+      - name: modality_pickup
+        type: BOOLEAN
+        comment: Whether pickup modality is available
+      - name: modality_instore
+        type: BOOLEAN
+        comment: Whether in-store modality is available
+      - name: status
+        type: STRING
+        comment: The current status of the product
+      - name: product_image
+        type: STRING
+        comment: URL of the product image
+      - name: out_of_stock
+        type: BOOLEAN
+        comment: Whether the product is currently out of stock 

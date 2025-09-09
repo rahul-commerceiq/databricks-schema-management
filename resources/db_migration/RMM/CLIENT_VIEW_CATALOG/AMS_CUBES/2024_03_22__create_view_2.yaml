@@ -1,0 +1,408 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_UNPIVOT AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_UNPIVOT
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_UNPIVOT_QTR AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_UNPIVOT_QTR
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_UNPIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_UNPIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 4
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_UNPIVOT_QTR AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_UNPIVOT_QTR
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 5
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_UNPIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_UNPIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 6
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_UNPIVOT AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_UNPIVOT
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 7
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_PIVOT AS
+        SELECT
+          *
+        FROM
+          client_catalog.ams_cubes.AMS_CAMPAIGNS_PY_PIVOT
+        WHERE
+          CLIENT_ID IN (
+            SELECT
+              DISTINCT b.child_client_id
+            FROM
+              admin_catalog.ciq.access_control_table a
+              INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+              and USER_ID = current_user()
+          );
+  - id: 8
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_PIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_PIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 9
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_PIVOT_QTR AS
+        SELECT *  FROM client_catalog.AMS_CUBES.AMS_CAMPAIGNS_PY_PIVOT_QTR
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 10
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 11
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 12
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT_QTR AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_UNPIVOT_QTR
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 13
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 14
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 15
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT_QTR AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_UNPIVOT_QTR
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 16
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PIVOT AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PIVOT
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 17
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 18
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_PIVOT AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_PIVOT
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 19
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_PIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_PIVOT_MONTHLY
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 20
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_PIVOT_QTR AS
+        SELECT *  FROM client_catalog.AMS_CUBES.BUDGET_REPORTING_CAMPAIGN_PY_PIVOT_QTR
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 21
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.CAMPAIGNS_BUDGET_COMBINED_V2_VIEW AS
+        SELECT *  FROM client_catalog.AMS_CUBES.CAMPAIGNS_BUDGET_COMBINED_V2_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 22
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.KEYWORDS_BIDS_COMBINED_V2_VIEW AS
+        SELECT *  FROM client_catalog.AMS_CUBES.KEYWORDS_BIDS_COMBINED_V2_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 23
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.DSP.LINE_ITEMS_METADATA_VIEW AS
+        SELECT *  FROM client_catalog.DSP.LINE_ITEMS_METADATA_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 24
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.DSP.LINE_ITEMS_SEGMENT_METADATA_VIEW AS
+        SELECT *  FROM client_catalog.DSP.LINE_ITEMS_SEGMENT_METADATA_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+
+  - id: 25
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.CAMPAIGNS_METADATA_V2_VIEW AS
+        SELECT *  FROM client_catalog.AMS_CUBES.CAMPAIGNS_METADATA_V2_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 26
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.KEYWORDS_METADATA_V2_VIEW AS
+        SELECT *  FROM client_catalog.AMS_CUBES.KEYWORDS_METADATA_V2_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 27
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.AMS_CUBES.PLANNED_BUDGET_TILL_DATE_VIEW AS
+        SELECT *  FROM client_catalog.AMS_CUBES.PLANNED_BUDGET_TILL_DATE_VIEW
+        WHERE CLIENT_ID IN (
+        SELECT DISTINCT b.child_client_id
+        FROM admin_catalog.ciq.access_control_table a
+        INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 28
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT as (
+        select
+          *
+        from
+          client_catalog.brands_cubes.ams_campaigns_asin_timeslice_py_data UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 29
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_QTR as (
+        select
+          *
+        from
+          client_catalog.brands_cubes.ams_campaigns_asin_py_data_qtr UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 30
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_MONTHLY as (
+        select
+          *
+        from
+          client_catalog.brands_cubes.ams_campaigns_asin_timeslice_data_monthly UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 31
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT as (
+        select
+          *
+        from
+          client_catalog.brands_cubes.ams_campaigns_asin_timeslice_data UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 32
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_QTR as (
+        select
+          *
+        from
+          client_catalog.brands_cubes.ams_campaigns_asin_timeslice_data_qtr UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )
+  - id: 33
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_MONTHLY as (
+        select
+          *
+        from
+          client_catalog.brands_cubes.ams_campaigns_asin_py_data_monthly UNPIVOT(
+            metric_value FOR metric IN (
+              cost,
+              attributedsales14d,
+              attributedUnitsOrderedNewToBrand14d,
+              attributedOrdersNewToBrand14d,
+              attributedSalesNewToBrand14d,
+              clicks,
+              attributedconversions14d,
+              impressions,
+              attributedSales14dSameSKU,
+              attributedunitsordered14d,
+              sales_per_attributedsales14d,
+              ordered_revenue,
+              brand14_attributedsales14d,
+              attributedsales14d_with_condition,
+              brand14_attributedSalesNewToBrand14d,
+              iacos_cost
+            )
+          )
+        ORDER BY
+          timeperiod
+      )

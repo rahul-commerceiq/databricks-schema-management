@@ -1,0 +1,34 @@
+DDLType: alter_table
+# adding columns to update data processing logic
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.taxonomy_uuid
+    alterationType: drop_column
+    column:
+        name: ID
+
+  - id: 2
+    tableName: common_catalog.sku_tagging.ds_product_tagging_feedback_cleaned
+    alterationType: rename_column
+    column:
+        name: CURRENT_REVIWER_NAME
+        newName: CURRENT_REVIEWER_NAME
+
+  - id: 3
+    tableName: common_catalog.sku_tagging.ds_product_tagging_feedback_cleaned
+    alterationType: rename_column
+    column:
+        name: PREVIOUS_REVIWER_NAME
+        newName: PREVIOUS_REVIEWER_NAME
+  
+  - id: 4
+    tableName: common_catalog.sku_tagging.taxonomy_uuid
+    alterationType: drop_column
+    column:
+      name: RETAILER_ID
+
+  - id: 5
+    tableName: common_catalog.sku_tagging.taxonomy_uuid_history
+    alterationType: drop_column
+    column:
+      name: RETAILER_ID

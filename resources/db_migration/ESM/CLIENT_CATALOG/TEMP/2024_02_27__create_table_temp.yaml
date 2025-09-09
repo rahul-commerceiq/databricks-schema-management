@@ -1,0 +1,26 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.dsm_temp_table_1
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        nullable: false
+        comment: "Description for column1"
+      - name: column2
+        type: VARCHAR(50)
+        comment: "Description for column2"
+  - id: 2
+    tableName: client_catalog.temp.dsm_temp_table_2
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        nullable: false
+        comment: "Description for column1"
+      - name: client_id
+        type: INT
+        comment: "Description for column2"

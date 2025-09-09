@@ -1,0 +1,10 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.mars_unified_integration.mars_keyword_title_test_ids
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: id
+        type: STRING
+        comment: "id"

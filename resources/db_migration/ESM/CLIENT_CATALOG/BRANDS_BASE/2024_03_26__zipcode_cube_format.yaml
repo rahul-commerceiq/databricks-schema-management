@@ -1,0 +1,28 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.zipcode_cube_format
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ASIN
+        type: string
+        comment: "asin"
+      - name: ZIP_CODE
+        type: string
+        comment: "zipcode"
+      - name: AVAILABILITY_STATUS
+        type: string
+        comment: "availability status"
+      - name: CRAWL_TIME
+        type: timestamp
+        comment: "crawl time"
+      - name: PRODUCT_URL
+        type: string
+        comment: "product url"
+      - name: ZIPCODE_LABEL
+        type: string
+        comment: "zipcode label"

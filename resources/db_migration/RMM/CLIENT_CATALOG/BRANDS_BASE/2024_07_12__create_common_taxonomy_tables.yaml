@@ -1,0 +1,82 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.taxonomy_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) not null
+        comment: "client_id"
+      - name: dimension_id
+        type: STRING
+        comment: "Unique ID for dimension"
+      - name: rank
+        type: DECIMAL(38, 0) not null
+        comment: "Used to determine order of dimension used for UI and pivoting"
+      - name: dimension_name
+        type: STRING
+        comment: "Name of the taxonomy"
+      - name: dimension_type
+        type: STRING
+        comment: "user_defined, retailer_defined, ciq_defined"
+      - name: global
+        type: BOOLEAN
+        comment: "True if taxonomy is global"
+      - name: entity_type
+        type: STRING
+        comment: "Only needed if global flag is false"
+      - name: retailer
+        type: STRING
+        comment: "Only needed if global flag is false"
+      - name: created_by
+        type: STRING
+        comment: "Name of the user who created taxonomy (default value system)"
+      - name: last_update_by
+        type: STRING
+        comment: "Name of the user who last updated the taxonomy"
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Creation timestamp"
+      - name: last_update_timestamp
+        type: TIMESTAMP
+        comment: "Last update timestamp"
+  - id: 2
+    tableName: client_catalog.brands_base.entity_taxonomy
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0) not null
+        comment: "client_id"
+      - name: dimension_id
+        type: STRING
+        comment: "Unique ID for dimension"
+      - name: dimension_value
+        type: STRING
+        comment: "Value for the dimension"
+      - name: entity_id
+        type: STRING
+        comment: "Unique ID for entity"
+      - name: entity_type
+        type: STRING
+        comment: "Type of entity (SKU, Campaign, Keyword etc.)"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: override
+        type: BOOLEAN
+        comment: "flag to identify whether taxonomy can be overridden by rules or not"
+      - name: created_by
+        type: STRING
+        comment: "Name of the user who created taxonomy dimension value"
+      - name: last_update_by
+        type: STRING
+        comment: "Name of the user who last updated the taxonomy dimension value"
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Creation timestamp"
+      - name: last_update_timestamp
+        type: TIMESTAMP
+        comment: "Last update timestamp"
+        

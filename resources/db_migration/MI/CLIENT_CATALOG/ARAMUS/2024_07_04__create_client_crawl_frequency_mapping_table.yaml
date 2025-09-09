@@ -1,0 +1,20 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.client_crawl_frequency_mapping
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        partitionColumn: true
+        comment: "CLIENT ID"
+      - name: INTRA_DAY_FREQUENCY
+        type: decimal(38,0)
+        comment: "INTRA DAY FREQUENCY"
+      - name: PDP_CACHE_TIME_MINUTES
+        type: decimal(38,0)
+        comment: "PDP CACHE TIME MINUTES"
+      - name: RECOMMENDATION_TYPE
+        type: string
+        comment: "RECOMMENDATION TYPE"

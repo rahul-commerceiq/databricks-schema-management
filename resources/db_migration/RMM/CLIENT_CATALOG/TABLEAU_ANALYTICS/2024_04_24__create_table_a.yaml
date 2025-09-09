@@ -1,0 +1,165 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.tableau_analytics.kell_omni_retailers_skus_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: RETAILER
+        type: STRING
+        comment: 'Retailer'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CATEGORY
+        type: STRING
+        comment: 'Category'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: SKU_NAME
+        type: STRING
+        comment: 'Sku Name'
+      - name: DATE
+        type: DATE
+        comment: 'Date'
+      - name: MONTH
+        type: STRING
+        comment: 'Month'
+      - name: YEAR
+        type: STRING
+        comment: 'Year'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: SALES
+        type: DECIMAL(38,4)
+        comment: 'Sales'
+      - name: NTB_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Sales'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: CPC
+        type: DECIMAL(38,4)
+        comment: 'Cpc'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Orders'
+      - name: PRIORITY_TAG
+        type: STRING
+        comment: 'Priority Tag'
+  - id: 2
+    tableName: client_catalog.tableau_analytics.kell_omni_retailers_kw_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CATEGORY
+        type: STRING
+        comment: 'Category'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: KEYWORD_TEXT
+        type: STRING
+        comment: 'Keyword Text'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: RETAILER
+        type: STRING
+        comment: 'Retailer'
+      - name: DATE
+        type: DATE
+        comment: 'Date'
+      - name: MONTH
+        type: STRING
+        comment: 'Month'
+      - name: YEAR
+        type: STRING
+        comment: 'Year'
+      - name: TOTAL_CLIENT_TLC
+        type: DECIMAL(38,4)
+        comment: 'Total Client Tlc'
+      - name: TOTAL_OVERALL_TLC
+        type: DECIMAL(38,4)
+        comment: 'Total Overall Tlc'
+      - name: ORGANIC_CLIENT_TLC
+        type: DECIMAL(38,4)
+        comment: 'Organic Client Tlc'
+      - name: ORGANIC_OVERALL_TLC
+        type: DECIMAL(38,4)
+        comment: 'Organic Overall Tlc'
+      - name: PAID_CLIENT_TLC
+        type: DECIMAL(38,4)
+        comment: 'Paid Client Tlc'
+      - name: PAID_OVERALL_TLC
+        type: DECIMAL(38,4)
+        comment: 'Paid Overall Tlc'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: SALES
+        type: DECIMAL(38,4)
+        comment: 'Sales'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: CPC
+        type: DECIMAL(38,4)
+        comment: 'Cpc'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,4)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38,4)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: ORDERS
+        type: DECIMAL(38,4)
+        comment: 'Orders'
+      - name: PRIORITY_TAG
+        type: STRING
+        comment: 'Priority Tag'
+      - name: INCREMENTALITY_AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Incrementality Ad Spend'
+      - name: INCREMENTALITY_TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Incrementality Total Attributed Sales'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(38,4)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(38,4)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(38,4)
+        comment: 'Iroas'

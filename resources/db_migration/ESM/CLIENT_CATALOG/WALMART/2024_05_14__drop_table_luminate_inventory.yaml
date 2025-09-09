@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_inventory_base
+    forceDrop: true

@@ -1,0 +1,14 @@
+DDLType: drop_view
+changeSets:
+  - id: 1
+    viewName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_py_unpivot_qtr
+  - id: 2
+    viewName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_py_unpivot
+  - id: 3
+    viewName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_unpivot
+  - id: 4
+    viewName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_unpivot_qtr
+  - id: 5
+    viewName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_py_unpivot_monthly
+  - id: 6
+    viewName: client_catalog.ams_cubes.keyword_campaigns_workbench_v2_unpivot_monthly

@@ -1,0 +1,54 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.plan_performance_consolidated_breakdown
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: plan_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the plan"
+      - name: plan_kpi
+        type: STRING
+        addNotNullConstraint: true
+        comment: "KPI - Stands for Key Performance Indicator- representing the metric name for which the client sets goals - ops / scogs"
+      - name: plan
+        type: DECIMAL(32,4)
+        comment: "Plan value for the report date"
+      - name: actuals
+        type: DECIMAL(32,4)
+        comment: "Actuals value for the report date"
+      - name: forecast
+        type: DECIMAL(32,4)
+        comment: "Forecast value for the report date"
+      - name: projected
+        type: DECIMAL(32,4)
+        comment: "actuals / forecast based on use_actuals"
+      - name: use_actuals
+        type: BOOLEAN
+        comment: "Boolean to choose between actuals or forecast based on the max feed date of the sales data"
+      - name: report_date
+        type: DATE
+        comment: "Represent the date to which all these values are applicable"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the plan data was ingested"
+
+
+
+

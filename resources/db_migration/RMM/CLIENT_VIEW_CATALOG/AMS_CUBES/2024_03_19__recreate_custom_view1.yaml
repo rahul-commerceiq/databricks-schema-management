@@ -1,0 +1,30 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+      create or replace view client_catalog.ams_cubes.campaigns_metadata_v2_view (
+        CAMPAIGN_ID,
+        CAMPAIGN_NAME,
+        CAMPAIGN_STATUS,
+        CAMPAIGN_TYPE,
+        CLIENT_ID,
+        CLIENTDETAILSID,
+        CREATIVE_TYPE,
+        END_DATE,
+        PORTFOLIO_ID,
+        PORTFOLIO_NAME,
+        PORTFOLIO_STATE,
+        PROFILE_ID,
+        PROFILE_NAME,
+        SERVING_STATUS,
+        START_DATE,
+        STATE_LATEST,
+        TACTIC,
+        TARGETING_TYPE,
+        BUDGET_AMOUNT,
+        DAILY_BUDGET,
+        SUGGESTED_BUDGET,
+        BASE_BUDGET,
+        IS_VALUE_FROM_BASE_LOGGER,
+        CURRENT_BUDGET)
+      AS select distinct campaign_id, first_value(campaign_name) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaign_name, first_value(campaign_status) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaign_status, first_value(campaign_type) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaign_type, first_value(client_id) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_id, first_value(clientdetailsid) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as clientdetailsid, first_value(creative_type) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as creative_type, first_value(end_date) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as end_date, first_value(portfolio_id) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as portfolio_id, first_value(portfolio_name) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as portfolio_name, first_value(portfolio_state) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as portfolio_state, first_value(profile_id) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as profile_id, first_value(profile_name) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as profile_name, first_value(serving_status) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as serving_status, first_value(start_date) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as start_date, first_value(state_latest) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as state_latest, first_value(tactic) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as tactic, first_value(targeting_type) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as targeting_type, first_value(budget_amount) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as budget_amount, first_value(daily_budget) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as daily_budget, first_value(suggested_budget) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as suggested_budget, first_value(base_budget) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as base_budget, first_value(is_value_from_base_logger) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as is_value_from_base_logger, first_value(current_budget) ignore nulls over (partition by campaign_id order by timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as current_budget from client_catalog.ams_cubes.campaigns_metadata_v2

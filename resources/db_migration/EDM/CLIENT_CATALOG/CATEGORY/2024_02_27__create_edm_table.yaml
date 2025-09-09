@@ -1,0 +1,505 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.category_metadata
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: category_name
+        type: STRING
+        nullable: false
+        comment: "Name of the category"
+      - name: category_id
+        type: STRING
+        nullable: false
+        comment: "Unique id as identified on Retailer"
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer identifier"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Client identifier"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Name of the retailer"
+      - name: crawl_time
+        type: TIMESTAMP
+        nullable: false
+        comment: "Time of data crawl"
+      - name: best_seller_rank
+        type: INT
+        comment: "Seller Rank of the category as given by Retailer"
+      - name: total_sku_count
+        type: INT
+        comment: "Total Sku count under as per crawled data"
+      - name: total_brand_count
+        type: INT
+        comment: "Total distinct brands count as per crawled data"
+      - name: category_level
+        type: INT
+        comment: "Level/Depth of category from Root node (Parent category)"
+      - name: category_path
+        type: STRING
+        nullable: false
+        comment: "Retailer path from Root to respective category"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Time of last modification"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Time of creation"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Additional source information"
+
+  - id: 2
+    tableName: client_catalog.edm.category_product_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: category_name
+        type: STRING
+        nullable: false
+        comment: "Name of the category"
+      - name: category_id
+        type: STRING
+        nullable: false
+        comment: "Unique id as identified on Retailer"
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Unique identifier for a customer account"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Name of the retailer"
+      - name: crawl_time
+        type: TIMESTAMP
+        nullable: false
+        comment: "Retailer live page scrape timestamp"
+      - name: product_id
+        type: STRING
+        nullable: false
+        comment: "Unique identifier of product under the specific category"
+      - name: brand
+        type: INT
+        comment: "Total Sku count under as per crawled data"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer of product as per Retailer Page"
+      - name: product_metadata
+        type: STRING
+        comment: "Product info such as link, title, image urls etc as shown on Retailer Page"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified in table in UTC timezone"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"
+
+  - id: 3
+    tableName: client_catalog.edm_derived.category_metadata
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: category_name
+        type: STRING
+        nullable: false
+        comment: "Name of the category"
+      - name: category_id
+        type: STRING
+        nullable: false
+        comment: "Unique id as identified on Retailer"
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Unique identifier for a customer account"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Name of the retailer"
+      - name: crawl_time
+        type: TIMESTAMP
+        nullable: false
+        comment: "Retailer live page scrape timestamp"
+      - name: best_seller_rank
+        type: INT
+        comment: "Seller Rank of the category as given by Retailer"
+      - name: total_sku_count
+        type: INT
+        comment: "Total Sku count under as per crawled data"
+      - name: total_brand_count
+        type: INT
+        comment: "Total distinct brands count as per crawled data"
+      - name: category_level
+        type: INT
+        comment: "Level/Depth of category from Root node (Parent category)"
+      - name: category_path
+        type: STRING
+        nullable: false
+        comment: "Retailer path from Root to respective category"
+      - name: sub_category_1
+        type: STRING
+        comment: "Category one Level down from parent"
+      - name: sub_category_2
+        type: STRING
+        comment: "Category two Level down from parent"
+      - name: sub_category_3
+        type: STRING
+        comment: "Category three Level down from parent"
+      - name: sub_category_4
+        type: STRING
+        comment: "Category four Level down from parent"
+      - name: sub_category_5
+        type: STRING
+        comment: "Category five Level down from parent"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified in table in UTC timezone"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"
+  - id: 4
+    tableName: client_catalog.edm_derived.category_product_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: category_name
+        type: STRING
+        nullable: false
+        comment: "Name of the category"
+      - name: category_id
+        type: STRING
+        nullable: false
+        comment: "Unique id as identified on Retailer"
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Unique identifier for a customer account"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Name of the retailer"
+      - name: crawl_time
+        type: TIMESTAMP
+        nullable: false
+        comment: "Retailer live page scrape timestamp"
+      - name: product_id
+        type: STRING
+        nullable: false
+        comment: "Unique identifier of product under the specific category"
+      - name: brand
+        type: INT
+        comment: "Total Sku count under as per crawled data"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer of product as per Retailer Page"
+      - name: product_metadata
+        type: STRING
+        comment: "Product info such as link, title, image urls etc as shown on Retailer Page"
+      - name: category_level
+        type: STRING
+        comment: "Level/Depth of category from Root node (Parent category)"
+      - name: client_flag
+        type: STRING
+        comment: "Flag indicating whether the category is clients or competitors"
+      - name: sub_category_1
+        type: STRING
+        comment: "Category one Level down from parent"
+      - name: sub_category_2
+        type: STRING
+        comment: "Category two Level down from parent"
+      - name: sub_category_3
+        type: STRING
+        comment: "Category three Level down from parent"
+      - name: sub_category_4
+        type: STRING
+        comment: "Category four Level down from parent"
+      - name: sub_category_5
+        type: STRING
+        comment: "Category five Level down from parent"
+      - name: unit_estimates_1p
+        type: INT
+        comment: "Estimated number of units sold by 1P (first-party)"
+      - name: sales_estimates_1p
+        type: DECIMAL
+        comment: "Estimated sales revenue from 1P units"
+      - name: unit_estimates_3p
+        type: INT
+        comment: "Estimated number of units sold by 3P (third-party)"
+      - name: sales_estimates_3p
+        type: DECIMAL
+        comment: "Estimated sales revenue from 3P units"
+      - name: unit_estimates_total
+        type: INT
+        comment: "Total estimated number of units sold (1P + 3P)"
+      - name: sales_estimates_total
+        type: DECIMAL
+        comment: "Total estimated sales revenue (1P + 3P)"
+      - name: week_start_date
+        type: DATE
+        nullable: false
+        comment: "The start date of the week for the estimates"
+      - name: feed_date
+        type: DATE
+        nullable: false
+        comment: "The date when the data was fed into the system"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified in table in UTC timezone"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"
+
+  - id: 5
+    tableName: client_catalog.edm_derived.category_theme_search_term_metadata
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Unique identifier for a customer account"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Name of the retailer"
+      - name: crawl_time
+        type: TIMESTAMP
+        nullable: false
+        comment: "Retailer live page scrape timestamp"
+      - name: category_id
+        type: STRING
+        nullable: false
+        comment: "Unique id as identified on Retailer"
+      - name: search_term_id
+        type: STRING
+        comment: "Unique id as identified on Retailer"
+      - name: category_name
+        type: STRING
+        comment: "Name of the category"
+      - name: category_level
+        type: STRING
+        comment: "Level/Depth of category from Root node (Parent category)"
+      - name: theme_id
+        type: STRING
+        comment: "Unique id as identified on Retailer"
+      - name: theme
+        type: STRING
+        comment: "Category Theme"
+      - name: search_term
+        type: STRING
+        comment: "Search Term Used on retailers"
+      - name: search_term_brand
+        type: STRING
+        comment: "Brand of the search term"
+      - name: search_term_type
+        type: STRING
+        comment: "Type of the search term, Generic, Competitor"
+      - name: sub_category_1
+        type: STRING
+        comment: "Category one Level down from parent"
+      - name: sub_category_2
+        type: STRING
+        comment: "Category two Level down from parent"
+      - name: sub_category_3
+        type: STRING
+        comment: "Category three Level down from parent"
+      - name: sub_category_4
+        type: STRING
+        comment: "Category four Level down from parent"
+      - name: sub_category_5
+        type: STRING
+        comment: "Category five Level down from parent"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified in table in UTC timezone"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"
+  - id: 6
+    tableName: client_catalog.edm_derived.theme_brand_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Unique identifier for a customer account"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Name of the retailer"
+      - name: crawl_time
+        type: TIMESTAMP
+        comment: "Retailer live page scrape timestamp"
+      - name: theme_id
+        type: INT
+        nullable: false
+        comment: "ID of the Theme"
+      - name: theme
+        type: STRING
+        comment: "DS Theme of Category"
+      - name: brand_id
+        type: INT
+        nullable: false
+        comment: "ID of the BRAND"
+      - name: brand
+        type: STRING
+        comment: "Name of the BRAND"
+      - name: client_flag
+        type: STRING
+        comment: "CLIENT_FLAG"
+      - name: brand_by_client_flag
+        type: STRING
+        comment: "BRAND_BY_CLIENT_FLAG"
+      - name: sponsored_product_sov
+        type: DECIMAL
+        comment: "Sponsored Product Share of voice"
+      - name: organic_sov
+        type: DECIMAL
+        comment: "Organic Share of Voice"
+      - name: sponsored_brand_sov
+        type: DECIMAL
+        comment: "Sponsored Brand Share of Voice"
+      - name: brand_strength
+        type: DECIMAL
+        comment: "Brand Strength Metrics"
+      - name: feed_date
+        type: DATE
+        nullable: false
+        comment: "Timeseries Date Metric"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified in table in UTC timezone"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"
+  - id: 7
+    tableName: client_catalog.edm_derived.category_brand_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: retailer_id
+        type: INT
+        nullable: false
+        comment: "Retailer website unique identifier used within CommerceIQ"
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "Unique identifier for a customer account"
+      - name: retailer_name
+        type: STRING
+        nullable: false
+        comment: "Link of retailer website"
+      - name: crawl_time
+        type: TIMESTAMP
+        comment: "Retailer live page scrape timestamp"
+      - name: category_id
+        type: INT
+        nullable: false
+        comment: "Unique id as identified on Retailer"
+      - name: category_name
+        type: STRING
+        comment: "Name of the category"
+      - name: category_level
+        type: STRING
+        comment: "Level/Depth of category from Root node (Parent category)"
+      - name: brand_id
+        type: INT
+        nullable: false
+        comment: "ID of the BRAND"
+      - name: brand
+        type: STRING
+        comment: "Name of the BRAND"
+      - name: client_flag
+        type: STRING
+        comment: "CLIENT_FLAG"
+      - name: brand_by_client_flag
+        type: STRING
+        comment: "BRAND_BY_CLIENT_FLAG"
+      - name: sub_category_1
+        type: STRING
+        comment: "Category one Level down from parent"
+      - name: sub_category_2
+        type: STRING
+        comment: "Category two Level down from parent"
+      - name: sub_category_3
+        type: STRING
+        comment: "Category three Level down from parent"
+      - name: sub_category_4
+        type: STRING
+        comment: "Category four Level down from parent"
+      - name: sub_category_5
+        type: STRING
+        comment: "Category five Level down from parent"
+      - name: feed_date
+        type: DATE
+        nullable: false
+        comment: "Timeseries Date Metric"
+      - name: sponsored_product_sov
+        type: DECIMAL
+        comment: "Sponsored Product Share of voice"
+      - name: organic_sov
+        type: DECIMAL
+        comment: "Organic Share of Voice"
+      - name: sponsored_brand_sov
+        type: DECIMAL
+        comment: "Sponsored Brand Share of Voice"
+      - name: brand_strength
+        type: DECIMAL
+        comment: "Brand Strength Metrics"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified in table in UTC timezone"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: source_info
+        type: STRING
+        nullable: false
+        comment: "Source Report/Table from which the metrics in the table are derived/computed"

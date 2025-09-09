@@ -1,0 +1,102 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.edm.testing_final_beta
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: product_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier of Product entity on a specific retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: retailer
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: image_url
+        type: VARCHAR(255)
+        comment: "Image url of product on Retailer live page"
+      - name: product_url
+        type: VARCHAR(255)
+        comment: "Retailer product url for the specific product"
+      - name: product_title
+        type: VARCHAR(255)
+        comment: "Title of the product"
+      - name: retailer_brand
+        type: VARCHAR(255)
+        comment: "Brand of the product as defined by the retailer"
+      - name: retailer_category
+        type: VARCHAR(255)
+        comment: "Category of the product as defined by the retailer"
+      - name: retailer_subcategory
+        type: VARCHAR(255)
+        comment: "Subcategory of the product as defined by the retailer"
+      - name: retailer_distribution_type
+        type: VARCHAR(255)
+        comment: "Retailer defined distribution type of the product, e.g., Sourcing/Manufacturing"
+      - name: internal_sku_number
+        type: VARCHAR(255)
+        comment: "Client internal SKU number for the product"
+      - name: upc
+        type: VARCHAR(255)
+        comment: "Universal Product Code"
+      - name: ean
+        type: VARCHAR(255)
+        comment: "European Article Number"
+      - name: model_number
+        type: VARCHAR(255)
+        comment: "Model number of the product"
+      - name: manufacturer_code
+        type: VARCHAR(255)
+        comment: "Manufacturers code for the product"
+      - name: parent_manufacturer_code
+        type: VARCHAR(255)
+        comment: "Parent manufacturer code for the product"
+      - name: country
+        type: VARCHAR(255)
+        comment: "Country of origin of the product"
+      - name: currency
+        type: VARCHAR(255)
+        comment: "Currency in which the product is sold"
+      - name: replenishment_code
+        type: VARCHAR(255)
+        comment: "Code used for inventory replenishment"
+      - name: parent_product_id
+        type: VARCHAR(255)
+        comment: "Identifier for the parent product, if any"
+      - name: external_id
+        type: VARCHAR(255)
+        comment: "External identifier used for the product"
+      - name: released_date
+        type: TIMESTAMP
+        comment: "Listing date of the product as per retailer"
+      - name: list_price
+        type: DECIMAL(20,4)
+        comment: "List price of the product"
+      - name: product_group
+        type: VARCHAR(255)
+        comment: "Group classification of the product"
+      - name: catalog_number
+        type: VARCHAR(255)
+        comment: "Catalog number for the product"
+      - name: brand_code
+        type: VARCHAR(255)
+        comment: "Brand code associated with the product"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: source_info
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Additional source information related to the data"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"

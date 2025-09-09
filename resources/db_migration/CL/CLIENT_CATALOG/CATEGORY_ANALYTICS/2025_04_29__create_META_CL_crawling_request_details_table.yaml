@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.category_analytics.crawling_request_details
+    tableMetaData:
+      team: "CL"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Unique ID of the client for which the request_id is returned"
+      
+      - name: CLIENT_NAME
+        type: STRING NOT NULL
+        comment: "Name of the client"
+
+      - name: SETUP_ID
+        type: STRING NOT NULL
+        comment: "Setup ID of the client"
+
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer ID for which the request_id is returned"
+
+      - name: REQUEST_ID
+        type: STRING NOT NULL
+        comment: "ID returned from MI Ingestion service for the request"
+
+      - name: REQUEST_SOURCE
+        type: STRING NOT NULL
+        comment: "Source of the request (e.g., ca_rem, ca_sti, etc.)"
+
+      - name: REQUEST_PAYLOAD
+        type: STRING NOT NULL
+        comment: "Payload of the request sent to MI Ingestion service"
+
+      - name: CREATED_DATE
+        type: DATE
+        comment: "Record creation date"

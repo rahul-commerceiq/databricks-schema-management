@@ -1,0 +1,68 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.brands_cubes.sales_advertising_asin_udf(
+          c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+          client_id DECIMAL(38,0),
+          asin STRING,
+          feed_date DATE,
+          ordered_revenue DECIMAL(38, 2),
+          ordered_units DECIMAL(38,0),
+          glance_views DECIMAL(38,0),
+          ad_spend DECIMAL(38, 2),
+          ad_sales DECIMAL(38, 2),
+          ad_units DECIMAL(38,0),
+          ad_clicks DECIMAL(38,0)
+      )
+      RETURN
+          WITH ad_metrics AS (
+              SELECT
+                  client_id,
+                  asin,
+                  report_date,
+                  SUM(cost) AS cost,
+                  SUM(attributedsales14d) AS attributedsales14d,
+                  SUM(attributedunitsordered14d) AS attributedunitsordered14d,
+                  SUM(clicks) AS clicks
+              FROM
+                  client_catalog.ams_cubes.campaigns_asin_workbench
+              WHERE client_id = c_id
+              GROUP BY
+                  client_id,
+                  asin,
+                  report_date
+          ),
+          sales_metrics AS (
+              SELECT
+                  client_id,
+                  asin,
+                  feed_date,
+                  sum(ordered_revenue) AS ordered_revenue,
+                  sum(customer_orders) AS customer_orders,
+                  sum(ds_glance_views) AS ds_glance_views
+              FROM
+                  client_catalog.brands_cubes.sales_dashboard_widget_data
+              WHERE client_id = c_id
+              GROUP BY
+                  client_id,
+                  asin,
+                  feed_date
+          )
+          SELECT
+              COALESCE(esm.client_id, rmm.client_id) AS client_id,
+              COALESCE(esm.asin, rmm.asin) AS asin,
+              COALESCE(esm.feed_date, rmm.report_date) AS feed_date,
+              esm.ordered_revenue as ordered_revenue,
+              esm.customer_orders AS ordered_units,
+              esm.ds_glance_views AS glance_views,
+              rmm.cost AS ad_spend,
+              rmm.attributedsales14d AS ad_sales,
+              rmm.attributedunitsordered14d AS ad_units,
+              rmm.clicks AS ad_clicks
+          FROM
+              sales_metrics esm
+          FULL OUTER JOIN
+              ad_metrics rmm ON esm.client_id = rmm.client_id AND esm.asin = rmm.asin AND esm.feed_date = rmm.report_date;

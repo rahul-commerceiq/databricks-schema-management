@@ -1,0 +1,58 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.hourly_bidder_exception_handler_audit
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "client_id"
+      - name: client_name
+        type: VARCHAR(255)
+        comment: "client_name"
+      - name: dayparting_action_id
+        type: VARCHAR(255)
+        comment: "dayparting_action_id"
+      - name: action_type
+        type: VARCHAR(255)
+        comment: "action_type"
+      - name: parent_entity_id
+        type: VARCHAR(255)
+        comment: "parent_entity_id"
+      - name: parent_entity_type
+        type: VARCHAR(255)
+        comment: "parent_entity_type"
+      - name: entity_id
+        type: VARCHAR(255)
+        comment: "entity_id"
+      - name: entity_type
+        type: VARCHAR(255)
+        comment: "entity_type"
+      - name: current_value
+        type: VARCHAR(255)
+        comment: "current_value"
+      - name: previous_value
+        type: VARCHAR(255)
+        comment: "previous_value"
+      - name: strategy_unique_id
+        type: VARCHAR(255)
+        comment: "strategy_unique_id"
+      - name: transaction_id
+        type: DECIMAL(38, 0)
+        comment: "transaction_id"
+      - name: action_manager_id
+        type: DECIMAL(38, 0)
+        comment: "action_manager_id"
+      - name: creation_time
+        type: DECIMAL(38, 0)
+        comment: "creation_time"
+      - name: last_modified_time
+        type: DECIMAL(38, 0)
+        comment: "last_modified_time"
+      - name: deletion_time
+        type: DECIMAL(38, 0)
+        comment: "deletion_time"
+      - name: error_message
+        type: STRING
+        comment: "error_message"

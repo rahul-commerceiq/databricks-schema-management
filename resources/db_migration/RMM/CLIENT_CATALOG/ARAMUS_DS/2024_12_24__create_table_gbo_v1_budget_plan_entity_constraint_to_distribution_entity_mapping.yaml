@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_constraint_to_distribution_entity_mapping
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: BUDGET_PLAN_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the budget plan entity"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Daily run date"
+      - name: CONSTRAINT_KEY
+        type: STRING
+        comment: "Full definition of the constraint"
+      - name: CONSTRAINT_TYPE
+        type: STRING
+        comment: "Type of constraint"
+      - name: CONSTRAINT_VALUE
+        type: DECIMAL(18,4)
+        comment: "Constraint value"
+      - name: LIST_BUDGET_DISTRIBUTION_ENTITIES
+        type: ARRAY<STRING>
+        comment: "List of BUDGET DISTRIBUTION ENTITY IDs where the constraint is applicable"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"

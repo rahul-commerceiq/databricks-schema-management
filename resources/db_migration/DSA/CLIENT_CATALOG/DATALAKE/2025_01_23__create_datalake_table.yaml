@@ -1,0 +1,265 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.datalake.compliance
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: gather_timestamp
+        type: TIMESTAMP
+        comment: The time the data was gathered from the retailer site
+      - name: retailer_product_id
+        type: STRING
+        comment: Unique identifier for an SKU in a retailer
+      - name: retailer_group_id
+        type: STRING
+        comment: Identifier for a family/group of SKUs
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: description
+        type: STRING
+        comment: The extracted product description
+      - name: ingredients
+        type: STRING
+        comment: The extracted ingredients
+      - name: allergens
+        type: STRING
+        comment: The extracted allergens
+      - name: nutrition
+        type: STRING
+        comment: The extracted nutritional information
+      - name: instructions
+        type: STRING
+        comment: The extracted instructions or warnings
+      - name: storage
+        type: STRING
+        comment: The extracted storage instructions/details
+      - name: image_url
+        type: STRING
+        comment: URLs for the extracted image(s) shown on the retailer site
+      - name: image_count
+        type: INTEGER
+        comment: Count of product images extracted for this product
+      - name: has_rich_content
+        type: BOOLEAN
+        comment: Indicates if rich content was found on the retailer site
+      - name: video
+        type: STRING
+        comment: URL for a product video found on the retailer site
+      - name: seller_name
+        type: STRING
+        comment: Name of the seller
+      - name: seller_type
+        type: STRING
+        comment: 'Seller type, 1P or 3P'
+      - name: wsp_rsp
+        type: STRING
+        comment: The extracted wholesale recommended sale price
+      - name: wsp_por
+        type: STRING
+        comment: The extracted wholesale percentage of return
+      - name: wsp_vat
+        type: STRING
+        comment: The extracted wholesale VAT
+      - name: wsp_case_size
+        type: STRING
+        comment: The extracted wholesale case size
+      - name: wsp_inc_vat
+        type: STRING
+        comment: The extracted wholesale price including VAT
+      - name: basics_score
+        type: INTEGER
+        comment: 'Test score for product name, description, price, and image URL'
+      - name: compliance_score
+        type: INTEGER
+        comment: Compliance score based on product attributes
+      - name: score_name
+        type: INTEGER
+        comment: Score for product name attributes
+      - name: score_price
+        type: INTEGER
+        comment: Score for price attributes
+      - name: score_description
+        type: INTEGER
+        comment: Score for description attributes
+      - name: score_net_quantity
+        type: INTEGER
+        comment: Score for net quantity consistency
+      - name: score_ingredients
+        type: INTEGER
+        comment: Score for ingredient attributes
+      - name: score_nutrition
+        type: INTEGER
+        comment: Score for nutrition attributes
+      - name: score_storage
+        type: INTEGER
+        comment: Score for storage attributes
+      - name: score_manufacturer
+        type: INTEGER
+        comment: Score for manufacturer attributes
+      - name: score_country
+        type: INTEGER
+        comment: Score for country attributes
+      - name: score_wsp_rsp
+        type: INTEGER
+        comment: Score for wholesale recommended sale price
+      - name: score_wsp_por
+        type: INTEGER
+        comment: Score for wholesale percentage of return
+      - name: score_wsp_vat
+        type: INTEGER
+        comment: Score for wholesale VAT attributes
+      - name: score_wsp_inc_vat
+        type: INTEGER
+        comment: Score for wholesale price including VAT
+      - name: score_image
+        type: INTEGER
+        comment: Score for preferred product image
+      - name: title_keyword_test_expected
+        type: STRING
+        comment: Keywords expected in product title
+      - name: title_keyword_test_missing
+        type: STRING
+        comment: Missing keywords in product title
+      - name: title_keyword_test_score
+        type: INTEGER
+        comment: Score for keyword tests
+      - name: gsn_keywords_in_title_test_expected
+        type: STRING
+        comment: Expected keywords in title compared to GSN
+      - name: gsn_keywords_in_title_test_missing
+        type: STRING
+        comment: Missing keywords in title compared to GSN
+      - name: gsn_keywords_in_title_test_score
+        type: decimal(38,2)
+        comment: Score for keywords in title compared to GSN
+      - name: retailer_product_url
+        type: STRING
+        comment: URL where we observed the product
+      - name: bullet_points
+        type: ARRAY<STRING>
+        comment: The bullet points gathered for the product
+      - name: bullet_point_test
+        type: >-
+          ARRAY<STRUCT< score :decimal(38,2), position :INTEGER, goldBulletPoint :STRING
+          >>
+        comment: Test results for bullet points
+      - name: screenshot_url
+        type: STRING
+        comment: URL of the product screenshot
+      - name: expected_seller_type
+        type: STRING
+        comment: 'Expected seller type, 1P or 3P'
+  - id: 2
+    tableName: client_catalog.datalake.feedback
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: gather_date
+        type: DATE
+        comment: The date at which the data was gathered from the retailer site
+        partitionColumn: true
+      - name: gather_timestamp
+        type: TIMESTAMP
+        comment: The time at which the data was gathered from the retailer site
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: retailer_product_id
+        type: STRING
+        comment: A unique identifier for an SKU in a retailer
+      - name: retailer_group_id
+        type: STRING
+        comment: An identifier for a family/group of SKUs
+      - name: feedback_avg_rating
+        type: decimal(38,2)
+        comment: The average rating of the product on the retailer site
+      - name: feedback_comment_count
+        type: INTEGER
+        comment: The number of comments found on this retailer site
+      - name: feedback_recommendation
+        type: INTEGER
+        comment: The recommendation percentage of this product on the retailer site
+  - id: 3
+    tableName: client_catalog.datalake.reviews
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: last_update_date
+        type: DATE
+        comment: The date derived from last_update_timestamp
+        partitionColumn: true
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: retailer_product_id
+        type: STRING
+        comment: A unique identifier for an SKU in a retailer
+      - name: retailer_group_id
+        type: STRING
+        comment: An identifier for a family/group of SKUs
+      - name: review_rating
+        type: decimal(38,2)
+        comment: The rating this review gives to the product
+      - name: review_author
+        type: STRING
+        comment: The username of the reviewer
+      - name: review_title
+        type: STRING
+        comment: The title of the review
+      - name: review_text
+        type: STRING
+        comment: The body/content of the review
+      - name: review_date
+        type: DATE
+        comment: The date attributed to the review by the retailer
+      - name: review_id
+        type: STRING
+        comment: The unique ID given to a review by the retailer
+      - name: last_update_timestamp
+        type: TIMESTAMP
+        comment: The time at which we last updated the record into our datastores
+  - id: 4
+    tableName: client_catalog.datalake.gather_completeness
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: The name of the client
+        partitionColumn: true
+      - name: date
+        type: DATE
+        comment: The date for which the completeness is for
+        partitionColumn: true
+      - name: page_type
+        type: STRING
+        comment: Detail/category/search - type of gather activity.
+      - name: retailer
+        type: STRING
+        comment: The retailer name
+        partitionColumn: true
+      - name: success_rate
+        type: decimal(38,2)
+        comment: Success rate of gather activities - attempted versus failed ratio 
+

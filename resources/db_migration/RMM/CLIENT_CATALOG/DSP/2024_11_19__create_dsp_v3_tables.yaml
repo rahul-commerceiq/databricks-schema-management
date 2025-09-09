@@ -1,0 +1,1691 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.dspCampaignsOrderReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_budget
+        type: DECIMAL(38, 0)
+        comment: "Order budget"
+      - name: order_currency
+        type: STRING
+        comment: "Order currency"
+      - name: order_end_date
+        type: DATE
+        comment: "Order end date"
+      - name: order_start_date
+        type: DATE
+        comment: "Order start date"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: advertiser_name
+        type: STRING
+        comment: "Advertiser Name"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: supply_cost
+        type: DECIMAL(38, 4)
+        comment: "Supply Cost"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click Through Rate"
+      - name: ecpc
+        type: DECIMAL(38, 4)
+        comment: "eCPC"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_rate
+        type: DECIMAL(38, 4)
+        comment: "Detail Page View Rate"
+      - name: ecp_detail_page_view
+        type: DECIMAL(38, 4)
+        comment: "eCP Detail Page View"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Purchase Rate"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Purchases Rate"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Sales"
+      - name: roas
+        type: DECIMAL(38, 4)
+        comment: "ROAS"
+      - name: new_to_brand_product_sales
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Product Sales"
+      - name: total_detail_page_view
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View"
+      - name: total_add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart"
+      - name: total_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases"
+      - name: total_new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases"
+      - name: total_new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Purchase Rate"
+      - name: total_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save"
+      - name: total_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total Units Sold"
+      - name: total_sales
+        type: DECIMAL(38, 4)
+        comment: "Total Sales"
+      - name: total_roas
+        type: DECIMAL(38, 4)
+        comment: "Total ROAS"
+      - name: total_new_to_brand_sales
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Sales"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Clicks"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Views"
+      - name: ecp_audio_ad_completion
+        type: DECIMAL(38, 10)
+        comment: "eCP Audio Ad Completion"
+      - name: mobile_app_first_starts
+        type: DECIMAL(38, 10)
+        comment: "Mobile App First Starts"
+      - name: new_to_brand_erpm
+        type: DECIMAL(38, 10)
+        comment: "New to Brand eRPM"
+      - name: product_review_page_visit_rate
+        type: DECIMAL(38, 4)
+        comment: "Product Review Page Visit Rate"
+      - name: product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits"
+      - name: product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Clicks"
+      - name: product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Views"
+      - name: new_subscribe_and_save_rate
+        type: DECIMAL(38, 4)
+        comment: "New Subscribe and Save Rate"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save"
+      - name: new_subscribe_and_save_clicks
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save Clicks"
+      - name: new_subscribe_and_save_views
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save Views"
+      - name: total_add_to_list_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Clicks"
+      - name: total_add_to_list_views
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Views"
+      - name: total_add_to_list
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List"
+      - name: total_detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Clicks"
+      - name: total_detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Views"
+      - name: total_new_to_brand_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Clicks"
+      - name: total_new_to_brand_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Views"
+      - name: total_new_to_brand_units_sold
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Units Sold"
+      - name: total_product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits"
+      - name: total_product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Clicks"
+      - name: total_product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Views"
+      - name: total_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Clicks"
+      - name: total_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Views"
+      - name: total_subscribe_and_save_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save Clicks"
+      - name: total_subscribe_and_save_views
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save Views"
+      - name: viewable_impressions
+        type: DECIMAL(38, 10)
+        comment: "Viewable Impressions"
+      - name: video_ad_start
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Third Quartile"
+      - name: video_ad_complete
+        type: DECIMAL(38, 10)
+        comment: "Video Complete Views"
+      - name: brand_searches
+        type: DECIMAL(38, 10)
+        comment: "Brand Searches"
+      - name: brand_searches_views
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Views"
+      - name: brand_searches_clicks
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Clicks"
+      - name: measurable_impressions
+        type: DECIMAL(38, 10)
+        comment: "Measurable Impressions"
+  - id: 2
+    tableName: client_catalog.dsp.dspCampaignsAdReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_budget
+        type: DECIMAL(38, 0)
+        comment: "Order budget"
+      - name: order_currency
+        type: STRING
+        comment: "Order currency"
+      - name: order_end_date
+        type: DATE
+        comment: "Order end date"
+      - name: order_start_date
+        type: DATE
+        comment: "Order start date"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: advertiser_name
+        type: STRING
+        comment: "Advertiser Name"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: supply_cost
+        type: DECIMAL(38, 4)
+        comment: "Supply Cost"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: e_cpm
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click Through Rate"
+      - name: e_cpc
+        type: DECIMAL(38, 4)
+        comment: "eCPC"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_rate
+        type: DECIMAL(38, 4)
+        comment: "Detail Page View Rate"
+      - name: e_cp_detail_page_view
+        type: DECIMAL(38, 4)
+        comment: "eCP Detail Page View"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Purchase Rate"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Purchases Rate"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Sales"
+      - name: roas
+        type: DECIMAL(38, 4)
+        comment: "ROAS"
+      - name: new_to_brand_product_sales
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Product Sales"
+      - name: total_detail_page_view
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View"
+      - name: total_add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart"
+      - name: total_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases"
+      - name: total_new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases"
+      - name: total_new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Purchase Rate"
+      - name: total_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total Units Sold"
+      - name: total_sales
+        type: DECIMAL(38, 4)
+        comment: "Total Sales"
+      - name: total_roas
+        type: DECIMAL(38, 4)
+        comment: "Total ROAS"
+      - name: total_new_to_brand_sales
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Sales"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Clicks"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Views"
+      - name: e_cpaudio_ad_completion
+        type: DECIMAL(38, 10)
+        comment: "eCP Audio Ad Completion"
+      - name: mobile_app_first_starts
+        type: DECIMAL(38, 10)
+        comment: "Mobile App First Starts"
+      - name: product_review_page_visit_rate
+        type: DECIMAL(38, 4)
+        comment: "Product Review Page Visit Rate"
+      - name: product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits"
+      - name: product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Clicks"
+      - name: product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Views"
+      - name: new_subscribe_and_save_rate
+        type: DECIMAL(38, 4)
+        comment: "New Subscribe and Save Rate"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save"
+      - name: new_subscribe_and_save_clicks
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save Clicks"
+      - name: new_subscribe_and_save_views
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save Views"
+      - name: total_add_to_list_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Clicks"
+      - name: total_add_to_list_views
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Views"
+      - name: total_add_to_list
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List"
+      - name: total_detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Clicks"
+      - name: total_detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Views"
+      - name: total_new_to_brand_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Clicks"
+      - name: total_new_to_brand_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Views"
+      - name: total_new_to_brand_units_sold
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Units Sold"
+      - name: total_product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits"
+      - name: total_product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Clicks"
+      - name: total_product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Views"
+      - name: total_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Clicks"
+      - name: total_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Views"
+      - name: total_subscribe_and_save
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save"
+      - name: total_subscribe_and_save_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save Clicks"
+      - name: total_subscribe_and_save_views
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save Views"
+      - name: viewable_impressions
+        type: DECIMAL(38, 10)
+        comment: "Viewable Impressions"
+      - name: video_ad_start
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Third Quartile"
+      - name: video_ad_complete
+        type: DECIMAL(38, 10)
+        comment: "Video Complete Views"
+      - name: brand_searches
+        type: DECIMAL(38, 10)
+        comment: "Brand Searches"
+      - name: brand_searches_views
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Views"
+      - name: brand_searches_clicks
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Clicks"
+      - name: measurable_impressions
+        type: DECIMAL(38, 10)
+        comment: "Measurable Impressions"
+      - name: line_item_budget
+        type: DECIMAL(38, 0)
+        comment: "Line Item Budget"
+      - name: line_item_end_date
+        type: DATE
+        comment: "Line Item End Date"
+      - name: line_item_start_date
+        type: DATE
+        comment: "Line Item Start Date"
+      - name: line_item_name
+        type: STRING
+        comment: "Line Item Name"
+      - name: line_item_id
+        type: STRING
+        comment: "Line Item Id"
+  - id: 3
+    tableName: client_catalog.dsp.dspCampaignsCreativeReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_budget
+        type: DECIMAL(38, 0)
+        comment: "Order budget"
+      - name: order_currency
+        type: STRING
+        comment: "Order currency"
+      - name: order_end_date
+        type: DATE
+        comment: "Order end date"
+      - name: order_start_date
+        type: DATE
+        comment: "Order start date"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: line_item_budget
+        type: DECIMAL(38, 0)
+        comment: "Line Item Budget"
+      - name: line_item_end_date
+        type: DATE
+        comment: "Line Item End Date"
+      - name: line_item_start_date
+        type: DATE
+        comment: "Line Item Start Date"
+      - name: line_item_name
+        type: STRING
+        comment: "Line Item Name"
+      - name: line_item_id
+        type: STRING
+        comment: "Line Item Id"
+      - name: creative_name
+        type: STRING
+        comment: "Creative Name"
+      - name: creative_id
+        type: STRING
+        comment: "Creative Id"
+      - name: creative_type
+        type: STRING
+        comment: "Creative Type"
+      - name: creative_size
+        type: STRING
+        comment: "Creative Size"
+      - name: creative_ad_id
+        type: STRING
+        comment: "Creative Ad Id"
+      - name: advertiser_name
+        type: STRING
+        comment: "Advertiser Name"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: supply_cost
+        type: DECIMAL(38, 4)
+        comment: "Supply Cost"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click Through Rate"
+      - name: ecpc
+        type: DECIMAL(38, 4)
+        comment: "eCPC"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_rate
+        type: DECIMAL(38, 4)
+        comment: "Detail Page View Rate"
+      - name: ecp_detail_page_view
+        type: DECIMAL(38, 4)
+        comment: "eCP Detail Page View"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Purchase Rate"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Purchases Rate"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Sales"
+      - name: roas
+        type: DECIMAL(38, 4)
+        comment: "ROAS"
+      - name: new_to_brand_product_sales
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Product Sales"
+      - name: total_detail_page_view
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View"
+      - name: total_add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart"
+      - name: total_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases"
+      - name: total_new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases"
+      - name: total_new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Purchase Rate"
+      - name: total_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save"
+      - name: total_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total Units Sold"
+      - name: total_sales
+        type: DECIMAL(38, 4)
+        comment: "Total Sales"
+      - name: total_roas
+        type: DECIMAL(38, 4)
+        comment: "Total ROAS"
+      - name: total_new_to_brand_sales
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Sales"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Clicks"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Views"
+      - name: ecp_audio_ad_completion
+        type: DECIMAL(38, 10)
+        comment: "eCP Audio Ad Completion"
+      - name: mobile_app_first_starts
+        type: DECIMAL(38, 10)
+        comment: "Mobile App First Starts"
+      - name: new_to_brand_erpm
+        type: DECIMAL(38, 10)
+        comment: "New to Brand eRPM"
+      - name: product_review_page_visit_rate
+        type: DECIMAL(38, 4)
+        comment: "Product Review Page Visit Rate"
+      - name: product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits"
+      - name: product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Clicks"
+      - name: product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Views"
+      - name: new_subscribe_and_save_rate
+        type: DECIMAL(38, 4)
+        comment: "New Subscribe and Save Rate"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save"
+      - name: new_subscribe_and_save_clicks
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save Clicks"
+      - name: new_subscribe_and_save_views
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save Views"
+      - name: total_add_to_list_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Clicks"
+      - name: total_add_to_list_views
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Views"
+      - name: total_add_to_list
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List"
+      - name: total_detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Clicks"
+      - name: total_detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Views"
+      - name: total_new_to_brand_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Clicks"
+      - name: total_new_to_brand_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Views"
+      - name: total_new_to_brand_units_sold
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Units Sold"
+      - name: total_product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits"
+      - name: total_product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Clicks"
+      - name: total_product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Views"
+      - name: total_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Clicks"
+      - name: total_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Views"
+      - name: total_subscribe_and_save_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save Clicks"
+      - name: total_subscribe_and_save_views
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save Views"
+      - name: viewable_impressions
+        type: DECIMAL(38, 10)
+        comment: "Viewable Impressions"
+      - name: video_ad_start
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Third Quartile"
+      - name: video_ad_complete
+        type: DECIMAL(38, 10)
+        comment: "Video Complete Views"
+      - name: brand_searches
+        type: DECIMAL(38, 10)
+        comment: "Brand Searches"
+      - name: brand_searches_views
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Views"
+      - name: brand_searches_clicks
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Clicks"
+      - name: measurable_impressions
+        type: DECIMAL(38, 10)
+        comment: "Measurable Impressions"
+  - id: 4
+    tableName: client_catalog.dsp.dspProductsLineItemReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: line_item_name
+        type: STRING
+        comment: "Line Item Name"
+      - name: line_item_id
+        type: STRING
+        comment: "Line Item Id"
+      - name: parent_asin
+        type: STRING
+        comment: "Parent ASIN"
+      - name: report_granularity
+        type: STRING
+        comment: "Report Granularity"
+      - name: conversion_type
+        type: STRING
+        comment: "Conversion Type"
+      - name: featured_asin
+        type: STRING
+        comment: "Featured ASIN"
+      - name: advertiser_name
+        type: STRING
+        comment: "Advertiser Name"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: detail_page_view_brand_halo
+        type: DECIMAL(38, 0)
+        comment: "Detail Page View Brand Halo"
+      - name: add_to_cart_brand_halo
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Brand Halo"
+      - name: purchases_brand_halo
+        type: DECIMAL(38, 0)
+        comment: "Purchases Brand Halo"
+      - name: total_detail_page_view
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View"
+      - name: total_add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart"
+      - name: total_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases"
+      - name: total_new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: total_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total Units Sold"
+      - name: asin
+        type: STRING
+        comment: "ASIN"
+      - name: marketplace
+        type: STRING
+        comment: "Marketplace"
+      - name: new_to_brand_purchases_brand_halo
+        type: DECIMAL(38, 10)
+        comment: "New to Brand Purchases Brand Halo"
+      - name: product_name
+        type: STRING
+        comment: "Product Name"
+      - name: brand_name
+        type: STRING
+        comment: "Brand Name"
+      - name: detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Clicks"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Detail Page View Views"
+      - name: product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits"
+      - name: product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Clicks"
+      - name: product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Product Review Page Visits Views"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 10)
+        comment: "New Subscribe and Save"
+      - name: total_add_to_list_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Clicks"
+      - name: total_add_to_list_views
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List Views"
+      - name: total_add_to_list
+        type: DECIMAL(38, 10)
+        comment: "Total Add to List"
+      - name: total_detail_page_view_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Clicks"
+      - name: total_detail_page_view_views
+        type: DECIMAL(38, 10)
+        comment: "Total Detail Page View Views"
+      - name: total_new_to_brand_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Clicks"
+      - name: total_new_to_brand_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total New to Brand Purchases Views"
+      - name: total_product_review_page_visits
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits"
+      - name: total_product_review_page_visits_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Clicks"
+      - name: total_product_review_page_visits_views
+        type: DECIMAL(38, 10)
+        comment: "Total Product Review Page Visits Views"
+      - name: total_purchases_clicks
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Clicks"
+      - name: total_purchases_views
+        type: DECIMAL(38, 10)
+        comment: "Total Purchases Views"
+      - name: total_subscribe_and_save
+        type: DECIMAL(38, 10)
+        comment: "Total Subscribe and Save"
+      - name: order_budget
+        type: DECIMAL(38, 10)
+        comment: "Order Budget"
+      - name: product_category
+        type: STRING
+        comment: "Product Category"
+      - name: video_ad_clicks
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Clicks"
+      - name: video_ad_replays
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Replays"
+      - name: video_ad_end_state_clicks
+        type: DECIMAL(38, 0)
+        comment: "Video Ad End State Clicks"
+  - id: 5
+    tableName: client_catalog.dsp.dspAudienceLineItemReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: advertiser_name
+        type: STRING
+        comment: "Advertiser Name"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: line_item_name
+        type: STRING
+        comment: "Line Item Name"
+      - name: line_item_id
+        type: STRING
+        comment: "Line Item Id"
+      - name: segment_name
+        type: STRING
+        comment: "Segment Name"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: supply_cost
+        type: DECIMAL(38, 4)
+        comment: "Supply Cost"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: "Effective Cost Per Mille (eCPM)"
+      - name: click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click Through Rate (CTR)"
+      - name: ecpc
+        type: DECIMAL(38, 4)
+        comment: "Effective Cost Per Click (eCPC)"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_rate
+        type: DECIMAL(38, 4)
+        comment: "Detail Page View Rate "
+      - name: ecp_detail_page_view
+        type: DECIMAL(38, 4)
+        comment: "Effective Cost Per Detail Page View"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "Purchase Rate"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_purchase_rate
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Purchases Rate"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save"
+      - name: targeting_method
+        type: STRING
+        comment: "Targeting Method"
+      - name: mobile_app_first_starts
+        type: DECIMAL(38, 10)
+        comment: "Mobile App First Starts"
+      - name: video_ad_start
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 10)
+        comment: "Video Ad Third Quartile"
+      - name: video_ad_complete
+        type: DECIMAL(38, 10)
+        comment: "Video Complete Views"
+      - name: brand_searches
+        type: DECIMAL(38, 10)
+        comment: "Brand Searches"
+      - name: brand_searches_views
+        type: DECIMAL(38, 10)
+        comment: "Branded Searches Views"
+      - name: brand_searches_clicks
+        type: DECIMAL(38, 10)
+        comment: "Brand Searches Clicks"
+  - id: 6
+    tableName: client_catalog.dsp.dspTechReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_currency
+        type: STRING
+        comment: "Order Currency"
+      - name: line_item_name
+        type: STRING
+        comment: "Line Item Name"
+      - name: line_item_id
+        type: STRING
+        comment: "Line Item Id"
+      - name: device_name
+        type: STRING
+        comment: "Device Name"
+      - name: operating_system_name
+        type: STRING
+        comment: "Operating System Name"
+      - name: agency_fee
+        type: DECIMAL(38, 4)
+        comment: "Agency Fee"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: viewable_impressions
+        type: DECIMAL(38, 0)
+        comment: "Viewable Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Sales"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page View Views"
+      - name: detail_page_view_clicks
+        type: DECIMAL(38, 0)
+        comment: "Detail Page View Clicks"
+      - name: product_review_page_visits
+        type: DECIMAL(38, 4)
+        comment: "Product Review Page Visits"
+      - name: product_review_page_visits_views
+        type: DECIMAL(38, 4)
+        comment: "Product Review Page Visits Views"
+      - name: product_review_page_visits_clicks
+        type: DECIMAL(38, 4)
+        comment: "Product Review Page Visits Clicks"
+      - name: add_to_list
+        type: DECIMAL(38, 0)
+        comment: "Add to List"
+      - name: add_to_list_views
+        type: DECIMAL(38, 0)
+        comment: "Add to List Views"
+      - name: add_to_list_clicks
+        type: DECIMAL(38, 0)
+        comment: "Add to List Clicks"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: add_to_cart_views
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Views"
+      - name: add_to_cart_clicks
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Clicks"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Purchases Views"
+      - name: purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Purchases Clicks"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_purchases_views
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases Views"
+      - name: new_to_brand_purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases Clicks"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save"
+      - name: new_subscribe_and_save_views
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save Views"
+      - name: new_subscribe_and_save_clicks
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save Clicks"
+      - name: video_ad_start
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 0)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Third Quartile"
+      - name: video_ad_complete
+        type: DECIMAL(38, 0)
+        comment: "Video Complete Views"
+      - name: new_to_brand_units_sold
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Units Sold"
+      - name: new_to_brand_product_sales
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Product Sales"
+      - name: brand_searches
+        type: DECIMAL(38, 0)
+        comment: "Brand Searches"
+      - name: brand_searches_views
+        type: DECIMAL(38, 0)
+        comment: "Branded Searches Views"
+      - name: brand_searches_clicks
+        type: DECIMAL(38, 0)
+        comment: "Branded Searches Clicks"
+  - id: 7
+    tableName: client_catalog.dsp.dspInventorySupplyReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_start_date
+        type: DATE
+        comment: "Order Start Date"
+      - name: order_end_date
+        type: DATE
+        comment: "Order End Date"
+      - name: order_budget
+        type: DECIMAL(38, 4)
+        comment: "Order Budget"
+      - name: order_external_id
+        type: STRING
+        comment: "Order External Id"
+      - name: order_currency
+        type: STRING
+        comment: "Order Currency"
+      - name: supply_source
+        type: STRING
+        comment: "Supply Source"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: supply_cost
+        type: DECIMAL(38, 4)
+        comment: "Supply Cost"
+      - name: agency_fee
+        type: DECIMAL(38, 4)
+        comment: "Agency Fee"
+      - name: total_fee
+        type: DECIMAL(38, 4)
+        comment: "Total Fee"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page View Views"
+      - name: add_to_list
+        type: DECIMAL(38, 0)
+        comment: "Add to List"
+      - name: add_to_list_views
+        type: DECIMAL(38, 0)
+        comment: "Add to List Views"
+      - name: add_to_list_clicks
+        type: DECIMAL(38, 0)
+        comment: "Add to List Clicks"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: add_to_cart_views
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Views"
+      - name: add_to_cart_clicks
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Clicks"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Purchases Views"
+      - name: purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Purchases Clicks"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save"
+      - name: new_subscribe_and_save_views
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save Views"
+      - name: new_subscribe_and_save_clicks
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save Clicks"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Sales"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_units_sold
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Units Sold"
+      - name: new_to_brand_product_sales
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Product Sales"
+      - name: total_product_review_page_visits
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visits"
+      - name: total_product_review_page_visits_views
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visits Views"
+      - name: total_product_review_page_visits_clicks
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visits Clicks"
+      - name: total_product_review_page_visit_rate
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visit Rate"
+      - name: total_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases"
+      - name: total_purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases Views"
+      - name: total_purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases Clicks"
+      - name: total_new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases"
+      - name: total_new_to_brand_purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases Views"
+      - name: total_new_to_brand_purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases Clicks"
+      - name: total_new_to_brand_purchase_rate
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchase Rate"
+      - name: total_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total Units Sold"
+      - name: total_sales
+        type: DECIMAL(38, 4)
+        comment: "Total Sales"
+      - name: total_new_to_brand_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Units Sold"
+      - name: total_new_to_brand_sales
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Sales"
+      - name: measurable_impressions
+        type: DECIMAL(38, 0)
+        comment: "Measurable Impressions"
+      - name: total_detail_page_view
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View"
+      - name: total_detail_page_view_views
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View Views"
+      - name: total_detail_page_view_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View Clicks"
+      - name: total_add_to_list
+        type: DECIMAL(38, 0)
+        comment: "Total Add to List"
+      - name: total_add_to_list_views
+        type: DECIMAL(38, 0)
+        comment: "Total Add to List Views"
+      - name: total_add_to_list_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Add to List Clicks"
+      - name: total_add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart"
+      - name: total_add_to_cart_views
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart Views"
+      - name: total_add_to_cart_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart Clicks"
+      - name: total_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save"
+      - name: total_subscribe_and_save_views
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save Views"
+      - name: total_subscribe_and_save_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save Clicks"
+      - name: video_ad_start
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 0)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Third Quartile"
+      - name: brand_searches
+        type: DECIMAL(38, 0)
+        comment: "Brand Searches"
+      - name: viewable_impressions
+        type: DECIMAL(38, 0)
+        comment: "Viewable Impressions"
+      - name: deal
+        type: STRING
+        comment: "Deal"
+      - name: deal_id
+        type: STRING
+        comment: "Deal Id"
+  - id: 8
+    tableName: client_catalog.dsp.dspInventorySiteReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: order_name
+        type: STRING
+        comment: "Order Name"
+      - name: order_id
+        type: STRING
+        comment: "Order Id"
+      - name: order_start_date
+        type: DATE
+        comment: "Order Start Date"
+      - name: order_end_date
+        type: DATE
+        comment: "Order End Date"
+      - name: order_budget
+        type: DECIMAL(38, 4)
+        comment: "Order Budget"
+      - name: order_external_id
+        type: STRING
+        comment: "Order External Id"
+      - name: order_currency
+        type: STRING
+        comment: "Order Currency"
+      - name: site
+        type: STRING
+        comment: "Supply Source"
+      - name: total_cost
+        type: DECIMAL(38, 4)
+        comment: "Total Cost"
+      - name: supply_cost
+        type: DECIMAL(38, 4)
+        comment: "Supply Cost"
+      - name: agency_fee
+        type: DECIMAL(38, 4)
+        comment: "Agency Fee"
+      - name: total_fee
+        type: DECIMAL(38, 4)
+        comment: "Total Fee"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: detail_page_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page Views"
+      - name: detail_page_view_views
+        type: DECIMAL(38, 0)
+        comment: "Detail Page View Views"
+      - name: add_to_list
+        type: DECIMAL(38, 0)
+        comment: "Add to List"
+      - name: add_to_list_views
+        type: DECIMAL(38, 0)
+        comment: "Add to List Views"
+      - name: add_to_list_clicks
+        type: DECIMAL(38, 0)
+        comment: "Add to List Clicks"
+      - name: add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart"
+      - name: add_to_cart_views
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Views"
+      - name: add_to_cart_clicks
+        type: DECIMAL(38, 0)
+        comment: "Add to Cart Clicks"
+      - name: purchases
+        type: DECIMAL(38, 0)
+        comment: "Purchases"
+      - name: purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Purchases Views"
+      - name: purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Purchases Clicks"
+      - name: new_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save"
+      - name: new_subscribe_and_save_views
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save Views"
+      - name: new_subscribe_and_save_clicks
+        type: DECIMAL(38, 0)
+        comment: "New Subscribe and Save Clicks"
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: "Units Sold"
+      - name: sales
+        type: DECIMAL(38, 4)
+        comment: "Sales"
+      - name: new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Purchases"
+      - name: new_to_brand_units_sold
+        type: DECIMAL(38, 0)
+        comment: "New to Brand Units Sold"
+      - name: new_to_brand_product_sales
+        type: DECIMAL(38, 4)
+        comment: "New to Brand Product Sales"
+      - name: total_product_review_page_visits
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visits"
+      - name: total_product_review_page_visits_views
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visits Views"
+      - name: total_product_review_page_visits_clicks
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visits Clicks"
+      - name: total_product_review_page_visit_rate
+        type: DECIMAL(38, 4)
+        comment: "Total Product Review Page Visit Rate"
+      - name: total_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases"
+      - name: total_purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases Views"
+      - name: total_purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Purchases Clicks"
+      - name: total_new_to_brand_purchases
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases"
+      - name: total_new_to_brand_purchases_views
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases Views"
+      - name: total_new_to_brand_purchases_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchases Clicks"
+      - name: total_new_to_brand_purchase_rate
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Purchase Rate"
+      - name: total_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total Units Sold"
+      - name: total_sales
+        type: DECIMAL(38, 4)
+        comment: "Total Sales"
+      - name: total_new_to_brand_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Total New to Brand Units Sold"
+      - name: total_new_to_brand_sales
+        type: DECIMAL(38, 4)
+        comment: "Total New to Brand Sales"
+      - name: measurable_impressions
+        type: DECIMAL(38, 0)
+        comment: "Measurable Impressions"
+      - name: total_detail_page_view
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View"
+      - name: total_detail_page_view_views
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View Views"
+      - name: total_detail_page_view_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Detail Page View Clicks"
+      - name: total_add_to_list
+        type: DECIMAL(38, 0)
+        comment: "Total Add to List"
+      - name: total_add_to_list_views
+        type: DECIMAL(38, 0)
+        comment: "Total Add to List Views"
+      - name: total_add_to_list_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Add to List Clicks"
+      - name: total_add_to_cart
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart"
+      - name: total_add_to_cart_views
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart Views"
+      - name: total_add_to_cart_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Add to Cart Clicks"
+      - name: total_subscribe_and_save
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save"
+      - name: total_subscribe_and_save_views
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save Views"
+      - name: total_subscribe_and_save_clicks
+        type: DECIMAL(38, 0)
+        comment: "Total Subscribe and Save Clicks"
+      - name: video_ad_start
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Start"
+      - name: video_ad_first_quartile
+        type: DECIMAL(38, 0)
+        comment: "Video Ad First Quartile"
+      - name: video_ad_midpoint
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Midpoint"
+      - name: video_ad_third_quartile
+        type: DECIMAL(38, 0)
+        comment: "Video Ad Third Quartile"
+      - name: brand_searches
+        type: DECIMAL(38, 0)
+        comment: "Brand Searches"
+      - name: viewable_impressions
+        type: DECIMAL(38, 0)
+        comment: "Viewable Impressions"
+      - name: deal
+        type: STRING
+        comment: "Deal name"
+      - name: deal_id
+        type: STRING
+        comment: "Deal Id"

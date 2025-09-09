@@ -1,0 +1,47 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.dspInventorySourceExchangesList_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version Id"
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser Id"
+      - name: id
+        type: STRING
+        comment: "Inventory Source ID"
+      - name: name
+        type: STRING
+        comment: "Inventory Source Name"
+      - name: countries
+        type: ARRAY<STRING>
+        comment: "List of country codes"
+      - name: device_type
+        type: STRING
+        comment: "Device type"
+      - name: inventory_source_type
+        type: STRING
+        comment: "Type of inventory source"
+      - name: inventory_type
+        type: STRING
+        comment: "Type of inventory"
+      - name: mobile_environment
+        type: ARRAY<STRING>
+        comment: "Mobile environments (e.g., APP, WEB)"

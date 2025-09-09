@@ -1,0 +1,8 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: 
+     create or replace view client_view_catalog.walmart_api.top_search_trends
+      as  select *  from client_catalog.walmart_api.top_search_trends
+
+        

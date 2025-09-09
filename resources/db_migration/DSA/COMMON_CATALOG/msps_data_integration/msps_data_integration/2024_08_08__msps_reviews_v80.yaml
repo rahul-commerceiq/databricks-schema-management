@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.msps_data_integration.msps_reviews_v80
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: review_rating
+        type: DOUBLE
+        comment: "review_rating"
+      - name: review_author
+        type: STRING
+        comment: "review_author"
+      - name: review_title
+        type: STRING
+        comment: "review_title"
+      - name: review_text
+        type: STRING
+        comment: "review_text"
+      - name: review_date
+        type: DATE
+        comment: "review_date"
+      - name: review_id
+        type: STRING
+        comment: "review_id"
+      - name: insert_Timestamp
+        type: TIMESTAMP
+        comment: "insert_Timestamp"
+      - name: insert_date
+        type: DATE
+        comment: "insert_date"
+      - name: row_num
+        type: INT
+        comment: "row_num"

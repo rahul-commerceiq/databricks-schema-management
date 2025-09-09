@@ -1,0 +1,69 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.perf_vs_plan_product_ads_performance_metrics_udf(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        product_id STRING,
+        retailer_id DECIMAL(38,0),
+        client_id DECIMAL(38,0),
+        report_date	DATE,
+        clicks DECIMAL(38,0),
+        impressions DECIMAL(38,0),
+        ad_spend DECIMAL(20,4),
+        attributed_sales14D DECIMAL(20,4),
+        attributed_orders14D DECIMAL(20,4),
+        attributed_units14D DECIMAL(20,4),
+        incremental_fraction DECIMAL(20,4),
+        attributed_ntb_units14D DECIMAL(20,4),
+        attributed_ntb_orders14D DECIMAL(20,4),
+        attributed_ntb_sales14D DECIMAL(20,4),
+        created_time TIMESTAMP,
+        modified_time TIMESTAMP,
+        content_score_benchmark DECIMAL(32,4),
+        dsh_benchmark DECIMAL(32,4),
+        availability_benchmark DECIMAL(32,4),
+        reviews_ratings_benchmark DECIMAL(32,4),
+        sov_benchmark DECIMAL(32,4),
+        roas_benchmark DECIMAL(32,4),
+        iroas_benchmark DECIMAL(32,4)
+      )
+      RETURN 
+      WITH product_ads_performance_metrics AS (
+      SELECT
+      *
+      FROM client_view_catalog.edm_derived.product_ads_performance_metrics
+      ),
+      benchmark AS (
+      select * from client_view_catalog.omni.product_metrics_benchmark
+      )
+      SELECT
+        pm.product_id,
+        pm.retailer_id,
+        pm.client_id,
+        pm.report_date,
+        pm.clicks,
+        pm.impressions,
+        pm.ad_spend,
+        pm.attributed_sales14D,
+        pm.attributed_orders14D,
+        pm.attributed_units14D,
+        pm.incremental_fraction,
+        pm.attributed_ntb_units14D,
+        pm.attributed_ntb_orders14D,
+        pm.attributed_ntb_sales14D,
+        pm.created_time,
+        pm.modified_time,
+        bm.content_score_benchmark,
+        bm.dsh_benchmark,
+        bm.availability_benchmark,
+        bm.reviews_ratings_benchmark,
+        bm.sov_benchmark,
+        bm.roas_benchmark,
+        bm.iroas_benchmark
+      FROM product_ads_performance_metrics pm
+      LEFT JOIN benchmark bm
+      ON bm.client_id = pm.client_id
+      AND bm.retailer_id = pm.retailer_id;

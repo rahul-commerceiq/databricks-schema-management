@@ -1,0 +1,283 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_inventory_base
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "walmart luminate client id"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "walmart luminate report date"
+      - name: address_country_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate address country code"
+      - name: city_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate city name"
+      - name: distribution_center_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate distribution center name"
+      - name: distribution_center_number
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate distribution center number"
+      - name: geographic_region_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate geographic region code"
+      - name: operational_company_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate operational company code"
+      - name: state_or_province_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate state or province code"
+      - name: ship_node_organization_code
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate ship node organization code"
+      - name: street_address_of_the_location
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate street address of the location"
+      - name: zip_code_or_postal_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate zip code or postal code"
+      - name: aerosol_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate aerosol indicator"
+      - name: battery_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate battery indicator"
+      - name: battery_type_code
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate battery type code"
+      - name: battery_type_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate battery type description"
+      - name: brand_class_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate brand class description"
+      - name: brand_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate brand id"
+      - name: brand_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate brand name"
+      - name: cpsc_certificate_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate cpsc certificate indicator"
+      - name: cvi_have_it_indicator
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate cvi have it indicator"
+      - name: catalog_item_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate catalog item id"
+      - name: chemical_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate chemical indicator"
+      - name: components_country_of_origin_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate components country of origin name"
+      - name: controlled_substance_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate controlled substance indicator"
+      - name: current_display_status
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate current display status"
+      - name: current_lowest_ship_method
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate current lowest ship method"
+      - name: current_replenishment_flag
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate current replenishment flag"
+      - name: current_price_display_code
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate current price display code"
+      - name: current_s2h_ship_charge
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate current s2h ship charge"
+      - name: customer_average_rating_value
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate customer average rating value"
+      - name: customer_rating_count
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate customer rating count"
+      - name: ecomm_upc_number
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate ecomm upc number"
+      - name: mercury_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate mercury indicator"
+      - name: offer_end_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "walmart luminate offer end date"
+      - name: offer_start_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "walmart luminate offer start date"
+      - name: omni_category_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate omni category description"
+      - name: omni_category_group_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate omni category group description"
+      - name: omni_category_group_number
+        type: BIGINT
+        addNotNullConstraint: false
+        comment: "walmart luminate omni category group number"
+      - name: omni_department_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate omni department description"
+      - name: omni_category_number
+        type: BIGINT
+        addNotNullConstraint: false
+        comment: "walmart luminate omni category number"
+      - name: omni_department_number
+        type: BIGINT
+        addNotNullConstraint: false
+        comment: "walmart luminate omni department number"
+      - name: omni_segment_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate omni segment description"
+      - name: omni_segment_number
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate omni segment number"
+      - name: omni_subcategory_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate omni subcategory description"
+      - name: omni_subcategory_number
+        type: BIGINT
+        addNotNullConstraint: false
+        comment: "walmart luminate omni subcategory number"
+      - name: paper_wood_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate paper wood indicator"
+      - name: part_of_bundle
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate part of bundle"
+      - name: pesticide_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate pesticide indicator"
+      - name: primary_shelf_id
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate primary shelf id"
+      - name: product_cost_direct_store_vendor_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate product cost direct store vendor amount"
+      - name: product_cost_own_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate product cost own amount"
+      - name: product_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate product name"
+      - name: put_eligibility_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate put eligibility indicator"
+      - name: s2h_eligibility_indicator
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate s2h eligibility indicator"
+      - name: street_date
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate street date"
+      - name: walmart_order_department_number
+        type: BIGINT
+        addNotNullConstraint: false
+        comment: "walmart luminate walmart order department number"
+      - name: walmart_product_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "walmart luminate walmart product id"
+      - name: latitude_degree
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate latitude degree"
+      - name: longitude_degree
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate longitude degree"
+      - name: available_to_sell_cost_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate available to sell cost amount"
+      - name: available_to_sell_quantity
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate available to sell quantity"
+      - name: available_to_sell_retail_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate available to sell retail amount"
+      - name: on_hand_retail_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate on hand retail amount"
+      - name: on_hand_cost_amount
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "walmart luminate on hand cost amount"
+      - name: on_hand_unit_quantity
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate on hand unit quantity"
+      - name: receipt_in_progress_quantity
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate receipt in progress quantity"
+      - name: work_in_progress_quantity
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate work in progress quantity"
+      - name: trouble_quantity
+        type: INT
+        addNotNullConstraint: false
+        comment: "walmart luminate trouble quantity"

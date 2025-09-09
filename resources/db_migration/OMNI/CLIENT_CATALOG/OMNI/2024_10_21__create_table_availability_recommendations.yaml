@@ -1,0 +1,51 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.availability_recommendations
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: avg_daily_sales
+        type: DECIMAL(32,4)
+        comment: "Average daily sales value of the product considering the past data"
+      - name: avg_daily_sales_units
+        type: DECIMAL(38,0)
+        comment: "Average daily sales of the product in terms of units considering the past data"
+      - name: availability_status
+        type: STRING
+        comment: "Current availability status of the product - out_of_stock / low_inventory"
+      - name: status_tenure
+        type: DECIMAL(38,0)
+        comment: "Continuous number of days the product was in the same status"
+      - name: current_inventory
+        type: DECIMAL(38,0)
+        comment: "Current on hand inventory of the product"
+      - name: weeks_of_supply
+        type: DECIMAL(38,0)
+        comment: "With current_inventory and avg_daily_sales_units, number of weeks the product will be available to buy"
+      - name: ordered_units_sum
+        type: DECIMAL(38,0)
+        comment: "Number of units ordered in last four weeks"
+      - name: revenue_loss
+        type: DECIMAL(32,4)
+        comment: "Revenue loss due the out of stock"
+      - name: opportunity_to_buy
+        type: DECIMAL(38,0)
+        comment: "With current inventory and avg_daily_sales_units, no of additional units expected for the upcoming month"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"

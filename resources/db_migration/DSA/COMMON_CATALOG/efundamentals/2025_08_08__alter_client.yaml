@@ -1,0 +1,20 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.efundamentals.client
+    alterationType: add_column
+    column:
+      name: newConfig
+      type: STRUCT<useGraph:BOOLEAN,allowDsTaggedProduct:BOOLEAN,account:STRING,universes:ARRAY<STRING>,clientStatus:STRING,search:ARRAY<STRUCT<category:STRING,journeys:ARRAY<STRING>>>,skuGroups:ARRAY<STRUCT<label:STRING,gtin:STRING,retailer_product:STRUCT<retailer:STRING,product_id:STRING>,priority:BOOLEAN>>,locationGroups:ARRAY<STRUCT<label:STRING,locations:ARRAY<STRING>>>,competitorList:ARRAY<STRUCT<category:STRING,manufacturers:ARRAY<STRING>>>,retailers:ARRAY<STRING>,availabilityRetailers:ARRAY<STRING>,journeys:ARRAY<STRING>,manufacturer:ARRAY<STRING>,subBrands:ARRAY<STRUCT<name:STRING,brand:STRING,benefits:ARRAY<STRUCT<id:STRING,label:STRING,patterns:ARRAY<STRING>>>>>>
+  - id: 2
+    tableName: common_catalog.efundamentals.client
+    alterationType: add_column
+    column:
+      name: taxonomy
+      type: STRUCT<limits:STRUCT<department:ARRAY<STRING>,subDepartment:ARRAY<STRING>,category:ARRAY<STRING>,subCategory:ARRAY<STRING>,manufacturer:ARRAY<STRING>,brand:ARRAY<STRING>,subBrand:ARRAY<STRING>> NOT NULL,filters:STRUCT<categorisation:ARRAY<STRING>,department:ARRAY<STRING>,subDepartment:ARRAY<STRING>,category:ARRAY<STRING>,subCategory:ARRAY<STRING>,manufacturer:ARRAY<STRING>,retailerCountry:ARRAY<STRING>> NOT NULL>
+  - id: 3
+    tableName: common_catalog.efundamentals.client
+    alterationType: add_column
+    column:
+      name: lookerConfig
+      type: STRUCT<enabled:STRING,scorecardModelId:STRING,scorecardView:STRING,scorecardCounterKey:STRING,scorecardFields:ARRAY<STRING>,dashboards:ARRAY<STRING>,models:ARRAY<STRING>,group_ids:ARRAY<BIGINT>,defaultFilters:STRUCT<Brand:ARRAY<STRING>,Channel:STRING,Assortment_Group:ARRAY<STRING>>> NOT NULL

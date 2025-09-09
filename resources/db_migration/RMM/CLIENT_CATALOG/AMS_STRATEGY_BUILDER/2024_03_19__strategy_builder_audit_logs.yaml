@@ -1,0 +1,52 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_strategy_builder.strategy_builder_audit_logs
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: module
+        type: string
+        comment: "module"
+      - name: client_id
+        type: decimal(38, 0) not null   
+        comment: "client_id"
+      - name: run_id
+        type: string
+        comment: "run_id"
+      - name: is_simulation
+        type: boolean
+        comment: "is_simulation"
+      - name: event_type
+        type: string
+        comment: "event_type"
+      - name: log_time
+        type: timestamp
+        comment: "log_time"
+      - name: strategy_id
+        type: string
+        comment: "strategy_id"
+      - name: entity_id
+        type: string
+        comment: "entity_id"
+      - name: status
+        type: string
+        comment: "status"
+      - name: entity_type
+        type: string
+        comment: "entity_type"
+      - name: data
+        type: string
+        comment: "data"
+      - name: run_date
+        type: timestamp
+        comment: "run_date"
+      - name: entity_count
+        type: decimal(38, 0)
+        comment: "entity_count"
+      - name: creation_time
+        type: timestamp_ltz default current_timestamp()
+        comment: "creation_time"
+      - name: entity_name
+        type: string
+        comment: "entity_name"

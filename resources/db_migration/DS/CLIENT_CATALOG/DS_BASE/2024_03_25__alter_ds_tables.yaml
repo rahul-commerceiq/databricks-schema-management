@@ -1,0 +1,50 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ds_base.theme_search_term_mapping
+    alterationType: rename_column
+    column:
+      name: level
+      newName: category
+  - id: 2
+    tableName: client_catalog.ds_base.theme_search_term_mapping
+    alterationType: rename_column
+    column:
+      name: level_value
+      newName: subcategory
+  - id: 3
+    tableName: client_catalog.ds_base.theme_percentage
+    alterationType: rename_column
+    column:
+      name: level
+      newName: category
+  - id: 4
+    tableName: client_catalog.ds_base.theme_percentage
+    alterationType: rename_column
+    column:
+      name: level_value
+      newName: subcategory
+  - id: 5
+    tableName: client_catalog.ds_base.trend_percentage
+    alterationType: rename_column
+    column:
+      name: level
+      newName: category
+  - id: 6
+    tableName: client_catalog.ds_base.trend_percentage
+    alterationType: rename_column
+    column:
+      name: level_value
+      newName: subcategory
+  - id: 7
+    tableName: client_catalog.ds_base.trend_brand_share
+    alterationType: rename_column
+    column:
+      name: level
+      newName: category
+  - id: 8
+    tableName: client_catalog.ds_base.trend_brand_share
+    alterationType: rename_column
+    column:
+      name: level_value
+      newName: subcategory

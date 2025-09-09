@@ -1,0 +1,80 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE or REPLACE FUNCTION common_catalog.pim.tokenizer(s STRING)
+      RETURNS ARRAY<STRING>
+      LANGUAGE PYTHON
+      AS $$
+      import re
+
+      def tokenizer(s):
+      s = re.sub(r'’|\'s(\W)', r'\1', s)
+      tokens = re.findall(r'((?:\d+(?:,\d+)*(?:\.\d+)?)+|(?:[\u0600-\u06FF\u0400-\u04FF\u0370-\u03FF\u0000-\u007F\u0E00-\u0E7F])+)', s)
+      return tokens
+      return tokenizer(s)
+      $$;
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION common_catalog.pim.string_similarity(in_a STRING, in_b STRING)
+      RETURNS FLOAT
+      LANGUAGE PYTHON
+      AS $$
+      import numpy as np
+        
+      def string_similarity(in_a, in_b):
+      if not in_a or not in_b:
+      return 0.0
+        
+      a = in_a.lower()
+      b = in_b.lower()
+        
+      if len(a) == 0 or len(b) == 0:
+      return 0.0
+        
+      # Initialize matrix of size (len(b)+1) x (len(a)+1)
+      matrix = np.zeros((len(b) + 1, len(a) + 1), dtype=int)
+        
+      # Fill the first row and column
+      for i in range(len(b) + 1):
+      matrix[i][0] = i
+      for j in range(len(a) + 1):
+      matrix[0][j] = j
+        
+      # Fill the rest of the matrix
+      for i in range(1, len(b) + 1):
+      for j in range(1, len(a) + 1):
+      if b[i - 1] == a[j - 1]:
+      cost = 0
+      else:
+      cost = 1
+        
+      matrix[i][j] = min(matrix[i - 1][j] + 1, # Deletion
+      matrix[i][j - 1] + 1, # Insertion
+      matrix[i - 1][j - 1] + cost) # Substitution
+        
+      # Compute the similarity
+      div = max(len(a), len(b))
+      distance = matrix[len(b)][len(a)]
+      similarity = (div - distance) / div
+        
+      return similarity
+        
+      return string_similarity(in_a, in_b)
+      $$;
+  - id: 3
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION common_catalog.pim.token_similarity(in_a ARRAY<STRING>, in_b ARRAY<STRING>)
+      RETURNS FLOAT
+      LANGUAGE PYTHON
+      AS $$
+      def token_similarity(in_a, in_b):
+      if not in_a or not in_b or len(in_a) == 0 or len(in_b) == 0:
+      return 0.0
+      in_a_lower = [word.lower() for word in in_a]
+      in_b_lower = [word.lower() for word in in_b]
+      matches = sum(1 for word in in_a_lower if word in in_b_lower)
+      return matches / len(in_a_lower)
+        
+      return token_similarity(in_a, in_b)
+      $$;

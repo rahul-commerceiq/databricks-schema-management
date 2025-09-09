@@ -1,0 +1,84 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_pivot_qtr as (
+      SELECT
+      client_id,
+      metric,
+      asin,
+      `QUARTER_TO_DATE` as QUATER_TO_DATE,
+      `QUARTER_MINUS_1` as QUATER_MINUS_1,
+      `QUARTER_MINUS_2` as QUATER_MINUS_2,
+      `QUARTER_MINUS_3` as QUATER_MINUS_3,
+      `QUARTER_MINUS_4` as QUATER_MINUS_4,
+      `QUARTER_MINUS_5` as QUATER_MINUS_5
+      FROM client_catalog.seller_cubes.amazon_3p_sales_unpivot_qtr
+      PIVOT(sum(metric_value) FOR timeperiod IN ('QUARTER_TO_DATE',
+      'QUARTER_MINUS_1',
+      'QUARTER_MINUS_2',
+      'QUARTER_MINUS_3',
+      'QUARTER_MINUS_4',
+      'QUARTER_MINUS_5'))
+      ORDER BY METRIC
+      );
+  - id: 2
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_py_pivot_qtr as (
+      SELECT
+      client_id,
+      metric,
+      asin,
+      `QUARTER_TO_DATE` as QUATER_TO_DATE,
+      `QUARTER_MINUS_1` as QUATER_MINUS_1,
+      `QUARTER_MINUS_2` as QUATER_MINUS_2,
+      `QUARTER_MINUS_3` as QUATER_MINUS_3,
+      `QUARTER_MINUS_4` as QUATER_MINUS_4,
+      `QUARTER_MINUS_5` as QUATER_MINUS_5
+      FROM client_catalog.seller_cubes.amazon_3p_sales_py_unpivot_qtr
+      PIVOT(sum(metric_value) FOR timeperiod IN ('QUARTER_TO_DATE',
+      'QUARTER_MINUS_1',
+      'QUARTER_MINUS_2',
+      'QUARTER_MINUS_3',
+      'QUARTER_MINUS_4',
+      'QUARTER_MINUS_5'))
+      ORDER BY METRIC
+      );
+  - id: 3
+    viewStatement:
+      create or replace view client_catalog.seller_cubes.amazon_3p_sales_pivot_monthly as (
+      SELECT
+      client_id,
+      metric,
+      asin,
+      `MONTH_MINUS_2` as MONTH_MINUS_2,
+      `MONTH_MINUS_6` as MONTH_MINUS_6,
+      `MONTH_MINUS_1` as MONTH_MINUS_1,
+      `MONTH_MINUS_9` as MONTH_MINUS_9,
+      `MONTH_MINUS_5` as MONTH_MINUS_5,
+      `MONTH_MINUS_8` as MONTH_MINUS_8,
+      `MONTH_MINUS_4` as MONTH_MINUS_4,
+      `MONTH_MINUS_7` as MONTH_MINUS_7,
+      `MONTH_MINUS_3` as MONTH_MINUS_3,
+      `MONTH_TO_DATE` as MONTH_TO_DATE,
+      `MONTH_MINUS_10` as MONTH_MINUS_10,
+      `MONTH_MINUS_11` as MONTH_MINUS_11,
+      `MONTH_MINUS_12` as MONTH_MINUS_12,
+      `MONTH_MINUS_13` as MONTH_MINUS_13
+      FROM client_catalog.seller_cubes.amazon_3p_sales_unpivot_monthly
+      PIVOT(sum(metric_value) FOR timeperiod IN ('MONTH_MINUS_2',
+      'MONTH_MINUS_6',
+      'MONTH_MINUS_1',
+      'MONTH_MINUS_9',
+      'MONTH_MINUS_5',
+      'MONTH_MINUS_8',
+      'MONTH_MINUS_4',
+      'MONTH_MINUS_7',
+      'MONTH_MINUS_3',
+      'MONTH_TO_DATE',
+      'MONTH_MINUS_10',
+      'MONTH_MINUS_11',
+      'MONTH_MINUS_12',
+      'MONTH_MINUS_13'))
+      ORDER BY METRIC
+      );

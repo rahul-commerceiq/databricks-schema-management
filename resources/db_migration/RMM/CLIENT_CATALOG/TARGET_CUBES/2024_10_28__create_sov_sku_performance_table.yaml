@@ -1,0 +1,140 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_cubes.sov_sku_level_performance_core_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+        partitionColumn: true
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: SEARCH
+        type: STRING
+        comment: "Search"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: COMP_SKU
+        type: STRING
+        comment: "Comp Sku"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: MY_BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "My Brand By Client Flag"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 3 Count"
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+  - id: 2
+    tableName: client_catalog.target_cubes.sov_sku_level_performance_post_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+        partitionColumn: true
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"
+      - name: SEARCH
+        type: STRING
+        comment: "Search"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: COMP_SKU
+        type: STRING
+        comment: "Comp Sku"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: "Client Flag"
+      - name: MY_BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: "My Brand By Client Flag"
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Page 1 Count"
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 3 Count"
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sp Top 10 Count"
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Page 1 Count"
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 3 Count"
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Organic Top 10 Count"
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Page 1 Count"
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 3 Count"
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "Sb Top 10 Count"
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Page 1 Count"
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 3 Count"
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: "All Top 10 Count"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"

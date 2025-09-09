@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.generation.scorecard_staging_display
+    forceDrop: true

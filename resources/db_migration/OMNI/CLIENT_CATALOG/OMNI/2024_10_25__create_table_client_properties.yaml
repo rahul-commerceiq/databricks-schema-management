@@ -1,0 +1,33 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.client_properties
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: property_key
+        type: STRING
+        comment: "Unique identifier for the property"
+      - name: property_value
+        type: STRING
+        comment: "Property value - JSON String / Normal String"
+      - name: module
+        type: STRING
+        comment: "Module in which the property is being used - common / recommendations / plan_upload"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"
+      - name: modified_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Time of last modification"

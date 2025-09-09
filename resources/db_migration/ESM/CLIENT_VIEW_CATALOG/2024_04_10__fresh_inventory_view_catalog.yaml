@@ -1,0 +1,107 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.fresh_forecast_and_inventory_planning_view AS
+      (
+      select * from (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      ASIN,
+      PARENT_ASIN,
+      EAN,
+      ISBN13,
+      UPC,
+      PRODUCT_TITLE,
+      BRAND,
+      SUB_CATEGORY,
+      CATEGORY,
+      APPAREL_SIZE,
+      APPAREL_SIZE_WIDTH,
+      AUTHOR,
+      BINDING,
+      COLOR,
+      MODEL_STYLE,
+      UFT,
+      UFT_PERCENT_OF_TOTAL,
+      UFT_PRIOR_PERIOD_PERCENT,
+      ORDERED_UNITS,
+      ORDERED_UNITS_PRIOR_PERIOD_PERCENT,
+      UNFILLED_CUSTOMER_ORDERED_UNITS,
+      AVAILABLE_INVENTORY,
+      DAYS_OF_COVER,
+      OPEN_PURCHASE_ORDER_QUANTITY,
+      OPEN_PURCHASE_ORDER_QUANTITY_PRIOR_PERIOD_PERCENT,
+      RECEIVE_FILL_RATE_PERCENT,
+      OVERALL_VENDOR_LEAD_TIME_DAYS,
+      REPLENISHMENT_CATEGORY,
+      ORDERED_UNITS_WEEK_9,
+      ORDERED_UNITS_WEEK_8,
+      ORDERED_UNITS_WEEK_7,
+      ORDERED_UNITS_WEEK_6,
+      ORDERED_UNITS_WEEK_5,
+      ORDERED_UNITS_WEEK_4,
+      ORDERED_UNITS_WEEK_3,
+      ORDERED_UNITS_WEEK_2,
+      ORDERED_UNITS_WEEK_1,
+      MEAN_FORECAST_WEEK_1,
+      MEAN_FORECAST_WEEK_2,
+      MEAN_FORECAST_WEEK_3,
+      MEAN_FORECAST_WEEK_4,
+      MEAN_FORECAST_WEEK_5,
+      MEAN_FORECAST_WEEK_6,
+      MEAN_FORECAST_WEEK_7,
+      MEAN_FORECAST_WEEK_8,
+      MEAN_FORECAST_WEEK_9,
+      P_70_FORECAST_WEEK_1,
+      P_70_FORECAST_WEEK_2,
+      P_70_FORECAST_WEEK_3,
+      P_70_FORECAST_WEEK_4,
+      P_70_FORECAST_WEEK_5,
+      P_70_FORECAST_WEEK_6,
+      P_70_FORECAST_WEEK_7,
+      P_70_FORECAST_WEEK_8,
+      P_70_FORECAST_WEEK_9,
+      P_80_FORECAST_WEEK_1,
+      P_80_FORECAST_WEEK_2,
+      P_80_FORECAST_WEEK_3,
+      P_80_FORECAST_WEEK_4,
+      P_80_FORECAST_WEEK_5,
+      P_80_FORECAST_WEEK_6,
+      P_80_FORECAST_WEEK_7,
+      P_80_FORECAST_WEEK_8,
+      P_80_FORECAST_WEEK_9,
+      P_90_FORECAST_WEEK_1,
+      P_90_FORECAST_WEEK_2,
+      P_90_FORECAST_WEEK_3,
+      P_90_FORECAST_WEEK_4,
+      P_90_FORECAST_WEEK_5,
+      P_90_FORECAST_WEEK_6,
+      P_90_FORECAST_WEEK_7,
+      P_90_FORECAST_WEEK_8,
+      P_90_FORECAST_WEEK_9,
+      FEED_DATE,
+      CREATION_DATE,
+      CLIENTDETAILSID,
+      TIME_STAMP
+      FROM (
+      SELECT
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin, vdfrv.FEED_DATE
+      ORDER BY acpcm.priority
+      ) as row_number
+      FROM
+      client_catalog.aramus.fresh_forecast_and_inventory_planning vdfrv
+      LEFT JOIN
+      client_catalog.avc.avc_client_parent_child_mapping acpcm
+      ON
+      vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      ) AS subquery
+      WHERE
+      row_number = 1
+      )
+      );

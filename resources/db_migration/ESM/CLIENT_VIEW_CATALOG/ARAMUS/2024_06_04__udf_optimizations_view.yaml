@@ -1,0 +1,1520 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.aramus.shipment_tracker_udf(
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38, 0), 
+        CLIENTDETAILSID decimal(38, 0), 
+        ASN string, 
+        SHIPMENT_ID string, 
+        CARRIER_SCAC string, 
+        SHIP_MODE string, 
+        SHIPMENT_STATUS string, 
+        ESTIMATED_DELIVERY_DATE date, 
+        CARRIER_TRACKING_NUMBER string, 
+        REFERENCE_ID string, 
+        creation_date date, 
+        AVC_UI_SHIPMENT_STATUS string, 
+        POIDS string, 
+        ESTIMATED_DELIVERY_DATE_TIMESTAMP decimal(38, 0)
+      ) RETURN 
+      select 
+        DISTINCT * 
+      from 
+        (
+          select 
+            parent_client_id as CLIENT_ID, 
+            parent_client_id as CLIENTDETAILSID, 
+            ASN, 
+            SHIPMENT_ID, 
+            CARRIER_SCAC, 
+            SHIP_MODE, 
+            SHIPMENT_STATUS, 
+            ESTIMATED_DELIVERY_DATE, 
+            CARRIER_TRACKING_NUMBER, 
+            REFERENCE_ID, 
+            creation_date, 
+            AVC_UI_SHIPMENT_STATUS, 
+            POIDS, 
+            ESTIMATED_DELIVERY_DATE_TIMESTAMP 
+          from 
+            (
+              select 
+                sdd.*, 
+                acpcm.priority, 
+                COALESCE(
+                  acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID
+                ) as PARENT_CLIENT_ID, 
+                ROW_NUMBER() OVER (
+                  partition by sdd.asn, 
+                  sdd.shipment_id, 
+                  sdd.creation_date, 
+                  sdd.client_id 
+                  order by 
+                    acpcm.priority
+                ) as row_number 
+              from 
+              client_view_catalog.aramus.shipment_tracker sdd
+              INNER JOIN (
+                select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping where parent_client_id = c_id or child_client_id = c_id
+                union
+                select c_id as child_client_id
+              ) sub on sdd.client_id = sub.child_client_id
+                left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+            ) 
+          where 
+            row_number = 1
+      );
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.aramus.product_catalog_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+      CLIENT_ID decimal(38,0),
+      ASIN string,
+      PRODUCT_TITLE string,
+      PARENT_ASIN string,
+      ISBN13 string,
+      EAN string,
+      UPC string,
+      RELEASE_DATE date,
+      LIST_PRICE decimal(38,4),
+      BINDING string,
+      AUTHOR_OR_ARTIST string,
+      SITB_ENABLED string,
+      APPAREL_SIZE string,
+      APPAREL_SIZE_WIDTH string,
+      PRODUCT_GROUP string,
+      REPLENISHMENT_CODE string,
+      REPLENISHMENT_CATEGORY string,
+      MODEL_OR_STYLE_NUMBER string,
+      COLOR string,
+      COLOR_COUNT decimal(38,0),
+      BRAND_CODE string,
+      BRAND string,
+      PUBLISHER_CODE string,
+      MANUFACTURER_CODE string,
+      PARENT_MANUFACTURER_CODE string,
+      FEED_DATE date,
+      CREATION_DATE date,
+      CLIENTDETAILSID decimal(38,0),
+      PREP_INSTRUCTIONS_REQUIRED string
+      )
+        RETURN SELECT
+        DISTINCT *
+      FROM
+      (
+        SELECT
+        PARENT_CLIENT_ID as CLIENT_ID,
+          ASIN,
+          PRODUCT_TITLE,
+          PARENT_ASIN,
+          ISBN13,
+          EAN,
+          UPC,
+          RELEASE_DATE,
+          LIST_PRICE,
+          BINDING,
+          AUTHOR_OR_ARTIST,
+          SITB_ENABLED,
+          APPAREL_SIZE,
+          APPAREL_SIZE_WIDTH,
+          PRODUCT_GROUP,
+          REPLENISHMENT_CODE,
+          REPLENISHMENT_CATEGORY,
+          MODEL_OR_STYLE_NUMBER,
+          COLOR,
+          COLOR_COUNT,
+          BRAND_CODE,
+          BRAND,
+          PUBLISHER_CODE,
+          MANUFACTURER_CODE,
+          PARENT_MANUFACTURER_CODE,
+          FEED_DATE,
+          CREATION_DATE,
+          PARENT_CLIENT_ID as CLIENTDETAILSID,
+          PREP_INSTRUCTIONS_REQUIRED
+        FROM
+          (
+            SELECT
+              SDD.*,
+              COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+              ACPCM.PRIORITY,
+              ROW_NUMBER() OVER (
+                PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID), SDD.ASIN,
+                SDD.FEED_DATE
+                ORDER BY
+                  ACPCM.PRIORITY
+              ) AS ROW_NUMBER
+            FROM
+              client_view_catalog.aramus.product_catalog SDD
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on SDD.client_id = sub.child_client_id
+              LEFT JOIN client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING ACPCM ON SDD.client_id = ACPCM.CHILD_CLIENT_ID
+          )
+        WHERE
+          ROW_NUMBER = 1
+      );
+  - id: 3
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.aramus.sourcing_product_catalog_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+      CLIENT_ID decimal(38,0),
+      ASIN string,
+      PRODUCT_TITLE string,
+      PARENT_ASIN string,
+      ISBN13 string,
+      EAN string,
+      UPC string,
+      RELEASE_DATE date,
+      LIST_PRICE decimal(38,0),
+      BINDING string,
+      AUTHOR_OR_ARTIST string,
+      SITB_ENABLED string,
+      APPAREL_SIZE string,
+      APPAREL_SIZE_WIDTH string,
+      PRODUCT_GROUP string,
+      REPLENISHMENT_CODE string,
+      REPLENISHMENT_CATEGORY string,
+      MODEL_OR_STYLE_NUMBER string,
+      COLOR string,
+      COLOR_COUNT decimal(38,0),
+      BRAND_CODE string,
+      BRAND string,
+      PUBLISHER_CODE string,
+      FEED_DATE date,
+      CREATION_DATE date,
+      CLIENTDETAILSID decimal(38,0),
+      PREP_INSTRUCTIONS_REQUIRED string
+      )
+        RETURN SELECT
+        DISTINCT *
+      FROM
+      ( SELECT 
+          parent_client_id as CLIENT_ID, 
+          ASIN, 
+          PRODUCT_TITLE, 
+          PARENT_ASIN, 
+          ISBN13, 
+          EAN, 
+          UPC, 
+          RELEASE_DATE, 
+          LIST_PRICE, 
+          BINDING, 
+          AUTHOR_OR_ARTIST, 
+          SITB_ENABLED, 
+          APPAREL_SIZE, 
+          APPAREL_SIZE_WIDTH, 
+          PRODUCT_GROUP, 
+          REPLENISHMENT_CODE, 
+          REPLENISHMENT_CATEGORY, 
+          MODEL_OR_STYLE_NUMBER, 
+          COLOR, 
+          COLOR_COUNT, 
+          BRAND_CODE, 
+          BRAND, 
+          PUBLISHER_CODE, 
+          FEED_DATE, 
+          CREATION_DATE, 
+          CLIENTDETAILSID, 
+          PREP_INSTRUCTIONS_REQUIRED 
+          FROM 
+          ( 
+            SELECT 
+              vdfrv.*,
+              COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID, 
+              acpcm.priority, 
+              ROW_NUMBER() OVER ( PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), 
+              vdfrv.asin, 
+              vdfrv.FEED_DATE ORDER BY acpcm.priority ) as row_number 
+            FROM
+              client_view_catalog.aramus.sourcing_product_catalog vdfrv
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on vdfrv.client_id = sub.child_client_id
+              LEFT JOIN client_view_catalog.avc.avc_client_parent_child_mapping acpcm ON vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID ) AS subquery WHERE row_number = 1 );
+  - id: 4
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.aramus.sales_diagnostic_details_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0),
+        AUTHOR string,
+        BINDING string,
+        APPAREL_SIZE string,
+        APPAREL_SIZE_WIDTH string,
+        ASIN string,
+        PRODUCT_TITLE string,
+        EAN string,
+        ISBN13 string,
+        PARENT_ASIN string,
+        UPC string,
+        COLOR string,
+        MODEL_STYLE string,
+        CATEGORY string,
+        SUB_CATEGORY string,
+        BRAND string,
+        ORDERED_REVENUE decimal(38,4),
+        ORDERED_REVENUE_PERCENT_OF_TOTAL decimal(38,4),
+        ORDERED_REVENUE_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        ORDERED_REVENUE_PRIOR_YEAR_PERCENT_CHANGE decimal(38,4),
+        ORDERED_UNITS decimal(38,4),
+        ORDERED_UNITS_PERCENT_OF_TOTAL decimal(38,4),
+        ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        ORDERED_UNITS_PRIOR_YEAR_PERCENT_CHANGE decimal(38,4),
+        SUB_CATEGORY_RANK decimal(38,4),
+        SUB_CATEGORY_BETTER_WORSE decimal(38,4),
+        AVERAGE_SELLING_PRICE_ORDERED_UNITS decimal(38,4),
+        AVERAGE_SELLING_PRICE_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        GLANCEVIEWS_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        GLANCEVIEWS_PRIOR_YEAR_PERCENT_CHANGE decimal(38,4),
+        REP_OOS decimal(38,4),
+        REP_OOS_PERCENT_OF_TOTAL decimal(38,4),
+        REP_OOS_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        LOSTBUYBOX decimal(38,4),
+        FEED_DATE date,
+        CREATION_DATE date,
+        CLIENTDETAILSID decimal(38,0),
+        GLANCEVIEWS decimal(38,0),
+        CONVERSION_RATE decimal(38,4)
+        )
+        RETURN SELECT
+        DISTINCT *
+      FROM
+        (
+          select
+          PARENT_CLIENT_ID as CLIENT_ID,
+            AUTHOR,
+            BINDING,
+            APPAREL_SIZE,
+            APPAREL_SIZE_WIDTH,
+            ASIN,
+            PRODUCT_TITLE,
+            EAN,
+            ISBN13,
+            PARENT_ASIN,
+            UPC,
+            COLOR,
+            MODEL_STYLE,
+            CATEGORY,
+            SUB_CATEGORY,
+            BRAND,
+            ORDERED_REVENUE,
+            ORDERED_REVENUE_PERCENT_OF_TOTAL,
+            ORDERED_REVENUE_PRIOR_PERIOD_PERCENT_CHANGE,
+            ORDERED_REVENUE_PRIOR_YEAR_PERCENT_CHANGE,
+            ORDERED_UNITS,
+            ORDERED_UNITS_PERCENT_OF_TOTAL,
+            ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE,
+            ORDERED_UNITS_PRIOR_YEAR_PERCENT_CHANGE,
+            SUB_CATEGORY_RANK,
+            SUB_CATEGORY_BETTER_WORSE,
+            AVERAGE_SELLING_PRICE_ORDERED_UNITS,
+            AVERAGE_SELLING_PRICE_PRIOR_PERIOD_PERCENT_CHANGE,
+            GLANCEVIEWS_PRIOR_PERIOD_PERCENT_CHANGE,
+            GLANCEVIEWS_PRIOR_YEAR_PERCENT_CHANGE,
+            REP_OOS,
+            REP_OOS_PERCENT_OF_TOTAL,
+            REP_OOS_PRIOR_PERIOD_PERCENT_CHANGE,
+            LOSTBUYBOX,
+            FEED_DATE,
+            CREATION_DATE,
+            PARENT_CLIENT_ID as CLIENTDETAILSID,
+            GLANCEVIEWS,
+            CONVERSION_RATE
+          from
+            (
+              select
+                vdfrv.*,
+                COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id) as PARENT_CLIENT_ID,
+                acpcm.priority,
+                ROW_NUMBER() OVER (
+                  partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id), vdfrv.asin,
+                  vdfrv.FEED_DATE
+                  order by
+                    acpcm.priority
+                ) as row_number
+            FROM
+              client_view_catalog.aramus.SALES_DIAGNOSTIC_DETAILS vdfrv
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on vdfrv.client_id = sub.child_client_id
+                left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+            )
+          where
+            row_number = 1
+        );
+  - id: 5
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.sourcing_sales_diagnostic_shipped_cogs_udf(
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38, 0), 
+        ASIN string, 
+        PARENT_ASIN string, 
+        EAN string, 
+        ISBN13 string, 
+        UPC string, 
+        PRODUCT_TITLE string, 
+        BRAND string, 
+        SUBCATEGORY string, 
+        CATEGORY string, 
+        APPAREL_SIZE string, 
+        APPAREL_SIZE_WIDTH string, 
+        AUTHOR_OR_ARTIST string, 
+        BINDING string, 
+        COLOR string, 
+        MODEL_OR_STYLE_NUMBER string, 
+        SHIPPED_COGS decimal(38, 4), 
+        SHIPPED_COGS_PERC_OF_TOTAL decimal(38, 4), 
+        SHIPPED_COGS_PRIOR_PERIOD decimal(38, 4), 
+        SHIPPED_COGS_LAST_YEAR decimal(38, 4), 
+        SHIPPED_UNITS decimal(38, 0), 
+        SHIPPED_UNITS_PERC_OF_TOTAL decimal(38, 4), 
+        SHIPPED_UNITS_PRIOR_PERIOD decimal(38, 4), 
+        SHIPPED_UNITS_LAST_YEAR decimal(38, 4), 
+        CUSTOMER_RETURNS decimal(38, 0), 
+        FREE_REPLACEMENTS decimal(38, 0), 
+        AVERAGE_SALES_PRICE decimal(38, 4), 
+        AVERAGE_SALES_PRICE_PRIOR_PERIOD decimal(38, 4), 
+        FEED_DATE date, 
+        CREATION_DATE date, 
+        CLIENTDETAILSID decimal(38, 0)
+      ) RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+          select 
+            PARENT_CLIENT_ID as CLIENT_ID, 
+            ASIN, 
+            PARENT_ASIN, 
+            EAN, 
+            ISBN13, 
+            UPC, 
+            PRODUCT_TITLE, 
+            BRAND, 
+            SUBCATEGORY, 
+            CATEGORY, 
+            APPAREL_SIZE, 
+            APPAREL_SIZE_WIDTH, 
+            AUTHOR_OR_ARTIST, 
+            BINDING, 
+            COLOR, 
+            MODEL_OR_STYLE_NUMBER, 
+            SHIPPED_COGS, 
+            SHIPPED_COGS_PERC_OF_TOTAL, 
+            SHIPPED_COGS_PRIOR_PERIOD, 
+            SHIPPED_COGS_LAST_YEAR, 
+            SHIPPED_UNITS, 
+            SHIPPED_UNITS_PERC_OF_TOTAL, 
+            SHIPPED_UNITS_PRIOR_PERIOD, 
+            SHIPPED_UNITS_LAST_YEAR, 
+            CUSTOMER_RETURNS, 
+            FREE_REPLACEMENTS, 
+            AVERAGE_SALES_PRICE, 
+            AVERAGE_SALES_PRICE_PRIOR_PERIOD, 
+            FEED_DATE, 
+            CREATION_DATE, 
+            PARENT_CLIENT_ID as CLIENTDETAILSID 
+          from 
+            (
+              select 
+                sdd.*, 
+                COALESCE(
+                  acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID
+                ) as PARENT_CLIENT_ID, 
+                acpcm.priority, 
+                ROW_NUMBER() OVER (
+                  partition by COALESCE(
+                    acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID
+                  ), 
+                  sdd.asin, 
+                  sdd.feed_date 
+                  order by 
+                    acpcm.priority
+                ) as row_number 
+            FROM
+              client_view_catalog.aramus.sourcing_sales_diagnostic_shipped_cogs sdd
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on sdd.client_id = sub.child_client_id  
+                left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+            ) 
+          where 
+            row_number = 1
+        );
+  - id: 6
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.sourcing_sales_diagnostic_shipped_revenue_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0),
+        ASIN string,
+        PARENT_ASIN string,
+        EAN string,
+        ISBN13 string,
+        UPC string,
+        PRODUCT_TITLE string,
+        BRAND string,
+        SUBCATEGORY string,
+        CATEGORY string,
+        APPAREL_SIZE string,
+        APPAREL_SIZE_WIDTH string,
+        AUTHOR_OR_ARTIST string,
+        BINDING string,
+        COLOR string,
+        MODEL_OR_STYLE_NUMBER string,
+        SHIPPED_REVENUE decimal(38,4),
+        SHIPPED_REVENUE_PERC_OF_TOTAL decimal(38,4),
+        SHIPPED_REVENUE_PRIOR_PERIOD decimal(38,4),
+        SHIPPED_REVENUE_LAST_YEAR decimal(38,4),
+        SHIPPED_UNITS decimal(38,0),
+        SHIPPED_UNITS_PERC_OF_TOTAL decimal(38,4),
+        SHIPPED_UNITS_PRIOR_PERIOD decimal(38,4),
+        SHIPPED_UNITS_LAST_YEAR decimal(38,4),
+        CUSTOMER_RETURNS decimal(38,0),
+        FREE_REPLACEMENTS decimal(38,0),
+        AVERAGE_SALES_PRICE decimal(38,4),
+        AVERAGE_SALES_PRICE_PRIOR_PERIOD decimal(38,4),
+        FEED_DATE date,
+        CREATION_DATE date,
+        CLIENTDETAILSID decimal(38,0)
+      ) RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+          select
+            PARENT_CLIENT_ID as CLIENT_ID,
+            ASIN,
+            PARENT_ASIN,
+            EAN,
+            ISBN13,
+            UPC,
+            PRODUCT_TITLE,
+            BRAND,
+            SUBCATEGORY,
+            CATEGORY,
+            APPAREL_SIZE,
+            APPAREL_SIZE_WIDTH,
+            AUTHOR_OR_ARTIST,
+            BINDING,
+            COLOR,
+            MODEL_OR_STYLE_NUMBER,
+            SHIPPED_REVENUE,
+            SHIPPED_REVENUE_PERC_OF_TOTAL,
+            SHIPPED_REVENUE_PRIOR_PERIOD,
+            SHIPPED_REVENUE_LAST_YEAR,
+            SHIPPED_UNITS,
+            SHIPPED_UNITS_PERC_OF_TOTAL,
+            SHIPPED_UNITS_PRIOR_PERIOD,
+            SHIPPED_UNITS_LAST_YEAR,
+            CUSTOMER_RETURNS,
+            FREE_REPLACEMENTS,
+            AVERAGE_SALES_PRICE,
+            AVERAGE_SALES_PRICE_PRIOR_PERIOD,
+            FEED_DATE,
+            CREATION_DATE,
+            PARENT_CLIENT_ID as CLIENTDETAILSID
+          from
+            (
+              select
+                sdd.*,
+                COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                acpcm.priority,
+                ROW_NUMBER() OVER (
+                  partition by COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID), sdd.asin,
+                  sdd.feed_date
+                  order by
+                    acpcm.priority
+                ) as row_number
+            FROM
+              client_view_catalog.aramus.sourcing_sales_diagnostic_shipped_revenue sdd
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on sdd.client_id = sub.child_client_id 
+                left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+            )
+              where
+                row_number = 1
+      );
+  - id: 7
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.unit_cogs_from_po_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+      CLIENT_ID decimal(38,0),
+      ASIN string,
+      CLIENTDETAILSID decimal(38,0),
+      UNIT_COGS decimal(38,4),
+      FEED_DATE date,
+      PO string,
+      PO_TYPE string,
+      CASE_COST decimal(38,4),
+      CASE_SIZE decimal(38,0),
+      ORDERED_ON date
+      ) RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+      (
+        select
+        PARENT_CLIENT_ID as CLIENT_ID,
+          ASIN,
+          PARENT_CLIENT_ID as CLIENTDETAILSID,
+          UNIT_COGS,
+          FEED_DATE,
+          PO,
+          PO_TYPE,
+          CASE_COST,
+          CASE_SIZE,
+          ORDERED_ON
+        from
+          (
+            select
+              sdd.*,
+              acpcm.priority,
+              COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+              ROW_NUMBER() OVER (
+                partition by COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID), sdd.asin,
+                sdd.po,
+                sdd.po_type,
+                sdd.feed_date
+                order by
+                  acpcm.priority
+              ) as row_number
+            FROM
+              client_view_catalog.aramus.unit_cogs_from_po sdd
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on sdd.client_id = sub.child_client_id 
+              left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+          )
+        where
+          row_number = 1
+      );
+  - id: 8
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.forecast_and_inventory_planning_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        client_id decimal(38,0),
+        AUTHOR string,
+        BINDING string,
+        APPAREL_SIZE string,
+        APPAREL_SIZE_WIDTH string,
+        ASIN string,
+        EAN string,
+        ISBN string,
+        UPC string,
+        COLOR string,
+        MODEL_STYLE string,
+        CATEGORY string,
+        BRAND string,
+        REPOOS decimal(38,4),
+        REPOOS_PRIOR_PERIOD_PERCENTCHANGE decimal(38,4),
+        REPOOS_PERCENT_OF_TOTAL decimal(38,4),
+        ORDERED_UNITS decimal(38,4),
+        ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        OPEN_PURCHASE_ORDER_QUANTITY decimal(38,4),
+        OPEN_PURCHASE_ORDER_QUANTITY_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        UNFILLED_CUSTOMER_ORDERED_UNITS decimal(38,4),
+        ORDERED_UNITS_01 decimal(38,4),
+        ORDERED_UNITS_02 decimal(38,4),
+        ORDERED_UNITS_03 decimal(38,4),
+        ORDERED_UNITS_04 decimal(38,4),
+        ORDERED_UNITS_05 decimal(38,4),
+        ORDERED_UNITS_06 decimal(38,4),
+        ORDERED_UNITS_07 decimal(38,4),
+        ORDERED_UNITS_08 decimal(38,4),
+        ORDERED_UNITS_09 decimal(38,4),
+        ORDERED_UNITS_10 decimal(38,4),
+        ORDERED_UNITS_11 decimal(38,4),
+        ORDERED_UNITS_12 decimal(38,4),
+        ORDERED_UNITS_13 decimal(38,4),
+        MEAN_FORECAST_WEEK_01 decimal(38,4),
+        MEAN_FORECAST_WEEK_02 decimal(38,4),
+        MEAN_FORECAST_WEEK_03 decimal(38,4),
+        MEAN_FORECAST_WEEK_04 decimal(38,4),
+        MEAN_FORECAST_WEEK_05 decimal(38,4),
+        MEAN_FORECAST_WEEK_06 decimal(38,4),
+        MEAN_FORECAST_WEEK_07 decimal(38,4),
+        MEAN_FORECAST_WEEK_08 decimal(38,4),
+        MEAN_FORECAST_WEEK_09 decimal(38,4),
+        MEAN_FORECAST_WEEK_10 decimal(38,4),
+        MEAN_FORECAST_WEEK_11 decimal(38,4),
+        MEAN_FORECAST_WEEK_12 decimal(38,4),
+        MEAN_FORECAST_WEEK_13 decimal(38,4),
+        MEAN_FORECAST_WEEK_14 decimal(38,4),
+        MEAN_FORECAST_WEEK_15 decimal(38,4),
+        MEAN_FORECAST_WEEK_16 decimal(38,4),
+        MEAN_FORECAST_WEEK_17 decimal(38,4),
+        MEAN_FORECAST_WEEK_18 decimal(38,4),
+        MEAN_FORECAST_WEEK_19 decimal(38,4),
+        MEAN_FORECAST_WEEK_20 decimal(38,4),
+        MEAN_FORECAST_WEEK_21 decimal(38,4),
+        MEAN_FORECAST_WEEK_22 decimal(38,4),
+        MEAN_FORECAST_WEEK_23 decimal(38,4),
+        MEAN_FORECAST_WEEK_24 decimal(38,4),
+        MEAN_FORECAST_WEEK_25 decimal(38,4),
+        MEAN_FORECAST_WEEK_26 decimal(38,4),
+        P_70_FORECAST_WEEK_01 decimal(38,4),
+        P_70_FORECAST_WEEK_02 decimal(38,4),
+        P_70_FORECAST_WEEK_03 decimal(38,4),
+        P_70_FORECAST_WEEK_04 decimal(38,4),
+        P_70_FORECAST_WEEK_05 decimal(38,4),
+        P_70_FORECAST_WEEK_06 decimal(38,4),
+        P_70_FORECAST_WEEK_07 decimal(38,4),
+        P_70_FORECAST_WEEK_08 decimal(38,4),
+        P_70_FORECAST_WEEK_09 decimal(38,4),
+        P_70_FORECAST_WEEK_10 decimal(38,4),
+        P_70_FORECAST_WEEK_11 decimal(38,4),
+        P_70_FORECAST_WEEK_12 decimal(38,4),
+        P_70_FORECAST_WEEK_13 decimal(38,4),
+        P_70_FORECAST_WEEK_14 decimal(38,4),
+        P_70_FORECAST_WEEK_15 decimal(38,4),
+        P_70_FORECAST_WEEK_16 decimal(38,4),
+        P_70_FORECAST_WEEK_17 decimal(38,4),
+        P_70_FORECAST_WEEK_18 decimal(38,4),
+        P_70_FORECAST_WEEK_19 decimal(38,4),
+        P_70_FORECAST_WEEK_20 decimal(38,4),
+        P_70_FORECAST_WEEK_21 decimal(38,4),
+        P_70_FORECAST_WEEK_22 decimal(38,4),
+        P_70_FORECAST_WEEK_23 decimal(38,4),
+        P_70_FORECAST_WEEK_24 decimal(38,4),
+        P_70_FORECAST_WEEK_25 decimal(38,4),
+        P_70_FORECAST_WEEK_26 decimal(38,4),
+        P_80_FORECAST_WEEK_01 decimal(38,4),
+        P_80_FORECAST_WEEK_02 decimal(38,4),
+        P_80_FORECAST_WEEK_03 decimal(38,4),
+        P_80_FORECAST_WEEK_04 decimal(38,4),
+        P_80_FORECAST_WEEK_05 decimal(38,4),
+        P_80_FORECAST_WEEK_06 decimal(38,4),
+        P_80_FORECAST_WEEK_07 decimal(38,4),
+        P_80_FORECAST_WEEK_08 decimal(38,4),
+        P_80_FORECAST_WEEK_09 decimal(38,4),
+        P_80_FORECAST_WEEK_10 decimal(38,4),
+        P_80_FORECAST_WEEK_11 decimal(38,4),
+        P_80_FORECAST_WEEK_12 decimal(38,4),
+        P_80_FORECAST_WEEK_13 decimal(38,4),
+        P_80_FORECAST_WEEK_14 decimal(38,4),
+        P_80_FORECAST_WEEK_15 decimal(38,4),
+        P_80_FORECAST_WEEK_16 decimal(38,4),
+        P_80_FORECAST_WEEK_17 decimal(38,4),
+        P_80_FORECAST_WEEK_18 decimal(38,4),
+        P_80_FORECAST_WEEK_19 decimal(38,4),
+        P_80_FORECAST_WEEK_20 decimal(38,4),
+        P_80_FORECAST_WEEK_21 decimal(38,4),
+        P_80_FORECAST_WEEK_22 decimal(38,4),
+        P_80_FORECAST_WEEK_23 decimal(38,4),
+        P_80_FORECAST_WEEK_24 decimal(38,4),
+        P_80_FORECAST_WEEK_25 decimal(38,4),
+        P_80_FORECAST_WEEK_26 decimal(38,4),
+        P_90_FORECAST_WEEK_01 decimal(38,4),
+        P_90_FORECAST_WEEK_02 decimal(38,4),
+        P_90_FORECAST_WEEK_03 decimal(38,4),
+        P_90_FORECAST_WEEK_04 decimal(38,4),
+        P_90_FORECAST_WEEK_05 decimal(38,4),
+        P_90_FORECAST_WEEK_06 decimal(38,4),
+        P_90_FORECAST_WEEK_07 decimal(38,4),
+        P_90_FORECAST_WEEK_08 decimal(38,4),
+        P_90_FORECAST_WEEK_09 decimal(38,4),
+        P_90_FORECAST_WEEK_10 decimal(38,4),
+        P_90_FORECAST_WEEK_11 decimal(38,4),
+        P_90_FORECAST_WEEK_12 decimal(38,4),
+        P_90_FORECAST_WEEK_13 decimal(38,4),
+        P_90_FORECAST_WEEK_14 decimal(38,4),
+        P_90_FORECAST_WEEK_15 decimal(38,4),
+        P_90_FORECAST_WEEK_16 decimal(38,4),
+        P_90_FORECAST_WEEK_17 decimal(38,4),
+        P_90_FORECAST_WEEK_18 decimal(38,4),
+        P_90_FORECAST_WEEK_19 decimal(38,4),
+        P_90_FORECAST_WEEK_20 decimal(38,4),
+        P_90_FORECAST_WEEK_21 decimal(38,4),
+        P_90_FORECAST_WEEK_22 decimal(38,4),
+        P_90_FORECAST_WEEK_23 decimal(38,4),
+        P_90_FORECAST_WEEK_24 decimal(38,4),
+        P_90_FORECAST_WEEK_25 decimal(38,4),
+        P_90_FORECAST_WEEK_26 decimal(38,4),
+        WEEKS_ON_HAND decimal(38,4),
+        OVERALL_VENDOR_LEAD_TIME decimal(38,4),
+        AVAILABLE_INVENTORY decimal(38,4),
+        AVAILABLE_INVENTORY_PRIOR_PERIOD_PERCENT_CHANGE decimal(38,4),
+        RECEIVE_FILL_RATE_PERCENT decimal(38,4),
+        PRODUCT_TITLE string,
+        SUBCATEGORY string,
+        REPLENISHMENT_CATEGORY string,
+        FEED_DATE date,
+        CREATION_DATE date,
+        CLIENTDETAILSID decimal(38,0)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+        select PARENT_CLIENT_ID as client_id,
+        AUTHOR, BINDING, APPAREL_SIZE, APPAREL_SIZE_WIDTH, ASIN, EAN, ISBN, UPC, COLOR, MODEL_STYLE, CATEGORY, BRAND, REPOOS, REPOOS_PRIOR_PERIOD_PERCENTCHANGE, REPOOS_PERCENT_OF_TOTAL, ORDERED_UNITS, ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE, OPEN_PURCHASE_ORDER_QUANTITY, OPEN_PURCHASE_ORDER_QUANTITY_PRIOR_PERIOD_PERCENT_CHANGE, UNFILLED_CUSTOMER_ORDERED_UNITS, ORDERED_UNITS_01, ORDERED_UNITS_02, ORDERED_UNITS_03, ORDERED_UNITS_04, ORDERED_UNITS_05, ORDERED_UNITS_06, ORDERED_UNITS_07, ORDERED_UNITS_08, ORDERED_UNITS_09, ORDERED_UNITS_10, ORDERED_UNITS_11, ORDERED_UNITS_12, ORDERED_UNITS_13, MEAN_FORECAST_WEEK_01, MEAN_FORECAST_WEEK_02, MEAN_FORECAST_WEEK_03, MEAN_FORECAST_WEEK_04, MEAN_FORECAST_WEEK_05, MEAN_FORECAST_WEEK_06, MEAN_FORECAST_WEEK_07, MEAN_FORECAST_WEEK_08, MEAN_FORECAST_WEEK_09, MEAN_FORECAST_WEEK_10, MEAN_FORECAST_WEEK_11, MEAN_FORECAST_WEEK_12, MEAN_FORECAST_WEEK_13, MEAN_FORECAST_WEEK_14, MEAN_FORECAST_WEEK_15, MEAN_FORECAST_WEEK_16, MEAN_FORECAST_WEEK_17, MEAN_FORECAST_WEEK_18, MEAN_FORECAST_WEEK_19, MEAN_FORECAST_WEEK_20, MEAN_FORECAST_WEEK_21, MEAN_FORECAST_WEEK_22, MEAN_FORECAST_WEEK_23, MEAN_FORECAST_WEEK_24, MEAN_FORECAST_WEEK_25, MEAN_FORECAST_WEEK_26, P_70_FORECAST_WEEK_01, P_70_FORECAST_WEEK_02, P_70_FORECAST_WEEK_03, P_70_FORECAST_WEEK_04, P_70_FORECAST_WEEK_05, P_70_FORECAST_WEEK_06, P_70_FORECAST_WEEK_07, P_70_FORECAST_WEEK_08, P_70_FORECAST_WEEK_09, P_70_FORECAST_WEEK_10, P_70_FORECAST_WEEK_11, P_70_FORECAST_WEEK_12, P_70_FORECAST_WEEK_13, P_70_FORECAST_WEEK_14, P_70_FORECAST_WEEK_15, P_70_FORECAST_WEEK_16, P_70_FORECAST_WEEK_17, P_70_FORECAST_WEEK_18, P_70_FORECAST_WEEK_19, P_70_FORECAST_WEEK_20, P_70_FORECAST_WEEK_21, P_70_FORECAST_WEEK_22, P_70_FORECAST_WEEK_23, P_70_FORECAST_WEEK_24, P_70_FORECAST_WEEK_25, P_70_FORECAST_WEEK_26, P_80_FORECAST_WEEK_01, P_80_FORECAST_WEEK_02, P_80_FORECAST_WEEK_03, P_80_FORECAST_WEEK_04, P_80_FORECAST_WEEK_05, P_80_FORECAST_WEEK_06, P_80_FORECAST_WEEK_07, P_80_FORECAST_WEEK_08, P_80_FORECAST_WEEK_09, P_80_FORECAST_WEEK_10, P_80_FORECAST_WEEK_11, P_80_FORECAST_WEEK_12, P_80_FORECAST_WEEK_13, P_80_FORECAST_WEEK_14, P_80_FORECAST_WEEK_15, P_80_FORECAST_WEEK_16, P_80_FORECAST_WEEK_17, P_80_FORECAST_WEEK_18, P_80_FORECAST_WEEK_19, P_80_FORECAST_WEEK_20, P_80_FORECAST_WEEK_21, P_80_FORECAST_WEEK_22, P_80_FORECAST_WEEK_23, P_80_FORECAST_WEEK_24, P_80_FORECAST_WEEK_25, P_80_FORECAST_WEEK_26, P_90_FORECAST_WEEK_01, P_90_FORECAST_WEEK_02, P_90_FORECAST_WEEK_03, P_90_FORECAST_WEEK_04, P_90_FORECAST_WEEK_05, P_90_FORECAST_WEEK_06, P_90_FORECAST_WEEK_07, P_90_FORECAST_WEEK_08, P_90_FORECAST_WEEK_09, P_90_FORECAST_WEEK_10, P_90_FORECAST_WEEK_11, P_90_FORECAST_WEEK_12, P_90_FORECAST_WEEK_13, P_90_FORECAST_WEEK_14, P_90_FORECAST_WEEK_15, P_90_FORECAST_WEEK_16, P_90_FORECAST_WEEK_17, P_90_FORECAST_WEEK_18, P_90_FORECAST_WEEK_19, P_90_FORECAST_WEEK_20, P_90_FORECAST_WEEK_21, P_90_FORECAST_WEEK_22, P_90_FORECAST_WEEK_23, P_90_FORECAST_WEEK_24, P_90_FORECAST_WEEK_25, P_90_FORECAST_WEEK_26, WEEKS_ON_HAND, OVERALL_VENDOR_LEAD_TIME, AVAILABLE_INVENTORY, AVAILABLE_INVENTORY_PRIOR_PERIOD_PERCENT_CHANGE, RECEIVE_FILL_RATE_PERCENT, PRODUCT_TITLE, SUBCATEGORY, REPLENISHMENT_CATEGORY, FEED_DATE, CREATION_DATE, PARENT_CLIENT_ID as CLIENTDETAILSID
+
+      from
+        (
+          select
+            vdfrv.*,
+            COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+            acpcm.priority,
+            ROW_NUMBER() OVER (
+              partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin,
+              vdfrv.FEED_DATE
+              order by
+                acpcm.priority
+            ) as row_number
+            FROM
+              client_view_catalog.aramus.forecast_and_inventory_planning vdfrv
+              INNER JOIN(
+                select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on vdfrv.client_id = sub.child_client_id 
+            left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+        )
+        
+      where
+        row_number = 1
+        );
+  - id: 9
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.catalog_listing_udf (
+          c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+      CLIENT_ID decimal(38,0),
+      ASIN string,
+      ASIN_NAME string,
+      YOUR_UNITS_AT_AMAZON_WAREHOUSES decimal(38,0),
+      EXTERNAL_ID string,
+      RELEASED date,
+      LIST_PRICE decimal(38,4),
+      PRODUCT_GROUP string,
+      CATEGORY string,
+      SUBCATEGORY string,
+      MODEL_NUMBER string,
+      CATALOG_NUMBER string,
+      REPLENISHMENT_CODE string,
+      PAGE_VIEW_RANK decimal(38,0),
+      BRAND_CODE string,
+      CURRENCY string,
+      FEED_DATE date,
+      CREATION_DATE date,
+      CLIENTDETAILSID decimal(38,0)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+        SELECT
+        PARENT_CLIENT_ID as CLIENT_ID,
+          ASIN,
+          ASIN_NAME,
+          YOUR_UNITS_AT_AMAZON_WAREHOUSES,
+          EXTERNAL_ID,
+          RELEASED,
+          LIST_PRICE,
+          PRODUCT_GROUP,
+          CATEGORY,
+          SUBCATEGORY,
+          MODEL_NUMBER,
+          CATALOG_NUMBER,
+          REPLENISHMENT_CODE,
+          PAGE_VIEW_RANK,
+          BRAND_CODE,
+          CURRENCY,
+          FEED_DATE,
+          CREATION_DATE,
+          PARENT_CLIENT_ID as CLIENTDETAILSID
+        FROM
+          (
+            SELECT
+              SDD.*,
+              -- COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+              COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+              ACPCM.PRIORITY,
+              ROW_NUMBER() OVER (
+                PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID), SDD.ASIN,
+                SDD.FEED_DATE
+                ORDER BY
+                  ACPCM.PRIORITY
+              ) AS ROW_NUMBER
+            FROM
+              client_view_catalog.ARAMUS.CATALOG_LISTING SDD
+              INNER JOIN(
+                select child_client_id from client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on SDD.client_id = sub.child_client_id 
+              LEFT JOIN client_view_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING ACPCM ON SDD.client_id = ACPCM.CHILD_CLIENT_ID
+          )
+        WHERE
+          ROW_NUMBER = 1
+      );
+  - id: 10
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.product_details_udf (
+          c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0),
+        ASIN string,
+        ASIN_NAME string,
+        BRAND string,
+        INVENTORY_OWNERSHIP string,
+        ID_TYPE string,
+        EXTERNAL_ID string,
+        PRODUCT_GROUP string,
+        RELEASED date,
+        UNITS_SHIPPED decimal(38,0),
+        FREE_REPLACEMENTS decimal(38,0),
+        SHIPPED_COGS decimal(38,4),
+        UNITS_AT_AMAZON decimal(38,0),
+        SELLABLE_ON_HAND_COST decimal(38,4),
+        UNSELLABLE_UNITS_AT_AMAZON decimal(38,0),
+        UNSELLABLE_ON_HAND_COST decimal(38,4),
+        VENDOR_UNITS_RECEIVED decimal(38,0),
+        OPEN_PO_QTY decimal(38,0),
+        CUSTOMER_RETURNS decimal(38,0),
+        CATEGORY string,
+        SUBCATEGORY string,
+        MODEL_NUMBER string,
+        CATALOG_NUMBER string,
+        REPLENISHMENT_CODE string,
+        BRAND_CODE string,
+        CURRENCY string,
+        FEED_DATE date,
+        CREATION_DATE date,
+        CLIENTDETAILSID decimal(38,0),
+        PARENT_ASIN string,
+        CUSTOMER_ORDERS decimal(38,0),
+        UNFILLED_CUSTOMER_ORDERS decimal(38,0),
+        INVENTORY_TURNS decimal(38,4),
+        SELL_THROUGH_RATE decimal(38,4),
+        STYLE_NUMBER string,
+        COLOR string,
+        COLOR_COUNT decimal(38,0),
+        ORDERED_PRODUCT_SALES decimal(38,4),
+        UNIT_COGS decimal(38,4)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+      select PARENT_CLIENT_ID as CLIENT_ID,
+        ASIN,
+            ASIN_NAME,
+            BRAND,
+            INVENTORY_OWNERSHIP,
+            ID_TYPE,
+            EXTERNAL_ID,
+            PRODUCT_GROUP,
+            RELEASED,
+            UNITS_SHIPPED,
+            FREE_REPLACEMENTS,
+            SHIPPED_COGS,
+            UNITS_AT_AMAZON,
+            SELLABLE_ON_HAND_COST,
+            UNSELLABLE_UNITS_AT_AMAZON,
+            UNSELLABLE_ON_HAND_COST,
+            VENDOR_UNITS_RECEIVED,
+            OPEN_PO_QTY,
+            CUSTOMER_RETURNS,
+            CATEGORY,
+            SUBCATEGORY,
+            MODEL_NUMBER,
+            CATALOG_NUMBER,
+            REPLENISHMENT_CODE,
+            BRAND_CODE,
+            CURRENCY,
+            FEED_DATE,
+            CREATION_DATE,
+            PARENT_CLIENT_ID as CLIENTDETAILSID,
+            PARENT_ASIN,
+            CUSTOMER_ORDERS,
+            UNFILLED_CUSTOMER_ORDERS,
+            INVENTORY_TURNS,
+            SELL_THROUGH_RATE,
+            STYLE_NUMBER,
+            COLOR,
+            COLOR_COUNT,
+            ORDERED_PRODUCT_SALES,
+            UNIT_COGS
+      FROM
+        (
+          select
+            sdd.*,
+            COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID) as PARENT_CLIENT_ID,
+            acpcm.priority,
+            ROW_NUMBER() OVER (
+              partition by COALESCE(acpcm.PARENT_CLIENT_ID, SDD.CLIENT_ID), sdd.asin,
+              sdd.feed_date
+              order by
+                acpcm.priority
+            ) as row_number
+            FROM
+              client_view_catalog.aramus.product_details sdd
+              INNER JOIN(
+                select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on sdd.client_id = sub.child_client_id 
+            LEFT join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+        )
+      where
+        row_number = 1
+      );
+  - id: 11
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.inventory_health_udf (
+          c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0),
+        ASIN string,
+        PARENT_ASIN string,
+        EAN string,
+        ISBN13 string,
+        UPC string,
+        PRODUCT_TITLE string,
+        BRAND string,
+        BRAND_CODE string,
+        SUBCATEGORY string,
+        CATEGORY string,
+        APPAREL_SIZE string,
+        APPAREL_SIZE_WIDTH string,
+        AUTHOR_OR_ARTIST string,
+        BINDING string,
+        COLOR string,
+        COLOR_COUNT decimal(38,0),
+        LIST_PRICE decimal(38,4),
+        MODEL_OR_STYLE_NUMBER string,
+        PRODUCT_GROUP string,
+        RELEASE_DATE date,
+        NET_RECEIVED decimal(38,4),
+        NET_RECEIVED_UNITS decimal(38,0),
+        SELL_THROUGH_RATE decimal(38,4),
+        OPEN_PURCHASE_ORDER_QUANTITY decimal(38,0),
+        SELLABLE_ON_HAND_INVENTORY decimal(38,4),
+        SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        SELLABLE_ON_HAND_UNITS decimal(38,0),
+        UNSELLABLE_ON_HAND_INVENTORY decimal(38,4),
+        UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        UNSELLABLE_ON_HAND_UNITS decimal(38,0),
+        AGED_90_PLUS_DAYS_SELLABLE_INVENTORY decimal(38,4),
+        AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        AGED_90_PLUS_DAYS_SELLABLE_UNITS decimal(38,0),
+        UNHEALTHY_INVENTORY decimal(38,4),
+        UNHEALTHY_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        UNHEALTHY_UNITS decimal(38,0),
+        REPLENISHMENT_CATEGORY string,
+        FEED_DATE date,
+        CREATION_DATE date,
+        CLIENTDETAILSID decimal(38,0)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+          select PARENT_CLIENT_ID as CLIENT_ID,
+            ASIN,
+            PARENT_ASIN,
+            EAN,
+            ISBN13,
+            UPC,
+            PRODUCT_TITLE,
+            BRAND,
+            BRAND_CODE,
+            SUBCATEGORY,
+            CATEGORY,
+            APPAREL_SIZE,
+            APPAREL_SIZE_WIDTH,
+            AUTHOR_OR_ARTIST,
+            BINDING,
+            COLOR,
+            COLOR_COUNT,
+            LIST_PRICE,
+            MODEL_OR_STYLE_NUMBER,
+            PRODUCT_GROUP,
+            RELEASE_DATE,
+            NET_RECEIVED,
+            NET_RECEIVED_UNITS,
+            SELL_THROUGH_RATE,
+            OPEN_PURCHASE_ORDER_QUANTITY,
+            SELLABLE_ON_HAND_INVENTORY,
+            SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            SELLABLE_ON_HAND_UNITS,
+            UNSELLABLE_ON_HAND_INVENTORY,
+            UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            UNSELLABLE_ON_HAND_UNITS,
+            AGED_90_PLUS_DAYS_SELLABLE_INVENTORY,
+            AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            AGED_90_PLUS_DAYS_SELLABLE_UNITS,
+            UNHEALTHY_INVENTORY,
+            UNHEALTHY_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            UNHEALTHY_UNITS,
+            REPLENISHMENT_CATEGORY,
+            FEED_DATE,
+            CREATION_DATE,
+            PARENT_CLIENT_ID as CLIENTDETAILSID
+          from
+            (
+              select
+                vdfrv.*,
+                COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id) as PARENT_CLIENT_ID,
+                acpcm.priority,
+                ROW_NUMBER() OVER (
+                  partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.client_id), vdfrv.asin,
+                  vdfrv.FEED_DATE
+                  order by
+                    acpcm.priority
+                ) as row_number
+            FROM
+              client_view_catalog.aramus.INVENTORY_HEALTH vdfrv
+              INNER JOIN(
+                select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on vdfrv.client_id = sub.child_client_id 
+                left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+            )
+          where
+            row_number = 1
+        );
+  - id: 12
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.sourcing_inventory_health_udf (
+          c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0),
+        ASIN string,
+        PARENT_ASIN string,
+        EAN string,
+        ISBN13 string,
+        UPC string,
+        PRODUCT_TITLE string,
+        BRAND string,
+        BRAND_CODE string,
+        SUBCATEGORY string,
+        CATEGORY string,
+        APPAREL_SIZE string,
+        APPAREL_SIZE_WIDTH string,
+        AUTHOR_OR_ARTIST string,
+        BINDING string,
+        COLOR string,
+        COLOR_COUNT decimal(38,0),
+        LIST_PRICE decimal(38,4),
+        MODEL_OR_STYLE_NUMBER string,
+        PRODUCT_GROUP string,
+        RELEASE_DATE date,
+        NET_RECEIVED decimal(38,4),
+        NET_RECEIVED_UNITS decimal(38,0),
+        SELL_THROUGH_RATE decimal(38,4),
+        OPEN_PURCHASE_ORDER_QUANTITY decimal(38,0),
+        SELLABLE_ON_HAND_INVENTORY decimal(38,4),
+        SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        SELLABLE_ON_HAND_UNITS decimal(38,0),
+        UNSELLABLE_ON_HAND_INVENTORY decimal(38,4),
+        UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        UNSELLABLE_ON_HAND_UNITS decimal(38,0),
+        AGED_90_PLUS_DAYS_SELLABLE_INVENTORY decimal(38,4),
+        AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE decimal(38,4),
+        AGED_90_PLUS_DAYS_SELLABLE_UNITS decimal(38,0),
+        REPLENISHMENT_CATEGORY string,
+        FEED_DATE date,
+        CREATION_DATE date,
+        CLIENTDETAILSID decimal(38,0)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+          select
+            PARENT_CLIENT_ID as CLIENT_ID,
+            ASIN,
+            PARENT_ASIN,
+            EAN,
+            ISBN13,
+            UPC,
+            PRODUCT_TITLE,
+            BRAND,
+            BRAND_CODE,
+            SUBCATEGORY,
+            CATEGORY,
+            APPAREL_SIZE,
+            APPAREL_SIZE_WIDTH,
+            AUTHOR_OR_ARTIST,
+            BINDING,
+            COLOR,
+            COLOR_COUNT,
+            LIST_PRICE,
+            MODEL_OR_STYLE_NUMBER,
+            PRODUCT_GROUP,
+            RELEASE_DATE,
+            NET_RECEIVED,
+            NET_RECEIVED_UNITS,
+            SELL_THROUGH_RATE,
+            OPEN_PURCHASE_ORDER_QUANTITY,
+            SELLABLE_ON_HAND_INVENTORY,
+            SELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            SELLABLE_ON_HAND_UNITS,
+            UNSELLABLE_ON_HAND_INVENTORY,
+            UNSELLABLE_ON_HAND_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            UNSELLABLE_ON_HAND_UNITS,
+            AGED_90_PLUS_DAYS_SELLABLE_INVENTORY,
+            AGED_90_PLUS_DAYS_SELLABLE_INVENTORY_TRAILING_30_DAY_AVERAGE,
+            AGED_90_PLUS_DAYS_SELLABLE_UNITS,
+            REPLENISHMENT_CATEGORY,
+            FEED_DATE,
+            CREATION_DATE,
+            PARENT_CLIENT_ID as CLIENTDETAILSID
+          from
+            (
+              select
+                sdd.*,
+                COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+                acpcm.priority,
+                ROW_NUMBER() OVER (
+                  partition by COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID), sdd.asin,
+                  sdd.feed_date
+                  order by
+                    acpcm.priority
+                ) as row_number
+            FROM
+              client_view_catalog.aramus.sourcing_inventory_health sdd
+              INNER JOIN(
+                select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                  where parent_client_id=c_id or child_client_id=c_id
+                union
+                select c_id as child_client_id
+              ) sub on sdd.client_id = sub.child_client_id 
+                left join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+            )
+          where
+            row_number = 1
+      );
+  - id: 13
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.traffic_diagnostic_udf (
+        c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        client_id decimal(38,0),
+        AUTHOR string,
+        BINDING string,
+        APPAREL_SIZE string,
+        ASIN string,
+        PRODUCT_TITLE string,
+        EAN string,
+        ISBN string,
+        PARENT_ASIN string,
+        UPC string,
+        COLOR string,
+        MODEL_STYLE string,
+        CATEGORY string,
+        SUBCATEGORY string,
+        BRAND string,
+        PERCENTAGE_OF_TOTAL_GVS decimal(38,20),
+        CHANGE_IN_GV_PRIOR_PERIOD decimal(38,20),
+        CHANGE_IN_GV_LAST_YEAR decimal(38,4),
+        UNIQUE_VISITORS_PRIOR_PERIOD decimal(38,4),
+        UNIQUE_VISITORS_LAST_YEAR decimal(38,4),
+        CHANGE_IN_CONVERSION_PRIOR_PERIOD decimal(38,4),
+        CHANGE_IN_CONVERSION_LAST_YEAR decimal(38,4),
+        FAST_TRACK_GLANCE_VIEW decimal(38,4),
+        FAST_TRACK_GLANCE_VIEW_PRIOR_PERIOD decimal(38,4),
+        FAST_TRACK_GLANCE_VIEW_LAST_YEAR decimal(38,4),
+        FEED_DATE timestamp,
+        CREATION_DATE timestamp,
+        CLIENTDETAILSID decimal(38,0),
+        GLANCEVIEWS decimal(38,0)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT * 
+      FROM 
+        (
+          select
+            PARENT_CLIENT_ID as client_id,
+            AUTHOR,
+            BINDING,
+            APPAREL_SIZE,
+            ASIN,
+            PRODUCT_TITLE,
+            EAN,
+            ISBN,
+            PARENT_ASIN,
+            UPC,
+            COLOR,
+            MODEL_STYLE,
+            CATEGORY,
+            SUBCATEGORY,
+            BRAND,
+            PERCENTAGE_OF_TOTAL_GVS,
+            CHANGE_IN_GV_PRIOR_PERIOD,
+            CHANGE_IN_GV_LAST_YEAR,
+            UNIQUE_VISITORS_PRIOR_PERIOD,
+            UNIQUE_VISITORS_LAST_YEAR,
+            CHANGE_IN_CONVERSION_PRIOR_PERIOD,
+            CHANGE_IN_CONVERSION_LAST_YEAR,
+            FAST_TRACK_GLANCE_VIEW,
+            FAST_TRACK_GLANCE_VIEW_PRIOR_PERIOD,
+            FAST_TRACK_GLANCE_VIEW_LAST_YEAR,
+            FEED_DATE,
+            CREATION_DATE,
+            PARENT_CLIENT_ID as CLIENTDETAILSID,
+            GLANCEVIEWS
+          from
+            (
+              select
+                vdfrv.*,
+                COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+                acpcm.priority,
+                ROW_NUMBER() OVER (
+                  partition by COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin,
+                  vdfrv.FEED_DATE
+                  order by
+                    acpcm.priority
+                ) as row_number
+              from
+                client_view_catalog.aramus.traffic_diagnostic vdfrv
+                INNER JOIN (
+                  select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                    where parent_client_id=c_id or child_client_id=c_id
+                  union
+                  select c_id as child_client_id 
+                ) sub on vdfrv.client_id = sub.child_client_id
+                LEFT join client_view_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+            )
+          where
+            row_number = 1
+        );
+  - id: 14
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.purchase_orders_history_udf (
+          c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0), 
+        CLIENTDETAILSID decimal(38,0), 
+        PO string, 
+        VENDOR string, 
+        ORDER_URL string, 
+        ORDERED_ON date, 
+        SHIP_TO_LOCATION string, 
+        SHIP_WINDOW_START date, 
+        SHIP_WINDOW_END date, 
+        TOTAL_CASES decimal(38,0), 
+        TOTAL_COST decimal(38,4), 
+        CURRENCY string, 
+        YEAR decimal(38,0), 
+        creation_date date, 
+        PO_TYPE string, 
+        MONTH decimal(38,0)
+        )
+      RETURN 
+      SELECT 
+        DISTINCT 
+        sdd.PARENT_CLIENT_ID as CLIENT_ID, 
+          sdd.PARENT_CLIENT_ID as CLIENTDETAILSID, 
+          sdd.PO, 
+          sdd.VENDOR, 
+          sdd.ORDER_URL, 
+          sdd.ORDERED_ON, 
+          sdd.SHIP_TO_LOCATION, 
+          sdd.SHIP_WINDOW_START, 
+          sdd.SHIP_WINDOW_END, 
+          sdd.TOTAL_CASES, 
+          sdd.TOTAL_COST, 
+          sdd.CURRENCY, 
+          sdd.YEAR, 
+          sdd.creation_date, 
+          sdd.PO_TYPE, 
+          sdd.MONTH 
+        FROM 
+          (
+            SELECT 
+              sdd.*, 
+              acpcm.priority, 
+              COALESCE(
+                acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID
+              ) AS PARENT_CLIENT_ID 
+            FROM 
+                client_view_catalog.aramus.purchase_orders_history sdd
+                INNER JOIN (
+                  select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                    where parent_client_id=c_id or child_client_id=c_id
+                  union
+                  select c_id as child_client_id 
+                ) sub on sdd.client_id = sub.child_client_id
+              LEFT JOIN client_view_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+          ) AS sdd 
+          LEFT JOIN (
+            SELECT 
+              sdd_inner.PO, 
+              sdd_inner.PO_TYPE, 
+              sdd_inner.creation_date, 
+              sdd_inner.CLIENT_ID, 
+              MIN(acpcm.priority) AS min_priority 
+            FROM 
+                client_view_catalog.aramus.purchase_orders_history sdd_inner
+                INNER JOIN (
+                  select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                    where parent_client_id=c_id or child_client_id=c_id
+                  union
+                  select c_id as child_client_id 
+                ) sub on sdd_inner.client_id = sub.child_client_id
+              LEFT JOIN client_view_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd_inner.CLIENT_ID = acpcm.CHILD_CLIENT_ID 
+            GROUP BY 
+              sdd_inner.PO, 
+              sdd_inner.PO_TYPE, 
+              sdd_inner.creation_date, 
+              sdd_inner.CLIENT_ID
+          ) AS sdd_min_priority ON sdd.PO = sdd_min_priority.PO 
+          AND sdd.PO_TYPE = sdd_min_priority.PO_TYPE 
+          AND sdd.creation_date = sdd_min_priority.creation_date 
+          AND sdd.CLIENT_ID = sdd_min_priority.CLIENT_ID 
+          AND sdd.priority = sdd_min_priority.min_priority;
+  - id: 15
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.aramus.purchase_orders_sku_level_details_udf (
+          c_id DECIMAL(38, 0)
+      ) RETURNS TABLE(
+        CLIENT_ID decimal(38,0), 
+        CLIENTDETAILSID decimal(38,0), 
+        PO string, 
+        MODEL_NUMBER string, 
+        ASIN string, 
+        VENDOR_EXTERNAL_ID string, 
+        TITLE string, 
+        EXPECTED_SHIP_DATE date, 
+        SHIP_DATE date, 
+        CASE_SIZE decimal(38,0), 
+        SUBMITTED_CASES decimal(38,0), 
+        ACCEPTED_CASES decimal(38,0), 
+        EXPECTED_CASES decimal(38,0), 
+        RECIEVED_CASES decimal(38,0), 
+        OUTSTANDING_CASES decimal(38,0), 
+        CASE_COST decimal(38,4), 
+        TOTAL_COST decimal(38,4), 
+        CASE_COST_CURRENCY string, 
+        TOTAL_COST_CURRENCY string, 
+        EXTERNAL_ID string, 
+        IS_BACKORDERED boolean, 
+        CREATION_DATE date, 
+        PO_TYPE string
+        )
+      RETURN 
+      SELECT  
+          DISTINCT sdd.PARENT_CLIENT_ID as CLIENT_ID, 
+          sdd.PARENT_CLIENT_ID as CLIENTDETAILSID, 
+          sdd.PO, 
+          sdd.MODEL_NUMBER, 
+          sdd.ASIN, 
+          sdd.VENDOR_EXTERNAL_ID, 
+          sdd.TITLE, 
+          sdd.EXPECTED_SHIP_DATE, 
+          sdd.SHIP_DATE, 
+          sdd.CASE_SIZE, 
+          sdd.SUBMITTED_CASES, 
+          sdd.ACCEPTED_CASES, 
+          sdd.EXPECTED_CASES, 
+          sdd.RECIEVED_CASES, 
+          sdd.OUTSTANDING_CASES, 
+          sdd.CASE_COST, 
+          sdd.TOTAL_COST, 
+          sdd.CASE_COST_CURRENCY, 
+          sdd.TOTAL_COST_CURRENCY, 
+          sdd.EXTERNAL_ID, 
+          sdd.IS_BACKORDERED, 
+          sdd.CREATION_DATE, 
+          sdd.PO_TYPE 
+        FROM 
+          (
+            SELECT 
+              sdd.*, 
+              acpcm.priority, 
+              COALESCE(
+                acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID
+              ) AS PARENT_CLIENT_ID 
+            FROM
+                client_view_catalog.aramus.purchase_orders_sku_level_details sdd
+                INNER JOIN (
+                  select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                    where parent_client_id=c_id or child_client_id=c_id
+                  union
+                  select c_id as child_client_id 
+                ) sub on sdd.client_id = sub.child_client_id 
+              LEFT JOIN client_view_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+          ) AS sdd 
+          LEFT JOIN (
+            SELECT 
+              sdd_inner.ASIN, 
+              sdd_inner.PO, 
+              sdd_inner.PO_TYPE, 
+              sdd_inner.creation_date, 
+              sdd_inner.CLIENT_ID, 
+              MIN(acpcm.priority) AS min_priority 
+            FROM 
+                client_view_catalog.aramus.purchase_orders_sku_level_details sdd_inner
+                INNER JOIN (
+                  select child_client_id from client_view_catalog.aramus.avc_client_parent_child_mapping
+                    where parent_client_id=c_id or child_client_id=c_id
+                  union
+                  select c_id as child_client_id 
+                ) sub on sdd_inner.client_id = sub.child_client_id  
+              LEFT JOIN client_view_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd_inner.CLIENT_ID = acpcm.CHILD_CLIENT_ID 
+            GROUP BY 
+              sdd_inner.ASIN, 
+              sdd_inner.PO, 
+              sdd_inner.PO_TYPE, 
+              sdd_inner.creation_date, 
+              sdd_inner.CLIENT_ID
+          ) AS sdd_min_priority ON sdd.ASIN = sdd_min_priority.ASIN 
+          AND sdd.PO = sdd_min_priority.PO 
+          AND sdd.PO_TYPE = sdd_min_priority.PO_TYPE 
+          AND sdd.creation_date = sdd_min_priority.creation_date 
+          AND sdd.CLIENT_ID = sdd_min_priority.CLIENT_ID 
+          AND sdd.priority = sdd_min_priority.min_priority;

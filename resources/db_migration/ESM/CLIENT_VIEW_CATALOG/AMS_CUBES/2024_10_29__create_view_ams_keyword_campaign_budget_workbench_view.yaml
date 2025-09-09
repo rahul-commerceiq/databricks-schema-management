@@ -1,0 +1,5 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.ams_cubes.ams_keyword_campaign_budget_workbench_view AS SELECT a.*, b.level1, b.level2 FROM client_view_catalog.ams_cubes.keyword_campaigns_workbench_v2 AS a LEFT JOIN client_view_catalog.ams_cubes.campaign_budget_config AS b ON a.campaign_id = b.campaign_id;

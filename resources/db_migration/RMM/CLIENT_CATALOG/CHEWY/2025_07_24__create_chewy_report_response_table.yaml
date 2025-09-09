@@ -1,0 +1,50 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.chewy.report_response
+    tableMetaData:
+      team: PLATFORM
+    columns:
+      - name: CLIENT_ID
+        type: string
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: CLIENT_NAME
+        type: string
+        comment: "client name"
+      - name: REPORT_TYPE
+        type: string
+        comment: "report type"
+      - name: ADVERTISER
+        type: string
+        comment: "advertiser"
+      - name: ADVERTISER_ID
+        type: string
+        comment: "advertiser id"
+      - name: RUN_ID
+        type: long
+        comment: "run id"
+      - name: INGESTION_DATE
+        type: string
+        comment: "ingestion date"
+      - name: REPORT_STATUS
+        type: string
+        comment: "report status"
+      - name: STATUS_CODE
+        type: string
+        comment: "status code"
+      - name: ERROR_MESSAGE
+        type: string
+        comment: "error message"
+      - name: CIQ_S3_URL
+        type: string
+        comment: "CIQ S3 URL"
+      - name: ENV
+        type: string
+        comment: "environment"
+      - name: REPORT
+        type: STRING
+        comment: "report"
+      - name: CREATION_TIME
+        type: timestamp default current_timestamp()
+        comment: "creation time"

@@ -1,0 +1,29 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.data_stage.data_share_clients
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+        addNotNullConstraint: true
+      - name: CLIENT
+        type: STRING
+        comment: "Client Name"
+      - name: RETAILER
+        type: STRING
+        comment: "Retailer Name"
+      - name: RETAILER_ID
+        type: DECIMAL(18, 0)
+        comment: "Retailer Id"
+      - name: DATASHARE_ACTIVE
+        type: BOOLEAN
+        addNotNullConstraint: true
+        comment: "Flag for checking active Data Share Clients"
+      - name: ONBOARDING_DATE
+        type: TIMESTAMP
+        defaultValue: CURRENT_TIMESTAMP
+        comment: "Onboarding Date for the Client"

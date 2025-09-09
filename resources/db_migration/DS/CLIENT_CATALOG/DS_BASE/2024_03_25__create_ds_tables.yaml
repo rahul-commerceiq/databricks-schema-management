@@ -1,0 +1,29 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ds_base.category_search_mapping
+    tableMetaData:
+      team: "DS"
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for Client"
+      - name: category
+        type: STRING
+        comment: "Entity at which theme search_term is calculated"
+      - name: subcategory
+        type: STRING
+        comment: "Entity value at which theme search_term is calculated"
+      - name: cp_start_date
+        type: TIMESTAMP
+        comment: "Start Date for calculating theme search_term mapping"
+      - name: rundate
+        type: TIMESTAMP
+        comment: "rundate for calculating theme search_term mapping"                
+      - name: search_term
+        type: STRING
+        comment: "Category or SubCategory Theme"
+      - name: i_branded_flag_vf
+        type: INT
+        comment: "Category or SubCategory search term"

@@ -1,0 +1,22 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.budget_tracker_rollback
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: STRING
+        comment: "Client id"
+      - name: ROLLBACK_ID
+        type: STRING
+        comment: "Rollback id "
+      - name: TABLE_NAME
+        type: STRING
+        comment: "Table Name"
+      - name: TABLE_VERSION
+        type: STRING
+        comment: "Table Version"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Creation Time"

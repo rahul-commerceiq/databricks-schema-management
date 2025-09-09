@@ -1,0 +1,78 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.bf_analytics
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: id
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Unique identifier for the record'
+      - name: seed_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Seed identifier'
+      - name: attempt_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'attempt id - unique for every attempt or retry for a seed id'
+      - name: domain
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'domain or retailer name'
+      - name: country
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Country the domain belongs to'
+      - name: browser_node_version
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'browser node tag'
+      - name: ip_address
+        type: STRING
+        comment: 'unique address of proxy used for crawling the seed'
+      - name: ip_pool
+        type: STRING
+        comment: 'IP pool the ip belongs to'
+      - name: block_type
+        type: STRING
+        comment: 'type of blocking'
+      - name: successful_runs_before_block
+        type: INT
+        comment: 'Number of successful runs before getting blocked'
+      - name: cs_analytics
+        type: STRING
+        comment: 'captcha solver analytics json'
+      - name: login_status
+        type: STRING
+        comment: 'login status'
+      - name: chrome_version
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Chrome browser version used'
+      - name: user_agent
+        type: STRING
+        comment: 'User agent string'
+      - name: lat_long
+        type: STRUCT<lat STRING, long STRING>
+        comment: 'Latitude and longitude of the ip used'
+      - name: execution_time_in_ms
+        type: INT
+        comment: 'Time taken from start of the session in milliseconds'
+      - name: created_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: 'Record creation timestamp'
+      - name: updated_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: 'Record update timestamp'
+      - name: ingested_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: 'Record ingestion timestamp'
+      - name: version
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Schema version'

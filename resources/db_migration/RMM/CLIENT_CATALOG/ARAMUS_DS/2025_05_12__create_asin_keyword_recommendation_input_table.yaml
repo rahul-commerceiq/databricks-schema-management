@@ -1,0 +1,27 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.sku_keyword_recommendation_input
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: retailer_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "retailer_id"
+      - name: feed_date
+        type: DATE
+        comment: "Feed Date"
+      - name: client_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "client_id"
+      - name: client_name
+        type: STRING
+        comment: "Client Name"
+      - name: sku_list
+        type: ARRAY<STRING>
+        comment: "List of SKUs"
+      - name: ciq_user
+        type: STRING
+        comment: "CIQ User"

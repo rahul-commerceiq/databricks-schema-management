@@ -1,0 +1,200 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.aramus_derived.sales_with_account_type (
+        CLIENT_ID,
+        ASIN,
+        CLIENTDETAILSID,
+        ASIN_NAME,
+        PARENT_ASIN,
+        COLOR,
+        CATEGORY,
+        SUBCATEGORY,
+        ACCOUNT_TYPE,
+        BRAND,
+        ORDERED_UNITS,
+        INVENTORY_OWNERSHIP,
+        ID_TYPE,
+        EXTERNAL_ID,
+        PRODUCT_GROUP,
+        RELEASED,
+        FREE_REPLACEMENTS,
+        UNITS_AT_AMAZON,
+        SELLABLE_ON_HAND_COST,
+        UNSELLABLE_UNITS_AT_AMAZON,
+        UNSELLABLE_ON_HAND_COST,
+        VENDOR_UNITS_RECEIVED,
+        OPEN_PO_QTY,
+        CUSTOMER_RETURNS,
+        MODEL_NUMBER,
+        CATALOG_NUMBER,
+        REPLENISHMENT_CODE,
+        BRAND_CODE,
+        CURRENCY,
+        CUSTOMER_ORDERS,
+        UNFILLED_CUSTOMER_ORDERS,
+        INVENTORY_TURNS,
+        SELL_THROUGH_RATE,
+        STYLE_NUMBER,
+        COLOR_COUNT,
+        ORDERED_PRODUCT_SALES,
+        NON_BACKFILLED_UNITS_SHIPPED,
+        NON_BACKFILLED_SHIPPED_COGS,
+        NON_BACKFILLED_UNIT_COGS,
+        EAN,
+        ISBN13,
+        UPC,
+        MODEL_STYLE,
+        ORDERED_REVENUE,
+        ORDERED_REVENUE_PERCENT_OF_TOTAL,
+        ORDERED_REVENUE_PRIOR_PERIOD_PERCENT_CHANGE,
+        ORDERED_REVENUE_PRIOR_YEAR_PERCENT_CHANGE,
+        ORDERED_UNITS_PERCENT_OF_TOTAL,
+        ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE,
+        ORDERED_UNITS_PRIOR_YEAR_PERCENT_CHANGE,
+        SUB_CATEGORY_RANK,
+        SUB_CATEGORY_BETTER_WORSE,
+        AVERAGE_SELLING_PRICE_ORDERED_UNITS,
+        AVERAGE_SELLING_PRICE_PRIOR_PERIOD_PERCENT_CHANGE,
+        GLANCEVIEWS_PRIOR_PERIOD_PERCENT_CHANGE,
+        GLANCEVIEWS_PRIOR_YEAR_PERCENT_CHANGE,
+        REP_OOS,
+        REP_OOS_PERCENT_OF_TOTAL,
+        REP_OOS_PRIOR_PERIOD_PERCENT_CHANGE,
+        LOSTBUYBOX,
+        AUTHOR,
+        BINDING,
+        APPAREL_SIZE,
+        APPAREL_SIZE_WIDTH,
+        FEED_DATE,
+        CREATION_DATE,
+        SALES_DIAGNOSTIC_DETAILS_FEED_DATE,
+        SALES_DIAGNOSTIC_DETAILS_CREATION_DATES,
+        UNITS_SHIPPED,
+        SHIPPED_COGS,
+        UNIT_COGS)
+      AS (
+        SELECT
+          *,
+          COALESCE(
+            non_backfilled_units_shipped,
+            LAST_VALUE(non_backfilled_units_shipped,TRUE) OVER (PARTITION BY client_id, asin ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date NULLS LAST rows BETWEEN UNBOUNDED preceding AND 1 preceding),
+            FIRST_VALUE(non_backfilled_units_shipped, TRUE) OVER (PARTITION BY client_id, asin ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date NULLS LAST rows BETWEEN 1 following AND UNBOUNDED following)
+          ) AS units_shipped,
+          COALESCE(
+            non_backfilled_shipped_cogs,
+            LAST_VALUE(non_backfilled_shipped_cogs, TRUE) OVER (PARTITION BY client_id, asin ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date NULLS LAST rows BETWEEN UNBOUNDED preceding AND 1 preceding),
+            FIRST_VALUE(non_backfilled_shipped_cogs, TRUE) OVER (PARTITION BY client_id, asin ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date NULLS LAST rows BETWEEN 1 following AND UNBOUNDED following)
+          ) AS shipped_cogs,
+          COALESCE(
+            non_backfilled_unit_cogs,
+            LAST_VALUE(non_backfilled_unit_cogs, TRUE) OVER (PARTITION BY client_id, asin ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date NULLS LAST rows BETWEEN UNBOUNDED preceding AND 1 preceding),
+            FIRST_VALUE(non_backfilled_unit_cogs, TRUE) OVER (PARTITION BY client_id, asin ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date NULLS LAST rows BETWEEN 1 following AND UNBOUNDED following)
+          ) AS unit_cogs
+        FROM (
+          SELECT
+            COALESCE(p.client_id, b.client_id) AS client_id,
+            COALESCE(p.asin, b.asin) AS asin,
+            COALESCE(p.clientdetailsid, b.clientdetailsid) AS clientdetailsid,      
+            COALESCE(p.product_title, b.asin_name) AS asin_name,
+            COALESCE(p.parent_asin, b.parent_asin) AS parent_asin,
+            COALESCE(p.color, b.color) AS color,
+            COALESCE(p.category, b.category) AS category,
+            COALESCE(p.sub_category, b.subcategory) AS subcategory,
+            COALESCE(d.account_type, 'BASIC') AS account_type,
+            COALESCE(p.brand, b.brand) AS brand,
+            p.ordered_units AS ordered_units,
+            b.inventory_ownership,
+            b.id_type,
+            b.external_id,
+            b.product_group,
+            b.released,
+            b.free_replacements,
+            b.units_at_amazon,
+            b.sellable_on_hand_cost,
+            b.unsellable_units_at_amazon,
+            b.unsellable_on_hand_cost,
+            b.vendor_units_received,
+            b.open_po_qty,
+            b.customer_returns,
+            b.model_number,
+            b.catalog_number,
+            b.replenishment_code,
+            b.brand_code,
+            b.currency,
+            b.customer_orders,
+            b.unfilled_customer_orders,
+            b.inventory_turns,
+            b.sell_through_rate,
+            b.style_number,
+            b.color_count,
+            b.ordered_product_sales,
+            b.units_shipped AS non_backfilled_units_shipped,
+            b.shipped_cogs AS non_backfilled_shipped_cogs,
+            b.unit_cogs AS non_backfilled_unit_cogs,
+            p.ean,
+            p.isbn13,
+            p.upc,
+            p.model_style,
+            p.ordered_revenue,
+            p.ordered_revenue_percent_of_total,
+            p.ordered_revenue_prior_period_percent_change,
+            p.ordered_revenue_prior_year_percent_change,
+            p.ordered_units_percent_of_total,
+            p.ordered_units_prior_period_percent_change,
+            p.ordered_units_prior_year_percent_change,
+            p.sub_category_rank,
+            p.sub_category_better_worse,
+            p.average_selling_price_ordered_units,
+            p.average_selling_price_prior_period_percent_change,
+            p.glanceviews_prior_period_percent_change,
+            p.glanceviews_prior_year_percent_change,
+            p.rep_oos,
+            p.rep_oos_percent_of_total,
+            p.rep_oos_prior_period_percent_change,
+            p.lostbuybox,
+            p.author,
+            p.binding,
+            p.apparel_size,
+            p.apparel_size_width,
+            COALESCE(p.feed_date, b.feed_date) AS feed_date,
+            p.creation_date,
+            b.feed_date AS sales_diagnostic_details_feed_date,
+            b.creation_date AS sales_diagnostic_details_creation_dates
+          FROM (
+            SELECT
+              *
+            FROM (
+              SELECT
+                *,
+                ROW_NUMBER() OVER (PARTITION BY client_id, asin, feed_date ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date DESC NULLS FIRST, creation_date DESC NULLS FIRST) AS p_row_num
+              FROM client_catalog.aramus.sales_diagnostic_details
+            )
+            WHERE
+              p_row_num = 1 AND NOT feed_date IS NULL
+          ) AS p
+          FULL OUTER JOIN (
+            SELECT
+              *
+            FROM (
+              SELECT
+                *,
+                ROW_NUMBER() OVER (PARTITION BY client_id, asin, feed_date ORDER BY client_id NULLS LAST, asin NULLS LAST, feed_date DESC NULLS FIRST, creation_date DESC NULLS FIRST) AS b_row_num
+              FROM client_catalog.aramus.product_details
+            )
+            WHERE
+              b_row_num = 1 AND NOT feed_date IS NULL
+          ) AS b
+            ON p.asin = b.asin
+            AND TO_DATE(p.feed_date) = TO_DATE(b.feed_date)
+            AND p.client_id = b.client_id
+          LEFT JOIN client_catalog.aramus.client_account_details AS d
+            ON COALESCE(p.client_id, b.client_id) = d.client_id
+        )
+        WHERE
+          NOT feed_date IS NULL
+      );
+
+ 
+

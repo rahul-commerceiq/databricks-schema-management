@@ -1,0 +1,62 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.aramus_ds.search_term_volume
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: retailer_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "retailer_id"
+      - name: department
+        type: STRING
+        comment: "department"
+      - name: feed_date
+        type: DATE
+        comment: "feed_date"
+      - name: search_term
+        type: STRING
+        comment: "search_term"
+      - name: rank_on_retailer
+        type: LONG
+        comment: "rank on retailer"
+      - name: predicted_volume
+        type: LONG
+        comment: "volume predicted by data science models for the search term"
+      - name: model_id
+        type: STRING
+        comment: "model_id"
+      - name: creation_timestamp
+        type: STRING
+        comment: "creation_timestamp"
+      - name: additional_info
+        type: MAP<STRING,STRING>
+        comment: "additional info column for storing other info in JSON format"
+  - id: 2
+    tableName: common_catalog.aramus_ds.search_term_volume_model_info
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: retailer_id
+        type: LONG
+        addNotNullConstraint: true
+        comment: "retailer_id"
+      - name: department
+        type: STRING
+        comment: "department"
+      - name: model_id
+        type: STRING
+        comment: "model_id"
+      - name: feed_date
+        type: DATE
+        comment: "feed_date"
+      - name: creation_timestamp
+        type: STRING
+        comment: "creation_timestamp"
+      - name: model_info
+        type: MAP<STRING,STRING>
+        comment: "model parameters to be stored"
+      - name: additional_info
+        type: MAP<STRING,STRING>
+        comment: "additional info-column for storing other info in JSON format"

@@ -1,0 +1,11 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: client_catalog.ulta_criteo_cubes
+  - id: 2
+    schemaName: client_catalog.kroger_native_adv
+  - id: 3
+    schemaName: client_catalog.gopuff_citrus_cubes
+  - id: 4
+    schemaName: client_catalog.albertsons_criteo_cubes
+  

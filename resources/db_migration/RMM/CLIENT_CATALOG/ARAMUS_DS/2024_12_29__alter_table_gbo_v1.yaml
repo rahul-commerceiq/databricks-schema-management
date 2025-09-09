@@ -1,0 +1,54 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    alterationType: drop_column
+    column:
+      name: SALES_DICT
+    column:
+      name: ADDITIONAL_INFO
+    column:
+      name: RETAILER_SPECIFIC_BID_COLS
+  - id: 2
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_metadata
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+  - id: 3
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    alterationType: drop_column
+    column:
+      name: SALES_DICT
+    column:
+      name: BUDGET_USAGE_INFO
+    column:
+      name: ADDITIONAL_INFO
+    column:
+      name: RETAILER_SPECIFIC_COLS
+  - id: 4
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_metadata
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+  - id: 5
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_constraint_to_distribution_entity_mapping
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+  - id: 6
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_daily_spend_data
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+  - id: 7
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_to_distribution_entity_mapping
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+  - id: 8
+    tableName: client_catalog.aramus_ds.gbo_v1_daily_budget_plan_entity_table
+    alterationType: drop_column
+    column:
+      name: ADDITIONAL_INFO
+    column:
+      name: CONSTRAINTS

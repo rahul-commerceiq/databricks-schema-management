@@ -1,0 +1,1074 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: 
+      client_catalog.kroger_promoteiq_cubes.sov_search_term_level_performance_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 2 Count'
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 2 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 5 Count'
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 5 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 2 Count'
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 2 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 5 Count'
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 5 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 2 Count'
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 2 Count'
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 3 Count'
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 3 Count'
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 5 Count'
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 5 Count'
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 10 Count'
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 2 Count'
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 2 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 5 Count'
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 5 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+  - id: 2
+    tableName: client_catalog.kroger_promoteiq_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 3
+    tableName: client_catalog.instacart_adv.linear_products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 4
+    tableName: client_catalog.instacart_adv.ad_groups
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 5
+    tableName: client_catalog.kroger_promoteiq_cubes.sov_sku_data_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+  - id: 6
+    tableName: client_catalog.instacart_adv.linear_campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 7
+    tableName: client_catalog.instacart_adv.campaigns
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: 'Start Time'
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: 'End Time'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 8
+    tableName: 
+      client_catalog.kroger_promoteiq_cubes.sov_search_term_level_performance_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 2 Count'
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 2 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 5 Count'
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 5 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 2 Count'
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 2 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 5 Count'
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 5 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 2 Count'
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 2 Count'
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 3 Count'
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 3 Count'
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 5 Count'
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 5 Count'
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 10 Count'
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 2 Count'
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 2 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 5 Count'
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 5 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+  - id: 9
+    tableName: client_catalog.instacart_adv.products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 10
+    tableName: client_catalog.kroger_promoteiq_cubes.promoteiq_campaigns_sku_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: SKU_ID
+        type: STRING
+        comment: 'Sku Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CONTENT_ID
+        type: STRING
+        comment: 'Content Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Placement Id'
+      - name: PLACEMENT_TYPE
+        type: STRING
+        comment: 'Placement Type'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'Sku Image Url'
+      - name: SKU_TITLE
+        type: STRING
+        comment: 'Sku Title'
+      - name: SKU_STATUS
+        type: STRING
+        comment: 'Sku Status'
+      - name: AVAILABILITY
+        type: STRING
+        comment: 'Availability'
+      - name: CURRENT_BID
+        type: DECIMAL(38,4)
+        comment: 'Current Bid'
+      - name: MINIMUM_BID
+        type: DECIMAL(38,4)
+        comment: 'Minimum Bid'
+      - name: MAX_SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Suggested Bid'
+      - name: MIN_SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Min Suggested Bid'
+      - name: UNIT_PRICE
+        type: DECIMAL(38,4)
+        comment: 'Unit Price'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: TOTAL_SALES
+        type: DECIMAL(38,4)
+        comment: 'Total Sales'
+      - name: ONLINE_SALES
+        type: DECIMAL(38,4)
+        comment: 'Online Sales'
+      - name: INSTORE_SALES
+        type: DECIMAL(38,4)
+        comment: 'Instore Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38,4)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38,4)
+        comment: 'Clicks'
+      - name: UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: 'Unit Sold'
+      - name: CHECKOUT_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Checkout Count'
+      - name: AVG_ORDER_VALUE
+        type: DECIMAL(38,4)
+        comment: 'Avg Order Value'
+      - name: AVG_UNIT_SOLD_VALUE
+        type: DECIMAL(38,4)
+        comment: 'Avg Unit Sold Value'
+      - name: CAMPAIGN_DELIVERED_TARGET_NAME
+        type: STRING
+        comment: 'Campaign Delivered Target Name'
+      - name: CAMPAIGN_DELIVERED_TARGET_FULL_TAXONOMY
+        type: STRING
+        comment: 'Campaign Delivered Target Full Taxonomy'
+      - name: CATEGORY
+        type: STRING
+        comment: 'Category'
+      - name: SUBCATEGORY
+        type: STRING
+        comment: 'Subcategory'
+      - name: DEPARTMENT
+        type: STRING
+        comment: 'Department'
+  - id: 11
+    tableName: client_catalog.instacart_adv.campaigns_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: ENABLED
+        type: BOOLEAN
+        comment: 'Enabled'
+      - name: SCHEDULED_START_AT
+        type: TIMESTAMP
+        comment: 'Scheduled Start At'
+      - name: SCHEDULED_END_AT
+        type: TIMESTAMP
+        comment: 'Scheduled End At'
+      - name: SCHEDULED_START_AT_DATE
+        type: DATE
+        comment: 'Scheduled Start At Date'
+      - name: SCHEDULED_END_AT_DATE
+        type: DATE
+        comment: 'Scheduled End At Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: DAILY_CAP_ENABLED
+        type: BOOLEAN
+        comment: 'Daily Cap Enabled'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: AT_RISK_META
+        type: STRING
+        comment: 'At Risk Meta'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: CPC
+        type: DECIMAL(38,4)
+        comment: 'Cpc'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: TARGET_DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Target Daily Budget'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: OPTIMIZED_BIDDING_ENABLED
+        type: BOOLEAN
+        comment: 'Optimized Bidding Enabled'
+      - name: ROAS_CONSTRAINT
+        type: DECIMAL(38,4)
+        comment: 'Roas Constraint'
+      - name: OBJECTIVE
+        type: STRING
+        comment: 'Objective'
+      - name: OBJECTIVE_CUSTOM
+        type: STRING
+        comment: 'Objective Custom'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Linear Roas'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: OPTIMIZED_BIDDING_GOAL
+        type: STRING
+        comment: 'Optimized Bidding Goal'
+  - id: 12
+    tableName: client_catalog.instacart_adv.linear_ad_groups
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: 'Adgroup Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Creation Time'
+      - name: VERSION_ID
+        type: STRING
+        comment: 'Version Id'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: NTB_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ntb Spend'
+      - name: NTB_ROAS
+        type: DECIMAL(38,4)
+        comment: 'Ntb Roas'
+  - id: 13
+    tableName: client_catalog.samsclub_cubes.sov_search_term_brand_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL 
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'

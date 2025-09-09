@@ -1,0 +1,25 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.product_catalogue.pdb_client_list
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: client_id
+        type: STRING
+        comment: "Unique identifier for Client"
+  - id: 2
+    tableName: common_catalog.product_catalogue.arla_dk_remove_products
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "Retailer"
+      - name: product_id
+        type: STRING
+        comment: "product_id"
+      - name: categorisation
+        type: STRING
+        comment: "categorisation col"
+      

@@ -1,0 +1,43 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.samsclub_cubes.sbv_profiles_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: 'Advertiser Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: STRING
+        comment: 'Adgroup Id'
+      - name: ADGROUP_MEDIA_ID
+        type: STRING
+        comment: 'Adgroup Media Id'
+      - name: VIDEO_PROFILE_STATUS
+        type: STRING
+        comment: 'Video Profile Status'
+      - name: VIDEO_TITLE
+        type: STRING
+        comment: 'Video Title'
+      - name: VIDEO_THUMBNAIL
+        type: STRING
+        comment: 'Video Thumbnail'
+      - name: VIDEO_ID
+        type: STRING
+        comment: 'Video Id'
+      - name: VIDEO_URL
+        type: STRING
+        comment: 'Video Url'
+      - name: SUBTITLES_URL
+        type: STRING
+        comment: 'Subtitles Url'
+      - name: VIDEO_STATUS
+        type: STRING
+        comment: 'Video Status'

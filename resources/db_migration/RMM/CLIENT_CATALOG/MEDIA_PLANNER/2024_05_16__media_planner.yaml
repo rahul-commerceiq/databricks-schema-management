@@ -1,0 +1,6 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: CLIENT_CATALOG.ams_cubes.media_planner_retailer_level_forecast_ic
+  - id: 2
+    tableName: CLIENT_CATALOG.ams_cubes.media_planner_retailer_level_forecast

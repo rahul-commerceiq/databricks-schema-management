@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.sku_inference_incremental_base_with_img_path
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: ACCOUNT_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "account Id"
+      - name: CLIENT_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "client id"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"      
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: " run date"
+      - name: IMAGE_PATH
+        type: STRING
+        comment: "image url of the product"  

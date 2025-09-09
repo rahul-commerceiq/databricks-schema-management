@@ -1,0 +1,50 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_catalog.brands_cubes.sales_advertising_asin_view AS
+      WITH client_max_dates AS (
+      SELECT
+      client_id,
+      MAX(feed_date) AS max_feed_date
+      FROM
+      client_catalog.brands_cubes.sales_dashboard_widget_data
+      GROUP BY
+      client_id
+      ),
+      ad_metrics AS (
+      SELECT
+      a.client_id,
+      a.asin,
+      a.report_date,
+      SUM(a.cost) AS cost,
+      SUM(a.attributedsales14d) AS attributedsales14d,
+      SUM(a.attributedunitsordered14d) AS attributedunitsordered14d,
+      SUM(a.clicks) AS clicks
+      FROM
+      client_catalog.ams_cubes.campaigns_asin_workbench a
+      INNER JOIN client_max_dates cmd
+      ON a.client_id = cmd.client_id
+      AND a.report_date <= cmd.max_feed_date
+      GROUP BY
+      a.client_id,
+      a.asin,
+      a.report_date
+      )
+      SELECT
+      COALESCE(esm.client_id, rmm.client_id) AS client_id,
+      COALESCE(esm.asin, rmm.asin) AS asin,
+      COALESCE(esm.feed_date, rmm.report_date) AS feed_date,
+      esm.ordered_revenue,
+      esm.customer_orders AS ordered_units,
+      esm.ds_glance_views AS glance_views,
+      rmm.cost AS ad_spend,
+      rmm.attributedsales14d AS ad_sales,
+      rmm.attributedunitsordered14d AS ad_units,
+      rmm.clicks AS ad_clicks
+      FROM
+      client_catalog.brands_cubes.sales_dashboard_widget_data esm
+      FULL OUTER JOIN ad_metrics rmm
+      ON esm.client_id = rmm.client_id
+      AND esm.asin = rmm.asin
+      AND esm.feed_date = rmm.report_date;

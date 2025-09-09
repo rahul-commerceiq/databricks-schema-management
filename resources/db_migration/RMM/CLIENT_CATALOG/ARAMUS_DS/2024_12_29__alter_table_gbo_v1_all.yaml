@@ -1,0 +1,100 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: SALES_DICT
+      type: STRING
+      comment: "Sales dict to store 1d, 7d and 14day data"
+  - id: 2
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 3
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: RETAILER_SPECIFIC_BID_COLS
+      type: STRING
+      comment: "Retailer specific bid cols"
+  - id: 4
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_metadata
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 5
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: SALES_DICT
+      type: STRING
+      comment: "Sales dict to store 1d, 7d and 14day data"
+  - id: 6
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: BUDGET_USAGE_INFO
+      type: STRING
+      comment: "Any extra information to be stored for calcualting the usage pattern"
+  - id: 7
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 8
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_daily_performance_data
+    alterationType: add_column
+    column:
+      name: RETAILER_SPECIFIC_COLS
+      type: STRING
+      comment: "Retailer specific bid cols"
+  - id: 9
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_distribution_entity_metadata
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 10
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_constraint_to_distribution_entity_mapping
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 11
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_daily_spend_data
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 12
+    tableName: client_catalog.aramus_ds.gbo_v1_budget_plan_entity_to_distribution_entity_mapping
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"
+  - id: 13
+    tableName: client_catalog.aramus_ds.gbo_v1_daily_budget_plan_entity_table
+    alterationType: add_column
+    column:
+      name: CONSTRAINTS
+      type: STRING
+      comment: "JSON of all the constraints which applies to this budget plan entity"
+  - id: 14
+    tableName: client_catalog.aramus_ds.gbo_v1_daily_budget_plan_entity_table
+    alterationType: add_column
+    column:
+      name: ADDITIONAL_INFO
+      type: STRING
+      comment: "Additional info"

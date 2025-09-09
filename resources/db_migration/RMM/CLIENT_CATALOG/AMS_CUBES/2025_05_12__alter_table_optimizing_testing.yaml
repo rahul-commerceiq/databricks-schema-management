@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.performance_metrics_campaigns_since_last_budget_change
+    alterationType: add_column
+    column:
+      name: client_id
+      type: STRING

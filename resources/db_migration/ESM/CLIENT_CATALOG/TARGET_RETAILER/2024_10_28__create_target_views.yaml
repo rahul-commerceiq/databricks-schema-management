@@ -1,0 +1,38 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: >
+      create or replace view client_catalog.target.pol_purchase_plan_view as (
+      SELECT tgt_pcm.client_id AS client_id,
+        plan_creation_date AS plan_creation_date,
+        report_date AS report_date,
+        creation_time AS creation_time,
+        vendor_number AS vendor_number,
+        vendor_order_point AS vendor_order_point,
+        avg_lead_time AS avg_lead_time,
+        dpci AS dpci,
+        item_description AS item_description,
+        upc AS upc,
+        uom_type AS uom_type,
+        order_week AS order_week,
+        order_week_end_date AS order_week_end_date,
+        uom AS uom,
+        vendor_case_pack AS vendor_case_pack,
+        selected_forecast AS selected_forecast,
+        projected_order_units AS projected_order_units,
+        projected_order_cost AS projected_order_cost,
+        total_receipt_units AS total_receipt_units,
+        total_receipt_cost AS total_receipt_cost,
+        planned_receipt_units AS planned_receipt_units,
+        planned_receipt_cost AS planned_receipt_cost,
+        total_open_receipts_units AS total_open_receipts_units,
+        total_open_receipts_cost AS total_open_receipts_cost,
+        total_dc_on_hand_units AS total_dc_on_hand_units,
+        total_dc_on_hand_cost AS total_dc_on_hand_cost,
+        initial_store_on_hand_units AS initial_store_on_hand_units,
+        initial_store_on_hand_cost AS initial_store_on_hand_cost
+      from
+        client_catalog.target.pol_purchase_plan tgt_purchase_plan
+      left join 
+        client_catalog.target.target_client_parent_child_mapping tgt_pcm 
+      on tgt_purchase_plan.CLIENT_ID = tgt_pcm.CHILD_CLIENT_ID)

@@ -1,0 +1,12 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.core.core_daily_sku_listing_status_v2
+    forceDrop: true
+  - id: 2
+    tableName: common_catalog.core.core_multi_location_daily_sku_listing_status_v2_with_exclusions
+    forceDrop: true
+  - id: 3
+    tableName: common_catalog.core.core_multi_location_daily_sku_listing_status_v3_exclusions
+    forceDrop: true
+    

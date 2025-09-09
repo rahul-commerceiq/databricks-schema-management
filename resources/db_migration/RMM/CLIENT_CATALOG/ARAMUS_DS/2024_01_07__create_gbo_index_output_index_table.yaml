@@ -1,0 +1,47 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_index_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: feed_date
+        type: TIMESTAMP
+        comment: 'Feed Date'
+      - name: seasonal_day
+        type: DOUBLE
+        comment: 'Seasonal Day'
+      - name: seasonal_month
+        type: DOUBLE
+        comment: 'Seasonal Month'
+      - name: seasonal_quarter
+        type: DOUBLE
+        comment: 'Seasonal Quarter'
+      - name: seasonal_hyear
+        type: DOUBLE
+        comment: 'Seasonal half year'
+      - name: CATEGORISATION
+        type: STRING
+        comment: 'Categorisation'
+      - name: LEVEL_NAME
+        type: STRING
+        comment: 'Level Name'
+      - name: LEVEL_KEY
+        type: STRING
+        comment: 'Level Key'
+      - name: seasonal_overall
+        type: STRING
+        comment: 'Seasonal Overall'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer name'
+      - name: CLIENT_ID
+        type: BIGINT
+        comment: 'Client ID'
+      - name: CCP_EXECUTION_ID
+        type: BIGINT
+        comment: 'CCP execution ID'
+      - name: VERSION_DATE
+        type: STRING
+        comment: 'Version Date'
+

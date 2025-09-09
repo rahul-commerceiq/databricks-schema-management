@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.brand_vendor_client_mapping
+    tableMetaData:
+      team: "OMNI"
+    columns:      
+      - name: client_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account on CIQ side"      
+      - name: client_name
+        type: STRING        
+        comment: "Client name from CIQ side"  
+      - name: brand_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier from Target for brand"
+      - name: brand_name
+        type: STRING        
+        comment: "Brand name from Target"
+      - name: vendor_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier from Target for vendor"
+      - name: vendor_name
+        type: STRING        
+        comment: "Vendor name from Target"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Record last modified timestamp"      
+
+
+        
+
+
+

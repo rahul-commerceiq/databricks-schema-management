@@ -1,0 +1,49 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.msps_data_integration.msps_products_v100
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: client_id
+        type: STRING
+        comment: "client_id"
+      - name: category
+        type: STRING
+        comment: "category"
+      - name: sub_category
+        type: STRING
+        comment: "sub_category"
+      - name: manufacturer
+        type: STRING
+        comment: "manufacturer"
+      - name: brand
+        type: STRING
+        comment: "brand"
+      - name: sub_brand
+        type: STRING
+        comment: "sub_brand"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: gtin
+        type: STRING
+        comment: "gtin"
+      - name: zrep
+        type: STRING
+        comment: "zrep"
+      - name: standard_name
+        type: STRING
+        comment: "standard_name"
+      - name: standard_weight
+        type: STRING
+        comment: "standard_weight"
+      - name: country
+        type: STRING
+        comment: "country"

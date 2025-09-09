@@ -1,0 +1,18 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.WALMART_CUBES.REMOVEACCENTSFROMSTRING(s STRING)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS
+        $$
+          import unicodedata
+          try:
+            normalized_string = unicodedata.normalize('NFD', s)
+            cleaned_string = ''.join(char for char in normalized_string if not unicodedata.combining(char))
+            return cleaned_string
+          except Exception as e:
+            print(f"Error in UDF: {e}")
+            return ''
+        $$

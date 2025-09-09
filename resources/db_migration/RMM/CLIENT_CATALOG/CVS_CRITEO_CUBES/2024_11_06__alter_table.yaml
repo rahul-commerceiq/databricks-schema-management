@@ -1,0 +1,84 @@
+DDLType: alter_table
+changeSets: 
+  - id: 1
+    tableName: client_catalog.cvs_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 2
+    tableName: client_catalog.cvs_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 3
+    tableName: client_catalog.cvs_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'  
+  - id: 4
+    tableName: client_catalog.cvs_criteo_cubes.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)  
+
+  - id: 5
+    tableName: client_catalog.walgreen_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 6
+    tableName: client_catalog.walgreen_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 7
+    tableName: client_catalog.walgreen_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'  
+  - id: 8
+    tableName: client_catalog.walgreen_criteo_cubes.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)            
+  - id: 9
+    tableName: client_catalog.asda_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 10
+    tableName: client_catalog.asda_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 11
+    tableName: client_catalog.asda_criteo_cubes.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'  
+  - id: 12
+    tableName: client_catalog.asda_criteo_cubes.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)                

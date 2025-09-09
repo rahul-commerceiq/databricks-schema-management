@@ -1,0 +1,26 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.final_data_updates
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: COMPONENT_NAME
+        type: string
+        comment: "component name"
+      - name: COUNT
+        type: decimal(38,0)
+        comment: "count"
+      - name: MIN_FEED_DATE
+        type: string
+        comment: "min feed date"
+      - name: MAX_FEED_DATE
+        type: string
+        comment: "max feed date"
+      - name: OPTIONAL_FIELDS
+        type: string
+        comment: "optional fields"
+      

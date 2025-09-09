@@ -1,0 +1,159 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.perf_vs_plan_sales_view AS    
+      WITH historical_sales AS (
+        SELECT
+          pm.product_id,
+          pm.client_id,
+          pm.retailer_id,
+          pm.report_date,
+          SUM(pm.ordered_revenue) AS ops_sales,
+          SUM(pm.shipped_cogs) AS scogs_sales,
+          SUM(pm.shipped_revenue) AS ship_rev_sales
+        FROM
+          client_catalog.edm.product_metrics pm
+        WHERE
+          pm.channel_originated = 'online'
+          AND pm.retailer_distribution_type = 'manufacturing'
+        GROUP BY
+          pm.product_id,
+          pm.client_id,
+          pm.retailer_id,
+          pm.report_date
+      ),
+      forecasted_data AS (
+        SELECT
+          of.product_id,
+          of.client_id,
+          of.retailer_id,
+          of.report_date,
+          of.ops_point_estimate AS ops_forecast,
+          of.scogs_point_estimate AS scogs_forecast,
+          of.ship_rev_point_estimate AS ship_rev_forecast
+        FROM
+          client_catalog.omni.product_forecast_metrics_transposed of
+      ),
+      plan_data AS (
+        SELECT
+          psd.PLAN_ID,
+          psd.sku AS product_id,
+          psd.client_id,
+          psd.retailer_id,
+          psd.PLAN_DATE AS report_date,
+          psd.OPS_PLAN_VALUE AS ops_plan,
+          psd.SCOGS_PLAN_VALUE AS scogs_plan,
+          psd.SHIP_REV_PLAN_VALUE AS ship_rev_plan,
+          psd.KPI,
+          psd.is_plan_provided
+        FROM
+          client_catalog.omni.plan_sku_level_decomposition_transposed psd
+        WHERE
+          psd.IS_PLAN_ACTIVE = TRUE
+      ),
+      max_sales_date AS (
+        SELECT
+          hs.client_id,
+          hs.retailer_id,
+          MAX(hs.report_date) AS max_sales_date
+        FROM
+          historical_sales hs
+        GROUP BY
+          hs.client_id,
+          hs.retailer_id
+      ),
+      sales_and_forecast AS (
+        SELECT
+          pd.client_id,
+          pd.retailer_id,
+          pd.product_id,
+          CAST(pd.plan_id AS DECIMAL(38, 0)) AS plan_id,
+          pd.KPI AS plan_kpi,
+          pd.report_date,
+          hs.report_date AS sales_date,
+          (
+            CASE
+              WHEN pd.report_date > msd.max_sales_date THEN TRUE
+              ELSE FALSE
+            END
+          ) AS use_projected_sales,
+          CASE
+            WHEN pd.KPI = 'ops' THEN hs.ops_sales
+            WHEN pd.KPI = 'scogs' THEN hs.scogs_sales
+            WHEN pd.KPI = 'shipped_revenue' THEN hs.ship_rev_sales
+            ELSE NULL
+          END AS sales,
+          CASE
+            WHEN pd.KPI = 'ops' THEN pd.ops_plan
+            WHEN pd.KPI = 'scogs' THEN pd.scogs_plan
+            WHEN pd.KPI = 'shipped_revenue' THEN pd.ship_rev_plan
+            ELSE NULL
+          END AS sales_plan,
+          CASE
+            WHEN
+              pd.KPI = 'ops'
+              AND pd.report_date > msd.max_sales_date
+            THEN
+              fd.ops_forecast
+            WHEN
+              pd.KPI = 'scogs'
+              AND pd.report_date > msd.max_sales_date
+            THEN
+              fd.scogs_forecast
+            WHEN
+              pd.KPI = 'shipped_revenue'
+              AND pd.report_date > msd.max_sales_date
+            THEN
+              fd.ship_rev_forecast
+            ELSE NULL
+          END AS projected_sales,
+          pd.is_plan_provided
+        FROM
+          plan_data pd
+            LEFT JOIN historical_sales hs
+              ON pd.client_id = hs.client_id
+              AND pd.retailer_id = hs.retailer_id
+              AND pd.product_id = hs.product_id
+              AND pd.report_date = hs.report_date
+            LEFT JOIN forecasted_data fd
+              ON pd.client_id = fd.client_id
+              AND pd.retailer_id = fd.retailer_id
+              AND pd.product_id = fd.product_id
+              AND pd.report_date = fd.report_date
+            LEFT JOIN max_sales_date msd
+              ON pd.client_id = msd.client_id
+              AND pd.retailer_id = msd.retailer_id
+      ),
+      final_results AS (
+        SELECT
+          sa.client_id,
+          sa.retailer_id,
+          sa.product_id,
+          sa.plan_id,
+          sa.plan_kpi,
+          sa.report_date,
+          sa.sales_date,
+          sa.use_projected_sales,
+          sa.sales,
+          sa.sales_plan,
+          (
+            case
+              when sa.is_plan_provided = true then sa.projected_sales
+              else 0.0
+            end
+          ) as projected_sales
+        FROM
+          sales_and_forecast sa
+        WHERE
+          sa.sales IS NOT NULL
+          OR sa.sales_plan != 0
+          OR (
+            sa.projected_sales != 0
+            AND sa.projected_sales IS NOT NULL
+          )
+      )
+      SELECT
+        *
+      FROM
+        final_results;

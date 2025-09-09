@@ -1,0 +1,52 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.pipeline_executions
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: FLOW_NAME
+        type: VARCHAR(255)
+        comment: "FLOW NAME"
+      - name: CLIENT
+        type: VARCHAR(255)
+        comment: "CLIENT"
+      - name: RETAILER
+        type: VARCHAR(255)
+        comment: "RETAILER"
+      - name: RUN_DATE
+        type: DATE
+        comment: "RUN DATE"
+      - name: STATUS
+        type: VARCHAR(30)
+        comment: "STATUS"
+      - name: CURRENT_NODES
+        type: ARRAY<STRUCT<name STRING, nested_flow STRING>>
+        comment: "CURRENT NODES"
+      - name: START_TIME
+        type: TIMESTAMP
+        comment: "START TIME"
+      - name: END_TIME
+        type: TIMESTAMP
+        comment: "END TIME"
+      - name: EXECUTION_LINKS
+        type: ARRAY<STRUCT<end_time TIMESTAMP, id DECIMAL(38, 0), link STRING, start_time TIMESTAMP, status STRING>>
+        comment: "EXECUTION LINKS"
+      - name: RETRY_COUNT
+        type: DECIMAL(38,0)
+        comment: "RETRY COUNT"
+      - name: FAILURE_REASON
+        type: VARCHAR(16777216)
+        comment: "FAILURE REASON"
+      - name: UPDATE_TIME
+        type: TIMESTAMP
+        comment: "UPDATE TIME"
+      - name: PARAMS
+        type: MAP<STRING, STRING>
+        comment: "PARAMS"
+      - name: PROJECT
+        type: VARCHAR(255)
+        comment: "PROJECT"

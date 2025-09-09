@@ -1,0 +1,54 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION common_catalog.audit.bf_analytics_view(
+          filter_date_start STRING, filter_date_end STRING DEFAULT NULL
+      ) RETURNS TABLE (
+          attempt_id STRING,
+          seed_id STRING,
+          id STRING,
+          domain STRING,
+          country STRING,
+          browser_node_version STRING,
+          ip_address STRING,
+          ip_pool STRING,
+          block_type STRING,
+          successful_runs_before_block STRING,
+          cs_analytics STRING,
+          login_status STRING,
+          chrome_version STRING,
+          user_agent STRING,
+          lat_long STRING,
+          execution_time_in_ms STRING,
+          created_at TIMESTAMP,
+          ingested_at TIMESTAMP,
+          updated_at TIMESTAMP,
+          version STRING
+      ) RETURN
+          SELECT
+              attempt_id as attempt_id,
+              seed_id as seed_id,
+              MAX_BY(id, updated_at) AS id,
+              MAX_BY(domain, updated_at) AS domain,
+              MAX_BY(country, updated_at) AS country,
+              MAX_BY(browser_node_version, updated_at) AS browser_node_version,
+              MAX_BY(ip_address, CASE WHEN ip_address IS NOT NULL THEN updated_at ELSE NULL END) AS ip_address,
+              MAX_BY(ip_pool, CASE WHEN ip_pool IS NOT NULL THEN updated_at ELSE NULL END) AS ip_pool,
+              MAX_BY(block_type, CASE WHEN block_type IS NOT NULL THEN updated_at ELSE NULL END) AS block_type,
+              MAX_BY(successful_runs_before_block, CASE WHEN successful_runs_before_block IS NOT NULL THEN updated_at ELSE NULL END) 
+                     AS successful_runs_before_block,
+              MAX_BY(cs_analytics, CASE WHEN cs_analytics IS NOT NULL THEN updated_at ELSE NULL END) AS cs_analytics,
+              MAX_BY(login_status, CASE WHEN login_status IS NOT NULL THEN updated_at ELSE NULL END) AS login_status,
+              MAX_BY(chrome_version, updated_at) AS chrome_version,
+              MAX_BY(user_agent, CASE WHEN user_agent IS NOT NULL THEN updated_at ELSE NULL END) AS user_agent,
+              MAX_BY(lat_long, CASE WHEN lat_long IS NOT NULL THEN updated_at ELSE NULL END) AS lat_long,
+              MAX_BY(execution_time_in_ms, updated_at) AS execution_time_in_ms,
+              MAX_BY(created_at, updated_at) AS created_at,
+              MAX_BY(ingested_at, updated_at) AS ingested_at,
+              MAX(updated_at) AS updated_at,
+              MAX_BY(version, updated_at) AS version
+          FROM common_catalog.audit.bf_analytics
+          WHERE created_at >= filter_date_start
+            AND (filter_date_end IS NULL OR created_at <= filter_date_end)
+          GROUP BY attempt_id, seed_id;

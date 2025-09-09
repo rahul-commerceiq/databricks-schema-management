@@ -1,0 +1,73 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.ms_sku_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: PREDICTED_CATEGORY
+        type: STRING
+        comment: "predicted category"
+      - name: SIMILARITY_RESULTS
+        type: STRING
+        comment: "similarity results"        
+      - name: LOGS
+        type: STRING
+        comment: "similarity results logs"        
+      - name: category1_id
+        type: STRING
+        comment: "category 1 uuid"        
+      - name: category2_id
+        type: STRING
+        comment: "category 2 uuid"        
+      - name: category3_id
+        type: STRING
+        comment: "category 3 uuid"        
+      - name: category1_alias
+        type: STRING
+        comment: "category 1 alias"        
+      - name: category2_alias
+        type: STRING
+        comment: "category 2 alias"        
+      - name: category3_alias
+        type: STRING
+        comment: "category 3 alias"        
+      - name: confidence_band_on_category1
+        type: STRING
+        comment: "confidence band category1"        
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        comment: "run time"        
+        
+        
+        
+#     RETAILER_ID STRING,
+#     SKU STRING,
+#     TITLE STRING,
+#     IMAGE_URL STRING,
+#     PREDICTED_CATEGORY STRING,
+#     SIMILARITY_RESULTS STRING,
+#     LOGS STRING,  
+#     category1_id STRING,  
+#     category2_id STRING,  
+#     category3_id STRING,  
+#     category1_alias STRING,  
+#     category2_alias STRING,  
+#     category3_alias STRING,  
+#     confidence_band_on_category1 STRING,  
+#     LAST_UPDATED_DATE timestamp        

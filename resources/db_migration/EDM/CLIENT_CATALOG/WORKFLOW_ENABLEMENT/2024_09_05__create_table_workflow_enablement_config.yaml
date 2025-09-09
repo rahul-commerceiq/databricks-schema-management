@@ -1,0 +1,22 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.edm_workflows_enablement_config
+    tableMetaData:
+      team: PLATFORM
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "client id"
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        comment: "retailer id"
+      - name: EDM_WORKFLOW_NAME
+        type: VARCHAR(50)
+        comment: "edm workflow name"
+      - name: IS_ENABLED
+        type: BOOLEAN
+        comment: "whether edm workflow is enabled or not"
+      - name: USAGE
+        type: VARIANT
+        comment: "usage"

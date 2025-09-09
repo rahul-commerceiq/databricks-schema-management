@@ -1,0 +1,27 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.esm.demo_share_table
+    alterationType: add_column
+    column:
+      name: FEED_DATE
+      type: date
+  - id: 2
+    tableName: ciq_data_share_catalog.esm.demo_share_table
+    alterationType: add_column
+    column:
+      name: COMP_SKU1
+      type: string
+  - id: 3
+    tableName: ciq_data_share_catalog.esm.demo_share_table
+    alterationType: add_column
+    column:
+      name: COMP_SKU2
+      type: string
+
+  - id: 4
+    tableName: ciq_data_share_catalog.esm.demo_share_table
+    alterationType: add_column
+    column:
+      name: LIST_PRICE
+      type: decimal(12,2)

@@ -1,0 +1,16 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.llm_service.prompts
+    alterationType: add_column
+    column:
+      name: metadata
+      type: string
+      comment: "Metadata of prompt containing varibales and default values"
+  - id: 2
+    tableName: client_catalog.llm_service.generated_data_insights
+    alterationType: add_column
+    column:
+      name: request_id
+      type: string
+      comment: "Unique request id for each request"

@@ -1,0 +1,75 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.product_catalogue.content_optimiser_input
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: client_id
+        type: STRING
+        comment: "Client ID (Copilot). If mapping missing, falls back to DSA ID."
+        partitionColumn: true
+
+      - name: client_dsa
+        type: STRING
+        comment: "Original DSA client ID (kept for traceability)."
+
+      - name: product_id
+        type: STRING
+        comment: "Product ID"
+
+      - name: retailer_id
+        type: STRING
+        comment: "Retailer ID (Copilot). If mapping missing, falls back to DSA ID."
+
+      - name: retailer_dsa
+        type: STRING
+        comment: "Original DSA retailer ID (kept for traceability)."
+
+      - name: category_uuid
+        type: STRING
+        comment: "Category UUID from taxonomy (category1_id)."
+
+      - name: retailer_title
+        type: STRING
+        comment: "Title from sku_detail_v2 (`extract.name` or `extract.title`)."
+
+      - name: description
+        type: STRING
+        comment: "Description from sku_detail_v2 (`extract.description`)."
+
+      - name: detail_bullet_points
+        type: ARRAY<STRING>
+        comment: "Bullet points from sku_detail_v2 (`extract.bulletPoints`)."
+
+      - name: detail_images
+        type: ARRAY<STRING>
+        comment: "Images from sku_detail_v2 (`extract.images`)."
+
+      - name: gold_name
+        type: STRING
+        comment: "First name from gold content (arrayNames[0])."
+
+      - name: gold_image
+        type: STRING
+        comment: "First image URL from gold content (arrayImages[0])."
+
+      - name: gold_bullet_points
+        type: ARRAY<STRING>
+        comment: "Bullet points from gold content."
+
+      - name: gold_secondary_images
+        type: ARRAY<STRING>
+        comment: "Secondary images from gold content."
+
+      - name: title_keywords
+        type: STRING
+        comment: "Title keywords from gold content."
+
+      - name: latest_timestamp
+        type: TIMESTAMP
+        comment: "Latest record timestamp from sku_detail_v2 for the day."
+
+      - name: gold_timestamp
+        type: TIMESTAMP
+        comment: "Latest record timestamp from gold content."

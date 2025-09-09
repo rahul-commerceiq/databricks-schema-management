@@ -1,0 +1,2085 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.meijer_cubes.sov_cm_search_term_metadata_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: IS_SOV
+        type: STRING
+        comment: 'Is Sov'
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: 'Relevant Brands'
+  - id: 2
+    tableName: client_catalog.meijer_cubes.sov_cm_search_term_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: IS_SOV
+        type: STRING
+        comment: 'Is Sov'
+  - id: 3
+    tableName: client_catalog.hyvee_citrus_cubes.sov_sku_data_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+  - id: 4
+    tableName: client_catalog.hyvee_citrus_cubes.sov_keyword_importance_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: AMAZON_SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Amazon Search Frequency Rank'
+      - name: KEYWORD_IMPORTANCE
+        type: DECIMAL(38, 2)
+        comment: 'Keyword Importance'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 5
+    tableName: client_catalog.hyvee_citrus_cubes.sov_keyword_importance_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: AMAZON_SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Amazon Search Frequency Rank'
+      - name: KEYWORD_IMPORTANCE
+        type: DECIMAL(38, 2)
+        comment: 'Keyword Importance'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 6
+    tableName: client_catalog.hyvee_citrus_cubes.sov_sku_data_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+  - id: 7
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_sku_mapping_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Listing Rank'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: 'Crawl Hour'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: TITLE
+        type: STRING
+        comment: 'Title'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: 'Product Page Url'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Overall Listing Rank'
+  - id: 8
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_level_performance_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 2 Count'
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 2 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 5 Count'
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 5 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 2 Count'
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 2 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 5 Count'
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 5 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 2 Count'
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 2 Count'
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 3 Count'
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 3 Count'
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 5 Count'
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 5 Count'
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 10 Count'
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 2 Count'
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 2 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 5 Count'
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 5 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+  - id: 9
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+  - id: 10
+    tableName: client_catalog.hyvee_citrus_cubes.sov_cm_search_term_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: IS_SOV
+        type: STRING
+        comment: 'Is Sov'
+  - id: 11
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_adv_data_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: AD_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Ad Spend'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: 'Attributedsales14D'
+  - id: 12
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_sku_mapping_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Listing Rank'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: 'Crawl Hour'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: TITLE
+        type: STRING
+        comment: 'Title'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: 'Product Page Url'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Overall Listing Rank'
+  - id: 13
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_adv_data_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: AD_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Ad Spend'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(38, 2)
+        comment: 'Attributedsales14D'
+  - id: 14
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_level_performance_core_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 2 Count'
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 2 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 5 Count'
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 5 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 2 Count'
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 2 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 5 Count'
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 5 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 2 Count'
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 2 Count'
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 3 Count'
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 3 Count'
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 5 Count'
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 5 Count'
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 10 Count'
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 2 Count'
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 2 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 5 Count'
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 5 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+  - id: 15
+    tableName: client_catalog.hyvee_citrus_cubes.sov_cm_search_term_metadata_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: IS_SOV
+        type: STRING
+        comment: 'Is Sov'
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: 'Relevant Brands'
+  - id: 16
+    tableName: client_catalog.hyvee_citrus_cubes.sov_client_skus_list_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 17
+    tableName: client_catalog.hyvee_citrus_cubes.sov_search_term_metadata_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: 'Relevant Brands'
+  - id: 18
+    tableName: client_catalog.lowes_cubes.sov_sku_data_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: TOP_2_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 2 Listing Count'
+      - name: TOP_3_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 3 Listing Count'
+      - name: TOP_5_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 5 Listing Count'
+      - name: TOP_10_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Top 10 Listing Count'
+      - name: TOTAL_LISTING_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Listing Count'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+  - id: 19
+    tableName: client_catalog.lowes_cubes.sov_search_term_level_performance_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Page 1 Count'
+      - name: SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 2 Count'
+      - name: TOTAL_SP_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 2 Count'
+      - name: SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 3 Count'
+      - name: TOTAL_SP_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 3 Count'
+      - name: SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 5 Count'
+      - name: TOTAL_SP_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 5 Count'
+      - name: SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sp Top 10 Count'
+      - name: TOTAL_SP_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sp Top 10 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Page 1 Count'
+      - name: ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 2 Count'
+      - name: TOTAL_ORGANIC_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 2 Count'
+      - name: ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 3 Count'
+      - name: TOTAL_ORGANIC_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 3 Count'
+      - name: ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 5 Count'
+      - name: TOTAL_ORGANIC_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 5 Count'
+      - name: ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Organic Top 10 Count'
+      - name: TOTAL_ORGANIC_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Organic Top 10 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Page 1 Count'
+      - name: SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 2 Count'
+      - name: TOTAL_SB_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 2 Count'
+      - name: SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 3 Count'
+      - name: TOTAL_SB_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 3 Count'
+      - name: SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 5 Count'
+      - name: TOTAL_SB_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 5 Count'
+      - name: SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Sb Top 10 Count'
+      - name: TOTAL_SB_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total Sb Top 10 Count'
+      - name: ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Page 1 Count'
+      - name: TOTAL_ALL_PAGE_1_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Page 1 Count'
+      - name: ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 2 Count'
+      - name: TOTAL_ALL_TOP_2_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 2 Count'
+      - name: ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 3 Count'
+      - name: TOTAL_ALL_TOP_3_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 3 Count'
+      - name: ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 5 Count'
+      - name: TOTAL_ALL_TOP_5_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 5 Count'
+      - name: ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'All Top 10 Count'
+      - name: TOTAL_ALL_TOP_10_COUNT
+        type: DECIMAL(38,4)
+        comment: 'Total All Top 10 Count'
+  - id: 20
+    tableName: client_catalog.lowes_cubes.sov_search_term_metadata_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: 'Relevant Brands'
+  - id: 21
+    tableName: client_catalog.lowes_cubes.sov_cm_search_term_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: IS_SOV
+        type: STRING
+        comment: 'Is Sov'
+  - id: 22
+    tableName: client_catalog.lowes_cubes.search_term_brand_mapping_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: 'Relevant Brands'
+  - id: 23
+    tableName: client_catalog.lowes_cubes.sov_client_skus_list_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 24
+    tableName: client_catalog.lowes_cubes.sov_search_term_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+  - id: 25
+    tableName: client_catalog.lowes_cubes.sov_search_term_sku_mapping_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Listing Rank'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: 'Crawl Hour'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: TITLE
+        type: STRING
+        comment: 'Title'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: 'Product Page Url'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND_BY_CLIENT_FLAG
+        type: STRING
+        comment: 'Brand By Client Flag'
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Overall Listing Rank'
+  - id: 26
+    tableName: client_catalog.lowes_cubes.sov_keyword_importance_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: AMAZON_SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Amazon Search Frequency Rank'
+      - name: KEYWORD_IMPORTANCE
+        type: DECIMAL(38, 2)
+        comment: 'Keyword Importance'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 27
+    tableName: client_catalog.lowes_cubes.sov_cm_search_term_metadata_post_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf L1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf L2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf L3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf L4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf L5'
+      - name: DIGITAL_SHELF_L6
+        type: STRING
+        comment: 'Digital Shelf L6'
+      - name: DIGITAL_SHELF_L7
+        type: STRING
+        comment: 'Digital Shelf L7'
+      - name: DIGITAL_SHELF_L8
+        type: STRING
+        comment: 'Digital Shelf L8'
+      - name: DIGITAL_SHELF_L9
+        type: STRING
+        comment: 'Digital Shelf L9'
+      - name: DIGITAL_SHELF_L10
+        type: STRING
+        comment: 'Digital Shelf L10'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: TAG_TYPE
+        type: STRING
+        comment: 'Tag Type'
+      - name: IS_SOV
+        type: STRING
+        comment: 'Is Sov'
+      - name: RELEVANT_BRANDS
+        type: ARRAY<STRING>
+        comment: 'Relevant Brands'
+  - id: 28
+    tableName: client_catalog.brands_analytics.temp_backfill_wayfair_campaign_summary_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: STORE
+        type: STRING
+        comment: 'Store'
+      - name: CLASS
+        type: STRING
+        comment: 'Class'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: TOTAL_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Total Spend'
+      - name: ATTRIBUTED_RETAIL_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Retail Sales'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Orders'
+      - name: RETAIL_ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Retail Roas'
+      - name: CPC
+        type: DECIMAL(38, 2)
+        comment: 'Cpc'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 29
+    tableName: client_catalog.brands_analytics.temp_backfill_wayfair_campaign_product_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: F10PN
+        type: STRING
+        comment: 'F10Pn'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: STORE
+        type: STRING
+        comment: 'Store'
+      - name: CLASS
+        type: STRING
+        comment: 'Class'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: TOTAL_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Total Spend'
+      - name: ATTRIBUTED_RETAIL_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Retail Sales'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Orders'
+      - name: RETAIL_ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Retail Roas'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 30
+    tableName: client_catalog.brands_analytics.temp_backfill_criteo_campaign_keyword_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: LINE_ITEM_PLACEMENT_IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Line Item Placement Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: LINE_ITEM_CTR
+        type: DECIMAL(38, 2)
+        comment: 'Line Item Ctr'
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Spend'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Sales'
+      - name: ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Roas'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 31
+    tableName: client_catalog.brands_analytics.temp_backfill_walmart_campaign_keyword_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: DATE
+        type: DATE
+        comment: 'Date'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: SEARCHED_KEYWORD
+        type: STRING
+        comment: 'Searched Keyword'
+      - name: BIDDED_KEYWORD
+        type: STRING
+        comment: 'Bidded Keyword'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: AD_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Ad Spend'
+      - name: CONVERSION_RATE
+        type: DECIMAL(38, 2)
+        comment: 'Conversion Rate'
+      - name: TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Sales'
+      - name: UNITS_SOLD
+        type: DECIMAL(38, 2)
+        comment: 'Units Sold'
+      - name: ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Direct View Sales'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Direct Click Sales'
+      - name: ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Brand View Sales'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Brand Click Sales'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Related Click Sales'
+      - name: ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Roas'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 32
+    tableName: client_catalog.brands_analytics.temp_backfill_walmart_campaign_product_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: DATE
+        type: DATE
+        comment: 'Date'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: ITEM_ID
+        type: STRING
+        comment: 'Item Id'
+      - name: ITEM_NAME
+        type: STRING
+        comment: 'Item Name'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: AD_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Ad Spend'
+      - name: CONVERSION_RATE
+        type: DECIMAL(38, 2)
+        comment: 'Conversion Rate'
+      - name: TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Sales'
+      - name: UNITS_SOLD
+        type: DECIMAL(38, 2)
+        comment: 'Units Sold'
+      - name: ATTRIBUTED_DIRECT_VIEW_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Direct View Sales'
+      - name: ATTRIBUTED_BRAND_VIEW_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Brand View Sales'
+      - name: TOTAL_ATTRIBUTED_SALES_SHIPPING
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Sales Shipping'
+      - name: TOTAL_ATTRIBUTED_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_DIRECT_CLICK_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Direct Click Sales'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES_SHIPPING
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Direct Click Sales Shipping'
+      - name: ATTRIBUTED_DIRECT_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Direct Click Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_RELATED_CLICK_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Related Click Sales'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES_SHIPPING
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Related Click Sales Shipping'
+      - name: ATTRIBUTED_RELATED_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Related Click Sales Curbside Pickup And Delivery'
+      - name: TOTAL_ATTRIBUTED_BRAND_CLICK_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Total Attributed Brand Click Sales'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES_SHIPPING
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Brand Click Sales Shipping'
+      - name: ATTRIBUTED_BRAND_CLICK_SALES_CURBSIDE_PICKUP_AND_DELIVERY
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Brand Click Sales Curbside Pickup And Delivery'
+      - name: ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Roas'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 33
+    tableName: client_catalog.brands_analytics.temp_backfill_wayfair_campaign_keyword_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: TARGETTING_TYPE
+        type: STRING
+        comment: 'Targetting Type'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: KEYWORD_MATCH_TYPE
+        type: STRING
+        comment: 'Keyword Match Type'
+      - name: STORE
+        type: STRING
+        comment: 'Store'
+      - name: CLASS
+        type: STRING
+        comment: 'Class'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: CURRENT_MAX_BID_PRICE
+        type: DECIMAL(38, 2)
+        comment: 'Current Max Bid Price'
+      - name: CPC
+        type: DECIMAL(38, 2)
+        comment: 'Cpc'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Orders'
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Spend'
+      - name: ATTRIBUTED_RETAIL_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Retail Sales'
+      - name: RETAIL_ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Retail Roas'
+      - name: ATTRIBUTED_WSC
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Wsc'
+      - name: WSC_ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Wsc Roas'
+      - name: CUSTOMER_SEARCH_TERM
+        type: STRING
+        comment: 'Customer Search Term'
+      - name: ATTRIBUTE
+        type: STRING
+        comment: 'Attribute'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 34
+    tableName: client_catalog.brands_analytics.temp_backfill_criteo_campaign_summary_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_TYPE_NAME
+        type: STRING
+        comment: 'Campaign Type Name'
+      - name: LINE_ITEM_PLACEMENT_IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Line Item Placement Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: LINE_ITEM_CTR
+        type: DECIMAL(38, 2)
+        comment: 'Line Item Ctr'
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Spend'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Sales'
+      - name: ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Roas'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 35
+    tableName: client_catalog.brands_analytics.temp_backfill_criteo_campaign_product_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: ADV_PRODUCT_NAME
+        type: STRING
+        comment: 'Adv Product Name'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: GTIN
+        type: STRING
+        comment: 'Gtin'
+      - name: ADV_PRODUCT_ID
+        type: STRING
+        comment: 'Adv Product Id'
+      - name: PRODUCT_IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Product Impressions'
+      - name: PRODUCT_CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Product Clicks'
+      - name: PRODUCT_CTR
+        type: DECIMAL(38, 2)
+        comment: 'Product Ctr'
+      - name: CLICK_SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Click Spend'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Sales'
+      - name: PRODUCT_ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Product Roas'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 36
+    tableName: client_catalog.brands_analytics.temp_backfill_instakart_campaign_keyword_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: BID_STRENGTH
+        type: STRING
+        comment: 'Bid Strength'
+      - name: CPC_BID
+        type: STRING
+        comment: 'Cpc Bid'
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 37
+    tableName: client_catalog.brands_analytics.temp_backfill_instakart_campaign_product_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: SPEND
+        type: DECIMAL(38, 2)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38, 2)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38, 2)
+        comment: 'Roas'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 2)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 2)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38, 2)
+        comment: 'Ctr'
+      - name: CPC
+        type: DECIMAL(38, 2)
+        comment: 'Cpc'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: CREATION_TIME
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Time'
+  - id: 38
+    tableName: client_catalog.meijer_cubes.sov_keyword_importance_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: AMAZON_SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Amazon Search Frequency Rank'
+      - name: KEYWORD_IMPORTANCE
+        type: DECIMAL(38, 2)
+        comment: 'Keyword Importance'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'

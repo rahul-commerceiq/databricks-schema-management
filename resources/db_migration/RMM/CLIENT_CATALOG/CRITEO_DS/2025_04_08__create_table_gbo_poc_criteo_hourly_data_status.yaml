@@ -1,0 +1,46 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: "client_catalog.criteo_ds.gbo_poc_line_item_hourly_data_status"
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(18,0)
+        comment: 'Target Retailer ID'
+      - name: CLIENT_ID
+        type: DECIMAL(18,0)
+        comment: 'Client ID'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account ID'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item ID'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: BUDGET
+        type: DECIMAL(18,2)
+        comment: 'Budget'
+      - name: BUDGET_REMAINING
+        type: DECIMAL(18,2)
+        comment: 'Budget Remaining'
+      - name: BUDGET_SPENT
+        type: DECIMAL(18,2)
+        comment: 'Budget Spent'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Creation  Timestamp'
+      - name: STATUS_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Status Timestamp'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING,STRING>
+        comment: "additional info column for storing other info in JSON format"

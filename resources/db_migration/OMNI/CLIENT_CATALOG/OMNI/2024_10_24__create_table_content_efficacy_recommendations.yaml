@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.content_efficacy_recommendations
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: current_title
+        type: STRING
+        comment: "Current title of the product"
+      - name: all_trends
+        type: STRING
+        comment: "All search themes"
+      - name: relevant_trends
+        type: STRING
+        comment: "Relevant search themes"
+      - name: enhanced_title
+        type: STRING
+        comment: "Enhanced title with search terms"
+      - name: created_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the data was ingested"

@@ -1,0 +1,6 @@
+DDLType: drop_view
+changeSets:
+  - id: 1
+    viewName: client_catalog.temp.view_1
+  - id: 1
+    viewName: client_catalog.temp.view_2

@@ -1,0 +1,7 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_forecast_metrics_transposed
+    alterationType: drop_column
+    column:
+      name: type

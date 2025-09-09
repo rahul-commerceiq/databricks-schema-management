@@ -1,0 +1,50 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ca_taxonomy.taxonomy
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: ID
+        type: Long
+        comment: "Id"
+        autoIncrement: true
+      - name: NODE_ID
+        type: string
+        comment: "Node Id"
+      - name: TOTAL_NODES
+        type: DECIMAL(38,0)
+        comment: "Total Nodes"
+      - name: NODE_PATH
+        type: string
+        comment: "Node Path"
+      - name: NODE_LEAF
+        type: string
+        comment: "Node Leaf"
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        comment: "Retailer Id"
+      - name: OPTIONAL
+        type: String
+        comment: "Optional"
+      - name: CREATED_AT
+        type: timestamp
+        comment: "Created At"
+      - name: UPDATED_AT
+        type: timestamp
+        comment: "Updated At"
+      - name: PARENT_NODE_ID
+        type: String
+        comment: "Parent Node Id"
+      - name: NODE_TYPE
+        type: String
+        comment: "Node Type"
+      - name: URL
+        type: String
+        comment: "Url"
+      - name: ALIAS_NAME
+        type: String
+        comment: "Alias Name"
+      - name: IS_ACTIVE
+        type: boolean default true
+        comment: "Is Active"

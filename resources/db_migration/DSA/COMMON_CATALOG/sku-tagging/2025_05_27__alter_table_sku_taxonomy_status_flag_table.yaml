@@ -1,0 +1,16 @@
+DDLType: alter_table
+# adding columns to update data processing logic
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.sku_taxonomy_status_flag_table
+    alterationType: add_column
+    column:
+        name: is_active_sku
+        type: BOOLEAN
+  - id: 2
+    tableName: common_catalog.sku_tagging.sku_taxonomy_status_flag_table
+    alterationType: add_column
+    column:
+        name: force_process_sku
+        type: BOOLEAN
+        

@@ -1,0 +1,86 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.criteo.line_item_budget_override
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        partitionColumn: true
+        comment: "Id of the client"
+      - name: line_item_id
+        type: STRING
+        comment: "Identifier of the Line Item"
+      - name: budget_override_type
+        type: STRING
+        comment: "Monthly / Daily"
+      - name: override_start_date
+        type: STRING
+        comment: "YYYY-MM for Monthly, YYYY-MM-DD for Daily"
+      - name: override_duration
+        type: STRING
+        comment: "Duration, e.g. 1M or 8D"
+      - name: override_max_spend
+        type: DECIMAL(19,2)
+        comment: "Max spend during the override period"
+      - name: override_status
+        type: STRING
+        comment: "Status (e.g., Active, Expired)"
+      - name: feed_date
+        type: DATE
+        comment: "Feed ingestion date"
+  - id: 2
+    tableName: client_catalog.criteo.line_items_summary_hourly_report_14d
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        partitionColumn: true
+        comment: "Id of the client"
+      - name: campaign_name
+        type: STRING
+        comment: "Campaign name"
+      - name: line_item_name
+        type: STRING
+        comment: "Line item name"
+      - name: report_date
+        type: DATE
+        comment: "Metric date (YYYY-MM-DD)"
+      - name: hour
+        type: BIGINT
+        comment: "Hour of day (0-23)"
+      - name: impressions
+        type: BIGINT
+        comment: "Impressions"
+      - name: clicks
+        type: BIGINT
+        comment: "Clicks"
+      - name: attributed_orders
+        type: BIGINT
+        comment: "Attributed orders"
+      - name: attributed_units
+        type: BIGINT
+        comment: "Attributed units"
+      - name: attributed_sales
+        type: DECIMAL(18,2)
+        comment: "Attributed sales amount"
+      - name: spend
+        type: DECIMAL(18,2)
+        comment: "Ad spend amount"
+      - name: video_views
+        type: BIGINT
+        comment: "Video views"
+      - name: new_to_brand_attributed_sales
+        type: DECIMAL(18,2)
+        comment: "NTB attributed sales"
+      - name: new_to_brand_attributed_units
+        type: BIGINT
+        comment: "NTB attributed units"
+      - name: unique_visitors
+        type: BIGINT
+        comment: "Unique visitors"
+      - name: feed_date
+        type: DATE
+        comment: "Feed ingestion date"

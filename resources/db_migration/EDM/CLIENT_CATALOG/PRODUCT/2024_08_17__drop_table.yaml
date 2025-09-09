@@ -1,0 +1,6 @@
+DDLType:   drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_metrics
+  - id: 1
+    tableName: client_catalog.edm.product_metadata

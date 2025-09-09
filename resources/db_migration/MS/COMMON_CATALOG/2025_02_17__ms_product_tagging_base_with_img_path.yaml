@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 2
+    tableName: common_catalog.sku_tagging.ms_product_tagging_base_with_img_path
+    alterationType: add_column
+    column:
+      name: CLIENT_NAME
+      type: STRING

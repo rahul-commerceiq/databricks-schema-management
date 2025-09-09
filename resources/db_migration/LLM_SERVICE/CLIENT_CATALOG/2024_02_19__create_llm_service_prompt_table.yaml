@@ -1,0 +1,23 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.llm_service.prompts
+    tableMetaData:
+      team: "LLM_SERVICE"
+    columns:
+      - name: client_id
+        type: INT
+        nullable: false
+        comment: "client id"
+      - name: prompt_id
+        type: INT
+        nullable: false
+        comment: "prompt id"
+      - name: prompt
+        type: string
+        nullable: false
+        comment: "Instruction used to prompt LLMs"
+      - name: business_context
+        type: string
+        nullable: true
+        comment: "Additional business context to prompt LLMs"

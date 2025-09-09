@@ -1,0 +1,355 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: "client_catalog.criteo_ds.gbo_poc_criteo_spending_gap"
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(2, 0)
+        comment: "Unique identifier for the retailer (2-digit code)"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Unique identifier for the client"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Date the data was ingested"
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: "Name of the first-level segmentation dimension"
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: "Key of the first-level segmentation dimension"
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: "Value of the first-level segmentation dimension"
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: "Name of the second-level segmentation dimension"
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: "Value of the second-level segmentation dimension"
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: "Key of the second-level segmentation dimension"
+      - name: BUDGET_START_DATE
+        type: DATE
+        comment: "Start date of the planned budget"
+      - name: BUDGET_END_DATE
+        type: DATE
+        comment: "End date of the planned budget"
+      - name: PLANNED_BUDGET_DURATION
+        type: DECIMAL(18, 2)
+        comment: "Planned budget duration in days"
+      - name: TOTAL_SPEND_DURATION
+        type: DECIMAL(18, 2)
+        comment: "Total spend duration in days"
+      - name: BUDGET_UTILISATION_DURATION
+        type: DECIMAL(18, 2)
+        comment: "Utilization of budget over the duration in days"
+      - name: SPENDING_GAP
+        type: DECIMAL(18, 2)
+        comment: "Gap between planned and actual spend"
+      - name: SPENDING_GAP_TO_COVER_TODAY
+        type: DECIMAL(18, 2)
+        comment: "Spend needed to cover the gap"
+      - name: PLANNED_BUDGET_TODAY
+        type: DECIMAL(18, 2)
+        comment: "Planned budget allocated for  today"
+      - name: ADJUSTED_BUDGET_TODAY
+        type: DECIMAL(18, 2)
+        comment: "Adjusted budget for today after reallocation"
+      - name: SPENDING_GAP_LABEL
+        type: STRING
+        comment: "Descriptive label for the spending gap status"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional metadata in key-value format"
+
+  - id: 2
+    tableName: "client_catalog.criteo_ds.gbo_poc_criteo_campaign_metadata"
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Unique retailer identifier"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Unique client identifier"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account identifier for the campaign"
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: "Level 1 segmentation name"
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: "Level 1 segmentation value"
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: "Level 1 segmentation key"
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: "Level 2 segmentation name"
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: "Level 2 segmentation value"
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: "Level 2 segmentation key"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Unique identifier for the campaign"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Name of the campaign"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "Type of the campaign (e.g., Sponsored Products)"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Current status of the campaign"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line item identifier"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Name of the line item"
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: "Status of the line item"
+      - name: IS_AUTO_DAILY_PACING
+        type: BOOLEAN
+        comment: "Indicates if daily pacing is automated"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting type used in the campaign"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword type used for targeting"
+      - name: START_DATE
+        type: DATE
+        comment: "Start date of the campaign"
+      - name: END_DATE
+        type: DATE
+        comment: "End date of the campaign"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Date of reporting"
+      - name: NEW_CAMPAIGN_FLAG
+        type: STRING
+        comment: "Flag to indicate new campaign status"
+      - name: SPEND_EXPECTED
+        type: STRING
+        comment: "Expected spend (optional/freeform)"
+      - name: SPEND
+        type: DECIMAL(18, 2)
+        comment: "Actual spend"
+      - name: ATTRIBUTEDSALES
+        type: DECIMAL(18, 2)
+        comment: "Attributed sales from the campaign"
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: "Return on Ad Spend"
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: "Incremental Return on Ad Spend"
+      - name: IMPUTED_IROAS
+        type: DECIMAL(18, 2)
+        comment: "Estimated IROAS where data is missing"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Number of ad clicks"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Number of ad impressions"
+      - name: CAMPAIGN_POTENTIAL
+        type: DECIMAL(18, 2)
+        comment: "Estimated potential of the campaign"
+      - name: TOTAL_ASIN_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Total ASINs in campaign"
+      - name: ACTIVE_ASIN_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Number of active ASINs in campaign"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional metadata in key-value format"
+  - id: 3
+    tableName: "client_catalog.criteo_ds.gbo_poc_criteo_budget_change_actions"
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer ID"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account ID associated with action"
+      - name: DS_ACTION_UNIQUE_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique ID for this budget change action"
+      - name: PLAN_VERSION_ID
+        type: STRING
+        comment: "Identifier for plan version"
+      - name: STRATEGY_ID
+        type: STRING
+        comment: "Associated strategy ID"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Date the action was ingested"
+      - name: ACTION_REASON
+        type: STRING
+        comment: "Reason for the action"
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: "Level 1 segmentation name"
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: "Level 1 segmentation value"
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: "Level 1 segmentation key"
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: "Level 2 segmentation name"
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: "Level 2 segmentation value"
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: "Level 2 segmentation key"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign affected by this action"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign name"
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: "Type of budget entity"
+      - name: ENTITY_ID
+        type: STRING
+        comment: "Identifier of the budget entity"
+      - name: ENTITY_NAME
+        type: STRING
+        comment: "Name of the entity"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "Type of budget change action"
+      - name: PREVIOUS_VALUE
+        type: DECIMAL(18, 2)
+        comment: "Previous budget value"
+      - name: NEW_VALUE
+        type: DECIMAL(18, 2)
+        comment: "New budget value"
+      - name: METADATA
+        type: MAP<STRING, STRING>
+        comment: "Additional metadata"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Time of action creation"
+      - name: IS_AUTOMATED
+        type: BOOLEAN
+        comment: "Flag indicating whether action is automated"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional metadata"
+
+  - id: 4
+    tableName: "client_catalog.criteo_ds.gbo_poc_criteo_bid_change_actions"
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer ID"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account ID"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign ID"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Name of the campaign"
+      - name: DS_ACTION_UNIQUE_ID
+        type: STRING
+        comment: "Unique ID of bid change action"
+      - name: PLAN_VERSION_ID
+        type: STRING
+        comment: "Plan version ID"
+      - name: STRATEGY_ID
+        type: STRING
+        comment: "Strategy ID"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Date data was ingested"
+      - name: ACTION_REASON
+        type: STRING
+        comment: "Reason for the bid change"
+      - name: LEVEL1_NAME
+        type: STRING
+        comment: "Level 1 segmentation name"
+      - name: LEVEL1_VALUE
+        type: STRING
+        comment: "Level 1 segmentation value"
+      - name: LEVEL1_KEY
+        type: STRING
+        comment: "Level 1 segmentation key"
+      - name: LEVEL2_NAME
+        type: STRING
+        comment: "Level 2 segmentation name"
+      - name: LEVEL2_VALUE
+        type: STRING
+        comment: "Level 2 segmentation value"
+      - name: LEVEL2_KEY
+        type: STRING
+        comment: "Level 2 segmentation key"
+      - name: BUDGET_ENTITY_ID
+        type: STRING
+        comment: "Budget entity identifier"
+      - name: BUDGET_ENTITY_NAME
+        type: STRING
+        comment: "Name of the budget entity"
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: "Type of entity impacted"
+      - name: ENTITY_ID
+        type: STRING
+        comment: "Entity identifier"
+      - name: ENTITY_NAME
+        type: STRING
+        comment: "Entity name"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "Type of bid change"
+      - name: PREVIOUS_VALUE
+        type: DECIMAL(18, 2)
+        comment: "Previous bid value"
+      - name: NEW_VALUE
+        type: DECIMAL(18, 2)
+        comment: "New bid value"
+      - name: METADATA
+        type: MAP<STRING, STRING>
+        comment: "Additional metadata about the change"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Timestamp of when action was created"
+      - name: IS_AUTOMATED
+        type: BOOLEAN
+        comment: "Flag to denote if action was automated"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Any extra contextual info in key-value format"

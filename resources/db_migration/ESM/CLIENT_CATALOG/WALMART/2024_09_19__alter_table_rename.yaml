@@ -1,0 +1,500 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: sugg_order_dt
+      newName: suggested_order_date
+  - id: 2
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: store_nbr
+      newName: store_number
+  - id: 3
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: dc_nm
+      newName: dc_name
+  - id: 4
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: dc_nbr
+      newName: dc_number
+  - id: 5
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: order_place_dt
+      newName: order_place_date
+  - id: 6
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: sched_arvl_dt
+      newName: sched_arrival_date
+  - id: 7
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: store_nm
+      newName: store_name
+  - id: 8
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: brand_nm
+      newName: brand_name
+  - id: 9
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: item_order_eff_dt
+      newName: item_order_effective_date
+  - id: 10
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: item_status_cd
+      newName: item_status_code
+  - id: 11
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: wm_item_nbr
+      newName: walmart_item_number
+  - id: 12
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: wm_upc_nbr
+      newName: walmart_upc_number
+  - id: 13
+    tableName: client_catalog.walmart.luminate_order_forecast
+    alterationType: rename_column
+    column:
+      name: region_nm
+      newName: region_name
+  - id: 14
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: ord_wk_end_date
+      newName: order_week_end_date
+  - id: 15
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: total_receipt_units_planned_open
+      newName: total_receipt_units
+  - id: 16
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: total_receipt_cost_planned_open
+      newName: total_receipt_cost
+  - id: 17
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: total_dc_oh_units
+      newName: total_dc_on_hand_units
+  - id: 18
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: total_dc_oh_cost
+      newName: total_dc_on_hand_cost
+  - id: 19
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: initial_store_oh_units
+      newName: initial_store_on_hand_units
+  - id: 20
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: initial_store_oh_cost
+      newName: initial_store_on_hand_cost
+  - id: 21
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: vop
+      newName: vendor_order_point
+  - id: 22
+    tableName: client_catalog.target.pol_purchase_plan
+    alterationType: rename_column
+    column:
+      name: vcp
+      newName: vendor_case_pack
+  - id: 23
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_dollar_per_location
+      newName: avg_inventory_dollar_per_location
+  - id: 24
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_dollar_per_location_ly
+      newName: avg_inventory_dollar_per_location_last_year
+  - id: 25
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_avg_retail_dollar
+      newName: avg_inventory_avg_retail_dollar
+  - id: 26
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_avg_retl_amt
+      newName: avg_inventory_avg_retail_amount
+  - id: 27
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_qty
+      newName: avg_inventory_quantity
+  - id: 28
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_units_per_location
+      newName: avg_inventory_units_per_location
+  - id: 29
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_units_per_location_ly
+      newName: avg_inventory_units_per_location_last_year
+  - id: 30
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_sell_price_percent_chg
+      newName: avg_sell_price_percent_change
+  - id: 31
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_sell_price_ly
+      newName: avg_sell_price_last_year
+  - id: 32
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_dollar
+      newName: avg_weekly_inventory_dollar
+  - id: 33
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_dollar_percent_chg
+      newName: avg_weekly_inventory_dollar_percent_change
+  - id: 34
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_dollar_ly
+      newName: avg_weekly_inventory_dollar_last_year
+  - id: 35
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_units
+      newName: avg_weekly_inventory_units
+  - id: 36
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_units_ly
+      newName: avg_weekly_inventory_units_last_year
+  - id: 37
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_sales_dollar_ly
+      newName: avg_weekly_sales_dollar_last_year
+  - id: 38
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_sales_units_ly
+      newName: avg_weekly_sales_units_last_year
+  - id: 39
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_dollar
+      newName: ending_on_hand_dollar
+  - id: 40
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_dollar_ly
+      newName: ending_on_hand_dollar_last_year
+  - id: 41
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_cost_dollar
+      newName: ending_on_hand_cost_dollar
+  - id: 42
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_cost_dollar_ly
+      newName: ending_on_hand_cost_dollar_ly
+  - id: 43
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_units
+      newName: ending_on_hand_units
+  - id: 44
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_units_percent_chg_to_ly
+      newName: ending_on_hand_units_percent_change_to_last_year
+  - id: 45
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: eoh_units_ly
+      newName: ending_on_hand_units_last_year
+  - id: 46
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: gross_margin_percent_ly
+      newName: gross_margin_percent_last_year
+  - id: 47
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: instock_percent_chg
+      newName: instock_percent_change
+  - id: 48
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: instock_percent_ly
+      newName: instock_percent_last_year
+  - id: 49
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: oos_percent_ly
+      newName: oos_percent_last_year
+  - id: 50
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: net_demand_dollar_ly
+      newName: net_demand_dollar_last_year
+  - id: 51
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: return_dollar_guest_returns_ly
+      newName: return_dollar_guest_returns_last_year
+  - id: 52
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: return_units_guest_returns_ly
+      newName: return_units_guest_returns_last_year
+  - id: 53
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sales_dollar_percent_chg
+      newName: sales_dollar_percent_change
+  - id: 54
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sales_dollar_chg
+      newName: sales_dollar_change
+  - id: 55
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sales_dollar_ly
+      newName: sales_dollar_last_year
+  - id: 56
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sales_units_percent_chg
+      newName: sales_units_percent_change
+  - id: 57
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sales_units_chg
+      newName: sales_units_change
+  - id: 58
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sales_units_ly
+      newName: sales_units_last_year
+  - id: 59
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: ship_oos_percent_ly
+      newName: ship_oos_percent_last_year
+  - id: 60
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: store_eoh_dollar
+      newName: store_ending_on_hand_dollar
+  - id: 61
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: store_eoh_dollar_ly
+      newName: store_ending_on_hand_dollar_last_year
+  - id: 62
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: store_eoh_units
+      newName: store_ending_on_hand_units
+  - id: 63
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: store_eoh_units_ly
+      newName: store_ending_on_hand_units_last_year
+  - id: 64
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: weeks_of_supply_units_ly
+      newName: weeks_of_supply_units_last_year
+  - id: 65
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: demand_dollar_ly
+      newName: demand_dollar_last_year
+  - id: 66
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: net_demand_units_ly
+      newName: net_demand_units_last_year
+  - id: 67
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_cost_dollar
+      newName: avg_weekly_inventory_cost_dollar
+  - id: 68
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_weekly_inv_cost_dollar_ly
+      newName: avg_weekly_inventory_cost_dollar_last_year
+  - id: 69
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: avg_inv_qty_ly
+      newName: avg_inventory_quantity_last_year
+  - id: 70
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: gross_margin_dollar_ly
+      newName: gross_margin_dollar_last_year
+  - id: 71
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sell_through_percent_dollar_ly
+      newName: sell_through_percent_dollar_last_year
+  - id: 72
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: sell_through_percent_units_ly
+      newName: sell_through_percent_units_last_year
+  - id: 73
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_cost_dollar_ly
+      newName: vendor_receipt_cost_dollar_last_year
+  - id: 74
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_retail_dollar_ly
+      newName: vendor_receipt_retail_dollar_last_year
+  - id: 75
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: vendor_receipt_units_ly
+      newName: vendor_receipt_units_last_year
+  - id: 76
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: boh_units
+      newName: beginning_on_hand_units
+  - id: 77
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: boh_units_ly
+      newName: beginning_on_hand_units_last_year
+  - id: 78
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: week_of_supply_dollar_ly
+      newName: week_of_supply_dollar_last_year
+  - id: 79
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: modern_op_units
+      newName: modern_po_units
+  - id: 80
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: modern_op_cost_dollar
+      newName: modern_po_cost_dollar
+  - id: 81
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: modern_op_retail_dollar
+      newName: modern_po_retail_dollar
+  - id: 82
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: online_fulfilled_penetration_digital_penetration
+      newName: online_fulfilled_digital_penetration
+  - id: 83
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: rename_column
+    column:
+      name: online_originated_penetration_digital_penetration
+      newName: online_originated_digital_penetration

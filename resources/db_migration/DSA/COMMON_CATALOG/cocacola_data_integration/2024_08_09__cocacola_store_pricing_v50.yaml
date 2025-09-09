@@ -1,0 +1,61 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.cocacola_data_integration.cocacola_store_pricing_v50
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "date"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: store_id
+        type: STRING
+        comment: "store_id"
+      - name: retailer_product_id
+        type: STRING
+        comment: "retailer_product_id"
+      - name: retailer_group_id
+        type: STRING
+        comment: "retailer_group_id"
+      - name: promotion_text
+        type: STRING
+        comment: "promotion_text"
+      - name: promotion_type
+        type: STRING
+        comment: "promotion_type"
+      - name: promotion_price
+        type: DOUBLE
+        comment: "promotion_price"
+      - name: out_of_stock
+        type: BOOLEAN
+        comment: "out_of_stock"
+      - name: price
+        type: DOUBLE
+        comment: "price"
+      - name: price_per_unit
+        type: DOUBLE
+        comment: "price_per_unit"
+      - name: per_unit
+        type: STRING
+        comment: "per_unit"
+      - name: net_quantity
+        type: DOUBLE
+        comment: "net_quantity"
+      - name: currency
+        type: STRING
+        comment: "currency"
+      - name: original_price
+        type: DOUBLE
+        comment: "original_price"
+      - name: seller_name
+        type: STRING
+        comment: "seller_name"
+      - name: seller_type
+        type: STRING
+        comment: "seller_type"
+      - name: row_num
+        type: INT
+        comment: "row_num"

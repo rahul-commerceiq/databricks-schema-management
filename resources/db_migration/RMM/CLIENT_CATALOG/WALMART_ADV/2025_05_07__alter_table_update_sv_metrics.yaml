@@ -1,0 +1,20 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_adv.video_keyword_report_14days
+    alterationType: add_column
+    column:
+      name: VIDEO_IMPRESSIONS
+      type: DECIMAL(38, 0)
+  - id: 2
+    tableName: client_catalog.walmart_adv.video_keyword_report_14days
+    alterationType: add_column
+    column:
+      name: KEYWORD_ID
+      type: DECIMAL(38, 0)
+  - id: 3
+    tableName: client_catalog.walmart_adv.video_campaign_report_14days
+    alterationType: add_column
+    column:
+      name: VIDEO_IMPRESSIONS
+      type: DECIMAL(38, 0)

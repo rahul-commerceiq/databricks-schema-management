@@ -1,0 +1,45 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.search_term_category_classification
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: search_term
+        type: STRING
+        addNotNullConstraint: true
+        comment: "search term"
+      - name: category_1_alias
+        type: STRING
+        comment: "best category"
+      - name: category_1_uuid
+        type: STRING
+        comment: "best category UUID"
+      - name: category_1_taxonomy_level
+        type: STRING
+        comment: "Taxonomy Level of best category"
+      - name: category_2_alias
+        type: STRING
+        comment: "second-best category"
+      - name: category_2_uuid
+        type: STRING
+        comment: "second-best category UUID"
+      - name: category_2_taxonomy_level
+        type: STRING
+        comment: "Taxonomy Level of second-best category"
+      - name: category_3_alias
+        type: STRING
+        comment: "third-best category"
+      - name: category_3_uuid
+        type: STRING
+        comment: "third-best category UUID"
+      - name: category_3_taxonomy_level
+        type: STRING
+        comment: "Taxonomy Level of third-best category"
+      - name: last_updated_date
+        type: TIMESTAMP
+        comment: "pipeline run timestamp"
+      - name: is_valid
+        type: STRING
+        addNotNullConstraint: true
+        comment: "validation column"

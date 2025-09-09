@@ -1,0 +1,127 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.pol_purchase_orders
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: create_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Record creation date"
+      - name: po_number
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Purchase Order number"
+      - name: department
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Target merchandising department"
+      - name: dpci
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Department-Class-Item identifier"
+      - name: tcin
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Target.com Item Number"
+      - name: upc
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Universal Product Code / barcode"
+      - name: item_description
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Item description"
+      - name: manufacturer_style
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Manufacturer style number"
+      - name: vendor_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Target vendor ID/number"
+      - name: vendor_name
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Vendor name"
+      - name: vendor_order_point
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Vendor-defined order point or reorder trigger"
+      - name: import_flag
+        type: BOOLEAN
+        addNotNullConstraint: false
+        comment: "Indicates the PO/item is imported"
+      - name: canceled_flag
+        type: BOOLEAN
+        addNotNullConstraint: false
+        comment: "Indicates the PO or line is canceled"
+      - name: original_quantity
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Original ordered quantity (units)"
+      - name: revised_quantity
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Revised ordered quantity (units)"
+      - name: vcp_quantity
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Vendor Confirmed Projection quantity"
+      - name: ssp_quantity
+        type: INTEGER
+        addNotNullConstraint: false
+        comment: "Supply/Ship Plan quantity (units)"
+      - name: original_cost_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Original unit cost in dollars"
+      - name: revised_cost_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Revised unit cost in dollars"
+      - name: original_retail_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Original unit retail in dollars"
+      - name: revised_retail_dollar
+        type: DECIMAL(32,4)
+        addNotNullConstraint: false
+        comment: "Revised unit retail in dollars"
+      - name: original_ship_begin_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Original ship window start date"
+      - name: original_ship_end_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Original ship window end date"
+      - name: rev_ship_begin_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Revised ship window start date"
+      - name: rev_ship_end_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Revised ship window end date"
+      - name: original_eta
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Original Estimated Time of Arrival"
+      - name: revised_eta
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Revised Estimated Time of Arrival"
+      - name: orginal_projected_dc_availability_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Original projected DC availability date"
+      - name: revised_projected_dc_availability_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "Revised projected DC availability date"
+      - name: tlo_reference_id
+        type: STRING
+        addNotNullConstraint: false
+        comment: "TLO (third-party logistics) reference identifier"

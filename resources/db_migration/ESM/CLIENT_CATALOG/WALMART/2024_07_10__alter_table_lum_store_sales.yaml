@@ -1,0 +1,15 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: vendor_pack_quantity
+      type: INTEGER
+  - id: 2
+    tableName: client_catalog.walmart.luminate_store_sales_inventory
+    alterationType: add_column
+    column:
+      name: vendor_pack_cost_amount
+      type: DECIMAL(32,4)
+  

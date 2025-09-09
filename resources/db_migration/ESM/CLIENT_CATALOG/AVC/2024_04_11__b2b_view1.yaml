@@ -1,0 +1,280 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.avc.business_sales_diagnostic_report_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      ASIN,
+      ORDERED_REVENUE,
+      SHIPPED_REVENUE,
+      SHIPPED_COGS,
+      ORDERED_UNITS,
+      SHIPPED_UNITS,
+      FEED_DATE,
+      CREATION_TIME,
+      CUSTOMER_RETURNS
+      from
+      (
+      select
+      absdr.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, absdr.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by absdr.asin,
+      absdr.feed_date,
+      absdr.creation_time
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.avc.business_sales_diagnostic_report absdr
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on absdr.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      );
+  - id: 2
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.purchase_orders_history_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      PO,
+      VENDOR,
+      ORDER_URL,
+      ORDERED_ON,
+      SHIP_TO_LOCATION,
+      SHIP_WINDOW_START,
+      SHIP_WINDOW_END,
+      TOTAL_CASES,
+      TOTAL_COST,
+      CURRENCY,
+      YEAR,
+      creation_date,
+      PO_TYPE,
+      MONTH
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.po,
+      sdd.po_type,
+      sdd.ORDERED_ON
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.aramus.purchase_orders_history sdd
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      )
+  - id: 3
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.shipment_tracker_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      ASN,
+      SHIPMENT_ID,
+      CARRIER_SCAC,
+      SHIP_MODE,
+      SHIPMENT_STATUS,
+      ESTIMATED_DELIVERY_DATE,
+      CARRIER_TRACKING_NUMBER,
+      REFERENCE_ID,
+      creation_date,
+      AVC_UI_SHIPMENT_STATUS,
+      POIDS,
+      ESTIMATED_DELIVERY_DATE_TIMESTAMP
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.asn,
+      sdd.shipment_id,
+      sdd.creation_date
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.aramus.shipment_tracker sdd
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      );
+  - id: 4
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.purchase_orders_sku_level_details_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      PO,
+      MODEL_NUMBER,
+      ASIN,
+      VENDOR_EXTERNAL_ID,
+      TITLE,
+      EXPECTED_SHIP_DATE,
+      SHIP_DATE,
+      CASE_SIZE,
+      SUBMITTED_CASES,
+      ACCEPTED_CASES,
+      EXPECTED_CASES,
+      RECIEVED_CASES,
+      OUTSTANDING_CASES,
+      CASE_COST,
+      TOTAL_COST,
+      CASE_COST_CURRENCY,
+      TOTAL_COST_CURRENCY,
+      EXTERNAL_ID,
+      IS_BACKORDERED,
+      CREATION_DATE,
+      PO_TYPE
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.asin,
+      sdd.po,
+      sdd.po_type,
+      sdd.creation_date
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      client_catalog.aramus.purchase_orders_sku_level_details sdd
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      );
+  - id: 5
+    viewStatement:
+      create or replace view client_view_catalog.aramus_derived.sales_with_account_type_view as (
+      SELECT
+      DISTINCT *
+      FROM
+      (
+      SELECT
+      adswat.ASIN,
+      adswat.CLIENTDETAILSID,
+      adswat.ASIN_NAME,
+      adswat.PARENT_ASIN,
+      adswat.COLOR,
+      adswat.CATEGORY,
+      adswat.SUBCATEGORY,
+      adswat.ACCOUNT_TYPE,
+      adswat.BRAND,
+      adswat.ORDERED_UNITS,
+      adswat.INVENTORY_OWNERSHIP,
+      adswat.ID_TYPE,
+      adswat.EXTERNAL_ID,
+      adswat.PRODUCT_GROUP,
+      adswat.RELEASED,
+      adswat.FREE_REPLACEMENTS,
+      adswat.UNITS_AT_AMAZON,
+      adswat.SELLABLE_ON_HAND_COST,
+      adswat.UNSELLABLE_UNITS_AT_AMAZON,
+      adswat.UNSELLABLE_ON_HAND_COST,
+      adswat.VENDOR_UNITS_RECEIVED,
+      adswat.OPEN_PO_QTY,
+      adswat.CUSTOMER_RETURNS,
+      adswat.MODEL_NUMBER,
+      adswat.CATALOG_NUMBER,
+      adswat.REPLENISHMENT_CODE,
+      adswat.BRAND_CODE,
+      adswat.CURRENCY,
+      adswat.CUSTOMER_ORDERS,
+      adswat.UNFILLED_CUSTOMER_ORDERS,
+      adswat.INVENTORY_TURNS,
+      adswat.SELL_THROUGH_RATE,
+      adswat.STYLE_NUMBER,
+      adswat.COLOR_COUNT,
+      adswat.ORDERED_PRODUCT_SALES,
+      adswat.NON_BACKFILLED_UNITS_SHIPPED,
+      adswat.NON_BACKFILLED_SHIPPED_COGS,
+      adswat.NON_BACKFILLED_UNIT_COGS,
+      adswat.EAN,
+      adswat.ISBN13,
+      adswat.UPC,
+      adswat.MODEL_STYLE,
+      adswat.ORDERED_REVENUE,
+      adswat.ORDERED_REVENUE_PERCENT_OF_TOTAL,
+      adswat.ORDERED_REVENUE_PRIOR_PERIOD_PERCENT_CHANGE,
+      adswat.ORDERED_REVENUE_PRIOR_YEAR_PERCENT_CHANGE,
+      adswat.ORDERED_UNITS_PERCENT_OF_TOTAL,
+      adswat.ORDERED_UNITS_PRIOR_PERIOD_PERCENT_CHANGE,
+      adswat.ORDERED_UNITS_PRIOR_YEAR_PERCENT_CHANGE,
+      adswat.SUB_CATEGORY_RANK,
+      adswat.SUB_CATEGORY_BETTER_WORSE,
+      adswat.AVERAGE_SELLING_PRICE_ORDERED_UNITS,
+      adswat.AVERAGE_SELLING_PRICE_PRIOR_PERIOD_PERCENT_CHANGE,
+      adswat.GLANCEVIEWS_PRIOR_PERIOD_PERCENT_CHANGE,
+      adswat.GLANCEVIEWS_PRIOR_YEAR_PERCENT_CHANGE,
+      adswat.REP_OOS,
+      adswat.REP_OOS_PERCENT_OF_TOTAL,
+      adswat.REP_OOS_PRIOR_PERIOD_PERCENT_CHANGE,
+      adswat.LOSTBUYBOX,
+      adswat.AUTHOR,
+      adswat.BINDING,
+      adswat.APPAREL_SIZE,
+      adswat.APPAREL_SIZE_WIDTH,
+      adswat.FEED_DATE,
+      adswat.CREATION_DATE,
+      adswat.SALES_DIAGNOSTIC_DETAILS_FEED_DATE,
+      adswat.SALES_DIAGNOSTIC_DETAILS_CREATION_DATES,
+      adswat.UNITS_SHIPPED,
+      adswat.SHIPPED_COGS,
+      adswat.UNIT_COGS,
+      COALESCE(acpcm.PARENT_CLIENT_ID, adswat.CLIENT_ID) as CLIENT_ID,
+      ACPCM.PRIORITY,
+      ROW_NUMBER() OVER (
+      PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, adswat.CLIENT_ID), adswat.ASIN,
+      adswat.FEED_DATE
+      ORDER BY
+      ACPCM.PRIORITY
+      ) AS ROW_NUMBER
+      FROM
+      client_catalog.aramus_derived.sales_with_account_type  adswat
+      LEFT JOIN client_catalog.ARAMUS.AVC_CLIENT_PARENT_CHILD_MAPPING ACPCM ON adswat.client_id = ACPCM.CHILD_CLIENT_ID
+      )
+      WHERE
+      ROW_NUMBER = 1)
+      ;

@@ -1,0 +1,109 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.perf_vs_plan_walmart_campaigns_keyword_workbench_udf(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        CLIENT_ID DECIMAL(38,0),
+        ADVERTISER_ID DECIMAL(38,0),
+        ADVERTISER_NAME STRING,
+        CAMPAIGN_ID DECIMAL(38,0),
+        CAMPAIGN_NAME STRING,
+        CAMPAIGN_TYPE STRING,
+        AD_GROUP_ID DECIMAL(38,0),
+        ADGROUP_NAME STRING,
+        KEYWORD_TEXT STRING,
+        KEYWORD_ID DECIMAL(38,0),
+        KEYWORD_TYPE STRING,
+        MATCH_TYPE STRING,
+        TARGETING_TYPE STRING,
+        BID DECIMAL(38,4),
+        STATE STRING,
+        STATUS STRING,
+        CAMPAIGN_STATUS STRING,
+        ADGROUP_STATUS STRING,
+        REPORT_DATE	DATE,
+        IMPRESSIONS DECIMAL(38,0),
+        CLICKS DECIMAL(38,0),
+        AD_SPEND DECIMAL(38,4),
+        TOTAL_ATTRIBUTED_SALES DECIMAL(38,4),
+        UNITS_SOLD DECIMAL(38,0),
+        ATTRIBUTED_DIRECT_VIEW_SALES DECIMAL(38,4),
+        ATTRIBUTED_BRAND_VIEW_SALES DECIMAL(38,4),
+        ATTRIBUTED_DIRECT_CLICK_SALES DECIMAL(38,4),
+        ATTRIBUTED_RELATED_CLICK_SALES DECIMAL(38,4),
+        ATTRIBUTED_BRAND_CLICK_SALES DECIMAL(38,4),
+        ORGANIC_PAGE_1_COUNT DECIMAL(38,4),
+        TOTAL_ORGANIC_PAGE_1_COUNT DECIMAL(38,4),
+        SB_PAGE_1_COUNT DECIMAL(38,4),
+        TOTAL_SB_PAGE_1_COUNT DECIMAL(38,4),
+        SP_PAGE_1_COUNT DECIMAL(38,4),
+        TOTAL_SP_PAGE_1_COUNT DECIMAL(38,4),
+        MONTH STRING,
+        MONTH_NUMBER DECIMAL(2,0),
+        WEEK_NUMBER DECIMAL(2,0),
+        WEEK STRING,
+        INCREMENTAL_FRACTION DECIMAL(18,2),
+        BUDGET_TYPE STRING,
+        ATTRIBUTED_ORDERS DECIMAL(38,0),
+        ADVERTISED_SKU_UNITS DECIMAL(38,0),
+        OTHER_SKU_UNITS DECIMAL(38,0),
+        ADVERTISED_SKU_SALES DECIMAL(38,0),
+        OTHER_SKU_SALES DECIMAL(38,4),
+        NTB_ORDERS DECIMAL(38,0),
+        NTB_UNITS DECIMAL(38,0),
+        NTB_REVENUE DECIMAL(38,4),
+        CONVERSION_RATE DECIMAL(38,4),
+        instore_advertised_sales_14days DECIMAL(38,4),
+        instore_attributed_sales_14days DECIMAL(38,4),
+        instore_orders_14days DECIMAL(38,4),
+        instore_other_sales_14days DECIMAL(38,4),
+        instore_units_sold_14days DECIMAL(38,4),
+        viewable_impressions DECIMAL(38,0),
+        video_first_quartile_views DECIMAL(38,0),
+        video_midpoint_views DECIMAL(38,0),
+        video_third_quartile_views DECIMAL(38,0),
+        video_complete_views DECIMAL(38,0),
+        video_unmutes DECIMAL(38,0),
+        video_5second_views DECIMAL(38,0),
+        ONLINE_ATTRIBUTED_SALES DECIMAL(38,4),
+        ONLINE_UNITS_SOLD DECIMAL(38,0),
+        ONLINE_ATTRIBUTED_ORDERS DECIMAL(38,0),
+        ONLINE_OTHER_SKU_SALES DECIMAL(38,4),
+        ONLINE_ADVERTISED_SKU_SALES DECIMAL(38,0),
+        content_score_benchmark DECIMAL(32,4),
+        dsh_benchmark DECIMAL(32,4),
+        availability_benchmark DECIMAL(32,4),
+        reviews_ratings_benchmark DECIMAL(32,4),
+        sov_benchmark DECIMAL(32,4),
+        roas_benchmark DECIMAL(32,4),
+        iroas_benchmark DECIMAL(32,4)
+      )
+      RETURN 
+      WITH walmart_campaigns_keyword_workbench AS (
+      SELECT
+      *
+      FROM
+      client_view_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+      ),
+      benchmark AS (
+      select
+      *
+      from
+      client_view_catalog.omni.product_metrics_benchmark
+      )
+      SELECT
+      pm.*,
+      bm.content_score_benchmark,
+      bm.dsh_benchmark,
+      bm.availability_benchmark,
+      bm.reviews_ratings_benchmark,
+      bm.sov_benchmark,
+      bm.roas_benchmark,
+      bm.iroas_benchmark
+      FROM
+      walmart_campaigns_keyword_workbench pm
+      LEFT JOIN benchmark bm ON bm.client_id = pm.client_id
+      AND bm.retailer_id = 38;

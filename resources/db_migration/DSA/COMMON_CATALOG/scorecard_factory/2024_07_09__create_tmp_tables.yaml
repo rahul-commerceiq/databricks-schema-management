@@ -1,0 +1,83 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.scorecard_factory.tmp_assortment
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: client_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: gtin_zero_padded
+        type: STRING
+        comment: "14 characters long zero padded gtin"
+      - name: gtin
+        type: STRING
+        comment: "Unique identifier for the productId for a particular retailer"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: assortment
+        type: STRING
+        comment: "Name of the assortment"
+  - id: 2
+    tableName: common_catalog.scorecard_factory.tmp_manual_scores
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: measure
+        type: STRING
+        comment: "Name of measure"
+      - name: client_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: score
+        type: FLOAT
+        comment: "score"
+      - name: maximum_score
+        type: INTEGER
+        comment: "Maximum possible score"
+      - name: retailer
+        type: STRING
+        comment: "Name of retailer"
+      - name: brand
+        type: STRING
+        comment: "Name of brand"
+      - name: id
+        type: INTEGER
+        comment: "id"
+      - name: product_name
+        type: STRING
+        comment: "product name"
+      - name: sku_group
+        type: STRING
+        comment: "Specifies the sku_group"
+      - name: journey
+        type: STRING
+        comment: "Specifies the journey"
+      - name: date
+        type: DATE
+        comment: "date"
+  - id: 3
+    tableName: common_catalog.scorecard_factory.tmp_retailer_shelfs
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: client_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: category
+        type: STRING
+        comment: "category"
+      - name: brand
+        type: STRING
+        comment: "brand"
+      - name: retailer
+        type: STRING
+        comment: "Name of the retailer"
+      - name: shelf
+        type: STRING
+        comment: "shelf"

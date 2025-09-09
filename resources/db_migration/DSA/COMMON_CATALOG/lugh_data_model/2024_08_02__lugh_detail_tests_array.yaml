@@ -1,0 +1,50 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW common_catalog.lugh_data_model.lugh_detail AS 
+        SELECT
+          s.timestamp AS gather_timestamp,
+          DATE(s.timestamp) AS gather_date,
+          s.extract.name AS extract_product_name,
+          s.extract.description AS extract_description,
+          s.extract.productNo AS extract_product_id,
+          s.extract.groupId AS extract_group_id,
+          s.extract.imageURL AS extract_imageURL,
+          s.extract.bulletPoints AS extract_bullet_points,
+          s.extract.video AS extract_video,
+          s.extract.outOfStock AS extract_out_of_stock,
+          s.extract.sellerType AS seller_type,
+          s.extract.hasRichContent AS extract_has_rich_content,
+          s.extract.subscription AS extract_subscription,
+          s.metadata.journey AS metadata_journey,
+          s.metadata.retailer AS metadata_retailer,
+          s.compliance.compliance AS compliance_score,
+          s.compliance.fields.imageURL AS image_test,
+          s.compliance.fields.description AS description_test,
+          (
+            select max(c.value) from lateral view explode(s.compliance.tests) as c where c.name  = 'preferredProductImage'
+          ) AS compliance_preferred_product_image,
+          (
+            select max(c.value) from lateral view explode(s.compliance.tests) as c where c.name  = 'preferredProductName'
+        
+          ) AS compliance_preferred_product_name,
+          (
+            select max(c.value) from lateral view explode(s.compliance.tests) as c where c.name  = 'instructionsNotEmpty'
+        
+          ) AS compliance_instructions_not_empty,
+          (
+            select max(c.value) from lateral view explode(s.compliance.tests) as c where c.name  = 'ingredientsNotEmpty'
+        
+          ) AS compliance_ingredients_not_empty,
+          s.feedback.commentCount AS feedback_comment_count,
+          s.feedback.avgRating AS feedback_avg_rating
+        FROM
+          common_catalog.efundamentals.sku_detail_v2 AS s
+        WHERE
+          (
+            s.duplicate IS NULL
+            OR s.duplicate = FALSE
+          )
+        and s.timestamp_date > current_date() -360
+        and s.timestamp_date <= current_date()

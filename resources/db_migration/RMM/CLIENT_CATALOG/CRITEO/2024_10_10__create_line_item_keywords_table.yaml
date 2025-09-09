@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.criteo.line_item_keywords
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: LINE_ITEM_ID
+        type: DECIMAL(38, 0)
+        comment: 'Line Item Id'
+      - name: KEYWORDS
+        type: string
+        comment: 'Keywords'
+      - name: REVIEW_STATE
+        type: string
+        comment: 'Review State'
+      - name: MATCH_TYPE
+        type: string
+        comment: 'Match Type'
+      - name: BID
+        type: DECIMAL(38, 4)
+        comment: 'Bid'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Timestamp when the record was created'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Date of the report'
+      - name: INPUT_KEYWORDS
+        type: VARIANT
+        comment: 'Input Keywords'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: 'Updated At'
+
+
+

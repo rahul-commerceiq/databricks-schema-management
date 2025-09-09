@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.vault_iq.c3_ds_run_config
+    alterationType: rename_column
+    column:
+      name: start_date
+      newName: pvp_start_date

@@ -1,0 +1,176 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+        CREATE or replace function client_catalog.walmart_cubes.budget_planner_dashboard_udf(c_id decimal(38, 0)) RETURNS TABLE (
+        CLIENT_ID int,
+        FEED_DATE Date,
+        ADVERTISER_ID String,
+        ADVERTISER_NAME String,
+        PLANNED_BUDGET decimal(38,10),
+        ACTUAL_SPEND decimal(38,12),
+        MONTH String,
+        MONTH_NUMBER int,
+        YEAR int,
+        WEEK_NUMBER int,
+        WEEK String,
+        MAX_REPORT_DATE date,
+        PLANNED_BUDGET_TILL_DATE decimal(38,10))
+        Return SELECT
+        *
+        FROM
+          (
+            SELECT
+              *
+            FROM
+              (
+                SELECT
+                  T1.CLIENT_ID :: INTEGER AS CLIENT_ID,
+                  FEED_DATE,
+                  T1.ADVERTISER_ID,
+                  D.ADVERTISER_NAME,
+                  PLANNED_BUDGET,
+                  CASE
+                    WHEN FEED_DATE > MAX_REPORT_DATE THEN NULL
+                    ELSE ACTUAL_SPEND
+                  END AS ACTUAL_SPEND,
+                  MONTH,
+                  MONTH_NUMBER,
+                  YEAR,
+                  WEEK_NUMBER,
+                  WEEK,
+                  MAX_REPORT_DATE,
+                  PLANNED_BUDGET_TILL_DATE
+                FROM
+                  (
+                    SELECT
+                      DISTINCT COALESCE(A.CLIENT_ID, B.CLIENT_ID) AS CLIENT_ID,
+                      TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) AS FEED_DATE,
+                      COALESCE(A.ADVERTISER_ID, B.ADVERTISER_ID) :: INTEGER AS ADVERTISER_ID,
+                      A.DAILY_BUDGET AS PLANNED_BUDGET,
+                      B.ACTUAL_SPEND,
+                      date_format(
+                        DATEADD(
+                          DAY,
+                          -(
+                            DAYOFMONTH(
+                              TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) :: DATE
+                            ) -1
+                          ),
+                          TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                        ) :: DATE,
+                        'MM/dd/yyyy'
+                      ):: string AS MONTH,
+                      MONTH(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                      ) AS MONTH_NUMBER,
+                      YEAR(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                      ) AS YEAR,
+                      NULL AS PCOGS,
+                      WEEKOFYEAR(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                      ) AS WEEK_NUMBER,
+                      date_format(
+                        MIN(
+                          TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                        ) OVER (PARTITION BY WEEKOFYEAR(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                      ), YEAR(
+                        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                      )),
+                        'MM/dd/yyyy'
+                      ):: string AS WEEK,
+                      C.MAX_REPORT_DATE,
+                      CASE
+                        WHEN TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) > C.MAX_REPORT_DATE THEN NULL
+                        ELSE A.DAILY_BUDGET
+                      END AS PLANNED_BUDGET_TILL_DATE
+                    FROM
+                      (
+                        SELECT
+                          *
+                        FROM
+                          (
+                            (
+                              SELECT
+                                CLIENT_ID,
+                                ENTITY_ID AS ADVERTISER_ID,
+                                ENTITY_NAME AS ADVERTISER_NAME,
+                                FEED_DATE,
+                                SUM(PLANNED_BUDGET) AS DAILY_BUDGET
+                              FROM
+                                client_catalog.WALMART_DS.BUDGET_PLAN
+                              WHERE
+                                ENTITY_TYPE = 'PROFILE' and client_id=c_id
+                              GROUP BY
+                                1,
+                                2,
+                                3,
+                                4
+                            )
+                            UNION ALL
+                              (
+                                SELECT
+                                  CLIENT_ID,
+                                  ENTITY_ID AS ADVERTISER_ID,
+                                  ENTITY_NAME AS ADVERTISER_NAME,
+                                  FEED_DATE,
+                                  SUM(PLANNED_BUDGET) AS DAILY_BUDGET
+                                FROM
+                                  client_catalog.WALMART_DS.BUDGET_PLAN_ARCHIVE 
+                                WHERE
+                                  TO_DATE(CREATION_TIME) LIKE '%-12-31'
+                                  AND YEAR(CREATION_TIME) != YEAR(CURRENT_DATE())
+                                  AND ENTITY_TYPE = 'PROFILE' and   client_id=c_id
+                                GROUP BY
+                                  1,
+                                  2,
+                                  3,
+                                  4
+                              )
+                          )
+                      ) A FULL
+                      OUTER JOIN (
+                        SELECT
+                          *
+                        FROM
+                          client_catalog.WALMART_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+                        WHERE
+                          ADVERTISER_ID IN (
+                            SELECT
+                              DISTINCT ENTITY_ID
+                            FROM
+                              client_catalog.WALMART_DS.BUDGET_PLAN
+                            WHERE
+                              ENTITY_TYPE = 'PROFILE' 
+                            UNION
+                            SELECT
+                              DISTINCT ENTITY_ID
+                            FROM
+                              client_catalog.WALMART_DS.BUDGET_PLAN_ARCHIVE 
+                            WHERE
+                              TO_DATE(CREATION_TIME) LIKE '%-12-31'
+                              AND YEAR(CREATION_TIME) != YEAR(CURRENT_DATE())
+                              AND ENTITY_TYPE = 'PROFILE' 
+                          ) and client_id=c_id
+                      ) B ON A.ADVERTISER_ID = B.ADVERTISER_ID
+                      AND TO_DATE(A.FEED_DATE) = TO_DATE(B.REPORT_DATE)
+                      AND A.CLIENT_ID = B.CLIENT_ID
+                      CROSS JOIN (
+                        SELECT
+                          DISTINCT CLIENT_ID,
+                          MAX_REPORT_DATE
+                        FROM
+                          client_catalog.WALMART_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR where client_id=c_id
+                      ) C
+                    ORDER BY
+                      CLIENT_ID,
+                      FEED_DATE
+                  ) T1
+                  LEFT JOIN client_catalog.WALMART_ADV.CLIENT_ACCOUNT_INFO D ON T1.ADVERTISER_ID = D.ADVERTISER_ID 
+              )
+            ORDER BY
+              FEED_DATE DESC
+          );
+

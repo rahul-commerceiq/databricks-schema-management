@@ -1,0 +1,13 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.temp.client_details_1
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: column1
+        type: VARCHAR(50)
+        comment: "Description for column1"
+      - name: column2
+        type: VARCHAR(50)
+        comment: "Description for column2"

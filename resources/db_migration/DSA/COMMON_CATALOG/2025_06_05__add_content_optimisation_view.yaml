@@ -1,0 +1,22 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view common_catalog.pim.content_optimisation_recommended_titles as
+      select
+      ccp.client_id,
+      ccp.gtin,
+      ccp.retailer,
+      ccp.product_id,
+      str.RECOMMENDED_SKU_TITLE as optimised_title,
+      str.CREATION_TIMESTAMP as created_at,
+      str.SKU_TITLE as current_title
+      from
+      client_catalog.omni.occ_sku_title_recommendations str
+      join client_catalog.udap.retailer_mapping rm
+      on rm.COPILOT_RETAILER_ID = str.RETAILER_ID
+      join common_catalog.core.core_client_products ccp
+      on ccp.product_id = str.SKU
+      where
+      ccp.client_product is true
+      and str.ADDITIONAL_INFO['dsa'] = 'true'

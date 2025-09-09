@@ -1,0 +1,121 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.target_cubes.keyword_base_bid AS
+      WITH keywords_data AS (
+        SELECT
+          client_id,
+          entity_id,
+          action_type,
+          source,
+          CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+          CASE
+            WHEN source = 'criteo-dayparting' THEN prev_value
+            ELSE new_value
+          END AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+        FROM client_catalog.brands_base.entity_base_values_omni
+        WHERE retailer = 'target'
+          AND entity_type = 'KEYWORD'
+      )
+      SELECT
+        client_id,
+        entity_id,
+        action_type,
+        source,
+        action_timestamp,
+        base_bid
+      FROM keywords_data
+      WHERE rank = 1;
+
+  - id: 2
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.target_cubes.sku_base_bid AS
+      WITH sku_data AS (
+        SELECT
+          client_id,
+          entity_id,
+          action_type,
+          source,
+          CAST(action_timestamp AS TIMESTAMP) AS action_timestamp,
+          CASE
+            WHEN source = 'criteo-dayparting' THEN prev_value
+            ELSE new_value
+          END AS base_bid,
+          ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+        FROM client_catalog.brands_base.entity_base_values_omni
+        WHERE retailer = 'target'
+          AND entity_type = 'SKU'
+      )
+      SELECT
+        client_id,
+        entity_id,
+        action_type,
+        source,
+        action_timestamp,
+        base_bid
+      FROM sku_data
+      WHERE rank = 1;
+
+  - id: 3
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.target_cubes.line_item_base_bid_budget AS
+      WITH bid_data AS (
+      SELECT
+      client_id,
+      entity_id,
+      source AS bid_source,
+      action_timestamp AS bid_action_timestamp,
+      CASE
+      WHEN source = 'criteo-dayparting' THEN prev_value
+      ELSE new_value
+      END AS base_bid,
+      ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'target'
+      AND entity_type = 'LINE_ITEM'
+      AND action_type IN (
+      'criteoCommonLineItemTargetBidChange',
+      'criteoCommonLineItemKeywordsUpdateBids',
+      'default_bid_insert'
+      )
+      ),
+      budget_data AS (
+      SELECT
+      client_id,
+      entity_id,
+      source AS budget_source,
+      action_timestamp AS budget_action_timestamp,
+      CASE
+      WHEN source = 'criteo-dayparting' THEN prev_value
+      ELSE new_value
+      END AS base_budget,
+      ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY action_timestamp DESC) AS rank
+      FROM client_catalog.brands_base.entity_base_values_omni
+      WHERE retailer = 'target'
+      AND entity_type = 'LINE_ITEM'
+      AND action_type IN (
+      'criteoCommonMonthlyAndDailyPacingChange',
+      'targetMonthlyAndDailyPacingChange',
+      'default_budget_insert'
+      )
+      ),
+      filtered_bid AS (
+      SELECT * FROM bid_data WHERE rank = 1
+      ),
+      filtered_budget AS (
+      SELECT * FROM budget_data WHERE rank = 1
+      )
+      SELECT
+      COALESCE(b.client_id, bd.client_id) AS client_id,
+      COALESCE(b.entity_id, bd.entity_id) AS entity_id,
+      b.bid_source,
+      bd.budget_source,
+      b.bid_action_timestamp,
+      bd.budget_action_timestamp,
+      b.base_bid,
+      bd.base_budget
+      FROM filtered_bid b
+      FULL OUTER JOIN filtered_budget bd
+      ON b.entity_id = bd.entity_id;

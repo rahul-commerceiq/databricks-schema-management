@@ -1,0 +1,7 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.plan_gap_summary AS
+      SELECT *
+      FROM client_catalog.omni.plan_gap_summary;

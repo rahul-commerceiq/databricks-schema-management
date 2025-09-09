@@ -1,0 +1,137 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_catalog.ams_cubes.campaigns_metadata_v2_view as
+      select
+        distinct campaign_id,
+        first_value(campaign_name, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as campaign_name,
+        first_value(campaign_status, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as campaign_status,
+        first_value(campaign_type, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as campaign_type,
+        client_id,
+        first_value(clientdetailsid, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as clientdetailsid,
+        first_value(creative_type, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as creative_type,
+        first_value(end_date, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as end_date,
+        first_value(portfolio_id, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as portfolio_id,
+        first_value(portfolio_name, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as portfolio_name,
+        first_value(portfolio_state, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as portfolio_state,
+        profile_id,
+        first_value(profile_name, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as profile_name,
+        first_value(serving_status, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as serving_status,
+        first_value(start_date, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as start_date,
+        first_value(state_latest, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as state_latest,
+        first_value(tactic, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as tactic,
+        first_value(targeting_type, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as targeting_type,
+        first_value(budget_amount, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as budget_amount,
+        first_value(daily_budget, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as daily_budget,
+        first_value(suggested_budget, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as suggested_budget,
+        first_value(base_budget, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as base_budget,
+        first_value(is_value_from_base_logger, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as is_value_from_base_logger,
+        first_value(current_budget, true) over (
+            partition by campaign_id, client_id, profile_id
+            order by
+                timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+                AND UNBOUNDED FOLLOWING
+        ) as current_budget
+      from
+        client_catalog.ams_cubes.campaigns_metadata_v2;

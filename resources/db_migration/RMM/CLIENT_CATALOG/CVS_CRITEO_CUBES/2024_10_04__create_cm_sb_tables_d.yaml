@@ -1,0 +1,715 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.cvs_criteo_cubes.campaign_ad_skus_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CAMPAIGN_PRODUCT_ID
+        type: STRING
+        comment: 'Campaign Product Id'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT
+        type: STRING
+        comment: 'Product'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: PRODUCT_CATEGORY
+        type: STRING
+        comment: 'Product Category'
+      - name: PRICE
+        type: DECIMAL(38, 2)
+        comment: 'Price'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: PRODUCT_AVAILABILTY
+        type: BOOLEAN
+        comment: 'Product Availabilty'
+      - name: PROMOTED_PRODUCT_STATUS
+        type: STRING
+        comment: 'Promoted Product Status'
+      - name: LINE_ITEM_BID
+        type: DECIMAL(38, 8)
+        comment: 'Line Item Bid'
+      - name: MINIMUM_BID
+        type: DECIMAL(38, 2)
+        comment: 'Minimum Bid'
+      - name: PRODUCT_BID_OVERRIDE
+        type: DECIMAL(38, 8)
+        comment: 'Product Bid Override'
+      - name: PRODUCT_IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Product Impressions'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: 'Ctr'
+      - name: CPO
+        type: DECIMAL(38, 4)
+        comment: 'Cpo'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units Sold'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: ASSISTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units'
+      - name: ASSISTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales'
+      - name: ROAS
+        type: DECIMAL(38, 4)
+        comment: 'Roas'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+  - id: 2
+    tableName: client_catalog.cvs_criteo_cubes.campaign_keyword_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword Id"
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: "Keyword Status"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: "Match Type"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: IS_DELETED
+        type: boolean
+        comment: "is deleted"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: 'Cpo 14D'
+      - name: ATTRIBUTED_UNITS_SOLD_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units Sold 14D'
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales 14D'
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units 14D'
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales 14D'
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders 14D'
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: 'Created At'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: 'Updated At'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sb Page 1 Count'
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: incremental_fraction
+        type: DECIMAL(18,2)
+        comment: "incremental fraction" 
+  - id: 3
+    tableName: client_catalog.cvs_criteo_cubes.campaign_line_items_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: BUDGET
+        type: DECIMAL(38, 8)
+        comment: 'Budget'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: BID_STRATEGY
+        type: STRING
+        comment: 'Bid Strategy'
+      - name: TARGET_BID
+        type: DECIMAL(38, 8)
+        comment: 'Target Bid'
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: 'Max Bid'
+      - name: MONTHLY_PACING
+        type: DECIMAL(38, 8)
+        comment: 'Monthly Pacing'
+      - name: DAILY_PACING
+        type: DECIMAL(38, 8)
+        comment: 'Daily Pacing'
+      - name: BUDGET_SPENT
+        type: DECIMAL(38, 8)
+        comment: 'Budget Spent'
+      - name: BUDGET_REMAINING
+        type: DECIMAL(38, 8)
+        comment: 'Budget Remaining'
+      - name: IS_AUTO_DAILY_PACING
+        type: BOOLEAN
+        comment: 'Is Auto Daily Pacing'
+      - name: START_DATE
+        type: DATE
+        comment: 'Start Date'
+      - name: END_DATE
+        type: DATE
+        comment: 'End Date'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CPO
+        type: DECIMAL(38, 4)
+        comment: 'Cpo'
+      - name: ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Unit Sold'
+      - name: ATTRIBUTED_ORDER
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Order'
+      - name: ASSISTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales'
+      - name: LINE_ITEM_CTR
+        type: DECIMAL(38, 4)
+        comment: 'Line Item Ctr'
+      - name: ROAS
+        type: DECIMAL(38, 4)
+        comment: 'Roas'
+      - name: ASSISTED_UNIT
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Unit'
+      - name: ATTRIBUTED_SALE
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sale'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: IMPRESSION_FREQUENCY
+        type: DECIMAL(38,4)
+        comment: 'Impression Frequency'
+      - name: UNIQUE_VISTORS
+        type: DECIMAL(38, 0)
+        comment: 'Unique Vistors'
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: 'Min Bid'
+      - name: LINE_ITEM_CAMPAIGN_ID
+        type: STRING
+        comment: 'Line Item Campaign Id'
+  - id: 4
+    tableName: client_catalog.cvs_criteo_cubes.campaign_search_term_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SEARCH_TERM_ID
+        type: STRING
+        comment: 'Search Term Id'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SEARCH_TERM_TYPE
+        type: STRING
+        comment: 'Search Term Type'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: 'Ctr'
+      - name: ASSISTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales'
+      - name: ASSISTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_ORDERS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: 'Cpc'
+      - name: CPO
+        type: DECIMAL(38, 4)
+        comment: 'Cpo'
+      - name: SP_PAGE_1_COUNT
+        type: STRING
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: STRING
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: STRING
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: STRING
+        comment: 'Total Organic Page 1 Count'
+  - id: 5
+    tableName: client_catalog.cvs_criteo_cubes.criteo_keywords_fact_table_custom_strategy_builder
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: CLIENTDETAILSID
+        type: decimal(38, 0)
+        comment: "clientdetailsid"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: "Keyword Id"
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: KEYWORD_STATUS
+        type: STRING
+        comment: "Keyword Status"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "Targeting Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: "Keyword Type"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: "Match Type"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: BID
+        type: DECIMAL(38,4)
+        comment: 'Bid'
+      - name: IS_DELETED
+        type: boolean
+        comment: "is deleted"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: AD_SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: CPO_14D
+        type: DECIMAL(38, 4)
+        comment: 'Cpo 14D'
+      - name: ATTRIBUTED_UNITS_SOLD_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units Sold 14D'
+      - name: ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales 14D'
+      - name: ASSISTED_UNITS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units 14D'
+      - name: ASSISTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales 14D'
+      - name: ATTRIBUTED_ORDERS_14D
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders 14D'
+      - name: ROAS_14D
+        type: DECIMAL(38, 4)
+        comment: "Roas 14D"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: 'Created At'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: 'Updated At'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sb Page 1 Count'
+      - name: MIN_BID
+        type: DECIMAL(38, 2)
+        comment: "Min Bid"
+      - name: MAX_BID
+        type: DECIMAL(38, 8)
+        comment: "Max Bid"
+      - name: incremental_fraction
+        type: DECIMAL(18,2)
+        comment: "incremental fraction"
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"
+  - id: 6
+    tableName: client_catalog.cvs_criteo_cubes.criteo_search_terms_fact_table_custom_strategy_builder
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: CLIENTDETAILSID
+        type: decimal(38, 0)
+        comment: "clientdetailsid"
+      - name: SEARCH_TERM_STATUS
+        type: STRING
+        comment: 'Search Term Status'
+      - name: SEARCH_TERM_ID
+        type: STRING
+        comment: "Search Term Id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: KEYWORD_MATCH_TYPE
+        type: STRING
+        comment: "Keyword Match Type"
+      - name: SEARCH_TERM_TYPE
+        type: STRING
+        comment: 'Search Term Type'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: 'Line Item Name'
+      - name: LINE_ITEM_STATUS
+        type: STRING
+        comment: 'Line Item Status'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: ASSISTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales'
+      - name: ASSISTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units'
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: 'Cpc'
+      - name: CPO
+        type: DECIMAL(38, 4)
+        comment: 'Cpo'
+      - name: SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sp Page 1 Count'
+      - name: TOTAL_SP_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sp Page 1 Count'
+      - name: ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: TOTAL_ORGANIC_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Sb Page 1 Count'
+      - name: TOTAL_SB_PAGE_1_COUNT
+        type: DECIMAL(38, 4)
+        comment: 'Total Sb Page 1 Count'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: "Performance Metrics"     
+  - id: 7
+    tableName: client_catalog.cvs_criteo_cubes.entity_metadata_upload_history
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: REQUEST_ID
+        type: STRING
+        comment: 'Request Id'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: CLIENT
+        type: STRING
+        comment: 'Client'
+      - name: USERNAME
+        type: STRING
+        comment: 'Username'
+      - name: ORIGINAL_FILE_PATH
+        type: STRING
+        comment: 'Original File Path'
+      - name: UPLOADED_FILE_PATH
+        type: STRING
+        comment: 'Uploaded File Path'
+      - name: UPLOADED_FILE_NAME
+        type: STRING
+        comment: 'Uploaded File Name'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: UPDATION_DATE
+        type: TIMESTAMP
+        comment: 'Updation Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        comment: 'Creation Date'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: COMPONENT_TYPE
+        type: STRING
+        comment: 'Component Type'
+      - name: RETAILER
+        type: STRING
+        comment: 'Retailer'
+  - id: 8
+    tableName: client_catalog.cvs_criteo_cubes.page_wise_min_max_feed_dates
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: PAGE
+        type: STRING
+        comment: 'Page'
+      - name: MAX_FEED_DATE
+        type: DATE
+        comment: 'Max Feed Date'
+      - name: MIN_FEED_DATE
+        type: DATE
+        comment: 'Min Feed Date'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+                                            

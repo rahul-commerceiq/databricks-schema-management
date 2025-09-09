@@ -1,0 +1,602 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 2
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 3
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 4
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 5
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 6
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 7
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 8
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 9
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 10
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 11
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 12
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 13
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 14
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 15
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 16
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 17
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 18
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 19
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 20
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 21
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 22
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 23
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 24
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 25
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 26
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 27
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 28
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 29
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 30
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 31
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 32
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 33
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 34
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 35
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 36
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 37
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 38
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 39
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 40
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 41
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 42
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 43
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 44
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 45
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 46
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 47
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 48
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 49
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 50
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 51
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 52
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 53
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 54
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 55
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 56
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 57
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 58
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 59
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 60
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 61
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 62
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 63
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 64
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 65
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 66
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 67
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 68
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 69
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 70
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 71
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 72
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 73
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 74
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 75
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 76
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 77
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 78
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 79
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 80
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 81
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 82
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 83
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 84
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 85
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 86
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 87
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 88
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 89
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 90
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 91
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 92
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 93
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 94
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 95
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 96
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 97
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 98
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 99
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 100
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string

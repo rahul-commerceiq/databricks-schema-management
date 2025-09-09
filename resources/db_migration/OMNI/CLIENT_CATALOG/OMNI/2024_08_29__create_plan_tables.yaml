@@ -1,0 +1,81 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.plan_daywise_distribution
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: PLAN_ID
+        type: BIGINT
+        comment: "Unique identifier for the plan"
+      - name: PLAN_UPLOAD_ID
+        type: BIGINT
+        comment: "Unique identifier for the plan ingestion record"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for Client"
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        comment: "ID of the retailer"
+      - name: METRIC_TYPE
+        type: STRING
+        comment: "KPI - Stands for Key Performance Indicator- representing the metric name for which the client sets goals"
+      - name: PLAN_DATE
+        type: DATE
+        comment: "Date for which the plan value is applicable."
+      - name: PLAN_VALUE
+        type: DECIMAL(32,4)
+        comment: "Plan value summarized at the day level"
+      - name: RUN_DATE
+        type: DATE
+        comment: "Date when the plan value was generated"
+  - id: 2
+    tableName: client_catalog.omni.plan_sku_level_decomposition
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: PLAN_ID
+        type: BIGINT
+        comment: "Unique identifier for the plan"
+      - name: PLAN_UPLOAD_ID
+        type: BIGINT
+        comment: "Unique identifier for the plan ingestion record"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for Client"
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        comment: "ID of the retailer"
+      - name: PLAN_LEVEL_TYPE
+        type: STRING
+        comment: "Indicates the specific level or dimension the client is targeting with their goal (e.g., account, taxonomy, SKU)"
+      - name: PLAN_LEVEL_NAME
+        type: STRING
+        comment: "Specifies the name of the brand category subcategory or ASIN relevant to the goal or as provided by the client"
+      - name: PLAN_LEVEL_VALUE
+        type: STRING
+        comment: "Value associated with the plan level"
+      - name: SKU
+        type: STRING
+        comment: "Stock Keeping Unit identifier"
+      - name: KPI
+        type: STRING
+        comment: "KPI - Stands for Key Performance Indicator- representing the metric name for which the client sets goals"
+      - name: METRIC_VALUE
+        type: DECIMAL(32,4)
+        comment: "Plan Value for the sku"
+      - name: PLAN_DATE
+        type: DATE
+        comment: "Date for which the plan is applicable"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        comment: "Timestamp when the plan data was ingested"
+      - name: IS_PLAN_ACTIVE
+        type: BOOLEAN
+        comment: "Indicates whether the plan is currently active"
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last updated"
+      - name: UPDATED_BY
+        type: STRING
+        comment: "Identifier of the user who last updated the record"

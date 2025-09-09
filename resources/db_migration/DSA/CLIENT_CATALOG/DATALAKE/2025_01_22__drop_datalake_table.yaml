@@ -1,0 +1,14 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.datalake.compliance
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.datalake.feedback
+    forceDrop: true
+  - id: 3
+    tableName: client_catalog.datalake.reviews
+    forceDrop: true
+  - id: 4
+    tableName: client_catalog.datalake.gather_completeness
+    forceDrop: true

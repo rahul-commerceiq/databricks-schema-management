@@ -1,0 +1,138 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.sku_multi_time_frame
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: asin
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Asin value"
+      - name: feed_date
+        type: DATE
+        comment: "Feed date"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: duration_type
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Type of duration eg. Last_Week, Last_2_Weeks etc"
+      - name: time_frame
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Type of time frames, possible values are CURRENT, PRIOR and LAST_YEAR"        
+      - name: gross_retailer_margin_perc
+        type: DOUBLE
+        comment: "The total gross margin expressed as a percentage of OPS in the selected time period"
+      - name: gross_retailer_margin
+        type: DOUBLE
+        comment: "The absolute difference in the OPS and the Ordered COGS in the selected time period"
+      - name: ordered_product_sales
+        type: DOUBLE
+        comment: "Revenue for ordered units in the selected time period as per Amazon Vendor Central Sales Diagnostic Report"
+      - name: ordered_units
+        type: DOUBLE
+        comment: "Units ordered reported by retailer"  
+      - name: pcogs
+        type: DOUBLE
+        comment: "pcogs"
+      - name: conversion_percentile
+        type: DOUBLE
+        comment: "Units ordered as a percentage of glance views in the selected date range"
+      - name: avg_selling_price
+        type: DOUBLE
+        comment: "Average selling price of the SKU in the given time period"   
+      - name: no_of_skus
+        type: DOUBLE
+        comment: "No. of SKUs"   
+      - name: fast_track_percent
+        type: DOUBLE
+        comment: "Fast Track %"   
+      - name: sns_rebate_percentage
+        type: DOUBLE
+        comment: "Subscribe and Save Rebate %"    
+      - name: sns_net_sales
+        type: DOUBLE
+        comment: "Subscribe and Save Sales"  
+      - name: percentage_sns_sales
+        type: DOUBLE
+        comment: "% Subscribe and Save Sales"  
+      - name: percentage_sns_units
+        type: DOUBLE
+        comment: "% Subscribe and Save Unit Sales"     
+      - name: sns_qty_sold
+        type: DOUBLE
+        comment: "Subscribe and Save Units Sold"
+      - name: acos_14d
+        type: DOUBLE
+        comment: "Advertised cost of sales generated on the SKU in the selected time period using 14 day attribution method calculated as Total spend/ attributed sales"
+      - name: ams_asin_attributedsalesnewtobrand14d
+        type: DOUBLE
+        comment: "New to Brand Sales 14 Days."
+      - name: ad_sales_percent
+        type: DOUBLE
+        comment: "The percentage of total sales coming via Ads in the selected time period"
+      - name: ams_asin_impressions
+        type: DOUBLE
+        comment: "The number of times ads were displayed to the user in the selected time period"
+      - name: ineligible_days
+        type: DOUBLE
+        comment: "ineligible_days"
+      - name: ams_asin_ctr
+        type: DOUBLE
+        comment: "No. of clicks divided by no. of impressions expressed as a percentage."
+      - name: ams_asin_conversions_14d
+        type: DOUBLE
+        comment: "Orders divided by clicks."
+      - name: ams_asin_PercentageSalesNewToBrand14d
+        type: DOUBLE
+        comment: "Percentage New to Brand Sales"
+      - name: ams_asin_attributedordersnewtobrand14d
+        type: DOUBLE
+        comment: "New to Brand Orders 14 Days"
+      - name: ams_asin_clicks
+        type: DOUBLE
+        comment: "The total number of clicks generated from the campaign in the selected time period."
+      - name: ams_asin_halo_sales_14_day
+        type: DOUBLE
+        comment: "Brand Halo Sales occurring within 14 days of click on ads."
+      - name: ams_asin_units_14d
+        type: DOUBLE
+        comment: "Units 14 Days"
+      - name: ams_asin_attributedunitsorderednewtobrand14d
+        type: DOUBLE
+        comment: "New to Brand Units 14 Days"
+      - name: estimated_lost_revenue
+        type: DOUBLE
+        comment: "estimated_lost_revenue"
+      - name: ams_asin_roi
+        type: DOUBLE
+        comment: "Paid sales generated for each dollar of ad spend for the selected time period calculated as 14 days attributed sales divided by ad spend"
+      - name: ams_asin_spend
+        type: DOUBLE
+        comment: "Total Ad Spend on Search Ads in the selected time period"
+      - name: total_asin
+        type: DOUBLE
+        comment: "total_asin"
+      - name: ams_asin_iacos
+        type: DOUBLE
+        comment: "Incremental ACoS is defined as AMS spend divided by Total sales (both paid and organic) in the selected time period"
+      - name: ams_asin_cpc
+        type: DOUBLE
+        comment: "The average cost per click in the selected time period calculated as spend divided by clicks"
+      - name: ams_asin_paid_sales_14d
+        type: DOUBLE
+        comment: "The total sales generated by the ads in the selected time period"
+      - name: ams_asin_orders_14d
+        type: DOUBLE
+        comment: "Orders 14 Days"
+      - name: cpa
+        type: DOUBLE
+        comment: "cpa"

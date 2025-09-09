@@ -1,0 +1,33 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.occ_sku_title_recommendations_theme_relevancy_cache
+    tableMetaData:
+      team: "OMNI"
+    columns:
+      - name: PRIMARY_KEY
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Primary key (sha-256) hashed"
+      - name: MODEL_NAME
+        type: STRING
+        comment: "LLM model used to generate the reponse"
+      - name: COLUMN_NAME
+        type: STRING
+        comment: "Column name for which relevance is checked against. Could be ATI, description or title"
+      - name: TIMESTAMP
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Timestamp of cache generation."
+      - name: RAW_RESPONSE_1
+        type: STRING
+        comment: "Explanation for the output"
+      - name: RAW_RESPONSE_2
+        type: STRING
+        comment: "Search is relevant or not"
+      - name: FINAL_OUTPUT
+        type: STRING
+        comment: "Final Output: Relevant or Not Relevant"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "Any additional info"

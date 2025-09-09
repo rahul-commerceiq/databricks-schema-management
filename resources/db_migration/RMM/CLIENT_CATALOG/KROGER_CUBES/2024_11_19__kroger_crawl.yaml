@@ -1,0 +1,20 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_cubes.sov_crawls_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+

@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_api.adgroup_media
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: ADGROUP_ID
+        type: DECIMAL(38, 0)
+        comment: 'Adgroup Id'
+      - name: ADGROUP_MEDIA_ID
+        type: DECIMAL(38, 0)
+        comment: 'Video creative Id uploaded to the ad group'
+      - name: MEDIA_ID
+        type: DECIMAL(38, 0)
+        comment: 'Media Id generated from the notify media upload complete call'
+      - name: STATUS
+        type: STRING
+        comment: 'Media status uploaded to ad group'
+      - name: REVIEW_STATUS
+        type: STRING
+        comment: 'Campaign status in a review cycle'
+      - name: REVIEW_REASON
+        type: STRING
+        comment: 'Reason for review response'

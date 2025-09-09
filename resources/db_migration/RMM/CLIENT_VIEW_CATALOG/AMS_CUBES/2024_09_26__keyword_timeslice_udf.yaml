@@ -1,0 +1,429 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.ams_cubes.keyword_campaigns_workbench_v2_monthly_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        keyword_id string, 
+        week_date date, 
+        week_no decimal(38, 0), 
+        Timeperiod string, 
+        attributedorders1d decimal(38, 2), 
+        attributedorders7d decimal(38, 2), 
+        attributedsales14d decimal(38, 2), 
+        attributedsales1d decimal(38, 2), 
+        attributedsales7d decimal(38, 2), 
+        attributedsalesnewtobrand14d decimal(38, 2), 
+        bid decimal(38, 10), 
+        attributedordersnewtobrand14d decimal(38, 2), 
+        attributedunitsorderednewtobrand14d decimal(38, 2), 
+        attributedorders14d decimal(38, 2), 
+        total_impressions decimal(38, 0), 
+        attributedsales1dsamesku decimal(38, 2), 
+        attributedsales14dsamesku decimal(38, 2), 
+        incremental_fraction decimal(18, 2), 
+        attributedunitsordered1d_keyword decimal(38, 2), 
+        attributedunitsordered7d_keyword decimal(38, 2), 
+        attributedunitsordered14d_keyword decimal(38, 2), 
+        organic_page_1_count decimal(38, 4), 
+        sb_page_1_count decimal(38, 4), 
+        sp_page_1_count decimal(38, 4), 
+        spend decimal(38, 2), 
+        total_clicks decimal(38, 0), 
+        total_organic_page_1_count decimal(38, 4), 
+        total_sb_page_1_count decimal(38, 4), 
+        total_sp_page_1_count decimal(38, 4)
+      ) RETURN 
+      SELECT 
+        clientId, 
+        keyword_id, 
+        `start`, 
+        one, 
+        `month_ID`, 
+        attributedorders1d, 
+        attributedorders7d, 
+        attributedsales14d, 
+        attributedsales1d, 
+        attributedsales7d, 
+        attributedsalesnewtobrand14d, 
+        bid, 
+        attributedordersnewtobrand14d, 
+        attributedunitsorderednewtobrand14d, 
+        attributedorders14d, 
+        total_impressions, 
+        attributedsales1dsamesku, 
+        attributedsales14dsamesku, 
+        incremental_fraction, 
+        attributedunitsordered1d_keyword, 
+        attributedunitsordered7d_keyword, 
+        attributedunitsordered14d_keyword, 
+        organic_page_1_count, 
+        sb_page_1_count, 
+        sp_page_1_count, 
+        spend, 
+        total_clicks, 
+        total_organic_page_1_count, 
+        total_sb_page_1_count, 
+        total_sp_page_1_count 
+      FROM 
+        (
+          SELECT 
+            DATE_TRUNC('MONTH', report_date) AS `start`, 
+            MONTH(`start`) AS one, 
+            MONTH(rundate) AS two, 
+            concat(
+              'MONTH_MINUS_', 
+              (two - one)
+            ) AS `month_ID`, 
+            SUM(attributedorders1d) AS attributedorders1d, 
+            SUM(attributedorders7d) AS attributedorders7d, 
+            SUM(attributedsales14d) AS attributedsales14d, 
+            SUM(attributedsales1d) AS attributedsales1d, 
+            SUM(attributedsales7d) AS attributedsales7d, 
+            SUM(attributedsalesnewtobrand14d) AS attributedsalesnewtobrand14d, 
+            SUM(bid) AS bid, 
+            SUM(attributedordersnewtobrand14d) AS attributedordersnewtobrand14d, 
+            SUM(
+              attributedunitsorderednewtobrand14d
+            ) AS attributedunitsorderednewtobrand14d, 
+            SUM(attributedorders14d) AS attributedorders14d, 
+            SUM(total_impressions) AS total_impressions, 
+            SUM(attributedsales1dsamesku) AS attributedsales1dsamesku, 
+            SUM(attributedsales14dsamesku) AS attributedsales14dsamesku, 
+            SUM(incremental_fraction) AS incremental_fraction, 
+            SUM(
+              attributedunitsordered1d_keyword
+            ) AS attributedunitsordered1d_keyword, 
+            SUM(
+              attributedunitsordered7d_keyword
+            ) AS attributedunitsordered7d_keyword, 
+            SUM(
+              attributedunitsordered14d_keyword
+            ) AS attributedunitsordered14d_keyword, 
+            SUM(organic_page_1_count) AS organic_page_1_count, 
+            SUM(sb_page_1_count) AS sb_page_1_count, 
+            SUM(sp_page_1_count) AS sp_page_1_count, 
+            SUM(spend) AS spend, 
+            SUM(total_clicks) AS total_clicks, 
+            SUM(total_organic_page_1_count) AS total_organic_page_1_count, 
+            SUM(total_sb_page_1_count) AS total_sb_page_1_count, 
+            SUM(total_sp_page_1_count) AS total_sp_page_1_count, 
+            keyword_id 
+          FROM 
+            (
+              SELECT 
+                distinct keyword_id, 
+                client_id, 
+                report_date, 
+                attributedorders1d, 
+                attributedorders7d, 
+                attributedsales14d, 
+                attributedsales1d, 
+                attributedsales7d, 
+                attributedsalesnewtobrand14d, 
+                bid, 
+                attributedordersnewtobrand14d, 
+                attributedunitsorderednewtobrand14d, 
+                attributedorders14d, 
+                total_impressions, 
+                attributedsales1dsamesku, 
+                attributedsales14dsamesku, 
+                incremental_fraction, 
+                attributedunitsordered1d_keyword, 
+                attributedunitsordered7d_keyword, 
+                attributedunitsordered14d_keyword, 
+                organic_page_1_count, 
+                sb_page_1_count, 
+                sp_page_1_count, 
+                spend, 
+                total_clicks, 
+                total_organic_page_1_count, 
+                total_sb_page_1_count, 
+                total_sp_page_1_count 
+              FROM 
+                client_catalog.ams_cubes.keyword_campaigns_workbench_v2
+            ) 
+          WHERE 
+            report_date BETWEEN date_trunc(
+              'month', 
+              dateadd(MONTH, -13, rundate)
+            ) 
+            AND rundate 
+            AND (
+              (client_id = clientId)
+            ) 
+          GROUP BY 
+            `start`, 
+            keyword_id
+        );
+  - id: 2
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.ams_cubes.keyword_campaigns_workbench_v2_qtr_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE ( client_id decimal(38, 0), keyword_id string, week_date date, week_no decimal(38, 0), Timeperiod string, attributedorders1d decimal(38, 2), attributedorders7d decimal(38, 2), attributedsales14d decimal(38, 2), attributedsales1d decimal(38, 2), attributedsales7d decimal(38, 2), attributedsalesnewtobrand14d decimal(38, 2), bid decimal(38, 10), attributedordersnewtobrand14d decimal(38, 2), attributedunitsorderednewtobrand14d decimal(38, 2), attributedorders14d decimal(38, 2), total_impressions decimal(38, 0), attributedsales1dsamesku decimal(38, 2), attributedsales14dsamesku decimal(38, 2), incremental_fraction decimal(18, 2), attributedunitsordered1d_keyword decimal(38, 2), attributedunitsordered7d_keyword decimal(38, 2), attributedunitsordered14d_keyword decimal(38, 2), organic_page_1_count decimal(38, 4), sb_page_1_count decimal(38, 4), sp_page_1_count decimal(38, 4), spend decimal(38, 2), total_clicks decimal(38, 0), total_organic_page_1_count decimal(38, 4), total_sb_page_1_count decimal(38, 4), total_sp_page_1_count decimal(38, 4) ) RETURN
+      SELECT  clientId
+             ,keyword_id
+             ,`start`
+             ,one
+             ,`QUARTER_ID`
+             ,attributedorders1d
+             ,attributedorders7d
+             ,attributedsales14d
+             ,attributedsales1d
+             ,attributedsales7d
+             ,attributedsalesnewtobrand14d
+             ,bid
+             ,attributedordersnewtobrand14d
+             ,attributedunitsorderednewtobrand14d
+             ,attributedorders14d
+             ,total_impressions
+             ,attributedsales1dsamesku
+             ,attributedsales14dsamesku
+             ,incremental_fraction
+             ,attributedunitsordered1d_keyword
+             ,attributedunitsordered7d_keyword
+             ,attributedunitsordered14d_keyword
+             ,organic_page_1_count
+             ,sb_page_1_count
+             ,sp_page_1_count
+             ,spend
+             ,total_clicks
+             ,total_organic_page_1_count
+             ,total_sb_page_1_count
+             ,total_sp_page_1_count
+      FROM
+      (
+      	SELECT  date_trunc('QUARTER',report_date)        AS `start`
+      	       ,keyword_id
+      	       ,QUARTER(`start`)                         AS one
+      	       ,QUARTER(rundate)                         AS two
+      	       ,concat( 'QUARTER_MINUS_',(two - one) )   AS `QUARTER_ID`
+      	       ,SUM(attributedorders1d)                  AS attributedorders1d
+      	       ,SUM(attributedorders7d)                  AS attributedorders7d
+      	       ,SUM(attributedsales14d)                  AS attributedsales14d
+      	       ,SUM(attributedsales1d)                   AS attributedsales1d
+      	       ,SUM(attributedsales7d)                   AS attributedsales7d
+      	       ,SUM(attributedsalesnewtobrand14d)        AS attributedsalesnewtobrand14d
+      	       ,SUM(bid)                                 AS bid
+      	       ,SUM(attributedordersnewtobrand14d)       AS attributedordersnewtobrand14d
+      	       ,SUM(attributedunitsorderednewtobrand14d) AS attributedunitsorderednewtobrand14d
+      	       ,SUM(attributedorders14d)                 AS attributedorders14d
+      	       ,SUM(total_impressions)                   AS total_impressions
+      	       ,SUM(attributedsales1dsamesku)            AS attributedsales1dsamesku
+      	       ,SUM(attributedsales14dsamesku)           AS attributedsales14dsamesku
+      	       ,SUM(incremental_fraction)                AS incremental_fraction
+      	       ,SUM(attributedunitsordered1d_keyword)    AS attributedunitsordered1d_keyword
+      	       ,SUM(attributedunitsordered7d_keyword)    AS attributedunitsordered7d_keyword
+      	       ,SUM(attributedunitsordered14d_keyword)   AS attributedunitsordered14d_keyword
+      	       ,SUM(organic_page_1_count)                AS organic_page_1_count
+      	       ,SUM(sb_page_1_count)                     AS sb_page_1_count
+      	       ,SUM(sp_page_1_count)                     AS sp_page_1_count
+      	       ,SUM(spend)                               AS spend
+      	       ,SUM(total_clicks)                        AS total_clicks
+      	       ,SUM(total_organic_page_1_count)          AS total_organic_page_1_count
+      	       ,SUM(total_sb_page_1_count)               AS total_sb_page_1_count
+      	       ,SUM(total_sp_page_1_count)               AS total_sp_page_1_count
+      	FROM
+      	(
+      		SELECT  distinct keyword_id
+      		       ,client_id
+      		       ,report_date
+      		       ,attributedorders1d
+      		       ,attributedorders7d
+      		       ,attributedsales14d
+      		       ,attributedsales1d
+      		       ,attributedsales7d
+      		       ,attributedsalesnewtobrand14d
+      		       ,bid
+      		       ,attributedordersnewtobrand14d
+      		       ,attributedunitsorderednewtobrand14d
+      		       ,attributedorders14d
+      		       ,total_impressions
+      		       ,attributedsales1dsamesku
+      		       ,attributedsales14dsamesku
+      		       ,incremental_fraction
+      		       ,attributedunitsordered1d_keyword
+      		       ,attributedunitsordered7d_keyword
+      		       ,attributedunitsordered14d_keyword
+      		       ,organic_page_1_count
+      		       ,sb_page_1_count
+      		       ,sp_page_1_count
+      		       ,spend
+      		       ,total_clicks
+      		       ,total_organic_page_1_count
+      		       ,total_sb_page_1_count
+      		       ,total_sp_page_1_count
+      		FROM client_catalog.ams_cubes.keyword_campaigns_workbench_v2
+      	)
+      	WHERE report_date BETWEEN date_trunc('QUARTER', dateadd(QUARTER, -5, rundate)) AND rundate
+      	AND ((client_id = clientId))
+      	GROUP BY  `start`
+      	         ,keyword_id
+      );
+  - id: 3
+    functionDefinition: >
+      CREATE 
+      OR REPLACE FUNCTION client_view_catalog.ams_cubes.keyword_campaigns_workbench_v2_timeslice_udf(rundate DATE, clientId INT) RETURNS TABLE (
+        client_id decimal(38, 0), 
+        keyword_id string, 
+        week_date date, 
+        week_no decimal(38, 0), 
+        Timeperiod string, 
+        attributedorders1d decimal(38, 2), 
+        attributedorders7d decimal(38, 2), 
+        attributedsales14d decimal(38, 2), 
+        attributedsales1d decimal(38, 2), 
+        attributedsales7d decimal(38, 2), 
+        attributedsalesnewtobrand14d decimal(38, 2), 
+        bid decimal(38, 10), 
+        attributedordersnewtobrand14d decimal(38, 2), 
+        attributedunitsorderednewtobrand14d decimal(38, 2), 
+        attributedorders14d decimal(38, 2), 
+        total_impressions decimal(38, 0), 
+        attributedsales1dsamesku decimal(38, 2), 
+        attributedsales14dsamesku decimal(38, 2), 
+        incremental_fraction decimal(18, 2), 
+        attributedunitsordered1d_keyword decimal(38, 2), 
+        attributedunitsordered7d_keyword decimal(38, 2), 
+        attributedunitsordered14d_keyword decimal(38, 2), 
+        organic_page_1_count decimal(38, 4), 
+        sb_page_1_count decimal(38, 4), 
+        sp_page_1_count decimal(38, 4), 
+        spend decimal(38, 2), 
+        total_clicks decimal(38, 0), 
+        total_organic_page_1_count decimal(38, 4), 
+        total_sb_page_1_count decimal(38, 4), 
+        total_sp_page_1_count decimal(38, 4)
+      ) RETURN 
+      SELECT 
+        clientId, 
+        keyword_id, 
+        `start`, 
+        one, 
+        `week_ID`, 
+        attributedorders1d, 
+        attributedorders7d, 
+        attributedsales14d, 
+        attributedsales1d, 
+        attributedsales7d, 
+        attributedsalesnewtobrand14d, 
+        bid, 
+        attributedordersnewtobrand14d, 
+        attributedunitsorderednewtobrand14d, 
+        attributedorders14d, 
+        total_impressions, 
+        attributedsales1dsamesku, 
+        attributedsales14dsamesku, 
+        incremental_fraction, 
+        attributedunitsordered1d_keyword, 
+        attributedunitsordered7d_keyword, 
+        attributedunitsordered14d_keyword, 
+        organic_page_1_count, 
+        sb_page_1_count, 
+        sp_page_1_count, 
+        spend, 
+        total_clicks, 
+        total_organic_page_1_count, 
+        total_sb_page_1_count, 
+        total_sp_page_1_count 
+      FROM 
+        (
+          SELECT 
+            CASE WHEN DAYOFWEEK(report_date) = 1 THEN report_date ELSE DATE_SUB(
+              DATE_TRUNC('week', report_date), 
+              1
+            ) END AS `start`, 
+            CASE WHEN DAYOFWEEK(report_date) = 1 
+            AND WEEKOFYEAR(report_date)+ 1 > 52 then 1 WHEN DAYOFWEEK(report_date) = 1 then WEEKOFYEAR(report_date)+ 1 ELSE WEEKOFYEAR(report_date) end as one, 
+            CASE WHEN DAYOFWEEK(rundate) = 1 
+            AND WEEKOFYEAR(rundate)+ 1 > 52 then 1 WHEN DAYOFWEEK(rundate) = 1 then WEEKOFYEAR(rundate)+ 1 ELSE WEEKOFYEAR(rundate) end as two, 
+            CONCAT(
+              'WEEK_MINUS_', 
+              (two - one)
+            ) AS `week_ID`, 
+            sum(attributedorders1d) as attributedorders1d, 
+            sum(attributedorders7d) as attributedorders7d, 
+            sum(attributedsales14d) as attributedsales14d, 
+            sum(attributedsales1d) as attributedsales1d, 
+            sum(attributedsales7d) as attributedsales7d, 
+            sum(attributedsalesnewtobrand14d) as attributedsalesnewtobrand14d, 
+            sum(bid) as bid, 
+            sum(attributedordersnewtobrand14d) as attributedordersnewtobrand14d, 
+            sum(
+              attributedunitsorderednewtobrand14d
+            ) as attributedunitsorderednewtobrand14d, 
+            sum(attributedorders14d) as attributedorders14d, 
+            sum(total_impressions) as total_impressions, 
+            sum(attributedsales1dsamesku) as attributedsales1dsamesku, 
+            sum(attributedsales14dsamesku) as attributedsales14dsamesku, 
+            sum(incremental_fraction) as incremental_fraction, 
+            sum(
+              attributedunitsordered1d_keyword
+            ) as attributedunitsordered1d_keyword, 
+            sum(
+              attributedunitsordered7d_keyword
+            ) as attributedunitsordered7d_keyword, 
+            sum(
+              attributedunitsordered14d_keyword
+            ) as attributedunitsordered14d_keyword, 
+            sum(organic_page_1_count) as organic_page_1_count, 
+            sum(sb_page_1_count) as sb_page_1_count, 
+            sum(sp_page_1_count) as sp_page_1_count, 
+            sum(spend) as spend, 
+            sum(total_clicks) as total_clicks, 
+            sum(total_organic_page_1_count) as total_organic_page_1_count, 
+            sum(total_sb_page_1_count) as total_sb_page_1_count, 
+            sum(total_sp_page_1_count) as total_sp_page_1_count, 
+            keyword_id 
+          FROM 
+            (
+              SELECT 
+                DISTINCT keyword_id, 
+                clientdetailsid, 
+                report_date, 
+                attributedorders1d, 
+                attributedorders7d, 
+                attributedsales14d, 
+                attributedsales1d, 
+                attributedsales7d, 
+                attributedsalesnewtobrand14d, 
+                bid, 
+                attributedordersnewtobrand14d, 
+                attributedunitsorderednewtobrand14d, 
+                attributedorders14d, 
+                total_impressions, 
+                attributedsales1dsamesku, 
+                attributedsales14dsamesku, 
+                incremental_fraction, 
+                attributedunitsordered1d_keyword, 
+                attributedunitsordered7d_keyword, 
+                attributedunitsordered14d_keyword, 
+                organic_page_1_count, 
+                sb_page_1_count, 
+                sp_page_1_count, 
+                spend, 
+                total_clicks, 
+                total_organic_page_1_count, 
+                total_sb_page_1_count, 
+                total_sp_page_1_count 
+              FROM 
+                client_catalog.ams_cubes.keyword_campaigns_workbench_v2
+            ) 
+          WHERE 
+            report_date BETWEEN DATEADD(
+              week, 
+              -53, 
+              DATE_SUB(
+                DATE_TRUNC('week', rundate), 
+                1
+              )
+            ) 
+            AND rundate 
+            AND (
+              (clientdetailsid = clientId)
+            ) 
+          GROUP BY 
+            `start`, 
+            one, 
+            two, 
+            keyword_id
+        );

@@ -1,0 +1,37 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: "client_catalog.criteo_ds.gbo_poc_criteo_percent_time_in_budget_and_campaign_potential"
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Date of data snapshot'
+      - name: RETAILER_ID
+        type: DECIMAL(18,0)
+        comment: 'Retailer ID'
+      - name: CLIENT_ID
+        type: DECIMAL(18,0)
+        comment: 'Client ID'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account ID'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign ID'
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: 'Line Item ID'
+      - name: SPEND
+        type: DECIMAL(18,2)
+        comment: 'Spend for the time period'
+      - name: PERCENT_TIME_IN_BUDGET
+        type: DECIMAL(5,2)
+        comment: 'Percentage of time spent within budget'
+      - name: CAMPAIGN_POTENTIAL
+        type: DECIMAL(18,2)
+        comment: 'Estimated campaign potential'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING,STRING>
+        comment: "additional info column for storing other info in JSON format"

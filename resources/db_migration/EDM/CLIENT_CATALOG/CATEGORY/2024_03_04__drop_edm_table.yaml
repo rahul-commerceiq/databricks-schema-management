@@ -1,0 +1,18 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.category_metadata
+  - id: 2
+    tableName: client_catalog.edm.category_product_metrics
+  - id: 3
+    tableName: client_catalog.edm_derived.category_metadata
+  - id: 4
+    tableName: client_catalog.edm_derived.category_product_metrics
+  - id: 5
+    tableName: client_catalog.edm_derived.category_theme_search_term_metadata
+  - id: 6
+    tableName: client_catalog.edm_derived.theme_brand_metrics
+  - id: 7
+    tableName: client_catalog.edm_derived.category_brand_metrics
+  - id: 8
+    tableName: client_catalog.edm_derived.category_product_metrics_1

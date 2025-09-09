@@ -1,0 +1,40 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_native_adv.client_credentials
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CLIENT_NAME
+        type: STRING
+        comment: 'Client Name'
+      - name: REGION
+        type: STRING
+        comment: 'Region'
+      - name: SYSTEM
+        type: STRING
+        comment: 'System'
+      - name: REFRESH_TOKEN
+        type: STRING
+        comment: 'Refresh Token'
+      - name: REDIRECT_URL
+        type: STRING
+        comment: 'Redirect URL'
+      - name: CODE
+        type: STRING
+        comment: 'Code'
+      - name: CODE_PARAMS
+        type: STRING
+        comment: 'Code Parameters'
+      - name: IS_ACTIVE
+        type: STRING
+        comment: 'Is Active Client'
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Creation Timestamp'
+      - name: UPDATED_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Updated Timestamp'

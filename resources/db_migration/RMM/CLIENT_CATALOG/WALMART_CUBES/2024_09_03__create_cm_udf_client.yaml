@@ -1,0 +1,130 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      create or replace function client_catalog.walmart_cubes.CAMPAIGNS_METADATA_udf
+      (c_id decimal(38, 0)) RETURNS TABLE (
+      CAMPAIGN_ID String,
+      CAMPAIGN_NAME String,
+      STATUS String,
+      CLIENT_ID decimal(38, 0),
+      DAILY_BUDGET decimal(38, 10),
+      TOTAL_BUDGET decimal(38, 10)
+      ) Return
+      select
+        distinct campaign_id,
+        first_value(campaign_name, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as campaign_name,
+        first_value(status, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as status,
+        first_value(client_id, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as client_id,
+        first_value(daily_budget, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as daily_budget,
+          first_value(total_budget, true) over (
+          partition by campaign_id
+          order by
+            timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+            AND UNBOUNDED FOLLOWING
+        ) as total_budget
+      from
+        client_catalog.walmart_cubes.campaigns_metadata where
+        client_id = c_id;
+
+  - id: 2
+    functionDefinition: >
+      create or replace function client_catalog.walmart_cubes.KEYWORDS_METADATA_udf(c_id decimal(38, 0)) RETURNS TABLE (KEYWORD_ID decimal(38, 0), CLIENT_ID decimal(38, 0), BID decimal(38, 10), STATE_LATEST String) Return
+       select
+         distinct keyword_id,
+         first_value(client_id, true) over (
+           partition by keyword_id
+           order by
+             timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+             AND UNBOUNDED FOLLOWING
+         ) as client_id,
+         first_value(bid, true) over (
+           partition by keyword_id
+           order by
+             timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+             AND UNBOUNDED FOLLOWING
+         ) as bid,
+         first_value(state_latest, true) over (
+           partition by keyword_id
+           order by
+             timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+             AND UNBOUNDED FOLLOWING
+         ) as state_latest
+       from
+         client_catalog.walmart_cubes.keywords_metadata
+       where
+         client_id = c_id;
+
+  - id: 3
+    functionDefinition: >
+      create
+       or replace function client_catalog.walmart_cubes.SKUS_METADATA_udf(c_id decimal(38, 0)) RETURNS TABLE(
+       CAMPAIGN_ID String,
+       AD_GROUP_ID String,
+       ITEM_ID String,
+       AD_GROUP_CONTENT_ID String,
+       ADVERTISER_ID String,
+       CLIENT_ID decimal(38, 0),
+       BID decimal(38, 10),
+       STATE_LATEST String
+       ) Return
+       select
+         distinct campaign_id,
+         ad_group_id,
+         item_id,
+         ad_group_content_id,
+         advertiser_id,
+         first_value(client_id, true) over (
+           partition by campaign_id,
+           ad_group_id,
+           item_id,
+           ad_group_content_id,
+           advertiser_id
+           order by
+             timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+             AND UNBOUNDED FOLLOWING
+         ) as client_id,
+         first_value(bid, true) over (
+           partition by campaign_id,
+           ad_group_id,
+           item_id,
+           ad_group_content_id,
+           advertiser_id
+           order by
+             timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+             AND UNBOUNDED FOLLOWING
+         ) as bid,
+         first_value(state_latest, true) over (
+           partition by campaign_id,
+           ad_group_id,
+           item_id,
+           ad_group_content_id,
+           advertiser_id
+           order by
+             timestamp desc ROWS BETWEEN UNBOUNDED PRECEDING
+             AND UNBOUNDED FOLLOWING
+         ) as state_latest
+       from
+         client_catalog.walmart_cubes.skus_metadata
+       where
+         client_id = c_id;

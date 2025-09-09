@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.keyword_classification_ds_brands
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: brand
+        type: STRING
+        comment: 'Brand name'
+      - name: category_flag
+        type: STRING
+        comment: 'Classification flag indicating client or competitor brand'
+      - name: feed_date
+        type: DATE
+        comment: 'Feed Date'
+      - name: latest_timestamp
+        type: TIMESTAMP
+        comment: 'Ingestion timestamp for audit purposes'

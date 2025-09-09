@@ -1,0 +1,6 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_view_catalog.walmart_cubes.walmart_campaigns_skus_workbench as
+      select * from client_catalog.walmart_cubes.walmart_campaigns_skus_workbench

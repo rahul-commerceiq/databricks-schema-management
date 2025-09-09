@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+- id: 1
+  tableName: client_catalog.walmart_cubes.edm_filter_fact_table
+  tableMetaData:
+    team: "ESM"
+  columns:
+    - name: asin
+      type: STRING
+      comment: "Unique identifier for each product"
+    - name: brand
+      type: STRING
+      comment: "Brand name of the product"
+    - name: client_id
+      type: DECIMAL(38, 0)
+      comment: "Client identifier"
+    - name: product_group
+      type: STRING
+      comment: "Group or category the product belongs to"
+    - name: category
+      type: STRING
+      comment: "Primary category of the product"
+    - name: sub_category
+      type: STRING
+      comment: "Sub-category of the product"
+    - name: parent_manufacturer_code
+      type: STRING
+      comment: "Code for the parent manufacturer"
+    - name: manufacturer_code
+      type: STRING
+      comment: "Code for the specific manufacturer"

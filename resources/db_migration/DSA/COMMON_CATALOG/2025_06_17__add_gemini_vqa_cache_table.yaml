@@ -1,0 +1,22 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.gemini_vqa_cache
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: retailer_id
+        type: STRING
+        comment: "Retailer Identifier for SKU"
+      - name: product_id
+        type: STRING
+        comment: "SKU Product ID"
+      - name: image_url
+        type: STRING
+        comment: "URL of the Image on which Gemini VQA was run"
+      - name: gemini_response
+        type: STRING
+        comment: "Raw gemini output"
+      - name: updated_at
+        type: TIMESTAMP
+        comment: "Last Updated At"

@@ -1,0 +1,30 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.generation.scorecard_final_display
+    alterationType: add_column
+    column:
+      name: measure_group_weighting
+      type: FLOAT
+      comment: "Weighting factor for the measure group"
+  - id: 2
+    tableName: client_catalog.generation.scorecard_final_display
+    alterationType: add_column
+    column:
+      name: measure_group_target
+      type: FLOAT
+      comment: "Target value for the measure group"
+  - id: 3
+    tableName: client_catalog.generation.scorecard_final_display
+    alterationType: add_column
+    column:
+      name: category_weighting
+      type: FLOAT
+      comment: "Weighting factor for the category"
+  - id: 4
+    tableName: client_catalog.generation.scorecard_final_display
+    alterationType: add_column
+    column:
+      name: category_target
+      type: FLOAT
+      comment: "Target value for the category"

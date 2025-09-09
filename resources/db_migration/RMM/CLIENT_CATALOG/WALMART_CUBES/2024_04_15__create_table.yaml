@@ -1,0 +1,97 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.duplicate_listing_ui
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU_1P
+        type: STRING
+        comment: 'Sku 1P'
+      - name: FEED_DATE
+        type: TIMESTAMP
+        comment: 'Feed Date'
+      - name: TITLE
+        type: STRING
+        comment: 'Title'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: CATEGORY
+        type: STRING
+        comment: 'Category'
+      - name: CATEGORY_LEVEL1
+        type: STRING
+        comment: 'Category Level1'
+      - name: CATEGORY_LEVEL2
+        type: STRING
+        comment: 'Category Level2'
+      - name: CATEGORY_LEVEL3
+        type: STRING
+        comment: 'Category Level3'
+      - name: CATEGORY_LEVEL4
+        type: STRING
+        comment: 'Category Level4'
+      - name: CATEGORY_LEVEL5
+        type: STRING
+        comment: 'Category Level5'
+      - name: CATEGORY_LEVEL6
+        type: STRING
+        comment: 'Category Level6'
+      - name: CATEGORY_LEVEL7
+        type: STRING
+        comment: 'Category Level7'
+      - name: PRICE_1P
+        type: DECIMAL(38,4)
+        comment: 'Price 1P'
+      - name: PRODUCT_URL_1P
+        type: STRING
+        comment: 'Product Url 1P'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: REVIEWS_COUNT_1P
+        type: DECIMAL(38, 0)
+        comment: 'Reviews Count 1P'
+      - name: RATINGS_1P
+        type: DECIMAL(38,4)
+        comment: 'Ratings 1P'
+      - name: SKU_3P
+        type: STRING
+        comment: 'Sku 3P'
+      - name: TITLE_3P
+        type: STRING
+        comment: 'Title 3P'
+      - name: REVIEWS_COUNT_3P
+        type: DECIMAL(38, 0)
+        comment: 'Reviews Count 3P'
+      - name: RATINGS_3P
+        type: DECIMAL(38, 2)
+        comment: 'Ratings 3P'
+      - name: PRODUCT_URL_3P
+        type: STRING
+        comment: 'Product Url 3P'
+      - name: PRICE_3P
+        type: DECIMAL(38, 2)
+        comment: 'Price 3P'
+      - name: DISCOVERY_DATE
+        type: DATE
+        comment: 'Discovery Date'
+      - name: SELLER_NAME
+        type: STRING
+        comment: 'Seller Name'
+      - name: SELLER_ID
+        type: STRING
+        comment: 'Seller Id'
+      - name: SELLER_URL
+        type: STRING
+        comment: 'Seller Url'
+      - name: IMAGE_URL_3P
+        type: STRING
+        comment: 'Image Url 3P'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(4, 0)
+        comment: 'Clientdetailsid'

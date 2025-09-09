@@ -1,0 +1,102 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.availability_recommendations_unified(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        client_id DECIMAL(38,0),
+        retailer_id DECIMAL(38,0),
+        plan_summary_id STRING,
+        product_id STRING,
+        avg_daily_sales DECIMAL(32,4),
+        avg_daily_sales_units DECIMAL(38,0), 
+        current_inventory DECIMAL(38,0),
+        weeks_of_supply DECIMAL(32,4),
+        opportunity_to_buy DECIMAL(38,0),
+        is_recommended BOOLEAN,
+        revenue_loss DECIMAL(32,4),
+        availability_status STRING,
+        status_tenure DECIMAL(38,0),
+        status_since DATE,
+        created_time TIMESTAMP,
+        plan DECIMAL(32,4),
+        actuals DECIMAL(32,4),
+        forecast DECIMAL(32,4),
+        projected DECIMAL(32,4),
+        gap_to_plan DECIMAL(32,4),
+        period STRING,
+        retailer_gap_to_plan_contribution DECIMAL(32,4),
+        retailer_plan_contribution DECIMAL(32,4),
+        plan_start_date DATE,
+        plan_end_date DATE,
+        actuals_start_date DATE,
+        actuals_end_date DATE,
+        forecast_start_date DATE,
+        forecast_end_date DATE
+      )
+      RETURN 
+        WITH Filtered_PGS AS (
+            SELECT *
+            FROM client_catalog.omni.plan_gap_summary
+            WHERE client_id = c_id and period = "current_quarter"
+        ),
+        Filtered_Recommendations AS (
+            select * from client_catalog.omni.availability_recommendations where client_id = c_id
+        ),
+        Retailer_Summary AS (
+            SELECT 
+            retailer_id,
+            plan_summary_id
+            FROM (
+                SELECT 
+                retailer_id,
+                plan_summary_id,
+                max(created_time) AS latest_created_time,
+                ROW_NUMBER() OVER (PARTITION BY retailer_id ORDER BY MAX(created_time) DESC) AS rank
+                FROM Filtered_Recommendations
+                GROUP BY retailer_id, plan_summary_id
+            ) Reco_Lookup
+            WHERE rank = 1
+        ),
+        Latest_Reco AS (
+            SELECT 
+            FR.*
+            FROM Filtered_Recommendations FR
+            JOIN Retailer_Summary RS
+            ON FR.retailer_id = RS.retailer_id AND FR.plan_summary_id = RS.plan_summary_id
+        )
+        SELECT 
+        AR.client_id,
+        AR.retailer_id,
+        AR.plan_summary_id,
+        AR.product_id,
+        AR.avg_daily_sales,
+        AR.avg_daily_sales_units,
+        AR.current_inventory,
+        AR.weeks_of_supply,
+        AR.opportunity_to_buy,
+        AR.is_recommended,
+        AR.revenue_loss,
+        AR.availability_status,
+        AR.status_tenure,
+        AR.status_since,
+        AR.created_time,
+        PGS.plan,
+        PGS.actuals,
+        PGS.forecast,
+        PGS.projected,
+        PGS.gap_to_plan,
+        PGS.period,
+        PGS.retailer_gap_to_plan_contribution,
+        PGS.retailer_plan_contribution,
+        PGS.plan_start_date,
+        PGS.plan_end_date,
+        PGS.actuals_start_date,
+        PGS.actuals_end_date,
+        PGS.forecast_start_date,
+        PGS.forecast_end_date 
+        FROM Filtered_PGS PGS
+        INNER JOIN Latest_Reco AR 
+        ON PGS.client_id = AR.client_id AND PGS.retailer_id = AR.retailer_id AND PGS.product_id = AR.product_id  AND PGS.plan_summary_id = AR.plan_summary_id;

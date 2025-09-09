@@ -1,0 +1,62 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.media_optimisation_recommendations
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: redistribution_constraint
+        type: STRING
+        comment: "Redistribution Constraint used to generate this recommendations"
+      - name: plan_summary_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier to get Plan Gap details from plan_gap_summary table"
+      - name: time_period
+        type: STRING
+        addNotNullConstraint: true
+        comment: "current_quarter | next_quarter | current_month | next_month - time period to which the recommendations are applicable for"
+      - name: current_ad_spend
+        type: DECIMAL(32,4)
+        comment: "Last 4 weeks ad spend"
+      - name: predicted_ad_spend
+        type: DECIMAL(32,4)
+        comment: "Predicted Ad spend based on the trend"
+      - name: change_in_ad_spend
+        type: DECIMAL(32,4)
+        comment: "Difference in ad spend based on the trend"
+      - name: post_optimisation_sales
+        type: DECIMAL(32,4)
+        comment: "Sales achieved after optimisation"
+      - name: post_optimisation_gap
+        type: DECIMAL(32,4)
+        comment: "Gap after optimisation"
+      - name: optimised_plan
+        type: DECIMAL(32,4)
+        comment: "Revised plan by excluding the gap achieved using optimisation"
+      - name: optimised_gap_to_plan
+        type: DECIMAL(32,4)
+        comment: "Gap to Plan for the new Revised Plan"
+      - name: predicted_roas
+        type: DECIMAL(32,4)
+        comment: "Predicted ROAS based on the trend"
+      - name: additional_budget
+        type: DECIMAL(32,4)
+        comment: "Additional Budget needed to bridge remaining Gap"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"

@@ -1,0 +1,28 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.saas_postgres.sku_groups
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: data
+        type: STRING
+        comment: Raw data or metadata associated with the SKU group.
+      - name: user_email
+        type: STRING
+        comment: The email of the user who created or last modified the record.
+      - name: name
+        type: STRING
+        comment: The name of the SKU group.
+      - name: is_priority
+        type: BOOLEAN
+        comment: Flag indicating if this is a priority SKU group.
+      - name: is_master_assortment
+        type: BOOLEAN
+        comment: Flag indicating if this is a master assortment group.
+      - name: client_id
+        type: STRING
+        comment: The unique identifier for the client associated with this group.
+      - name: id
+        type: STRING
+        comment: The unique identifier for the SKU group.

@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_cubes.sku_best_seller_rank_view_au
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: client_id
+        type: decimal(38, 0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: comp_sku
+        comment: "comp_sku"
+        type: string
+      - name: best_seller_rank
+        comment: "best_seller_rank"
+        type: decimal(38, 0)
+      - name: categorylist
+        comment: "categorylist"
+        type: array<string>
+      - name: category
+        comment: "category"
+        type: string
+      - name: category_size
+        comment: "category_size"
+        type: decimal(9, 0)
+      - name: feed_date
+        comment: "feed_date"
+        type: timestamp
+      - name: category_url
+        comment: "category_url"
+        type: array<string>
+      - name: comp_name
+        type: string
+        comment: "comp_name"

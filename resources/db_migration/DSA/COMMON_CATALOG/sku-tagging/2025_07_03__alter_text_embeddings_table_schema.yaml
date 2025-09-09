@@ -1,0 +1,16 @@
+DDLType: alter_table
+# adding columns to update data processing logic
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.text_embeddings_ingestion
+    alterationType: add_column
+    column:
+        name: NODE_UUID
+        type: string
+  
+  - id: 2
+    tableName: common_catalog.sku_tagging.text_embeddings_ingestion
+    alterationType: add_column
+    column:
+        name: NODE_PATH
+        type: string

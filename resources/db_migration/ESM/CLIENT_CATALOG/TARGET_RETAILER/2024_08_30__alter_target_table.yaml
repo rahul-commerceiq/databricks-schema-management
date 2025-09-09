@@ -1,0 +1,55 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: drop_column
+    column:
+      name: tcin
+  - id: 2
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: dpci
+      type: STRING
+      addNotNullConstraint: false
+      comment: "The department, class, item unique ID"
+  - id: 3
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: boh_units
+      type: DECIMAL(38,0)
+      addNotNullConstraint: false
+      comment: "Beginning On Hand (BOH) is a unit or retail dollar inventory available to sell at the beginning of any period."
+  - id: 4
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: boh_units_ly
+      type: DECIMAL(38,0)
+      addNotNullConstraint: false
+      comment: "Beginning On Hand (BOH) is a unit or retail dollar inventory available to sell at the beginning of any period for Last Year."
+  - id: 5
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: modern_op_units
+      type: DECIMAL(38,0)
+      addNotNullConstraint: false
+      comment: "Modern On Order Units: Sum of quantity of items On Order at the time of snapshot (10am CT) sourced from the Modern PO system. Items On Order are items ordered from the vendor but not yet received by Target. On Order quantity captured daily at 10am."
+  - id: 6
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: modern_op_cost_dollar
+      type: DECIMAL(32,4)
+      addNotNullConstraint: false
+      comment: "Modern On Order Cost $: Sum of quantity of items On Order at the time of snapshot (10am CT) times Item Cost $ sourced from the Modern PO system. Items On Order are items ordered from the vendor but not yet received by Target. On Order quantity captured daily at 10am."
+  - id: 7
+    tableName: client_catalog.target.pol_sales_inventory
+    alterationType: add_column
+    column:
+      name: modern_op_retail_dollar
+      type: DECIMAL(32,4)
+      addNotNullConstraint: false
+      comment: "Modern On Order Retail $: Sum of quantity of items On Order at the time of snapshot (10am CT) times Item Retail $ sourced from the Modern PO system. Items On Order are items ordered from the vendor but not yet received by Target. On Order quantity captured daily at 10am."

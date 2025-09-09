@@ -1,0 +1,115 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.ALL_INVOICE_VIEW_INVOICE_DETAILS_VIEW AS (
+      SELECT
+      *
+      FROM
+      client_catalog.aramus.ALL_INVOICE_VIEW_INVOICE_DETAILS_VIEW
+      WHERE
+      CLIENT_ID IN (
+      SELECT
+      DISTINCT b.child_client_id
+      FROM
+      admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+      and USER_ID = current_user()
+      )
+      )
+
+  - id: 2
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.case_log_details_view AS (
+      SELECT
+      *
+      FROM
+      client_catalog.aramus.case_log_details_view
+      WHERE
+      CLIENT_ID IN (
+      SELECT
+      DISTINCT b.child_client_id
+      FROM
+      admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+      and USER_ID = current_user()
+      )
+      )
+
+  - id: 3
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.coop_backup_details_view AS (
+      SELECT
+      *
+      FROM
+      client_catalog.aramus.coop_backup_details_view
+      WHERE
+      CLIENT_ID IN (
+      SELECT
+      DISTINCT b.child_client_id
+      FROM
+      admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+      and USER_ID = current_user()
+      )
+      )
+
+  - id: 4
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.coops_from_dispute_management_view AS (
+      SELECT
+      *
+      FROM
+      client_catalog.aramus.coops_from_dispute_management_view
+      WHERE
+      CLIENT_ID IN (
+      SELECT
+      DISTINCT b.child_client_id
+      FROM
+      admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+      and USER_ID = current_user()
+      )
+      )
+
+  - id: 5
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.coop_invoice_summary_view AS (
+      SELECT
+      *
+      FROM
+      client_catalog.aramus.coop_invoice_summary_view
+      WHERE
+      CLIENT_ID IN (
+      SELECT
+      DISTINCT b.child_client_id
+      FROM
+      admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+      and USER_ID = current_user()
+      )
+      )
+
+  - id: 6
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.aramus.price_claim_vsd_from_dispute_management_view AS (
+      SELECT
+      *
+      FROM
+      client_catalog.aramus.price_claim_vsd_from_dispute_management_view
+      WHERE
+      CLIENT_ID IN (
+      SELECT
+      DISTINCT b.child_client_id
+      FROM
+      admin_catalog.ciq.access_control_table a
+      INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+      and USER_ID = current_user()
+      )
+      )

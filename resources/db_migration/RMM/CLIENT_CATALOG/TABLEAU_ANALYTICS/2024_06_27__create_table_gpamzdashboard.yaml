@@ -1,0 +1,111 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.tableau_analytics.gp_amz_sov_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: TOTAL_LISTING_COUNT
+        type: STRING
+        comment: 'Total Listing Count'
+      - name: TOTAL_LISTING_COUNT_WITH_PVP_FILTER
+        type: STRING
+        comment: 'Total Listing Count With PVP Filter'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf Level 1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf Level 2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf Level 3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf Level 4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf Level 5'
+      - name: FEED_DATE
+        type: STRING
+        comment: 'Feed Date'
+      - name: TOTAL_LISTING_COUNT_SHARE_PERCENTAGE
+        type: STRING
+        comment: 'Total Listing Count Share Percentage'
+      - name: OVERALL_TOTAL_LISTING_COUNT
+        type: STRING
+        comment: 'Overall Total Listing Count'
+      - name: WEEK_START
+        type: STRING
+        comment: 'Week Start'
+      - name: WEEK_END
+        type: STRING
+        comment: 'Week End'
+      - name: WEEK_NUM
+        type: STRING
+        comment: 'Week Number'
+  - id: 2
+    tableName: client_catalog.tableau_analytics.gp_wmt_sov_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: TOTAL_LISTING_COUNT
+        type: STRING
+        comment: 'Total Listing Count'
+      - name: TOTAL_LISTING_COUNT_WITH_PVP_FILTER
+        type: STRING
+        comment: 'Total Listing Count With PVP Filter'
+      - name: CLIENT_FLAG
+        type: STRING
+        comment: 'Client Flag'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: DIGITAL_SHELF_L1
+        type: STRING
+        comment: 'Digital Shelf Level 1'
+      - name: DIGITAL_SHELF_L2
+        type: STRING
+        comment: 'Digital Shelf Level 2'
+      - name: DIGITAL_SHELF_L3
+        type: STRING
+        comment: 'Digital Shelf Level 3'
+      - name: DIGITAL_SHELF_L4
+        type: STRING
+        comment: 'Digital Shelf Level 4'
+      - name: DIGITAL_SHELF_L5
+        type: STRING
+        comment: 'Digital Shelf Level 5'
+      - name: FEED_DATE
+        type: STRING
+        comment: 'Feed Date'
+      - name: TOTAL_LISTING_COUNT_SHARE_PERCENTAGE
+        type: STRING
+        comment: 'Total Listing Count Share Percentage'
+      - name: OVERALL_TOTAL_LISTING_COUNT
+        type: STRING
+        comment: 'Overall total Listing Count'
+      - name: WEEK_START
+        type: STRING
+        comment: 'Week Start'
+      - name: WEEK_END
+        type: STRING
+        comment: 'Week End'
+      - name: WEEK_NUM
+        type: STRING
+        comment: 'Week Number'
+
+
+

@@ -1,0 +1,120 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.filter_fact_table_rcc
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Client ID"
+      - name: ASIN
+        type: STRING
+        addNotNullConstraint: true
+        comment: "ASIN"
+      - name: SEARCH
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Search"
+      - name: BRAND
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Brand"
+      - name: CATEGORY
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Category"
+      - name: SUBCATEGORY
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Subcategory"
+      - name: PRODUCT_GROUP
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Product Group"
+      - name: PARENT_MANUFACTURER_CODE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Parent Manufacturer Code"
+      - name: MANUFACTURER_CODE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Manufacturer Code"
+      - name: CAMPAIGN_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Campaign ID"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Campaign Name"
+      - name: FEED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: false
+        comment: "Feed Date"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Campaign Type"
+      - name: TARGETING_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Targeting Type"
+      - name: PROFILE_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Profile Name"
+      - name: PROFILE_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Profile ID"
+      - name: PORTFOLIO_ID
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Portfolio ID"
+      - name: MATCH_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Match Type"
+      - name: KEYWORD_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Keyword Type"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: false
+        comment: "Client Details ID"
+      - name: PORTFOLIO_NAME
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Portfolio Name"
+      - name: CATEGORY_HIERARCHY
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Category Hierarchy"
+      - name: SNS
+        type: STRING
+        addNotNullConstraint: false
+        comment: "SNS"
+      - name: SMARTFILTER_STATUS
+        type: STRING
+        addNotNullConstraint: false
+        comment: "SmartFilter Status"
+      - name: DISTRIBUTOR_TYPE
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Distributor Type"
+      - name: REVENUE_TIER_2
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Revenue Tier 2"
+      - name: PLATFORM
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Platform"
+      - name: REGION
+        type: STRING
+        addNotNullConstraint: false
+        comment: "Region"

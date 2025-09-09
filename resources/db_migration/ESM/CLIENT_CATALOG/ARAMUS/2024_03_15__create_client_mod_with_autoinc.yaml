@@ -1,0 +1,51 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.client_modulus_run_details
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ID
+        type: bigint
+        comment: "id"
+        autoIncrement: true
+      - name: CLIENT_DETAILS_ID
+        type: decimal(38,0)
+        comment: "clientdetailsid"
+      - name: CLIENT_NAME
+        type: string
+        comment: "client name"
+      - name: START_TIME
+        type: timestamp
+        comment: "start time"
+      - name: END_TIME
+        type: timestamp
+        comment: "end time"
+      - name: TOTAL_TIME_TAKEN
+        type: decimal(38,4)
+        comment: "total time taken"
+      - name: TRIGGER_PARAMS
+        type: string
+        comment: "trigger params"
+      - name: MODULUS_WORKFLOW
+        type: string
+        comment: "modulus workflow"
+      - name: ALERT_NAME
+        type: string
+        comment: "alert name"
+      - name: CREATION_DATE
+        type: timestamp
+        comment: "creation date"
+      - name: STATUS
+        type: string
+        comment: "status"
+      - name: COMPONENT
+        type: string
+        comment: "component"
+      - name: NODE
+        type: string
+        comment: "node"
+      

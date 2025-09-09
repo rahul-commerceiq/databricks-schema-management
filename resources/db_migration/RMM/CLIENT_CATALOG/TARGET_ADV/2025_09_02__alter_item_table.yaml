@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.item
+    alterationType: add_column
+    column:
+      name: MERCHANDISE_ITEM_STATE_N
+      type: STRING

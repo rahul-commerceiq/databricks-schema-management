@@ -1,0 +1,34 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ca_insights.missing_keywords_search_volume_data
+    tableMetaData:
+      team: "CL"
+    columns:
+      - name: SEARCH_TERM_JSON
+        type: STRING NOT NULL
+        comment: "JSON string containing the request, response and missing data"
+      - name: REQUESTED_SEARCH_TERM_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Number of search terms requested"
+      - name: RESPONSE_SEARCH_TERM_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Number of search terms recieved"
+      - name: MISSING_SEARCH_TERM_COUNT
+        type: DECIMAL(38, 0)
+        comment: "Number of search terms missing"
+      - name: MISSING_VOLUME_DATE
+        type: TIMESTAMP
+        comment: "Date where the search term result is not present"
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: "Retailer ID for which the search term volume is missing"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID for which the search term volume is missing"
+      - name: CREATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Record creation timestamp"
+      - name: UPDATED_AT
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: "Record update timestamp"

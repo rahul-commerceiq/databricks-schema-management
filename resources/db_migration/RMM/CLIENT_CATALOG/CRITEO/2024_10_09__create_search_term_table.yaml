@@ -1,0 +1,94 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.criteo.line_item_search_terms_report_14d
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Id of the client'
+      - name: CAMPAIGN_NAME
+        type: string
+        comment: 'Name of the campaign'
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: 'Id of the campaign'
+      - name: LINE_ITEM_NAME
+        type: string
+        comment: 'Name of the line item'
+      - name: LINE_ITEM_ID
+        type: string
+        comment: 'Id of the line item'
+      - name: SEARCH_TERM
+        type: string
+        comment: 'Search Term'
+      - name: KEYWORD
+        type: string
+        comment: 'Keyword'
+      - name: CAMPAIGN_STATUS
+        type: string
+        comment: 'Status of the campaign'
+      - name: LINE_ITEM_STATUS
+        type: string
+        comment: 'Status of the line item'
+      - name: KEYWORD_MATCH_TYPE
+        type: string
+        comment: 'Keyword Match Type'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: 'Spend'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: 'Click Through Rate'
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: 'Cost Per Click'
+      - name: CPO
+        type: DECIMAL(38, 4)
+        comment: 'Cost Per Order'
+      - name: ATTRIBUTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Units'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Sales'
+      - name: TOTAL_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Sales 14D'
+      - name: TOTAL_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: 'Total Units Sold'
+      - name: ASSISTED_SALES
+        type: DECIMAL(38, 4)
+        comment: 'Assisted Sales'
+      - name: ASSISTED_UNITS
+        type: DECIMAL(38, 0)
+        comment: 'Assisted Units'
+      - name: ROAS
+        type: DECIMAL(38, 4)
+        comment: 'Return On Ad Spend'
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: 'Timestamp when the record was created'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Date of the report'
+      - name: ONLINE_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Online Attributed Sales 14D'
+      - name: OFFLINE_ATTRIBUTED_SALES_14D
+        type: DECIMAL(38, 4)
+        comment: 'Offline Attributed Sales 14D'
+      - name: RETAILER_NAME
+        type: string
+        comment: 'Name of the retailer'
+      - name: CREATED_AT
+        type: DATE
+        comment: 'Date of creation of the record'

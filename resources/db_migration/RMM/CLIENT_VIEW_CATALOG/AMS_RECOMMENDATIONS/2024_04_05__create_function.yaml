@@ -1,0 +1,16 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION CLIENT_VIEW_CATALOG.AMS_RECOMMENDATIONS.CREATE_KEYWORD_IN_ANY_CAMPAIGNS_MESSAGE_NEW(search_term STRING,bid FLOAT ,match_type STRING)
+      RETURNS STRING
+      LANGUAGE PYTHON
+      AS 
+      $$
+      
+        if search_term is None or bid is None or match_type is None:
+          return None
+        
+        return f"""Add keyword '{search_term}' as match type '{match_type}' in any of the available campaign(s) with recommended bid $ {bid}"""
+      
+      $$

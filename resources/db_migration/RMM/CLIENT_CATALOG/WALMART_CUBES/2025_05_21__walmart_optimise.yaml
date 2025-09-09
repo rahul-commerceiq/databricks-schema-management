@@ -1,0 +1,1027 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.temp_walmart_sku_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: 'Client Id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: advertiser_name
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: ad_group_content_id
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Content Id'
+      - name: bid
+        type: DECIMAL(38, 4)
+        comment: 'Bid'
+      - name: item_order
+        type: DECIMAL(38, 0)
+        comment: 'Item Order'
+      - name: image_url
+        type: STRING
+        comment: 'Image URL'
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: campaign_name
+        type: STRING
+        comment: 'Campaign Name'
+      - name: ad_group_id
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Id'
+      - name: adgroup_name
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: item_id
+        type: DECIMAL(38, 0)
+        comment: 'Item Id'
+      - name: item_name
+        type: STRING
+        comment: 'Item Name'
+      - name: status
+        type: STRING
+        comment: 'Status'
+      - name: report_date
+        type: DATE
+        comment: 'Report Date'
+      - name: campaign_disqualified
+        type: BOOLEAN
+        comment: 'Campaign Disqualified'
+      - name: publish_status
+        type: STRING
+        comment: 'Publish Status'
+      - name: availability_pct
+        type: DECIMAL(38, 0)
+        comment: 'Availability %'
+      - name: buy_box_pct
+        type: DECIMAL(38, 4)
+        comment: 'Buy Box %'
+      - name: page_views
+        type: DECIMAL(38, 0)
+        comment: 'Page Views'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: 'Click Through Rate'
+      - name: ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: conversion_rate
+        type: DECIMAL(38, 4)
+        comment: 'Conversion Rate'
+      - name: total_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Sales'
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: 'Units Sold'
+      - name: attributed_direct_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Direct View Sales'
+      - name: attributed_brand_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Brand View Sales'
+      - name: total_attributed_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Sales Shipping'
+      - name: total_attributed_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Sales Curbside Pickup and Delivery'
+      - name: total_attributed_direct_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Direct Click Sales'
+      - name: attributed_direct_click_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Direct Click Sales Shipping'
+      - name: attributed_direct_click_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Direct Click Sales Curbside Pickup and Delivery'
+      - name: total_attributed_related_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Related Click Sales'
+      - name: attributed_related_click_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Related Click Sales Shipping'
+      - name: attributed_related_click_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Related Click Sales Curbside Pickup and Delivery'
+      - name: total_attributed_brand_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Brand Click Sales'
+      - name: attributed_brand_click_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Brand Click Sales Shipping'
+      - name: attributed_brand_click_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Brand Click Sales Curbside Pickup and Delivery'
+      - name: attributed_orders
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: advertised_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'Advertised SKU Units'
+      - name: other_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'Other SKU Units'
+      - name: advertised_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'Advertised SKU Sales'
+      - name: other_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'Other SKU Sales'
+      - name: ntb_orders
+        type: DECIMAL(38, 0)
+        comment: 'NTB Orders'
+      - name: ntb_units
+        type: DECIMAL(38, 0)
+        comment: 'NTB Units'
+      - name: ntb_revenue
+        type: DECIMAL(38, 4)
+        comment: 'NTB Revenue'
+      - name: campaign_type
+        type: STRING
+        comment: 'Campaign Type'
+      - name: targeting_type
+        type: STRING
+        comment: 'Targeting Type'
+      - name: instore_units_sold
+        type: DECIMAL(38, 4)
+        comment: 'Instore Units Sold'
+      - name: instore_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'Instore Attributed Sales'
+      - name: instore_attributed_orders
+        type: DECIMAL(38, 4)
+        comment: 'Instore Attributed Orders'
+      - name: instore_advertised_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'Instore Advertised SKU Sales'
+      - name: instore_other_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'Instore Other SKU Sales'
+  - id: 2
+    tableName: client_catalog.walmart_cubes.temp_walmart_search_term_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'Advertiser Id'
+      - name: advertiser_name
+        type: STRING
+        comment: 'Advertiser Name'
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'Campaign Id'
+      - name: campaign_name
+        type: STRING
+        comment: 'Campaign Name'
+      - name: ad_group_id
+        type: DECIMAL(38, 0)
+        comment: 'Ad Group Id'
+      - name: adgroup_name
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: keyword_text
+        type: STRING
+        comment: 'Keyword Text'
+      - name: search_term
+        type: STRING
+        comment: 'Search Term'
+      - name: keyword_id
+        type: DECIMAL(38, 0)
+        comment: 'Keyword Id'
+      - name: match_type
+        type: STRING
+        comment: 'Match Type'
+      - name: bid
+        type: DECIMAL(38, 4)
+        comment: 'Bid'
+      - name: state
+        type: STRING
+        comment: 'State'
+      - name: status
+        type: STRING
+        comment: 'Status'
+      - name: report_date
+        type: DATE
+        comment: 'Report Date'
+      - name: campaign_disqualified
+        type: BOOLEAN
+        comment: 'Campaign Disqualified'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'Ad Spend'
+      - name: total_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'Total Attributed Sales'
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: 'Units Sold'
+      - name: attributed_direct_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Direct View Sales'
+      - name: attributed_direct_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Direct Click Sales'
+      - name: attributed_brand_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Brand View Sales'
+      - name: attributed_brand_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Brand Click Sales'
+      - name: attributed_related_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'Attributed Related Click Sales'
+      - name: entity_type
+        type: STRING
+        comment: 'Entity Type'
+      - name: sp_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'SP Page 1 Count'
+      - name: total_sp_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'Total SP Page 1 Count'
+      - name: sp_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'SP Top 3 Count'
+      - name: total_sp_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'Total SP Top 3 Count'
+      - name: sp_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'SP Top 10 Count'
+      - name: total_sp_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'Total SP Top 10 Count'
+      - name: sb_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'SB Page 1 Count'
+      - name: total_sb_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'Total SB Page 1 Count'
+      - name: organic_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'Organic Page 1 Count'
+      - name: total_organic_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Page 1 Count'
+      - name: organic_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'Organic Top 3 Count'
+      - name: total_organic_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Top 3 Count'
+      - name: organic_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'Organic Top 10 Count'
+      - name: total_organic_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'Total Organic Top 10 Count'
+      - name: all_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'All Page 1 Count'
+      - name: total_all_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'Total All Page 1 Count'
+      - name: all_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'All Top 3 Count'
+      - name: total_all_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'Total All Top 3 Count'
+      - name: all_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'All Top 10 Count'
+      - name: total_all_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'Total All Top 10 Count'
+      - name: campaign_type
+        type: STRING
+        comment: 'Campaign Type'
+      - name: targeting_type
+        type: STRING
+        comment: 'Targeting Type'
+      - name: attributed_orders
+        type: DECIMAL(38, 0)
+        comment: 'Attributed Orders'
+      - name: advertised_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'Advertised SKU Units'
+      - name: other_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'Other SKU Units'
+      - name: advertised_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'Advertised SKU Sales'
+      - name: other_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'Other SKU Sales'
+      - name: ntb_orders
+        type: DECIMAL(38, 0)
+        comment: 'NTB Orders'
+      - name: ntb_units
+        type: DECIMAL(38, 0)
+        comment: 'NTB Units'
+      - name: ntb_revenue
+        type: DECIMAL(38, 4)
+        comment: 'NTB Revenue'
+      - name: conversion_rate
+        type: DECIMAL(38, 4)
+        comment: 'Conversion Rate'
+  - id: 3
+    tableName: client_catalog.walmart_cubes.temp_walmart_campaigns_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'campaign_id'
+      - name: campaign_name
+        type: STRING
+        comment: 'campaign_name'
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: 'client_id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'advertiser_id'
+      - name: advertiser_name
+        type: STRING
+        comment: 'advertiser_name'
+      - name: campaign_start_date
+        type: DATE
+        comment: 'campaign_start_date'
+      - name: campaign_end_date
+        type: DATE
+        comment: 'campaign_end_date'
+      - name: total_budget
+        type: DECIMAL(38, 4)
+        comment: 'total_budget'
+      - name: total_budget_available
+        type: DECIMAL(38, 4)
+        comment: 'total_budget_available'
+      - name: total_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'total_ad_spend'
+      - name: daily_budget
+        type: DECIMAL(38, 4)
+        comment: 'daily_budget'
+      - name: daily_budget_available
+        type: DECIMAL(38, 4)
+        comment: 'daily_budget_available'
+      - name: daily_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'daily_ad_spend'
+      - name: total_impressions
+        type: DECIMAL(38, 0)
+        comment: 'total_impressions'
+      - name: status
+        type: STRING
+        comment: 'status'
+      - name: targeting_type
+        type: STRING
+        comment: 'targeting_type'
+      - name: is_discounted
+        type: BOOLEAN
+        comment: 'is_discounted'
+      - name: discount
+        type: DECIMAL(38, 4)
+        comment: 'discount'
+      - name: notes
+        type: STRING
+        comment: 'notes'
+      - name: effective_end_time
+        type: TIMESTAMP
+        comment: 'effective_end_time'
+      - name: is_dynamic
+        type: BOOLEAN
+        comment: 'is_dynamic'
+      - name: created_at
+        type: TIMESTAMP
+        comment: 'created_at'
+      - name: tenant
+        type: STRING
+        comment: 'tenant'
+      - name: budget_type
+        type: STRING
+        comment: 'budget_type'
+      - name: last_click_time
+        type: TIMESTAMP
+        comment: 'last_click_time'
+      - name: today_click_time
+        type: TIMESTAMP
+        comment: 'today_click_time'
+      - name: roll_over
+        type: BOOLEAN
+        comment: 'roll_over'
+      - name: trial
+        type: BOOLEAN
+        comment: 'trial'
+      - name: creation_time
+        type: TIMESTAMP
+        comment: 'creation_time'
+      - name: report_date
+        type: DATE
+        comment: 'report_date'
+      - name: campaign_disqualified
+        type: BOOLEAN
+        comment: 'campaign_disqualified'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'clicks'
+      - name: ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'ad_spend'
+      - name: total_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_sales'
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: 'units_sold'
+      - name: attributed_direct_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_direct_view_sales'
+      - name: attributed_brand_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_brand_view_sales'
+      - name: total_attributed_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_sales_shipping'
+      - name: total_attributed_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_sales_curbside_pickup_and_delivery'
+      - name: total_attributed_direct_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_direct_click_sales'
+      - name: attributed_direct_click_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'attributed_direct_click_sales_shipping'
+      - name: attributed_direct_click_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'attributed_direct_click_sales_curbside_pickup_and_delivery'
+      - name: total_attributed_related_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_related_click_sales'
+      - name: attributed_related_click_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'attributed_related_click_sales_shipping'
+      - name: attributed_related_click_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'attributed_related_click_sales_curbside_pickup_and_delivery'
+      - name: total_attributed_brand_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_brand_click_sales'
+      - name: attributed_brand_click_sales_shipping
+        type: DECIMAL(38, 4)
+        comment: 'attributed_brand_click_sales_shipping'
+      - name: attributed_brand_click_sales_curbside_pickup_and_delivery
+        type: DECIMAL(38, 4)
+        comment: 'attributed_brand_click_sales_curbside_pickup_and_delivery'
+      - name: attributed_orders
+        type: DECIMAL(38, 0)
+        comment: 'attributed_orders'
+      - name: advertised_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'advertised_sku_units'
+      - name: other_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'other_sku_units'
+      - name: advertised_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'advertised_sku_sales'
+      - name: other_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'other_sku_sales'
+      - name: ntb_orders
+        type: DECIMAL(38, 0)
+        comment: 'ntb_orders'
+      - name: ntb_units
+        type: DECIMAL(38, 0)
+        comment: 'ntb_units'
+      - name: ntb_revenue
+        type: DECIMAL(38, 4)
+        comment: 'ntb_revenue'
+      - name: conversion_rate
+        type: DECIMAL(38, 4)
+        comment: 'conversion_rate'
+      - name: desktop_added_value_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'desktop_added_value_ad_spend'
+      - name: desktop_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'desktop_units_sold'
+      - name: desktop_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_view_revenue'
+      - name: desktop_offline_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_offline_view_revenue'
+      - name: desktop_num_ads_clicks
+        type: DECIMAL(38, 0)
+        comment: 'desktop_num_ads_clicks'
+      - name: desktop_avg_cpc
+        type: DECIMAL(38, 4)
+        comment: 'desktop_avg_cpc'
+      - name: desktop_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_revenue'
+      - name: desktop_acquisition_cost
+        type: DECIMAL(38, 4)
+        comment: 'desktop_acquisition_cost'
+      - name: desktop_num_ads_shown
+        type: DECIMAL(38, 0)
+        comment: 'desktop_num_ads_shown'
+      - name: desktop_related_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_related_click_revenue'
+      - name: desktop_brand_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_brand_click_revenue'
+      - name: desktop_brand_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_brand_view_revenue'
+      - name: desktop_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'desktop_ad_spend'
+      - name: desktop_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_click_revenue'
+      - name: desktop_num_ads_in_view
+        type: DECIMAL(38, 0)
+        comment: 'desktop_num_ads_in_view'
+      - name: desktop_offline_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'desktop_offline_click_revenue'
+      - name: mobile_added_value_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'mobile_added_value_ad_spend'
+      - name: mobile_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'mobile_units_sold'
+      - name: mobile_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_view_revenue'
+      - name: mobile_offline_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_offline_view_revenue'
+      - name: mobile_num_ads_clicks
+        type: DECIMAL(38, 0)
+        comment: 'mobile_num_ads_clicks'
+      - name: mobile_avg_cpc
+        type: DECIMAL(38, 4)
+        comment: 'mobile_avg_cpc'
+      - name: mobile_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_revenue'
+      - name: mobile_acquisition_cost
+        type: DECIMAL(38, 4)
+        comment: 'mobile_acquisition_cost'
+      - name: mobile_num_ads_shown
+        type: DECIMAL(38, 0)
+        comment: 'mobile_num_ads_shown'
+      - name: mobile_related_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_related_click_revenue'
+      - name: mobile_brand_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_brand_click_revenue'
+      - name: mobile_brand_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_brand_view_revenue'
+      - name: mobile_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'mobile_ad_spend'
+      - name: mobile_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_click_revenue'
+      - name: mobile_num_ads_in_view
+        type: DECIMAL(38, 0)
+        comment: 'mobile_num_ads_in_view'
+      - name: mobile_offline_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'mobile_offline_click_revenue'
+      - name: app_added_value_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'app_added_value_ad_spend'
+      - name: app_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'app_units_sold'
+      - name: app_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_view_revenue'
+      - name: app_offline_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_offline_view_revenue'
+      - name: app_num_ads_clicks
+        type: DECIMAL(38, 0)
+        comment: 'app_num_ads_clicks'
+      - name: app_avg_cpc
+        type: DECIMAL(38, 4)
+        comment: 'app_avg_cpc'
+      - name: app_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_revenue'
+      - name: app_acquisition_cost
+        type: DECIMAL(38, 4)
+        comment: 'app_acquisition_cost'
+      - name: app_num_ads_shown
+        type: DECIMAL(38, 0)
+        comment: 'app_num_ads_shown'
+      - name: app_related_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_related_click_revenue'
+      - name: app_brand_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_brand_click_revenue'
+      - name: app_brand_view_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_brand_view_revenue'
+      - name: app_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'app_ad_spend'
+      - name: app_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_click_revenue'
+      - name: app_num_ads_in_view
+        type: DECIMAL(38, 0)
+        comment: 'app_num_ads_in_view'
+      - name: app_offline_click_revenue
+        type: DECIMAL(38, 4)
+        comment: 'app_offline_click_revenue'
+      - name: search_ingrid_impressions
+        type: DECIMAL(38, 0)
+        comment: 'search_ingrid_impressions'
+      - name: search_ingrid_clicks
+        type: DECIMAL(38, 0)
+        comment: 'search_ingrid_clicks'
+      - name: search_ingrid_ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_ad_spend'
+      - name: search_ingrid_total_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_total_attributed_sales'
+      - name: search_ingrid_units_sold
+        type: DECIMAL(38, 0)
+        comment: 'search_ingrid_units_sold'
+      - name: search_ingrid_attributed_direct_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_attributed_direct_view_sales'
+      - name: search_ingrid_attributed_direct_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_attributed_direct_click_sales'
+      - name: search_ingrid_attributed_brand_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_attributed_brand_view_sales'
+      - name: search_ingrid_attributed_brand_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_attributed_brand_click_sales'
+      - name: search_ingrid_attributed_related_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'search_ingrid_attributed_related_click_sales'
+      - name: latest_search_ingrid_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_search_ingrid_multiplier'
+      - name: search_ingrid_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'search_ingrid_multiplier_id'
+      - name: search_ingrid_placement_type_id
+        type: DECIMAL(38, 0)
+        comment: 'search_ingrid_placement_type_id'
+      - name: latest_buy_box_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_buy_box_multiplier'
+      - name: buy_box_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'buy_box_multiplier_id'
+      - name: buy_box_placement_type_id
+        type: DECIMAL(38, 0)
+        comment: 'buy_box_placement_type_id'
+      - name: latest_stock_up_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_stock_up_multiplier'
+      - name: stock_up_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'stock_up_multiplier_id'
+      - name: stock_up_placement_type_id
+        type: DECIMAL(38, 0)
+        comment: 'stock_up_placement_type_id'
+      - name: latest_home_page_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_home_page_multiplier'
+      - name: home_page_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'home_page_multiplier_id'
+      - name: home_page_placement_type_id
+        type: DECIMAL(38, 0)
+        comment: 'home_page_placement_type_id'
+      - name: latest_mobile_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_mobile_multiplier'
+      - name: mobile_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'mobile_multiplier_id'
+      - name: mobile_platform_type_id
+        type: DECIMAL(38, 0)
+        comment: 'mobile_platform_type_id'
+      - name: latest_desktop_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_desktop_multiplier'
+      - name: desktop_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'desktop_multiplier_id'
+      - name: desktop_platform_type_id
+        type: DECIMAL(38, 0)
+        comment: 'desktop_platform_type_id'
+      - name: latest_mweb_multiplier
+        type: DECIMAL(38, 4)
+        comment: 'latest_mweb_multiplier'
+      - name: mweb_multiplier_id
+        type: DECIMAL(38, 0)
+        comment: 'mweb_multiplier_id'
+      - name: mweb_platform_type_id
+        type: DECIMAL(38, 0)
+        comment: 'mweb_platform_type_id'
+      - name: entity_type
+        type: STRING
+        comment: 'entity_type'
+      - name: campaign_type
+        type: STRING
+        comment: 'campaign_type'
+      - name: incremental_fraction
+        type: DECIMAL(18, 2)
+        comment: 'incremental_fraction'
+      - name: instore_advertised_sales_14days
+        type: DECIMAL(38, 4)
+        comment: 'instore_advertised_sales_14days'
+      - name: instore_attributed_sales_14days
+        type: DECIMAL(38, 4)
+        comment: 'instore_attributed_sales_14days'
+      - name: instore_orders_14days
+        type: DECIMAL(38, 4)
+        comment: 'instore_orders_14days'
+      - name: instore_other_sales_14days
+        type: DECIMAL(38, 4)
+        comment: 'instore_other_sales_14days'
+      - name: instore_units_sold_14days
+        type: DECIMAL(38, 4)
+        comment: 'instore_units_sold_14days'
+      - name: viewable_impressions
+        type: DECIMAL(38, 0)
+        comment: 'viewable_impressions'
+      - name: video_first_quartile_views
+        type: DECIMAL(38, 0)
+        comment: 'video_first_quartile_views'
+      - name: video_midpoint_views
+        type: DECIMAL(38, 0)
+        comment: 'video_midpoint_views'
+      - name: video_third_quartile_views
+        type: DECIMAL(38, 0)
+        comment: 'video_third_quartile_views'
+      - name: video_complete_views
+        type: DECIMAL(38, 0)
+        comment: 'video_complete_views'
+      - name: video_unmutes
+        type: DECIMAL(38, 0)
+        comment: 'video_unmutes'
+      - name: video_five_seconds_views
+        type: DECIMAL(38, 0)
+        comment: 'video_five_seconds_views'
+  - id: 4
+    tableName: client_catalog.walmart_cubes.temp_walmart_keyword_workbench
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: 'client_id'
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: 'advertiser_id'
+      - name: advertiser_name
+        type: STRING
+        comment: 'advertiser_name'
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: 'campaign_id'
+      - name: campaign_name
+        type: STRING
+        comment: 'campaign_name'
+      - name: ad_group_id
+        type: DECIMAL(38, 0)
+        comment: 'ad_group_id'
+      - name: adgroup_name
+        type: STRING
+        comment: 'adgroup_name'
+      - name: keyword_text
+        type: STRING
+        comment: 'keyword_text'
+      - name: keyword_id
+        type: DECIMAL(38, 0)
+        comment: 'keyword_id'
+      - name: match_type
+        type: STRING
+        comment: 'match_type'
+      - name: bid
+        type: DECIMAL(38, 4)
+        comment: 'bid'
+      - name: state
+        type: STRING
+        comment: 'state'
+      - name: status
+        type: STRING
+        comment: 'status'
+      - name: report_date
+        type: DATE
+        comment: 'report_date'
+      - name: campaign_disqualified
+        type: BOOLEAN
+        comment: 'campaign_disqualified'
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: 'impressions'
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: 'clicks'
+      - name: ad_spend
+        type: DECIMAL(38, 4)
+        comment: 'ad_spend'
+      - name: total_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'total_attributed_sales'
+      - name: units_sold
+        type: DECIMAL(38, 0)
+        comment: 'units_sold'
+      - name: attributed_direct_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_direct_view_sales'
+      - name: attributed_direct_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_direct_click_sales'
+      - name: attributed_brand_view_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_brand_view_sales'
+      - name: attributed_brand_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_brand_click_sales'
+      - name: attributed_related_click_sales
+        type: DECIMAL(38, 4)
+        comment: 'attributed_related_click_sales'
+      - name: entity_type
+        type: STRING
+        comment: 'entity_type'
+      - name: attributed_orders
+        type: DECIMAL(38, 0)
+        comment: 'attributed_orders'
+      - name: advertised_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'advertised_sku_units'
+      - name: other_sku_units
+        type: DECIMAL(38, 0)
+        comment: 'other_sku_units'
+      - name: advertised_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'advertised_sku_sales'
+      - name: other_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'other_sku_sales'
+      - name: ntb_orders
+        type: DECIMAL(38, 0)
+        comment: 'ntb_orders'
+      - name: ntb_units
+        type: DECIMAL(38, 0)
+        comment: 'ntb_units'
+      - name: ntb_revenue
+        type: DECIMAL(38, 4)
+        comment: 'ntb_revenue'
+      - name: conversion_rate
+        type: DECIMAL(38, 4)
+        comment: 'conversion_rate'
+      - name: sp_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'sp_page_1_count'
+      - name: total_sp_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'total_sp_page_1_count'
+      - name: sp_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'sp_top_3_count'
+      - name: total_sp_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'total_sp_top_3_count'
+      - name: sp_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'sp_top_10_count'
+      - name: total_sp_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'total_sp_top_10_count'
+      - name: sb_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'sb_page_1_count'
+      - name: total_sb_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'total_sb_page_1_count'
+      - name: organic_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'organic_page_1_count'
+      - name: total_organic_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'total_organic_page_1_count'
+      - name: organic_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'organic_top_3_count'
+      - name: total_organic_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'total_organic_top_3_count'
+      - name: organic_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'organic_top_10_count'
+      - name: total_organic_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'total_organic_top_10_count'
+      - name: all_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'all_page_1_count'
+      - name: total_all_page_1_count
+        type: DECIMAL(38, 4)
+        comment: 'total_all_page_1_count'
+      - name: all_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'all_top_3_count'
+      - name: total_all_top_3_count
+        type: DECIMAL(38, 4)
+        comment: 'total_all_top_3_count'
+      - name: all_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'all_top_10_count'
+      - name: total_all_top_10_count
+        type: DECIMAL(38, 4)
+        comment: 'total_all_top_10_count'
+      - name: campaign_type
+        type: STRING
+        comment: 'campaign_type'
+      - name: targeting_type
+        type: STRING
+        comment: 'targeting_type'
+      - name: incremental_fraction
+        type: DECIMAL(18, 2)
+        comment: 'incremental_fraction'
+      - name: instore_attributed_sales
+        type: DECIMAL(38, 4)
+        comment: 'instore_attributed_sales'
+      - name: instore_units_sold
+        type: DECIMAL(38, 4)
+        comment: 'instore_units_sold'
+      - name: instore_orders
+        type: DECIMAL(38, 4)
+        comment: 'instore_orders'
+      - name: instore_advertised_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'instore_advertised_sku_sales'
+      - name: instore_other_sku_sales
+        type: DECIMAL(38, 4)
+        comment: 'instore_other_sku_sales'
+      - name: viewable_impressions
+        type: DECIMAL(38, 0)
+        comment: 'viewable_impressions'
+      - name: video_first_quartile_views
+        type: DECIMAL(38, 0)
+        comment: 'video_first_quartile_views'
+      - name: video_midpoint_views
+        type: DECIMAL(38, 0)
+        comment: 'video_midpoint_views'
+      - name: video_third_quartile_views
+        type: DECIMAL(38, 0)
+        comment: 'video_third_quartile_views'
+      - name: video_complete_views
+        type: DECIMAL(38, 0)
+        comment: 'video_complete_views'
+      - name: video_unmutes
+        type: DECIMAL(38, 0)
+        comment: 'video_unmutes'
+      - name: video_five_seconds_views
+        type: DECIMAL(38, 0)
+        comment: 'video_five_seconds_views'

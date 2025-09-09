@@ -1,0 +1,46 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_forecast_metrics_transposed
+    tableMetaData:
+      team: EDM
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for product"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the forecast data is applicable"
+      - name: ops_forecast_source
+        type: STRING
+        comment: "OPS Source of the forecast data"
+      - name: scogs_forecast_source
+        type: STRING
+        comment: "SCOGS Source of the forecast data"
+      - name: ops_point_estimate
+        type: DECIMAL(20,4)
+        comment: "Point estimate of the forecast - ops"
+      - name: scogs_point_estimate
+        type: DECIMAL(20,4)
+        comment: "Point estimate of the forecast - scogs"
+      - name: ops_forecast_unit
+        type: STRING
+        comment: "Unit of measurement for the forecast, e.g., pieces, kilograms"
+      - name: scogs_forecast_unit
+        type: STRING
+        comment: "Unit of measurement for the forecast, e.g., pieces, kilograms"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"

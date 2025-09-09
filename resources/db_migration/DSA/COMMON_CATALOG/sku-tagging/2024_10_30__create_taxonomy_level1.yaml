@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.taxonomy_level1
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_UUID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node uuid"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "retailer id"
+      - name: CATEGORY_NODE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node id"
+      - name: CATEGORY_FINAL_NAME
+        type: STRING
+        addNotNullConstraint: true
+        comment: "alias name"
+      - name: URL
+        type: STRING
+        comment: "url"
+      - name: CATEGORY_L1
+        type: STRING
+        comment: "level 1 of path"
+      - name: PRODUCT_DETAILS
+        type: STRING
+        comment: "children of the node"
+      - name: PAGE_LISTING_COUNT
+        type: BIGINT
+        comment: "number of listings"
+

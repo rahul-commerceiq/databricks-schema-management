@@ -1,0 +1,21 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.udap.retailer_variants_mapping
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: retailer_name
+        type: string
+        comment: "retailer name, this acts as parent for retailer different retailer mismatches in the system. eg target"
+        addNotNullConstraint: true
+      - name: retailer_id
+        type: decimal(38,0)
+        comment: "retailer id, this acts as parent for retailer different retailer mismatches in the system 31"
+        addNotNullConstraint: true
+      - name: retailer_variant_name
+        type: string
+        comment: "retailer variant name like target_rms, target "
+      - name: retailer_variant_id
+        type: decimal(38,0)
+        comment: "retailer variant id like 123"

@@ -1,0 +1,4202 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 2
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 3
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 4
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 5
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 6
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 7
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 8
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 9
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 10
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 11
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 12
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 13
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 14
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 15
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 16
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 17
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 18
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 19
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 20
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 21
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 22
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 23
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 24
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 25
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 26
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 27
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 28
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 29
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 30
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 31
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 32
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 33
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 34
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 35
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 36
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 37
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 38
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 39
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 40
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 41
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 42
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 43
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 44
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 45
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 46
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 47
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 48
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 49
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 50
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 51
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 52
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 53
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 54
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 55
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 56
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 57
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 58
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 59
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 60
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 61
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 62
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 63
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 64
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 65
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 66
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 67
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 68
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 69
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 70
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 71
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 72
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 73
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 74
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 75
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 76
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 77
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 78
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 79
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 80
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 81
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 82
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 83
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 84
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 85
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 86
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 87
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 88
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 89
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 90
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 91
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 92
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 93
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 94
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 95
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 96
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 97
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 98
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 99
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 100
+    tableName: client_catalog.kroger_cubes.kroger_skus_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string
+  - id: 101
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 102
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 103
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 104
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 105
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 106
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 107
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 108
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 109
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 110
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 111
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 112
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 113
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 114
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 115
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 116
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 117
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 118
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 119
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 120
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 121
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 122
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 123
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 124
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 125
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 126
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 127
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 128
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 129
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 130
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 131
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 132
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 133
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 134
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 135
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 136
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 137
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 138
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 139
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 140
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 141
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 142
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 143
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 144
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 145
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 146
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 147
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 148
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 149
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 150
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 151
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 152
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 153
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 154
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 155
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 156
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 157
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 158
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 159
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 160
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 161
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 162
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 163
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 164
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 165
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 166
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 167
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 168
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 169
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 170
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 171
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 172
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 173
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 174
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 175
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 176
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 177
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 178
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 179
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 180
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 181
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 182
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 183
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 184
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 185
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 186
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 187
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 188
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 189
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 190
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 191
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 192
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 193
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 194
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 195
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 196
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 197
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 198
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 199
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 200
+    tableName: client_catalog.kroger_cubes.kroger_adgroups_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string
+  - id: 201
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 202
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 203
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 204
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 205
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 206
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 207
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 208
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 209
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 210
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 211
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 212
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 213
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 214
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 215
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 216
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 217
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 218
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 219
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 220
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 221
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 222
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 223
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 224
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 225
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 226
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 227
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 228
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 229
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 230
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 231
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 232
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 233
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 234
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 235
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 236
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 237
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 238
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 239
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 240
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 241
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 242
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 243
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 244
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 245
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 246
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 247
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 248
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 249
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 250
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 251
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 252
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 253
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 254
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 255
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 256
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 257
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 258
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 259
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 260
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 261
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 262
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 263
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 264
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 265
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 266
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 267
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 268
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 269
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 270
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 271
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 272
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 273
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 274
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 275
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 276
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 277
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 278
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 279
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 280
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 281
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 282
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 283
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 284
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 285
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 286
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 287
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 288
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 289
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 290
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 291
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 292
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 293
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 294
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 295
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 296
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 297
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 298
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 299
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 300
+    tableName: client_catalog.kroger_cubes.kroger_campaigns_fact_table_custom_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string
+  - id: 301
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 302
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 303
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 304
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 305
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 306
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 307
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 308
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 309
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 310
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 311
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 312
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 313
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 314
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 315
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 316
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 317
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 318
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 319
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 320
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 321
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 322
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 323
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 324
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 325
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 326
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 327
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 328
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 329
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 330
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 331
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 332
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 333
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 334
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 335
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 336
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 337
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 338
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 339
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 340
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 341
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 342
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 343
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 344
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 345
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 346
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 347
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 348
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 349
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 350
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 351
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 352
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 353
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 354
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 355
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 356
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 357
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 358
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 359
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 360
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 361
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 362
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 363
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 364
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 365
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 366
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 367
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 368
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 369
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 370
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 371
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 372
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 373
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 374
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 375
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 376
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 377
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 378
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 379
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 380
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 381
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 382
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 383
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 384
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 385
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 386
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 387
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 388
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 389
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 390
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 391
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 392
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 393
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 394
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 395
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 396
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 397
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 398
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 399
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 400
+    tableName: client_catalog.samsclub_cubes.samsclub_skus_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string
+  - id: 401
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 402
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 403
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 404
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 405
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 406
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 407
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 408
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 409
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 410
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 411
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 412
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 413
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 414
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 415
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 416
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 417
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 418
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 419
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 420
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 421
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 422
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 423
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 424
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 425
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 426
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 427
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 428
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 429
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 430
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 431
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 432
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 433
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 434
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 435
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 436
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 437
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 438
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 439
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 440
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 441
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 442
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 443
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 444
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 445
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 446
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 447
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 448
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 449
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 450
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 451
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 452
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 453
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 454
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 455
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 456
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 457
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 458
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 459
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 460
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 461
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 462
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 463
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 464
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 465
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 466
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 467
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 468
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 469
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 470
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 471
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 472
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 473
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 474
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 475
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 476
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 477
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 478
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 479
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 480
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 481
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 482
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 483
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 484
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 485
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 486
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 487
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 488
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 489
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 490
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 491
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 492
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 493
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 494
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 495
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 496
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 497
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 498
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 499
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 500
+    tableName: client_catalog.samsclub_cubes.samsclub_search_term_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string
+  - id: 501
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 502
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 503
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 504
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 505
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 506
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 507
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 508
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 509
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 510
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 511
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 512
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 513
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 514
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 515
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 516
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 517
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 518
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 519
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 520
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 521
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 522
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 523
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 524
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 525
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 526
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 527
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 528
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 529
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 530
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 531
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 532
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 533
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 534
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 535
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 536
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 537
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 538
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 539
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 540
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 541
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 542
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 543
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 544
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 545
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 546
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 547
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 548
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 549
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 550
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 551
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 552
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 553
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 554
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 555
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 556
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 557
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 558
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 559
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 560
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 561
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 562
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 563
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 564
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 565
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 566
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 567
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 568
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 569
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 570
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 571
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 572
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 573
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 574
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 575
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 576
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 577
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 578
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 579
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 580
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 581
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 582
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 583
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 584
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 585
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 586
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 587
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 588
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 589
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 590
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 591
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 592
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 593
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 594
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 595
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 596
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 597
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 598
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 599
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 600
+    tableName: client_catalog.samsclub_cubes.samsclub_keywords_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string
+  - id: 601
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension1
+      type: string
+  - id: 602
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension2
+      type: string
+  - id: 603
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension3
+      type: string
+  - id: 604
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension4
+      type: string
+  - id: 605
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension5
+      type: string
+  - id: 606
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension6
+      type: string
+  - id: 607
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension7
+      type: string
+  - id: 608
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension8
+      type: string
+  - id: 609
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension9
+      type: string
+  - id: 610
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension10
+      type: string
+  - id: 611
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension11
+      type: string
+  - id: 612
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension12
+      type: string
+  - id: 613
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension13
+      type: string
+  - id: 614
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension14
+      type: string
+  - id: 615
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension15
+      type: string
+  - id: 616
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension16
+      type: string
+  - id: 617
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension17
+      type: string
+  - id: 618
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension18
+      type: string
+  - id: 619
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension19
+      type: string
+  - id: 620
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension20
+      type: string
+  - id: 621
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension21
+      type: string
+  - id: 622
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension22
+      type: string
+  - id: 623
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension23
+      type: string
+  - id: 624
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension24
+      type: string
+  - id: 625
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension25
+      type: string
+  - id: 626
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension26
+      type: string
+  - id: 627
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension27
+      type: string
+  - id: 628
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension28
+      type: string
+  - id: 629
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension29
+      type: string
+  - id: 630
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension30
+      type: string
+  - id: 631
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension31
+      type: string
+  - id: 632
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension32
+      type: string
+  - id: 633
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension33
+      type: string
+  - id: 634
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension34
+      type: string
+  - id: 635
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension35
+      type: string
+  - id: 636
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension36
+      type: string
+  - id: 637
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension37
+      type: string
+  - id: 638
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension38
+      type: string
+  - id: 639
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension39
+      type: string
+  - id: 640
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension40
+      type: string
+  - id: 641
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension41
+      type: string
+  - id: 642
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension42
+      type: string
+  - id: 643
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension43
+      type: string
+  - id: 644
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension44
+      type: string
+  - id: 645
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension45
+      type: string
+  - id: 646
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension46
+      type: string
+  - id: 647
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension47
+      type: string
+  - id: 648
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension48
+      type: string
+  - id: 649
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension49
+      type: string
+  - id: 650
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension50
+      type: string
+  - id: 651
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension51
+      type: string
+  - id: 652
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension52
+      type: string
+  - id: 653
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension53
+      type: string
+  - id: 654
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension54
+      type: string
+  - id: 655
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension55
+      type: string
+  - id: 656
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension56
+      type: string
+  - id: 657
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension57
+      type: string
+  - id: 658
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension58
+      type: string
+  - id: 659
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension59
+      type: string
+  - id: 660
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension60
+      type: string
+  - id: 661
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension61
+      type: string
+  - id: 662
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension62
+      type: string
+  - id: 663
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension63
+      type: string
+  - id: 664
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension64
+      type: string
+  - id: 665
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension65
+      type: string
+  - id: 666
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension66
+      type: string
+  - id: 667
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension67
+      type: string
+  - id: 668
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension68
+      type: string
+  - id: 669
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension69
+      type: string
+  - id: 670
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension70
+      type: string
+  - id: 671
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension71
+      type: string
+  - id: 672
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension72
+      type: string
+  - id: 673
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension73
+      type: string
+  - id: 674
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension74
+      type: string
+  - id: 675
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension75
+      type: string
+  - id: 676
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension76
+      type: string
+  - id: 677
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension77
+      type: string
+  - id: 678
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension78
+      type: string
+  - id: 679
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension79
+      type: string
+  - id: 680
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension80
+      type: string
+  - id: 681
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension81
+      type: string
+  - id: 682
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension82
+      type: string
+  - id: 683
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension83
+      type: string
+  - id: 684
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension84
+      type: string
+  - id: 685
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension85
+      type: string
+  - id: 686
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension86
+      type: string
+  - id: 687
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension87
+      type: string
+  - id: 688
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension88
+      type: string
+  - id: 689
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension89
+      type: string
+  - id: 690
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension90
+      type: string
+  - id: 691
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension91
+      type: string
+  - id: 692
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension92
+      type: string
+  - id: 693
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension93
+      type: string
+  - id: 694
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension94
+      type: string
+  - id: 695
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension95
+      type: string
+  - id: 696
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension96
+      type: string
+  - id: 697
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension97
+      type: string
+  - id: 698
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension98
+      type: string
+  - id: 699
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension99
+      type: string
+  - id: 700
+    tableName: client_catalog.samsclub_cubes.samsclub_campaigns_fact_table_strategy_builder
+    alterationType: add_column
+    column:
+      name: dimension100
+      type: string

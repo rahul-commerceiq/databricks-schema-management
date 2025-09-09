@@ -1,0 +1,24 @@
+definitions:
+  buildRepo: &buildRepo
+    name: Build the Jar for the repo
+    runs-on:
+      - 'self.hosted'
+      - 'linux'
+    image:
+      name: 208876916689.dkr.ecr.us-west-2.amazonaws.com/java:openjdk17-builder_20240123
+      services:
+        - docker
+      aws:
+        oidc-role: arn:aws:iam::208876916689:role/BitbucketPipelinesECRAccessRole
+    oidc: true
+
+# pipeline to validate branch
+pipelines:
+  pull-requests:
+    '**':
+    - step:
+        <<: *buildRepo
+        name: Validate branch
+        deployment: production
+        script:
+          - bash validate_branch.sh

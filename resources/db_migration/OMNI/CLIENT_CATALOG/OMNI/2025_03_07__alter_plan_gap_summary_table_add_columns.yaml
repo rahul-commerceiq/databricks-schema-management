@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.plan_gap_summary
+    alterationType: add_column
+    column:
+      name: plan_summary_id
+      type: STRING
+      comment: "ID to uniquely identify the latest plan gap summary - To maintain historical recommendations"

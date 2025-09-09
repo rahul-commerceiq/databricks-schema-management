@@ -1,0 +1,4 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: CLIENT_CATALOG.ams_cubes.media_planner_keyword_type_level_distribution_and_forecast

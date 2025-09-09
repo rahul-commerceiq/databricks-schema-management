@@ -1,0 +1,14 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.taxonomy_uuid
+    alterationType: add_column
+    column:
+      name: RETAILER_ID
+      type: STRING
+  - id: 2
+    tableName: common_catalog.sku_tagging.taxonomy_uuid_history
+    alterationType: add_column
+    column:
+      name: RETAILER_ID
+      type: STRING

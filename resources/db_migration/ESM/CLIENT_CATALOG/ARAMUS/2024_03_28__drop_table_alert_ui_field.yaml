@@ -1,0 +1,4 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.alert_ui_field

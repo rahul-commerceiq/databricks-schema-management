@@ -1,0 +1,91 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_ds.sku_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+        
+  - id: 2
+    tableName: client_view_catalog.walmart_ds.sku_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'

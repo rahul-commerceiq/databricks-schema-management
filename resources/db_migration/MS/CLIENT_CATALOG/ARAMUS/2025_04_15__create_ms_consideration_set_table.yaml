@@ -1,0 +1,45 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.ms_consideration_set
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client ID of the partition"
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "retailer ID of the partition"        
+      - name: ASIN
+        type: STRING
+        addNotNullConstraint: true
+        comment: "SKU column"
+      - name: TITLE
+        type: STRING
+        comment: "Title of the SKU"
+      - name: RETAILER_NODE
+        type: STRING
+        comment: "Breadcrumb Node of the SKU"
+      - name: BEST_SELLER_CATEGORY_1
+        type: STRING
+        comment: "BSR CATEGORY 1 for the ASIN"
+      - name: BEST_SELLER_CATEGORY_2
+        type: STRING
+        comment: "BSR CATEGORY 2 for the ASIN"
+      - name: BEST_SELLER_CATEGORY_3
+        type: STRING
+        comment: "BSR CATEGORY 3 for the ASIN"
+      - name: BEST_SELLER_CATEGORY_4
+        type: STRING
+        comment: "BSR CATEGORY 4 for the ASIN"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING,STRING>
+        comment: "additional info column for storing other info in JSON format"        
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: "Timestamp of the last update"

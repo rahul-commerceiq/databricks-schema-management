@@ -1,0 +1,4 @@
+DDLType: create_schema
+changeSets:
+  - id: 1
+    schemaName: common_view_catalog.scorecard_rca

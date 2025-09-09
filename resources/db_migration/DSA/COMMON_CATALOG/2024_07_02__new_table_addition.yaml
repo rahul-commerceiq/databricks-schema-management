@@ -1,0 +1,564 @@
+
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.newell_data_integration.newell_store_pricing_v40
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: retailer_product_name
+        type: STRING
+        comment: "_"
+      - name: net_quantity
+        type: STRING
+        comment: "_"
+      - name: extracted_price
+        type: STRING
+        comment: "_"
+      - name: extracted_price_per_unit
+        type: STRING
+        comment: "_"
+      - name: promotion_text
+        type: STRING
+        comment: "_"
+      - name: out_of_stock
+        type: STRING
+        comment: "_"
+      - name: parsed_price
+        type: FLOAT
+        comment: "_"
+      - name: promotion_type
+        type: STRING
+        comment: "_"
+      - name: parsed_currency
+        type: STRING
+        comment: "_"
+      - name: store_id
+        type: STRING
+        comment: "_"
+      - name: seller_name
+        type: STRING
+        comment: "_"
+      - name: seller_type
+        type: STRING
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 2
+    tableName: common_catalog.newell_data_integration.newell_store_availability_v30
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: store_id
+        type: STRING
+        comment: "_"
+      - name: store_name
+        type: STRING
+        comment: "_"
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: standard_name
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: last_seen
+        type: DATE
+        comment: "_"
+      - name: days_since_last_gather
+        type: INTEGER
+        comment: "_"
+      - name: status
+        type: STRING
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+  - id: 3
+    tableName: common_catalog.newell_data_integration.newell_reviews_v70
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: standard_name
+        type: STRING
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: review_rating
+        type: FLOAT
+        comment: "_"
+      - name: review_author
+        type: STRING
+        comment: "_"
+      - name: review_title
+        type: STRING
+        comment: "_"
+      - name: review_text
+        type: STRING
+        comment: "_"
+      - name: review_date
+        type: DATE
+        comment: "_"
+      - name: review_id
+        type: STRING
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: insert_Timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: insert_date
+        type: DATE
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 4
+    tableName: common_catalog.newell_data_integration.newell_pricing_v90
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: retailer_product_name
+        type: STRING
+        comment: "_"
+      - name: net_quantity
+        type: STRING
+        comment: "_"
+      - name: price
+        type: STRING
+        comment: "_"
+      - name: price_per_unit
+        type: STRING
+        comment: "_"
+      - name: promotion_text
+        type: STRING
+        comment: "_"
+      - name: image_count
+        type: INTEGER
+        comment: "_"
+      - name: out_of_stock
+        type: STRING
+        comment: "_"
+      - name: subscription
+        type: STRING
+        comment: "_"
+      - name: subscription_price
+        type: STRING
+        comment: "_"
+      - name: parsed_price
+        type: FLOAT
+        comment: "_"
+      - name: parsed_price_per_unit
+        type: FLOAT
+        comment: "_"
+      - name: parsed_net_quantity
+        type: FLOAT
+        comment: "_"
+      - name: parsed_currency
+        type: STRING
+        comment: "_"
+      - name: promotion_type
+        type: STRING
+        comment: "_"
+      - name: discount
+        type: FLOAT
+        comment: "_"
+      - name: original_price
+        type: FLOAT
+        comment: "_"
+      - name: promotion_price
+        type: FLOAT
+        comment: "_"
+      - name: promotion_price_per_unit
+        type: FLOAT
+        comment: "_"
+      - name: buy_box_owner_name
+        type: STRING
+        comment: "_"
+      - name: buy_box_type
+        type: STRING
+        comment: "_"
+      - name: actual_seller_type
+        type: STRING
+        comment: "_"
+      - name: labels
+        type: ARRAY<STRING>
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 5
+    tableName: common_catalog.newell_data_integration.newell_feedback_v30
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: retailer_product_name
+        type: STRING
+        comment: "_"
+      - name: net_quantity
+        type: STRING
+        comment: "_"
+      - name: price
+        type: STRING
+        comment: "_"
+      - name: price_per_unit
+        type: STRING
+        comment: "_"
+      - name: has_rich_content
+        type: BOOLEAN
+        comment: "_"
+      - name: video
+        type: STRING
+        comment: "_"
+      - name: feedback_avg_rating
+        type: FLOAT
+        comment: "_"
+      - name: feedback_comment_count
+        type: INTEGER
+        comment: "_"
+      - name: feedback_recommendation
+        type: INTEGER
+        comment: "_"
+      - name: seller_name
+        type: STRING
+        comment: "_"
+      - name: seller_type
+        type: STRING
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 6
+    tableName: common_catalog.newell_data_integration.newell_banners_v70
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: gathered_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: insert_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: page_type
+        type: STRING
+        comment: "_"
+      - name: banner_type
+        type: STRING
+        comment: "_"
+      - name: carousel_position
+        type: INTEGER
+        comment: "_"
+      - name: page_position
+        type: STRING
+        comment: "_"
+      - name: brands
+        type: ARRAY<STRING>
+        comment: "_"
+      - name: banner_image
+        type: STRING
+        comment: "_"
+      - name: url
+        type: STRING
+        comment: "_"
+      - name: href
+        type: STRING
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 7
+    tableName: common_catalog.newell_data_integration.newell_availability_v50
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: run_date
+        type: DATE
+        comment: "_"
+      - name: gather_timestamp
+        type: TIMESTAMP
+        comment: "_"
+      - name: status
+        type: STRING
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: seller_type
+        type: STRING
+        comment: "_"
+      - name: last_observed
+        type: TIMESTAMP
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 8
+    tableName: common_catalog.newell_data_integration.newell_compliance_v130
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: price_per_unit
+        type: STRING
+        comment: "_"
+      - name: description
+        type: STRING
+        comment: "_"
+      - name: ingredients
+        type: STRING
+        comment: "_"
+      - name: allergens
+        type: STRING
+        comment: "_"
+      - name: nutrition
+        type: STRING
+        comment: "_"
+      - name: instructions
+        type: STRING
+        comment: "_"
+      - name: storage
+        type: STRING
+        comment: "_"
+      - name: image_url
+        type: STRING
+        comment: "_"
+      - name: bullet_points
+        type: ARRAY<STRING>
+        comment: "_"
+      - name: has_rich_content
+        type: BOOLEAN
+        comment: "_"
+      - name: video
+        type: STRING
+        comment: "_"
+      - name: seller_name
+        type: STRING
+        comment: "_"
+      - name: seller_type
+        type: STRING
+        comment: "_"
+      - name: wsp_rsp
+        type: STRING
+        comment: "_"
+      - name: wsp_por
+        type: STRING
+        comment: "_"
+      - name: wsp_vat
+        type: STRING
+        comment: "_"
+      - name: wsp_case_size
+        type: STRING
+        comment: "_"
+      - name: wsp_inc_vat
+        type: STRING
+        comment: "_"
+      - name: basics_score
+        type: INTEGER
+        comment: "_"
+      - name: compliance_score
+        type: INTEGER
+        comment: "_"
+      - name: score_name
+        type: INTEGER
+        comment: "_"
+      - name: score_price
+        type: INTEGER
+        comment: "_"
+      - name: score_description
+        type: INTEGER
+        comment: "_"
+      - name: score_net_quantity
+        type: INTEGER
+        comment: "_"
+      - name: score_ingredients
+        type: INTEGER
+        comment: "_"
+      - name: score_nutrition
+        type: INTEGER
+        comment: "_"
+      - name: score_storage
+        type: INTEGER
+        comment: "_"
+      - name: score_manufacturer
+        type: INTEGER
+        comment: "_"
+      - name: score_country
+        type: INTEGER
+        comment: "_"
+      - name: score_wsp_rsp
+        type: INTEGER
+        comment: "_"
+      - name: score_wsp_por
+        type: INTEGER
+        comment: "_"
+      - name: score_wsp_vat
+        type: INTEGER
+        comment: "_"
+      - name: score_wsp_inc_vat
+        type: INTEGER
+        comment: "_"
+      - name: score_image
+        type: INTEGER
+        comment: "_"
+      - name: title_keyword_test_expected
+        type: STRING
+        comment: "_"
+      - name: title_keyword_test_missing
+        type: STRING
+        comment: "_"
+      - name: title_keyword_test_score
+        type: FLOAT
+        comment: "_"
+      - name: gsn_keywords_in_title_test_expected
+        type: STRING
+        comment: "_"
+      - name: gsn_keywords_in_title_test_missing
+        type: STRING
+        comment: "_"
+      - name: gsn_keywords_in_title_test_score
+        type: FLOAT
+        comment: "_"
+      - name: bullet_point_test
+        type: ARRAY<STRUCT<score FLOAT, position INTEGER, goldBulletPoint STRING>>
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"
+      - name: retailer_product_url
+        type: STRING
+        comment: "_"
+      - name: screenshot_url
+        type: STRING
+        comment: "_"
+      - name: expected_seller_type
+        type: STRING
+        comment: "_"
+      - name: gtin
+        type: STRING
+        comment: "_"
+      - name: row_num
+        type: INTEGER
+        comment: "_"
+  - id: 9
+    tableName: common_catalog.mondelez_data_integration.mondelez_store_availability_v30
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "_"
+      - name: retailer
+        type: STRING
+        comment: "_"
+      - name: store_id
+        type: STRING
+        comment: "_"
+      - name: store_name
+        type: STRING
+        comment: "_"
+      - name: retailer_product_id
+        type: STRING
+        comment: "_"
+      - name: standard_name
+        type: STRING
+        comment: "_"
+      - name: retailer_group_id
+        type: STRING
+        comment: "_"
+      - name: last_seen
+        type: DATE
+        comment: "_"
+      - name: days_since_last_gather
+        type: INTEGER
+        comment: "_"
+      - name: status
+        type: STRING
+        comment: "_"
+      - name: country
+        type: STRING
+        comment: "_"

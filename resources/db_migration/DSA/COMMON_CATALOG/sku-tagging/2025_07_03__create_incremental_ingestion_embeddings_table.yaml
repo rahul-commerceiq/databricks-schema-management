@@ -1,0 +1,36 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.text_embeddings_incremental
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        comment: "run date"
+      - name: TITLE
+        type: STRING
+        comment: "product title"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image link for the product"
+      - name: NODE_UUID
+        type: STRING
+        comment: 'unique id of node in ciq'
+      - name: BATCH
+        type: BIGINT
+        comment: 'batch number for embeddings creation'
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: 'creation dates for sku in ingestion table'
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: 'updation date for sku in ingestion table'

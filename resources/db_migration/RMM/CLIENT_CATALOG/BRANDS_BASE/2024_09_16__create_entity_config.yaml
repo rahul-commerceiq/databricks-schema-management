@@ -1,0 +1,28 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_base.entity_config
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: entity_column
+        type: STRING not null
+        comment: "entity_column"
+      - name: entity_type
+        type: STRING not null
+        comment: "entity_type"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: workbench_table
+        type: STRING
+        comment: "retailer specific workbench table"
+      - name: filter_table
+        type: STRING
+        comment: "retailer specific filter table"
+      - name: defaultMetrics
+        type: ARRAY<STRING>
+        comment: "contains defalut metrics which we need to show up on UI "
+      - name: filters
+        type: MAP<STRING,STRING>
+        comment: "filters like status:active which will apply on workbench table while fetching the data"

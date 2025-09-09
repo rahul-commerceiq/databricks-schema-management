@@ -1,0 +1,31 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.sku_keyword_text_similarity
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: SKU
+        type: STRING
+        comment: 'SKU'
+      - name: SKU_TITLE
+        type: STRING
+        comment: 'Product Title'  
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: SIMILARITY
+        type: FLOAT
+        comment: 'Semantic similarity'
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional information related to the experiment."  
+  
+
+

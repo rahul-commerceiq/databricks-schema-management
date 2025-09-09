@@ -1,0 +1,207 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.shoprite_citrus_cubes.sov_keyword_importance_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: AMAZON_SEARCH_FREQUENCY_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Amazon Search Frequency Rank'
+      - name: KEYWORD_IMPORTANCE
+        type: DECIMAL(38, 2)
+        comment: 'Keyword Importance'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+  - id: 2
+    tableName: client_catalog.shoprite_citrus_cubes.sov_client_skus_list_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+  - id: 3
+    tableName: client_catalog.shoprite_citrus_cubes.sov_crawls_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+  - id: 4
+    tableName: client_catalog.shoprite_citrus_cubes.sov_sku_data_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Listing Rank'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: 'Crawl Hour'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Overall Listing Rank'
+  - id: 5
+    tableName: client_catalog.shoprite_citrus_cubes.sov_sku_latest_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: TITLE
+        type: STRING
+        comment: 'Title'
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: 'Product Page Url'
+  - id: 6
+    tableName: client_catalog.meijer_cubes.sov_crawls_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: NO_OF_CRAWLS
+        type: DECIMAL(38, 0)
+        comment: 'No Of Crawls'
+  - id: 7
+    tableName: client_catalog.meijer_cubes.sov_sku_latest_metadata_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: TITLE
+        type: STRING
+        comment: 'Title'
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: 'Product Page Url'
+  - id: 8
+    tableName: client_catalog.meijer_cubes.sov_sku_data_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH_TERM
+        type: STRING
+        comment: 'Search Term'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Listing Rank'
+      - name: LISTING_TYPE
+        type: STRING
+        comment: 'Listing Type'
+      - name: LISTING_PAGE
+        type: DECIMAL(38, 0)
+        comment: 'Listing Page'
+      - name: CRAWL_HOUR
+        type: STRING
+        comment: 'Crawl Hour'
+      - name: ZIPCODE
+        type: DECIMAL(38, 0)
+        comment: 'Zipcode'
+      - name: ZIPCODE_REGION
+        type: STRING
+        comment: 'Zipcode Region'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: OVERALL_LISTING_RANK
+        type: DECIMAL(38, 0)
+        comment: 'Overall Listing Rank'
+  - id: 9
+    tableName: client_catalog.meijer_cubes.sov_client_skus_list_pre_output
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+

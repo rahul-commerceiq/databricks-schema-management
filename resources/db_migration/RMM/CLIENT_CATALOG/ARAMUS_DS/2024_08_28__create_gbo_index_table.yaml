@@ -1,0 +1,52 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.omni_budget_index
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: RETAILER_NAME
+        type: STRING
+        comment: 'Retailer Name'
+      - name: CATEGORISATION
+        type: STRING
+        comment: 'Retailer/Internal categorisation'
+      - name: LEVEL_NAME
+        type: STRING
+        comment: 'Level Name'
+      - name: LEVEL_KEY
+        type: STRING
+        comment: 'Level Key'
+      - name: LEVEL_NUMBER
+        type: DECIMAL(38, 0)
+        comment: 'Level Number'
+      - name: FEED_DATE
+        type: DATE
+        comment: 'Feed Date'
+      - name: DAY_INDEX
+        type: decimal(18,5)
+        comment: 'Day Index'
+      - name: MONTH_INDEX
+        type: decimal(18,5)
+        comment: 'Month Index'
+      - name: QUARTER_INDEX
+        type: decimal(18,5)
+        comment: 'Quarter Index'
+      - name: HYEAR_INDEX
+        type: decimal(18,5)
+        comment: 'Half Year Index'
+      - name: OTHER_SEASONALITY
+        type: decimal(18,5)
+        comment: 'Supporting Data'
+      - name: INPUT_DATE_RANGE
+        type: STRING
+        comment: 'Input DF Date Range used to generate index'
+      - name: EXECUTION_ID
+        type: STRING
+        comment: 'Unique execution id of index workflow'
+      - name: EXECUTION_TIMESTAMP
+        type: TIMESTAMP
+        comment: 'Time when the index was generated'

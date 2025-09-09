@@ -1,0 +1,1634 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.spCampaignsReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: campaign_bidding_strategy
+        type: STRING
+        comment: "Bidding strategy for the campaign"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: campaign_rule_based_budget_amount
+        type: DECIMAL(38, 0)
+        comment: "Budget amount based on campaign rules"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: spend
+        type: DECIMAL(38, 0)
+        comment: "Total spend"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: "ID of the campaign"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: click_through_rate
+        type: DECIMAL(38, 0)
+        comment: "Click-through rate"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: campaign_applicable_budget_rule_name
+        type: STRING
+        comment: "Applicable budget rule name for the campaign"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: campaign_applicable_budget_rule_id
+        type: STRING
+        comment: "Applicable budget rule ID for the campaign"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+  - id: 2
+    tableName: client_catalog.ams.spPlacementReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: campaign_bidding_strategy
+        type: STRING
+        comment: "Bidding strategy for the campaign"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: placement_classification
+        type: STRING
+        comment: "Classification of the placement"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: campaign_rule_based_budget_amount
+        type: DECIMAL(38, 0)
+        comment: "Budget amount based on campaign rules"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: spend
+        type: DECIMAL(38, 0)
+        comment: "Total spend"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: campaign_id
+        type: STRING
+        comment: "ID of the campaign"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: click_through_rate
+        type: DECIMAL(38, 0)
+        comment: "Click-through rate"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: campaign_applicable_budget_rule_name
+        type: STRING
+        comment: "Applicable budget rule name for the campaign"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: campaign_applicable_budget_rule_id
+        type: STRING
+        comment: "Applicable budget rule ID for the campaign"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+  - id: 3
+    tableName: client_catalog.ams.spAdGroups_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: campaign_bidding_strategy
+        type: STRING
+        comment: "Bidding strategy for the campaign"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: ad_status
+        type: STRING
+        comment: "Status of the ad group"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: ad_group_id
+        type: DECIMAL(38, 0)
+        comment: "ID of the ad group"
+      - name: campaign_rule_based_budget_amount
+        type: DECIMAL(38, 0)
+        comment: "Budget amount based on campaign rules"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: spend
+        type: DECIMAL(38, 0)
+        comment: "Total spend"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: LONG
+        comment: "ID of the campaign"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: click_through_rate
+        type: DECIMAL(38, 0)
+        comment: "Click-through rate"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: campaign_applicable_budget_rule_name
+        type: STRING
+        comment: "Applicable budget rule name for the campaign"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: campaign_applicable_budget_rule_id
+        type: STRING
+        comment: "Applicable budget rule ID for the campaign"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+  - id: 4
+    tableName: client_catalog.ams.spProductAdsReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: roas_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (14 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: advertised_sku
+        type: STRING
+        comment: "SKU of the advertised product"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 0)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost_per_click
+        type: DECIMAL(38, 0)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: LONG
+        comment: "ID of the campaign"
+      - name: click_through_rate
+        type: DECIMAL(38, 0)
+        comment: "Click-through rate"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: acos_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: portfolio_id
+        type: LONG
+        comment: "ID of the portfolio"
+      - name: ad_id
+        type: LONG
+        comment: "ID of the ad"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: roas_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (7 days)"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: ad_group_id
+        type: LONG
+        comment: "ID of the ad group"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: spend
+        type: DECIMAL(38, 0)
+        comment: "Total spend"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: advertised_asin
+        type: STRING
+        comment: "ASIN of the advertised product"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: acos_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (7 days)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+  - id: 5
+    tableName: client_catalog.ams.spTargetReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: roas_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (14 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: match_type
+        type: STRING
+        comment: "Match type for keywords or targeting"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: keyword
+        type: STRING
+        comment: "Keyword used for targeting"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: LONG
+        comment: "ID of the campaign"
+      - name: click_through_rate
+        type: DECIMAL(38, 0)
+        comment: "Click-through rate"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: acos_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: portfolio_id
+        type: LONG
+        comment: "ID of the portfolio"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: roas_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (7 days)"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+      - name: keyword_id
+        type: LONG
+        comment: "ID of the keyword"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: top_of_search_impression_share
+        type: DECIMAL(38, 0)
+        comment: "Top of search impression share"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: ad_group_id
+        type: DECIMAL(38, 0)
+        comment: "ID of the ad group"
+      - name: keyword_bid
+        type: DECIMAL(38, 4)
+        comment: "Bid amount for the keyword"
+      - name: targeting
+        type: STRING
+        comment: "Targeting criteria"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: ad_keyword_status
+        type: STRING
+        comment: "Status of the ad keyword"
+      - name: keyword_type
+        type: STRING
+        comment: "Type of keyword"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: acos_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (7 days)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+  - id: 6
+    tableName: client_catalog.ams.spKeywordReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: roas_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (14 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: match_type
+        type: STRING
+        comment: "Match type for keywords or targeting"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: keyword
+        type: STRING
+        comment: "Keyword used for targeting"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: LONG
+        comment: "ID of the campaign"
+      - name: click_through_rate
+        type: DECIMAL(38, 0)
+        comment: "Click-through rate"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: acos_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: portfolio_id
+        type: LONG
+        comment: "ID of the portfolio"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: roas_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (7 days)"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+      - name: keyword_id
+        type: LONG
+        comment: "ID of the keyword"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: top_of_search_impression_share
+        type: DECIMAL(38, 0)
+        comment: "Top of search impression share"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: ad_group_id
+        type: DECIMAL(38, 0)
+        comment: "ID of the ad group"
+      - name: keyword_bid
+        type: DECIMAL(38, 4)
+        comment: "Bid amount for the keyword"
+      - name: targeting
+        type: STRING
+        comment: "Targeting criteria"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: ad_keyword_status
+        type: STRING
+        comment: "Status of the ad keyword"
+      - name: keyword_type
+        type: STRING
+        comment: "Type of keyword"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: acos_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (7 days)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+  - id: 7
+    tableName: client_catalog.ams.spSearchTermTargetReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: roas_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (14 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: match_type
+        type: STRING
+        comment: "Match type for keywords or targeting"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: search_term
+        type: STRING
+        comment: "Search term used"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: keyword
+        type: STRING
+        comment: "Keyword used for targeting"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: STRING
+        comment: "ID of the campaign"
+      - name: click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click-through rate"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: acos_clicks_14d
+        type: DECIMAL(38, 4)
+        comment: "Advertising cost of sales from clicks (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: portfolio_id
+        type: STRING
+        comment: "ID of the portfolio"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: roas_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (7 days)"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+      - name: keyword_id
+        type: STRING
+        comment: "ID of the keyword"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: ad_group_id
+        type: STRING
+        comment: "ID of the ad group"
+      - name: keyword_bid
+        type: DECIMAL(38, 0)
+        comment: "Bid amount for the keyword"
+      - name: targeting
+        type: STRING
+        comment: "Targeting criteria"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: ad_keyword_status
+        type: STRING
+        comment: "Status of the ad keyword"
+      - name: keyword_type
+        type: STRING
+        comment: "Type of keyword"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: acos_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (7 days)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+  - id: 8
+    tableName: client_catalog.ams.spSearchTermKeywordReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: attributed_sales_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (1 day)"
+      - name: roas_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (14 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: match_type
+        type: STRING
+        comment: "Match type for keywords or targeting"
+      - name: attributed_sales_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (14 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: attributed_sales_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (30 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: search_term
+        type: STRING
+        comment: "Search term used"
+      - name: units_sold_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (1 day)"
+      - name: campaign_status
+        type: STRING
+        comment: "Status of the campaign"
+      - name: keyword
+        type: STRING
+        comment: "Keyword used for targeting"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (7 days)"
+      - name: campaign_budget_amount
+        type: DECIMAL(38, 4)
+        comment: "Budget amount for the campaign"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (30 days)"
+      - name: cost_per_click
+        type: DECIMAL(38, 4)
+        comment: "Cost per click"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: STRING
+        comment: "ID of the campaign"
+      - name: click_through_rate
+        type: DECIMAL(38, 4)
+        comment: "Click-through rate"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: acos_clicks_14d
+        type: DECIMAL(38, 4)
+        comment: "Advertising cost of sales from clicks (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: portfolio_id
+        type: STRING
+        comment: "ID of the portfolio"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: roas_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Return on ad spend from clicks (7 days)"
+      - name: units_sold_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (14 days)"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+      - name: keyword_id
+        type: STRING
+        comment: "ID of the keyword"
+      - name: attributed_sales_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Attributed sales for same SKU (7 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: ad_group_id
+        type: STRING
+        comment: "ID of the ad group"
+      - name: keyword_bid
+        type: DECIMAL(38, 0)
+        comment: "Bid amount for the keyword"
+      - name: targeting
+        type: STRING
+        comment: "Targeting criteria"
+      - name: purchases_same_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (14 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: purchases_same_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (1 day)"
+      - name: campaign_budget_type
+        type: STRING
+        comment: "Type of campaign budget"
+      - name: ad_keyword_status
+        type: STRING
+        comment: "Status of the ad keyword"
+      - name: keyword_type
+        type: STRING
+        comment: "Type of keyword"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: units_sold_same_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold for same SKU (7 days)"
+      - name: cost
+        type: DECIMAL(38, 4)
+        comment: "Total cost"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: acos_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Advertising cost of sales from clicks (7 days)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Number of impressions"
+      - name: purchases_same_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases for same SKU (30 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Total clicks"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+  - id: 9
+    tableName: client_catalog.ams.spPurchasedProductsTargetReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: keyword_id
+        type: STRING
+        comment: "ID of the keyword"
+      - name: purchases_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (7 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: match_type
+        type: STRING
+        comment: "Match type for keywords or targeting"
+      - name: units_sold_other_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (14 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: units_sold_other_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (30 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: ad_group_id
+        type: STRING
+        comment: "ID of the ad group"
+      - name: sales_other_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (14 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: sales_other_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (30 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: sales_other_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (1 day)"
+      - name: advertised_sku
+        type: STRING
+        comment: "SKU being advertised"
+      - name: advertised_asin
+        type: STRING
+        comment: "ASIN of the advertised product"
+      - name: keyword_type
+        type: STRING
+        comment: "Type of keyword"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: purchases_other_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (1 day)"
+      - name: keyword
+        type: STRING
+        comment: "Keyword used for targeting"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: STRING
+        comment: "ID of the campaign"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: units_sold_other_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (1 day)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: purchases_other_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (30 days)"
+      - name: portfolio_id
+        type: STRING
+        comment: "ID of the portfolio"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: purchases_other_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (14 days)"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+      - name: purchased_asin
+        type: STRING
+        comment: "ASIN of the purchased product"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"
+  - id: 10
+    tableName: client_catalog.ams.spPurchasedProductsKeywordReport_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of creation"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: version_id
+        type: STRING
+        comment: "Version of the report"
+      - name: keyword_id
+        type: STRING
+        comment: "ID of the keyword"
+      - name: purchases_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (7 days)"
+      - name: units_sold_clicks_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (1 day)"
+      - name: match_type
+        type: STRING
+        comment: "Match type for keywords or targeting"
+      - name: units_sold_other_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (14 days)"
+      - name: sales_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales (1 day)"
+      - name: units_sold_other_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (30 days)"
+      - name: sales_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales (7 days)"
+      - name: ad_group_id
+        type: STRING
+        comment: "ID of the ad group"
+      - name: sales_other_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (14 days)"
+      - name: kindle_edition_normalized_pages_royalties_14d
+        type: DECIMAL(38, 0)
+        comment: "Royalties for Kindle edition normalized pages (14 days)"
+      - name: sales_other_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (30 days)"
+      - name: units_sold_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (7 days)"
+      - name: sales_other_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (1 day)"
+      - name: advertised_sku
+        type: STRING
+        comment: "SKU being advertised"
+      - name: advertised_asin
+        type: STRING
+        comment: "ASIN of the advertised product"
+      - name: keyword_type
+        type: STRING
+        comment: "Type of keyword"
+      - name: purchases_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (1 day)"
+      - name: purchases_other_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (1 day)"
+      - name: keyword
+        type: STRING
+        comment: "Keyword used for targeting"
+      - name: sales_other_sku_7d
+        type: DECIMAL(38, 0)
+        comment: "Sales of other SKUs (7 days)"
+      - name: purchases_7d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (7 days)"
+      - name: units_sold_clicks_14d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (14 days)"
+      - name: ad_group_name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: campaign_id
+        type: STRING
+        comment: "ID of the campaign"
+      - name: sales_14d
+        type: DECIMAL(38, 0)
+        comment: "Sales (14 days)"
+      - name: units_sold_other_sku_1d
+        type: DECIMAL(38, 0)
+        comment: "Units sold of other SKUs (1 day)"
+      - name: sales_30d
+        type: DECIMAL(38, 0)
+        comment: "Sales (30 days)"
+      - name: kindle_edition_normalized_pages_read_14d
+        type: DECIMAL(38, 0)
+        comment: "Normalized pages read for Kindle edition (14 days)"
+      - name: purchases_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (14 days)"
+      - name: units_sold_clicks_30d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (30 days)"
+      - name: purchases_other_sku_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (30 days)"
+      - name: portfolio_id
+        type: STRING
+        comment: "ID of the portfolio"
+      - name: campaign_budget_currency_code
+        type: STRING
+        comment: "Currency code for campaign budget"
+      - name: purchases_30d
+        type: DECIMAL(38, 0)
+        comment: "Purchases (30 days)"
+      - name: purchases_other_sku_14d
+        type: DECIMAL(38, 0)
+        comment: "Purchases of other SKUs (14 days)"
+      - name: campaign_name
+        type: STRING
+        comment: "Name of the campaign"
+      - name: purchased_asin
+        type: STRING
+        comment: "ASIN of the purchased product"
+      - name: units_sold_clicks_7d
+        type: DECIMAL(38, 0)
+        comment: "Units sold from clicks (7 days)"

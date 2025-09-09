@@ -1,0 +1,24 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.promotion_data
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        comment: "Unique identifier for Client"
+        partitionColumn: true
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        comment: "ID of the retailer"
+        partitionColumn: true
+      - name: ASIN
+        type: STRING
+        comment: "Stock Keeping Unit identifier"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Date for which sku is on promotion."
+      - name: PROMOTION
+        type: INTEGER
+        comment: "If sku is on promotion for the date"

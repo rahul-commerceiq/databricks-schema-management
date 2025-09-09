@@ -1,0 +1,230 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.ms_text_embeddings_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"    
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: TEXT_VECTOR
+        type: ARRAY<FLOAT>
+        comment: "Text vector"
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "run date"     
+  - id: 2
+    tableName: common_catalog.sku_tagging.ms_image_embeddings_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"    
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"
+      - name: IMAGE_PATH
+        type: STRING
+        addNotNullConstraint: true
+        comment: "path of downloaded image"      
+      - name: IMAGE_VECTOR
+        type: ARRAY<FLOAT>
+        comment: "Image vector"
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "run date"
+  - id: 3
+    tableName: common_catalog.sku_tagging.ms_sku_inference_incremental_base_search_results
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: RUN_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: " run date"
+      - name: SIMILARITY_RESULTS
+        type: STRING
+        comment: "similarity results of the product"   
+      - name: IS_VALID
+        type: STRING
+        comment: "Inference results are valid or not"           
+      - name: LOGS
+        type: STRING
+        comment: "inferencing logs"  
+  - id: 4
+    tableName: common_catalog.sku_tagging.ms_product_tagging_base
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: CLIENT_NAME
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client name"
+      - name: CLIENT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client_id"        
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: RETAILER_CATEGORY_NODE
+        type: STRING
+        comment: "retailer node of the product"     
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: CRAWL_TIMESTAMP
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "crawl timestamp"
+  - id: 5
+    tableName: common_catalog.sku_tagging.ms_product_tagging_base_with_img_path
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: CLIENT_NAME
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "account Id"
+      - name: CLIENT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client_id"                
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: IMAGE_PATH
+        type: STRING
+        comment: "image path of the product"
+      - name: RETAILER_CATEGORY_NODE
+        type: STRING
+        comment: "retailer node of the product"             
+      - name: BATCH
+        type: BIGINT
+        comment: "batch of sku"
+      - name: CRAWL_TIMESTAMP
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "crawl timestamp"
+  - id: 6
+    tableName: common_catalog.sku_tagging.ms_sku_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: CLIENT_NAME
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client name"
+      - name: CLIENT_ID
+        type: STRING
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "client_id"  
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"     
+      - name: PREDICTED_CATEGORY
+        type: STRING
+        comment: "predicted category"
+      - name: category1_id
+        type: STRING
+        comment: "category 1 uuid"        
+      - name: category2_id
+        type: STRING
+        comment: "category 2 uuid"        
+      - name: category3_id
+        type: STRING
+        comment: "category 3 uuid"        
+      - name: category1_alias
+        type: STRING
+        comment: "category 1 alias"        
+      - name: category2_alias
+        type: STRING
+        comment: "category 2 alias"        
+      - name: category3_alias
+        type: STRING
+        comment: "category 3 alias"        
+      - name: confidence_band_on_category1
+        type: STRING
+        comment: "confidence band category1"        
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        comment: "run time"
+        

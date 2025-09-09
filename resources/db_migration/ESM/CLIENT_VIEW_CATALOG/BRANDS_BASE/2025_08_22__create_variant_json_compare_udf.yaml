@@ -1,0 +1,51 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.brands_base.variant_json_compare_udf(a string, b string)
+      returns boolean
+      language python as 
+      $$
+      # Function to compare two JSON objects case-insensitively
+      import json
+      flag = True
+      try:
+          a = json.loads(a)
+          b = json.loads(b)
+      except (TypeError, json.JSONDecodeError):
+          return False
+
+      if a is None and b is None:
+          return flag
+
+      if a is None or b is None:
+          flag = False
+          return flag
+
+      a_lower = {}
+      b_lower = {}
+
+      for key in a:
+          if a[key] is None:
+              a_lower[key.lower()] = None
+          else:
+              a_lower[key.lower()] = a[key].lower()
+
+      for key in b:
+          if b[key] is None:
+              b_lower[key.lower()] = None
+          else:
+              b_lower[key.lower()] = b[key].lower()
+
+      if len(a_lower.keys()) == len(b_lower.keys()):
+          for key in a_lower:
+              if a_lower[key] == b_lower[key]:
+                  continue
+              else:
+                  flag = False
+                  break
+      else:
+          flag = False
+
+      return flag
+      $$

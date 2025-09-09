@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.region_currency_map
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: ACCOUNT_ID
+        type: BIGINT
+        comment: "ACCOUNT ID"
+      - name: CURRENCY
+        type: STRING
+        comment: "CURRENCY"
+      - name: REGION
+        type: STRING
+        comment: "REGION"
+      - name: CREATION_TIME
+        type: timestamp default current_timestamp()
+        comment: "CREATION TIME"

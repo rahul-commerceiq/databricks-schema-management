@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.traffic_diagnostic_details
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "client id"
+      - name: ASIN
+        type: STRING
+        comment: "asin"
+      - name: SUBCATEGORY
+        type: STRING
+        comment: "subcategory"
+      - name: CATEGORY
+        type: STRING
+        comment: "category"
+      - name: BRAND
+        type: STRING
+        comment: "brand"
+      - name: GLANCEVIEWS
+        type: DECIMAL(38,0)
+        comment: "glanceviews"
+      - name: FEED_DATE
+        type: DATE
+        comment: "feed_date"
+      - name: CREATION_DATE
+        type: DATE
+        comment: "creation_date"
+      - name: REGION
+        type: STRING
+        comment: "region"

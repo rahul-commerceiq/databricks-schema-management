@@ -1,0 +1,76 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.campaigns_campaign_output_table_new_v3
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CAMPAIGN_CREATION_DATE
+        type: STRING
+        comment: "CAMPAIGN CREATION DATE"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "CAMPAIGN ID"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "CAMPAIGN NAME"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "CAMPAIGN STATUS"
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: "CAMPAIGN-TYPE"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "CLIENT ID"
+      - name: CREATIVE_TYPE
+        type: STRING
+        comment: "CREATIVE TYPE"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "END DATE"
+      - name: PORTFOLIO_ID
+        type: STRING
+        comment: "PORTFOLIO ID"
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: "PORTFOLIO NAME"
+      - name: PORTFOLIO_STATE
+        type: STRING
+        comment: "PORTFOLIO STATE"
+      - name: PROFILE_ID
+        type: STRING
+        comment: "PROFILE ID"
+      - name: PROFILE_NAME
+        type: STRING
+        comment: "PROFILE NAME"
+      - name: SERVING_STATUS
+        type: STRING
+        comment: "SERVING STATUS"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "START DATE"
+      - name: STATE_LATEST
+        type: STRING
+        comment: "STATE LATEST"
+      - name: TACTIC
+        type: STRING
+        comment: "TACTIC"
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: "TARGETING TYPE"
+      - name: budget_amount
+        type: DECIMAL(38, 2)
+        comment: "budget amount"
+      - name: daily_budget
+        type: DECIMAL(38, 10)
+        comment: "daily budget"
+      - name: SUGGESTED_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "SUGGESTED BUDGET"
+      - name: BASE_BUDGET
+        type: DECIMAL(38, 10)
+        comment: "BASE BUDGET"
+      - name: IS_VALUE_FROM_BASE_LOGGER
+        type: STRING
+        comment: "IS VALUE FROM BASE LOGGER"

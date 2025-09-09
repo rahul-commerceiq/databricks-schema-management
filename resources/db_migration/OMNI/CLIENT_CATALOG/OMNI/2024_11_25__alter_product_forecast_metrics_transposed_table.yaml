@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_forecast_metrics_transposed
+    alterationType: add_column
+    column:
+      name: type
+      type: VARCHAR(255)
+      comment: "Type of forecast, e.g., sales(OPS), inventory(PO)"

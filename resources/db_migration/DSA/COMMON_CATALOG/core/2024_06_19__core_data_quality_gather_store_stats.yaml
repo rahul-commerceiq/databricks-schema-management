@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.core.core_data_quality_gather_store_stats
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: date
+        type: DATE
+        comment: "date"
+      - name: retailer
+        type: STRING
+        comment: "retailer"
+      - name: store_id
+        type: STRING
+        comment: "store id"
+      - name: success_percentage
+        type: DOUBLE
+        comment: "success percentage" 

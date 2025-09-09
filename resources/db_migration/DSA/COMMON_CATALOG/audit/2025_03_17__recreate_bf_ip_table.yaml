@@ -1,0 +1,48 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.audit.bf_ip
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: address
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Unique IP address'
+      - name: hash
+        type: STRING
+        comment: 'Hash of the IP address'
+      - name: location
+        type: STRING
+        comment: 'Geographical location of the IP address'
+      - name: country
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Country code'
+      - name: city
+        type: STRING
+        comment: 'City name'
+      - name: region
+        type: STRING
+        comment: 'Region name'
+      - name: timezone
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Timezone of the IP address'
+      - name: provider
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Proxy provider'
+      - name: type
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'Type of IP address'
+      - name: pool
+        type: STRING
+        addNotNullConstraint: true
+        comment: 'IP pool name'
+      - name: updated_at
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        defaultValue: CURRENT_TIMESTAMP
+        comment: 'Timestamp of the last update'

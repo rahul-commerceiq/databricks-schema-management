@@ -1,0 +1,29 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableMetaData:
+      team: "Vault"
+    tableName: client_catalog.vault_iq.c3_run_status_tracker
+    columns:
+      - name: client_id
+        type: INT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: client_name
+        type: STRING
+        comment: "Name of the client"
+      - name: doc_type
+        type: STRING
+        comment: "type of doc run"
+      - name: retailer
+        type: STRING  
+        comment: "Name of the retailer"
+      - name: deepdive_categories
+        type: STRING  
+        comment: "category and subcategories for which pipeline is triggered"
+      - name: status
+        type: STRING  
+        comment: "run status of the pipeline"  
+      - name: exec_date
+        type: DATE
+        comment: "execution date for the deck generation"

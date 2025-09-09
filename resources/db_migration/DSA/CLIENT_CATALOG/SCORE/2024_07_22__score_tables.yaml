@@ -1,0 +1,1922 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.score.average_review_pct
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 2
+    tableName: client_catalog.score.average_review
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 3
+    tableName: client_catalog.score.bullet_points_tracker
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 4
+    tableName: client_catalog.score.content
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 5
+    tableName: client_catalog.score.has_any_shelf_share_top_10
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 6
+    tableName: client_catalog.score.has_enough_reviews
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 7
+    tableName: client_catalog.score.has_good_rating_and_recent_review
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 8
+    tableName: client_catalog.score.has_good_rating
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 9
+    tableName: client_catalog.score.manual
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 10
+    tableName: client_catalog.score.share_of_listed_pdb
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 11
+    tableName: client_catalog.score.review_count
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 12
+    tableName: client_catalog.score.secondary_images
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 13
+    tableName: client_catalog.score.share_of_assortment
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 14
+    tableName: client_catalog.score.organic_by_page
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 15
+    tableName: client_catalog.score.sponsored_by_page
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 16
+    tableName: client_catalog.score.sov_sponsored_top10
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 17
+    tableName: client_catalog.score.sov_search
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 18
+    tableName: client_catalog.score.sov_total_search
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 19
+    tableName: client_catalog.score.top_5_share_search
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 20
+    tableName: client_catalog.score.share_of_organic_top_10
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 21
+    tableName: client_catalog.score.share_of_sponsored_top_10
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 22
+    tableName: client_catalog.score.sov_search_top_20
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 23
+    tableName: client_catalog.score.top_20_share_search
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"
+  - id: 24
+    tableName: client_catalog.score.sov_total_search_top_41_v2
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: dedupeKey
+        type: STRING
+        comment: "Unique key for deduplication"
+      - name: date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the record"
+      - name: clientId
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Name of the retailer"
+      - name: measureType
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Type of measure"
+      - name: measure
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Measure name"
+      - name: score
+        type: DOUBLE
+        addNotNullConstraint: true
+        comment: "Score value"
+      - name: maximumScore
+        type: DOUBLE
+        comment: "Maximum score value"
+      - name: journey
+        type: STRING
+        comment: "Journey information"
+      - name: id
+        type: BIGINT
+        comment: "Identifier"
+      - name: gtin
+        type: STRING
+        comment: "Global Trade Item Number"
+      - name: productId
+        type: STRING
+        comment: "Product identifier"
+      - name: productName
+        type: STRING
+        comment: "Product name"
+      - name: sponsored
+        type: BOOLEAN
+        comment: "Sponsored status"
+      - name: category
+        type: STRING
+        comment: "Category name"
+      - name: brand
+        type: STRING
+        comment: "Brand name"
+      - name: skuGroup
+        type: STRING
+        comment: "SKU group"
+      - name: dataResolution
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Data resolution"
+      - name: source
+        type: STRING
+        comment: "Source of the data"
+      - name: aggregation
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Aggregation type"
+      - name: scorecardId
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Scorecard identifier"
+      - name: scorecardType
+        type: STRING
+        comment: "Scorecard type"

@@ -1,0 +1,371 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ULTA_CRITEO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)     
+  - id: 2
+    tableName: client_catalog.WALMART_CRITEO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2) 
+  - id: 3
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2) 
+  - id: 4
+    tableName: client_catalog.COSTCO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)             
+  - id: 5
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)   
+  - id: 6
+    tableName: client_catalog.UBEREATS_CRITEO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)  
+  - id: 7
+    tableName: client_catalog.FRESH_DIRECT_CRITEO_CUBES.CAMPAIGN_LINE_ITEMS_WORKBENCH
+    alterationType: add_column
+    column:
+      name: INCREMENTAL_FRACTION
+      type: decimal(18,2)          
+  - id: 8
+    tableName: client_catalog.ULTA_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: KEYWORD_MATCH_TYPE
+      type: STRING 
+  - id: 9
+    tableName: client_catalog.ULTA_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Sb Page 1 Count' 
+  - id: 10
+    tableName: client_catalog.ULTA_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: TOTAL_SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Total Sb Page 1 Count' 
+  - id: 11
+    tableName: client_catalog.ULTA_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: ATTRIBUTED_ORDERS
+  - id: 12
+    tableName: client_catalog.ULTA_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: CAMPAIGN_TYPE 
+  - id: 13
+    tableName: client_catalog.TARGET_RMS_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: KEYWORD_MATCH_TYPE
+      type: STRING 
+  - id: 14
+    tableName: client_catalog.TARGET_RMS_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Sb Page 1 Count' 
+  - id: 15
+    tableName: client_catalog.TARGET_RMS_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: TOTAL_SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Total Sb Page 1 Count' 
+  - id: 16
+    tableName: client_catalog.TARGET_RMS_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: ATTRIBUTED_ORDERS
+  - id: 17
+    tableName: client_catalog.TARGET_RMS_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: CAMPAIGN_TYPE 
+  - id: 18
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: KEYWORD_MATCH_TYPE
+      type: STRING 
+  - id: 19
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Sb Page 1 Count' 
+  - id: 20
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: TOTAL_SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Total Sb Page 1 Count' 
+  - id: 21
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: ATTRIBUTED_ORDERS
+  - id: 22
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: CAMPAIGN_TYPE 
+  - id: 23
+    tableName: client_catalog.TARGET_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: KEYWORD_MATCH_TYPE
+      type: STRING 
+  - id: 24
+    tableName: client_catalog.TARGET_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Sb Page 1 Count' 
+  - id: 25
+    tableName: client_catalog.TARGET_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: TOTAL_SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Total Sb Page 1 Count' 
+  - id: 26
+    tableName: client_catalog.TARGET_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: ATTRIBUTED_ORDERS
+  - id: 27
+    tableName: client_catalog.TARGET_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: CAMPAIGN_TYPE
+  - id: 28
+    tableName: client_catalog.COSTCO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: KEYWORD_MATCH_TYPE
+      type: STRING 
+  - id: 29
+    tableName: client_catalog.COSTCO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Sb Page 1 Count' 
+  - id: 30
+    tableName: client_catalog.COSTCO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: TOTAL_SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Total Sb Page 1 Count' 
+  - id: 31
+    tableName: client_catalog.COSTCO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: ATTRIBUTED_ORDERS
+  - id: 32
+    tableName: client_catalog.COSTCO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: CAMPAIGN_TYPE 
+  - id: 33
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: KEYWORD_MATCH_TYPE
+      type: STRING 
+  - id: 34
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Sb Page 1 Count' 
+  - id: 35
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: add_column
+    column:
+      name: TOTAL_SB_PAGE_1_COUNT
+      type: DECIMAL(38, 4)
+      comment: 'Total Sb Page 1 Count' 
+  - id: 36
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: ATTRIBUTED_ORDERS
+  - id: 37
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.CAMPAIGN_SEARCH_TERM_WORKBENCH
+    alterationType: drop_column
+    column:
+      name: CAMPAIGN_TYPE             
+  - id: 38
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 39
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 40
+    tableName: client_catalog.SHIPT_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'  
+  - id: 41
+    tableName: client_catalog.ULTA_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 42
+    tableName: client_catalog.ULTA_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 43
+    tableName: client_catalog.ULTA_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors' 
+  - id: 44
+    tableName: client_catalog.WALMART_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 45
+    tableName: client_catalog.WALMART_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 46
+    tableName: client_catalog.WALMART_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'   
+  - id: 47
+    tableName: client_catalog.FRESH_DIRECT_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 48
+    tableName: client_catalog.FRESH_DIRECT_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 49
+    tableName: client_catalog.FRESH_DIRECT_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'  
+  - id: 50
+    tableName: client_catalog.UBEREATS_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 51
+    tableName: client_catalog.UBEREATS_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 52
+    tableName: client_catalog.UBEREATS_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'   
+  - id: 53
+    tableName: client_catalog.COSTCO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 54
+    tableName: client_catalog.COSTCO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 55
+    tableName: client_catalog.COSTCO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'     
+  - id: 56
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: IMPRESSION_FREQUENCY
+      type: DECIMAL(38,4)
+      comment: 'Impression Frequency' 
+  - id: 57
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: incremental_fraction
+      type: DECIMAL(18,2)
+      comment: "incremental fraction" 
+  - id: 58
+    tableName: client_catalog.ALBERTSONS_CRITEO_CUBES.LINE_ITEMS_SUMMARY
+    alterationType: add_column
+    column:
+      name: UNIQUE_VISTORS
+      type: DECIMAL(38, 0)
+      comment: 'Unique Vistors'                                                                                  

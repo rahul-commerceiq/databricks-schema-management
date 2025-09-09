@@ -1,0 +1,105 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.omni.perf_vs_plan_walmart_campaigns_keyword_workbench (
+      CLIENT_ID,
+      ADVERTISER_ID,
+      ADVERTISER_NAME,
+      CAMPAIGN_ID,
+      CAMPAIGN_NAME,
+      CAMPAIGN_TYPE,
+      AD_GROUP_ID,
+      ADGROUP_NAME,
+      KEYWORD_TEXT,
+      KEYWORD_ID,
+      KEYWORD_TYPE,
+      MATCH_TYPE,
+      TARGETING_TYPE,
+      BID,
+      STATE,
+      STATUS,
+      CAMPAIGN_STATUS,
+      ADGROUP_STATUS,
+      REPORT_DATE,
+      IMPRESSIONS,
+      CLICKS,
+      AD_SPEND,
+      TOTAL_ATTRIBUTED_SALES,
+      UNITS_SOLD,
+      ATTRIBUTED_DIRECT_VIEW_SALES,
+      ATTRIBUTED_BRAND_VIEW_SALES,
+      ATTRIBUTED_DIRECT_CLICK_SALES,
+      ATTRIBUTED_RELATED_CLICK_SALES,
+      ATTRIBUTED_BRAND_CLICK_SALES,
+      ORGANIC_PAGE_1_COUNT,
+      TOTAL_ORGANIC_PAGE_1_COUNT,
+      SB_PAGE_1_COUNT,
+      TOTAL_SB_PAGE_1_COUNT,
+      SP_PAGE_1_COUNT,
+      TOTAL_SP_PAGE_1_COUNT,
+      MONTH,
+      MONTH_NUMBER,
+      WEEK_NUMBER,
+      WEEK,
+      INCREMENTAL_FRACTION,
+      BUDGET_TYPE,
+      ATTRIBUTED_ORDERS,
+      ADVERTISED_SKU_UNITS,
+      OTHER_SKU_UNITS,
+      ADVERTISED_SKU_SALES,
+      OTHER_SKU_SALES,
+      NTB_ORDERS,
+      NTB_UNITS,
+      NTB_REVENUE,
+      CONVERSION_RATE,
+      instore_advertised_sales_14days,
+      instore_attributed_sales_14days,
+      instore_orders_14days,
+      instore_other_sales_14days,
+      instore_units_sold_14days,
+      viewable_impressions,
+      video_first_quartile_views,
+      video_midpoint_views,
+      video_third_quartile_views,
+      video_complete_views,
+      video_unmutes,
+      video_5second_views,
+      ONLINE_ATTRIBUTED_SALES,
+      ONLINE_UNITS_SOLD,
+      ONLINE_ATTRIBUTED_ORDERS,
+      ONLINE_OTHER_SKU_SALES,
+      ONLINE_ADVERTISED_SKU_SALES,
+      content_score_benchmark COMMENT 'Retailer benchmark percentage for Content Score',
+      dsh_benchmark COMMENT 'Retailer benchmark percentage for Digital Shelf health',
+      availability_benchmark COMMENT 'Retailer benchmark percentage for Availability',
+      reviews_ratings_benchmark COMMENT 'Retailer benchmark percentage for Review and Ratings',
+      sov_benchmark COMMENT 'Retailer benchmark percentage for Share of Voice',
+      roas_benchmark,
+      iroas_benchmark)
+      WITH SCHEMA COMPENSATION
+      AS WITH walmart_campaigns_keyword_workbench AS (
+      SELECT
+      *
+      FROM
+      client_view_catalog.walmart_cubes.walmart_campaigns_keyword_workbench
+      ),
+      benchmark AS (
+      select
+      *
+      from
+      client_catalog.omni.product_metrics_benchmark
+      )
+      SELECT
+      pm.*,
+      bm.content_score_benchmark,
+      bm.dsh_benchmark,
+      bm.availability_benchmark,
+      bm.reviews_ratings_benchmark,
+      bm.sov_benchmark,
+      bm.roas_benchmark,
+      bm.iroas_benchmark
+      FROM
+      walmart_campaigns_keyword_workbench pm
+      LEFT JOIN benchmark bm ON bm.client_id = pm.client_id
+      AND bm.retailer_id = 38;

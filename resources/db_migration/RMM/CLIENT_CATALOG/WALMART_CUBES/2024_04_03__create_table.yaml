@@ -1,0 +1,27 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_cubes.sov_sku_latest_metadata_pre_output
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "Image Url"
+      - name: TITLE
+        type: STRING
+        comment: "Title"
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: "Product Page Url"
+
+        

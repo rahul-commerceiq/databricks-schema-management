@@ -1,0 +1,65 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams.spadgroupsreport_v3
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.ams.spcampaignsreport_v3
+    forceDrop: true
+  - id: 3
+    tableName: client_catalog.ams.spkeywordreport_v3
+    forceDrop: true
+  - id: 4
+    tableName: client_catalog.ams.spplacementreport_v3
+    forceDrop: true
+  - id: 5
+    tableName: client_catalog.ams.spproductadsreport_v3
+    forceDrop: true
+  - id: 6
+    tableName: client_catalog.ams.sppurchasedproductskeywordreport_v3
+    forceDrop: true
+  - id: 7
+    tableName: client_catalog.ams.sppurchasedproductstargetreport_v3
+    forceDrop: true
+  - id: 8
+    tableName: client_catalog.ams.spsearchtermkeywordreport_v3
+    forceDrop: true
+  - id: 9
+    tableName: client_catalog.ams.spsearchtermtargetreport_v3
+    forceDrop: true
+  - id: 10
+    tableName: client_catalog.ams.sptargetreport_v3
+    forceDrop: true
+  - id: 11
+    tableName: client_catalog.ams.sdadgroupsreport_v3
+    forceDrop: true
+  - id: 12
+    tableName: client_catalog.ams.sdcampaignsreport_v3
+    forceDrop: true
+  - id: 13
+    tableName: client_catalog.ams.sdproductadsreport_v3
+    forceDrop: true
+  - id: 14
+    tableName: client_catalog.ams.sdtargetreport_v3
+    forceDrop: true
+  - id: 15
+    tableName: client_catalog.ams.sbadgroupsreport_v3
+    forceDrop: true
+  - id: 16
+    tableName: client_catalog.ams.sbadsreport_v3
+    forceDrop: true
+  - id: 17
+    tableName: client_catalog.ams.sbcampaignsreport_v3
+    forceDrop: true
+  - id: 18
+    tableName: client_catalog.ams.sbkeywordreport_v3
+    forceDrop: true
+  - id: 19
+    tableName: client_catalog.ams.sbsearchtermkeywordreport_v3
+    forceDrop: true
+  - id: 20
+    tableName: client_catalog.ams.sbsearchtermtargetreport_v3
+    forceDrop: true
+  - id: 21
+    tableName: client_catalog.ams.sbtargetreport_v3
+    forceDrop: true

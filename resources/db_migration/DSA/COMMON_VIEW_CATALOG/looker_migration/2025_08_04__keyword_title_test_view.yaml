@@ -1,0 +1,16 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.efundamentals.keyword_title_test_view AS
+      SELECT 
+        cm.COPILOT_CLIENT_ID AS client_id,
+        kmpt.client_id AS client_dsa,
+        kmpt.client_name AS client_dsa_name,
+        kmpt.* EXCEPT (kmpt.client_id, kmpt.client_name)
+      FROM 
+        common_catalog.intermediate_tables.keyword_match_percentage_test kmpt
+      JOIN 
+        client_catalog.udap.client_mapping cm 
+      ON 
+        kmpt.client_id = cm.DSA_CLIENT_ID

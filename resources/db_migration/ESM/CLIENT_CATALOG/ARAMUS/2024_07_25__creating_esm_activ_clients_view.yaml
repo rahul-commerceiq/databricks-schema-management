@@ -1,0 +1,18 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.esm_active_clients AS (
+      select A.*, B.CHILD_IDS as CHILD_ID from
+      (select distinct CLIENT_ID, CLIENT_NAME, REGION, CREATION_TIME 
+      from client_catalog.udap.retailer_client_details where  RETAILER_NAME = 'amazon' and IS_ACTIVE = true and SYSTEM = 'sales'
+      and CLIENT_ID not in 
+      (select distinct CLIENT_ID from client_catalog.aramus.client_subscription_details 
+      where SUBSCRIPTION_STATUS in ('INACTIVE', 'PROSPECT') and PRODUCT_LINE in ('ESM'))
+      and CLIENT_ID in 
+      (select distinct CLIENT_ID from client_catalog.avc.dbx_migration_details where PRODUCT_LINE like '%ESM%' and ENV = 'live')) as A
+      left join 
+      (select array_agg(client_id) as child_ids, PARENT_CLIENT_ID as parent_id 
+      from client_catalog.avc.avc_client_parent_child_mapping where IS_ACTIVE = true group by PARENT_CLIENT_ID) as B
+      on A.client_id = B.parent_id)

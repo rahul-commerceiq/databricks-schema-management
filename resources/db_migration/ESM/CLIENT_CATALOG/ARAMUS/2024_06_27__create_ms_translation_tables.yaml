@@ -1,0 +1,1515 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.ms_translation_run_analytics
+    tableMetaData:
+      team: MS
+    columns:
+      - name: RUN_ID
+        type: string
+        comment: "UUID to identify the run that is generated within the workflow"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        partitionColumn: true
+        comment: "client id"
+      - name: RUN_DATE
+        type: DATE
+        comment: "Date for which translations were run"
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: "Time of creation of record"
+      - name: TABLE_NAME
+        type: string
+        comment: "Table for which translations were run"
+      - name: RETAILER_ID
+        type: decimal(38,0)
+        comment: "RETAILER_ID"
+      - name: CCP_EXECUTION_ID
+        type: string
+        comment: "CCP_EXECUTION_ID"
+      - name: NUM_PROCESSED_RECORDS
+        type: decimal(38,0)
+        comment: "Total number of records from the input table that were processed"
+      - name: NUM_SUCCESSFUL_RECORDS
+        type: decimal(38,0)
+        comment: "Total number of records that were successfully written to the output table"
+      - name: NUM_GOOGLE_TRANSLATE_API_CALLS
+        type: decimal(38,0)
+        comment: "Total number of Google Translate API calls made summed across all rows"
+      - name: NUM_GOOGLE_TRANSLATE_CHARS_SENT
+        type: decimal(38,0)
+        comment: "Total number of characters sent to Google Translate API summed across all rows"
+      - name: NUM_LIBRE_TRANSLATE_API_CALLS
+        type: decimal(38,0)
+        comment: "Total number of Libre Translate API calls made summed across all rows"
+      - name: NUM_LIBRE_TRANSLATE_CHARS_SENT
+        type: decimal(38,0)
+        comment: "Total number of characters sent to Libre Translate API summed across all rows"
+      - name: NUM_CACHE_HITS
+        type: decimal(38,0)
+        comment: "Total number of redis cache hits summed across all rows"
+      - name: NUM_CACHE_MISSES
+        type: decimal(38,0)
+        comment: "Total number of redis cache misses summed across all rows"
+      - name: TIME_TAKEN_SECS
+        type: decimal(38,0)
+        comment: "Total time taken in seconds for the translation run"
+      
+  - id: 2
+    tableName: client_catalog.aramus.omni_product_data_output_failed_translations
+    tableMetaData:
+      team: MS
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: CLIENT_ID
+      - name: ID
+        type: STRING
+        comment: ID
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        comment: RETAILER_ID
+      - name: OMNI_SEARCH_DATA_OUTPUT_ID
+        type: STRING
+        comment: OMNI_SEARCH_DATA_OUTPUT_ID
+      - name: MERCHANT_ID
+        type: STRING
+        comment: MERCHANT_ID
+      - name: SEARCH_TERM
+        type: STRING
+        comment: SEARCH_TERM
+      - name: IS_DEEPCRAWL
+        type: BOOLEAN
+        comment: IS_DEEPCRAWL
+      - name: PRODUCT_URL
+        type: STRING
+        comment: PRODUCT_URL
+      - name: SKU
+        type: STRING
+        comment: SKU
+      - name: TITLE
+        type: STRING
+        comment: TITLE
+      - name: BRAND_NAME
+        type: STRING
+        comment: BRAND_NAME
+      - name: CATEGORY
+        type: STRING
+        comment: CATEGORY
+      - name: RATING_COUNT
+        type: DECIMAL(38,0)
+        comment: RATING_COUNT
+      - name: AVG_RATING
+        type: DECIMAL(38,4)
+        comment: AVG_RATING
+      - name: LIST_PRICE
+        type: DECIMAL(38,4)
+        comment: LIST_PRICE
+      - name: OFFER_PRICE
+        type: DECIMAL(38,4)
+        comment: OFFER_PRICE
+      - name: IMAGE_URL
+        type: STRING
+        comment: IMAGE_URL
+      - name: CURRENCY
+        type: STRING
+        comment: CURRENCY
+      - name: CRAWL_TIME
+        type: TIMESTAMP
+        comment: CRAWL_TIME
+      - name: SCRAPE_TIME
+        type: TIMESTAMP
+        comment: SCRAPE_TIME
+      - name: CREATED_AT
+        type: TIMESTAMP
+        comment: CREATED_AT
+      - name: UPDATED_AT
+        type: TIMESTAMP
+        comment: UPDATED_AT
+      - name: SKU_TAG_1
+        type: STRING
+        comment: SKU_TAG_1
+      - name: OPTIONAL_TAG
+        type: STRING
+        comment: OPTIONAL_TAG
+      - name: OTHER_ATTRIBUTES
+        type: STRING
+        comment: OTHER_ATTRIBUTES
+      - name: DESCRIPTION
+        type: STRING
+        comment: DESCRIPTION
+      - name: IS_DISCONTINUED_BY_MANUFACTURER
+        type: BOOLEAN
+        comment: IS_DISCONTINUED_BY_MANUFACTURER
+      - name: MODEL_NUMBER
+        type: STRING
+        comment: MODEL_NUMBER
+      - name: EAN
+        type: STRING
+        comment: EAN
+      - name: UPC
+        type: STRING
+        comment: UPC
+      - name: ISBN
+        type: STRING
+        comment: ISBN
+      - name: MANUFACTURER
+        type: STRING
+        comment: MANUFACTURER
+      - name: MPN
+        type: STRING
+        comment: MPN
+      - name: IS_ADD_ON
+        type: BOOLEAN
+        comment: IS_ADD_ON
+      - name: CUSTOMER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: CUSTOMER_REVIEWS_COUNT
+      - name: BEST_SELLER_RANK
+        type: ARRAY<STRING>
+        comment: BEST_SELLER_RANK
+      - name: UNIT_PRICE
+        type: DECIMAL(38,0)
+        comment: UNIT_PRICE
+      - name: ZIP_CODE
+        type: STRING
+        comment: ZIP_CODE
+      - name: AVAILABILITY_STATUS
+        type: STRING
+        comment: AVAILABILITY_STATUS
+      - name: COUPON_AVAILABLE
+        type: BOOLEAN
+        comment: COUPON_AVAILABLE
+      - name: COUPON_DISCOUNT
+        type: BOOLEAN
+        comment: COUPON_DISCOUNT
+      - name: MSRP
+        type: DECIMAL(38,0)
+        comment: MSRP
+      - name: IN_STORE_ONLY
+        type: BOOLEAN
+        comment: IN_STORE_ONLY
+      - name: PRE_ORDER
+        type: BOOLEAN
+        comment: PRE_ORDER
+      - name: VARIATION_COLOR
+        type: STRING
+        comment: VARIATION_COLOR
+      - name: VARIATION_SIZE
+        type: STRING
+        comment: VARIATION_SIZE
+      - name: VARIATION_STYLE
+        type: STRING
+        comment: VARIATION_STYLE
+      - name: VARIATION_CONDITION
+        type: STRING
+        comment: VARIATION_CONDITION
+      - name: PACK_SIZE
+        type: DECIMAL(38,0)
+        comment: PACK_SIZE
+      - name: HAS_VARIATIONS
+        type: BOOLEAN
+        comment: HAS_VARIATIONS
+      - name: STAR1_PRODUCT_RATING
+        type: DECIMAL(38,0)
+        comment: STAR1_PRODUCT_RATING
+      - name: STAR2_PRODUCT_RATING
+        type: DECIMAL(38,0)
+        comment: STAR2_PRODUCT_RATING
+      - name: STAR3_PRODUCT_RATING
+        type: DECIMAL(38,0)
+        comment: STAR3_PRODUCT_RATING
+      - name: STAR4_PRODUCT_RATING
+        type: DECIMAL(38,0)
+        comment: STAR4_PRODUCT_RATING
+      - name: STAR5_PRODUCT_RATING
+        type: DECIMAL(38,0)
+        comment: STAR5_PRODUCT_RATING
+      - name: COMP_SKU
+        type: STRING
+        comment: COMP_SKU
+      - name: SCRAPER_STATUS
+        type: STRING
+        comment: SCRAPER_STATUS
+      - name: CATEGORY_LEVEL_1
+        type: STRING
+        comment: CATEGORY_LEVEL_1
+      - name: BSR_RANK_1
+        type: DECIMAL(38,0)
+        comment: BSR_RANK_1
+      - name: BSR_RANK_2
+        type: DECIMAL(38,0)
+        comment: BSR_RANK_2
+      - name: BSR_RANK_3
+        type: DECIMAL(38,0)
+        comment: BSR_RANK_3
+      - name: BSR_RANK_1_TEXT
+        type: STRING
+        comment: BSR_RANK_1_TEXT
+      - name: BSR_RANK_2_TEXT
+        type: STRING
+        comment: BSR_RANK_2_TEXT
+      - name: BSR_RANK_3_TEXT
+        type: STRING
+        comment: BSR_RANK_3_TEXT
+      - name: ABOUT_ITEM
+        type: STRING
+        comment: ABOUT_ITEM
+      - name: PRODUCT_OVERVIEW
+        type: STRING
+        comment: PRODUCT_OVERVIEW
+      - name: COMP_STATUS
+        type: STRING
+        comment: COMP_STATUS
+      - name: SCRAPED_SKU
+        type: STRING
+        comment: SCRAPED_SKU
+      - name: VARIANT_JSON
+        type: STRING
+        comment: VARIANT_JSON
+      - name: SAS_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: SAS_OFFER_PRICE
+      - name: SAS_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: SAS_PROMO_PRICE
+      - name: SAS_SELLER_NAME
+        type: STRING
+        comment: SAS_SELLER_NAME
+      - name: SAS_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: SAS_SELLER_RATING
+      - name: SAS_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: SAS_SELLER_REVIEWS_COUNT
+      - name: SAS_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: SAS_SHIPPING_CHARGE
+      - name: SAS_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: SAS_IS_BUYBOX
+      - name: FBR_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: FBR_OFFER_PRICE
+      - name: FBR_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: FBR_PROMO_PRICE
+      - name: FBR_SELLER_NAME
+        type: STRING
+        comment: FBR_SELLER_NAME
+      - name: FBR_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: FBR_SELLER_RATING
+      - name: FBR_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: FBR_SELLER_REVIEWS_COUNT
+      - name: FBR_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: FBR_SHIPPING_CHARGE
+      - name: THIRD_PARTY_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_OFFER_PRICE
+      - name: THIRD_PARTY_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PROMO_PRICE
+      - name: THIRD_PARTY_SELLER_NAME
+        type: STRING
+        comment: THIRD_PARTY_SELLER_NAME
+      - name: THIRD_PARTY_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: THIRD_PARTY_SELLER_RATING
+      - name: THIRD_PARTY_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_SELLER_REVIEWS_COUNT
+      - name: THIRD_PARTY_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_SHIPPING_CHARGE
+      - name: UNKN_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: UNKN_OFFER_PRICE
+      - name: UNKN_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: UNKN_PROMO_PRICE
+      - name: UNKN_SELLER_NAME
+        type: STRING
+        comment: UNKN_SELLER_NAME
+      - name: UNKN_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: UNKN_SELLER_RATING
+      - name: UNKN_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: UNKN_SELLER_REVIEWS_COUNT
+      - name: UNKN_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: UNKN_SHIPPING_CHARGE
+      - name: BUYBOX_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_OFFER_PRICE
+      - name: BUYBOX_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PROMO_PRICE
+      - name: BUYBOX_SELLER_NAME
+        type: STRING
+        comment: BUYBOX_SELLER_NAME
+      - name: BUYBOX_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: BUYBOX_SELLER_RATING
+      - name: BUYBOX_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: BUYBOX_SELLER_REVIEWS_COUNT
+      - name: BUYBOX_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_SHIPPING_CHARGE
+      - name: OPTIONAL_FLAGS
+        type: STRING
+        comment: OPTIONAL_FLAGS
+      - name: OPTIONAL_TEXT_FIELDS
+        type: STRING
+        comment: OPTIONAL_TEXT_FIELDS
+      - name: OPTIONAL_FIELDS
+        type: STRING
+        comment: OPTIONAL_FIELDS
+      - name: OMNI_SEARCH_PRODUCT_MAPPING_ID
+        type: STRING
+        comment: OMNI_SEARCH_PRODUCT_MAPPING_ID
+      - name: ZIPCODE
+        type: STRING
+        comment: ZIPCODE
+      - name: SHIPPING_INFO
+        type: STRING
+        comment: SHIPPING_INFO
+      - name: SPECIFICATIONS
+        type: STRING
+        comment: SPECIFICATIONS
+      - name: INGREDIENTS
+        type: STRING
+        comment: INGREDIENTS
+      - name: IS_TRANSLATED
+        type: BOOLEAN DEFAULT FALSE
+        comment: IS_TRANSLATED
+      - name: TRANSLATE_STATUS
+        type: STRING
+        comment: TRANSLATE_STATUS
+  
+  - id: 3
+    tableName: client_catalog.aramus.competition_en
+    tableMetaData:
+      team: MS
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: CLIENT_ID
+      - name: COMP_SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: COMP_SKU
+      - name: VARIANT_KEY
+        type: STRING
+        comment: VARIANT_KEY
+      - name: COMP_NAME
+        type: STRING
+        addNotNullConstraint: true
+        comment: COMP_NAME
+      - name: COMP_WEBSITE
+        type: STRING
+        addNotNullConstraint: true
+        comment: COMP_WEBSITE
+      - name: SCRAPE_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: SCRAPE_DATE
+      - name: SCRAPED_SKU
+        type: STRING
+        comment: SCRAPED_SKU
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: PRODUCT_PAGE_URL
+      - name: TITLE
+        type: STRING
+        comment: TITLE
+      - name: DESCRIPTION
+        type: STRING
+        comment: DESCRIPTION
+      - name: CATEGORY_LEVEL1
+        type: STRING
+        comment: CATEGORY_LEVEL1
+      - name: MODEL_NUMBER
+        type: STRING
+        comment: MODEL_NUMBER
+      - name: EAN
+        type: STRING
+        comment: EAN
+      - name: UPC
+        type: STRING
+        comment: UPC
+      - name: ISBN
+        type: STRING
+        comment: ISBN
+      - name: BRAND
+        type: STRING
+        comment: BRAND
+      - name: MANUFACTURER
+        type: STRING
+        comment: MANUFACTURER
+      - name: MPN
+        type: STRING
+        comment: MPN
+      - name: CURRENCY
+        type: STRING
+        comment: CURRENCY
+      - name: IS_ADD_ON
+        type: DECIMAL(38,0)
+        comment: IS_ADD_ON
+      - name: NEW_OFFERS
+        type: DECIMAL(38,0)
+        comment: NEW_OFFERS
+      - name: USED_OFFERS
+        type: DECIMAL(38,0)
+        comment: USED_OFFERS
+      - name: REFURBISHED_OFFERS
+        type: DECIMAL(38,0)
+        comment: REFURBISHED_OFFERS
+      - name: CUSTOMER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: CUSTOMER_REVIEWS_COUNT
+      - name: AVG_PRODUCT_RATING
+        type: DECIMAL(5,2)
+        comment: AVG_PRODUCT_RATING
+      - name: SALES_RANK
+        type: DECIMAL(38,0)
+        comment: SALES_RANK
+      - name: LIST_PRICE
+        type: DECIMAL(12,2)
+        comment: LIST_PRICE
+      - name: MSRP
+        type: DECIMAL(12,2)
+        comment: MSRP
+      - name: IN_STORE_ONLY
+        type: DECIMAL(38,0)
+        comment: IN_STORE_ONLY
+      - name: IS_PRE_ORDER
+        type: DECIMAL(38,0)
+        comment: IS_PRE_ORDER
+      - name: IMAGE_URL
+        type: STRING
+        comment: IMAGE_URL
+      - name: VARIATION_COLOR
+        type: STRING
+        comment: VARIATION_COLOR
+      - name: VARIATION_SIZE
+        type: STRING
+        comment: VARIATION_SIZE
+      - name: VARIATION_STYLE
+        type: STRING
+        comment: VARIATION_STYLE
+      - name: VARIATION_CONDITION
+        type: STRING
+        comment: VARIATION_CONDITION
+      - name: PACK_SIZE
+        type: STRING
+        comment: PACK_SIZE
+      - name: SAS_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: SAS_OFFER_PRICE
+      - name: SAS_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: SAS_PROMO_PRICE
+      - name: SAS_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: SAS_SHIPPING_CHARGE
+      - name: SAS_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: SAS_PRICE_PER_PIECE
+      - name: SAS_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: SAS_PRICE_TOTAL_PACK
+      - name: SAS_CORE_CHARGE
+        type: DECIMAL(12,2)
+        comment: SAS_CORE_CHARGE
+      - name: SAS_SELLER_NAME
+        type: STRING
+        comment: SAS_SELLER_NAME
+      - name: SAS_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: SAS_SELLER_RATING
+      - name: SAS_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: SAS_SELLER_REVIEWS_COUNT
+      - name: SAS_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: SAS_ON_PROMO
+      - name: SAS_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: SAS_ON_CLEARANCE
+      - name: SAS_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: SAS_IN_STOCK
+      - name: SAS_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: SAS_IS_BUYBOX
+      - name: SAS_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: SAS_BELOW_MAP
+      - name: SAS_INVENTORY
+        type: DECIMAL(38,0)
+        comment: SAS_INVENTORY
+      - name: SAS_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: SAS_MARKDOWN_PERCENTAGE
+      - name: SAS_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: SAS_BREAK_POINT_PRICE1
+      - name: SAS_BREAK_POINT_QTY1
+        type: STRING
+        comment: SAS_BREAK_POINT_QTY1
+      - name: SAS_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: SAS_BREAK_POINT_PRICE2
+      - name: SAS_BREAK_POINT_QTY2
+        type: STRING
+        comment: SAS_BREAK_POINT_QTY2
+      - name: SAS_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: SAS_BREAK_POINT_PRICE3
+      - name: SAS_BREAK_POINT_QTY3
+        type: STRING
+        comment: SAS_BREAK_POINT_QTY3
+      - name: SAS_PROMO_CODE
+        type: STRING
+        comment: SAS_PROMO_CODE
+      - name: SAS_PROMO_NAME
+        type: STRING
+        comment: SAS_PROMO_NAME
+      - name: SAS_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: SAS_PROMO_START_DATE
+      - name: SAS_PROMO_DESCRIPTION
+        type: STRING
+        comment: SAS_PROMO_DESCRIPTION
+      - name: SAS_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: SAS_PROMO_END_DATE
+      - name: FBR_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: FBR_OFFER_PRICE
+      - name: FBR_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: FBR_PROMO_PRICE
+      - name: FBR_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: FBR_SHIPPING_CHARGE
+      - name: FBR_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: FBR_PRICE_PER_PIECE
+      - name: FBR_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: FBR_PRICE_TOTAL_PACK
+      - name: FBR_SELLER_NAME
+        type: STRING
+        comment: FBR_SELLER_NAME
+      - name: FBR_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: FBR_SELLER_RATING
+      - name: FBR_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: FBR_SELLER_REVIEWS_COUNT
+      - name: FBR_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: FBR_ON_PROMO
+      - name: FBR_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: FBR_ON_CLEARANCE
+      - name: FBR_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: FBR_IN_STOCK
+      - name: FBR_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: FBR_IS_BUYBOX
+      - name: FBR_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: FBR_BELOW_MAP
+      - name: FBR_INVENTORY
+        type: DECIMAL(38,0)
+        comment: FBR_INVENTORY
+      - name: FBR_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: FBR_MARKDOWN_PERCENTAGE
+      - name: FBR_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: FBR_BREAK_POINT_PRICE1
+      - name: FBR_BREAK_POINT_QTY1
+        type: STRING
+        comment: FBR_BREAK_POINT_QTY1
+      - name: FBR_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: FBR_BREAK_POINT_PRICE2
+      - name: FBR_BREAK_POINT_QTY2
+        type: STRING
+        comment: FBR_BREAK_POINT_QTY2
+      - name: FBR_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: FBR_BREAK_POINT_PRICE3
+      - name: FBR_BREAK_POINT_QTY3
+        type: STRING
+        comment: FBR_BREAK_POINT_QTY3
+      - name: FBR_PROMO_CODE
+        type: STRING
+        comment: FBR_PROMO_CODE
+      - name: FBR_PROMO_NAME
+        type: STRING
+        comment: FBR_PROMO_NAME
+      - name: FBR_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: FBR_PROMO_START_DATE
+      - name: FBR_PROMO_DESCRIPTION
+        type: STRING
+        comment: FBR_PROMO_DESCRIPTION
+      - name: FBR_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: FBR_PROMO_END_DATE
+      - name: THIRD_PARTY_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_OFFER_PRICE
+      - name: THIRD_PARTY_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PROMO_PRICE
+      - name: THIRD_PARTY_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_SHIPPING_CHARGE
+      - name: THIRD_PARTY_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PRICE_PER_PIECE
+      - name: THIRD_PARTY_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PRICE_TOTAL_PACK
+      - name: THIRD_PARTY_SELLER_NAME
+        type: STRING
+        comment: THIRD_PARTY_SELLER_NAME
+      - name: THIRD_PARTY_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: THIRD_PARTY_SELLER_RATING
+      - name: THIRD_PARTY_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_SELLER_REVIEWS_COUNT
+      - name: THIRD_PARTY_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_ON_PROMO
+      - name: THIRD_PARTY_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_ON_CLEARANCE
+      - name: THIRD_PARTY_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_IN_STOCK
+      - name: THIRD_PARTY_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_IS_BUYBOX
+      - name: THIRD_PARTY_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_BELOW_MAP
+      - name: THIRD_PARTY_INVENTORY
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_INVENTORY
+      - name: THIRD_PARTY_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_MARKDOWN_PERCENTAGE
+      - name: THIRD_PARTY_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_BREAK_POINT_PRICE1
+      - name: THIRD_PARTY_BREAK_POINT_QTY1
+        type: STRING
+        comment: THIRD_PARTY_BREAK_POINT_QTY1
+      - name: THIRD_PARTY_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_BREAK_POINT_PRICE2
+      - name: THIRD_PARTY_BREAK_POINT_QTY2
+        type: STRING
+        comment: THIRD_PARTY_BREAK_POINT_QTY2
+      - name: THIRD_PARTY_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_BREAK_POINT_PRICE3
+      - name: THIRD_PARTY_BREAK_POINT_QTY3
+        type: STRING
+        comment: THIRD_PARTY_BREAK_POINT_QTY3
+      - name: THIRD_PARTY_PROMO_CODE
+        type: STRING
+        comment: THIRD_PARTY_PROMO_CODE
+      - name: THIRD_PARTY_PROMO_NAME
+        type: STRING
+        comment: THIRD_PARTY_PROMO_NAME
+      - name: THIRD_PARTY_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: THIRD_PARTY_PROMO_START_DATE
+      - name: THIRD_PARTY_PROMO_DESCRIPTION
+        type: STRING
+        comment: THIRD_PARTY_PROMO_DESCRIPTION
+      - name: THIRD_PARTY_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: THIRD_PARTY_PROMO_END_DATE
+      - name: UNKN_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: UNKN_OFFER_PRICE
+      - name: UNKN_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: UNKN_PROMO_PRICE
+      - name: UNKN_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: UNKN_SHIPPING_CHARGE
+      - name: UNKN_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: UNKN_PRICE_PER_PIECE
+      - name: UNKN_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: UNKN_PRICE_TOTAL_PACK
+      - name: UNKN_SELLER_NAME
+        type: STRING
+        comment: UNKN_SELLER_NAME
+      - name: UNKN_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: UNKN_SELLER_RATING
+      - name: UNKN_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: UNKN_SELLER_REVIEWS_COUNT
+      - name: UNKN_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: UNKN_ON_PROMO
+      - name: UNKN_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: UNKN_ON_CLEARANCE
+      - name: UNKN_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: UNKN_IN_STOCK
+      - name: UNKN_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: UNKN_IS_BUYBOX
+      - name: UNKN_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: UNKN_BELOW_MAP
+      - name: UNKN_INVENTORY
+        type: DECIMAL(38,0)
+        comment: UNKN_INVENTORY
+      - name: UNKN_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: UNKN_MARKDOWN_PERCENTAGE
+      - name: UNKN_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: UNKN_BREAK_POINT_PRICE1
+      - name: UNKN_BREAK_POINT_QTY1
+        type: STRING
+        comment: UNKN_BREAK_POINT_QTY1
+      - name: UNKN_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: UNKN_BREAK_POINT_PRICE2
+      - name: UNKN_BREAK_POINT_QTY2
+        type: STRING
+        comment: UNKN_BREAK_POINT_QTY2
+      - name: UNKN_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: UNKN_BREAK_POINT_PRICE3
+      - name: UNKN_BREAK_POINT_QTY3
+        type: STRING
+        comment: UNKN_BREAK_POINT_QTY3
+      - name: UNKN_PROMO_CODE
+        type: STRING
+        comment: UNKN_PROMO_CODE
+      - name: UNKN_PROMO_NAME
+        type: STRING
+        comment: UNKN_PROMO_NAME
+      - name: UNKN_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: UNKN_PROMO_START_DATE
+      - name: UNKN_PROMO_DESCRIPTION
+        type: STRING
+        comment: UNKN_PROMO_DESCRIPTION
+      - name: UNKN_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: UNKN_PROMO_END_DATE
+      - name: BUYBOX_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_OFFER_PRICE
+      - name: BUYBOX_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PROMO_PRICE
+      - name: BUYBOX_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_SHIPPING_CHARGE
+      - name: BUYBOX_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PRICE_PER_PIECE
+      - name: BUYBOX_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PRICE_TOTAL_PACK
+      - name: BUYBOX_SELLER_NAME
+        type: STRING
+        comment: BUYBOX_SELLER_NAME
+      - name: BUYBOX_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: BUYBOX_SELLER_RATING
+      - name: BUYBOX_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: BUYBOX_SELLER_REVIEWS_COUNT
+      - name: BUYBOX_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: BUYBOX_ON_PROMO
+      - name: BUYBOX_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: BUYBOX_ON_CLEARANCE
+      - name: BUYBOX_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: BUYBOX_IN_STOCK
+      - name: BUYBOX_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: BUYBOX_IS_BUYBOX
+      - name: BUYBOX_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: BUYBOX_BELOW_MAP
+      - name: BUYBOX_INVENTORY
+        type: DECIMAL(38,0)
+        comment: BUYBOX_INVENTORY
+      - name: BUYBOX_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_MARKDOWN_PERCENTAGE
+      - name: BUYBOX_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: BUYBOX_BREAK_POINT_PRICE1
+      - name: BUYBOX_BREAK_POINT_QTY1
+        type: STRING
+        comment: BUYBOX_BREAK_POINT_QTY1
+      - name: BUYBOX_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: BUYBOX_BREAK_POINT_PRICE2
+      - name: BUYBOX_BREAK_POINT_QTY2
+        type: STRING
+        comment: BUYBOX_BREAK_POINT_QTY2
+      - name: BUYBOX_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: BUYBOX_BREAK_POINT_PRICE3
+      - name: BUYBOX_BREAK_POINT_QTY3
+        type: STRING
+        comment: BUYBOX_BREAK_POINT_QTY3
+      - name: BUYBOX_PROMO_CODE
+        type: STRING
+        comment: BUYBOX_PROMO_CODE
+      - name: BUYBOX_PROMO_NAME
+        type: STRING
+        comment: BUYBOX_PROMO_NAME
+      - name: BUYBOX_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: BUYBOX_PROMO_START_DATE
+      - name: BUYBOX_PROMO_DESCRIPTION
+        type: STRING
+        comment: BUYBOX_PROMO_DESCRIPTION
+      - name: BUYBOX_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: BUYBOX_PROMO_END_DATE
+      - name: COMP_STATUS
+        type: STRING
+        comment: COMP_STATUS
+      - name: HAS_VARIATIONS
+        type: DECIMAL(38,0)
+        comment: HAS_VARIATIONS
+      - name: VARIANT_JSON
+        type: STRING
+        comment: VARIANT_JSON
+      - name: SCRAPER_STATUS
+        type: STRING
+        comment: SCRAPER_STATUS
+      - name: STAR1_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR1_PRODUCT_RATING
+      - name: STAR2_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR2_PRODUCT_RATING
+      - name: STAR3_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR3_PRODUCT_RATING
+      - name: STAR4_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR4_PRODUCT_RATING
+      - name: STAR5_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR5_PRODUCT_RATING
+      - name: FEED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: FEED_DATE
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: CREATION_DATE
+      - name: OPTIONAL_FLAGS
+        type: STRING
+        comment: OPTIONAL_FLAGS
+      - name: OPTIONAL_TEXT_FIELDS
+        type: STRING
+        comment: OPTIONAL_TEXT_FIELDS
+      - name: OPTIONAL_FIELDS
+        type: STRING
+        comment: OPTIONAL_FIELDS
+      - name: IS_TRANSLATED
+        type: BOOLEAN
+        comment: IS_TRANSLATED
+
+  - id: 4
+    tableName: client_catalog.aramus.competition_failed_translations
+    tableMetaData:
+      team: MS
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: CLIENT_ID
+      - name: COMP_SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: COMP_SKU
+      - name: VARIANT_KEY
+        type: STRING
+        comment: VARIANT_KEY
+      - name: COMP_NAME
+        type: STRING
+        addNotNullConstraint: true
+        comment: COMP_NAME
+      - name: COMP_WEBSITE
+        type: STRING
+        addNotNullConstraint: true
+        comment: COMP_WEBSITE
+      - name: SCRAPE_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: SCRAPE_DATE
+      - name: SCRAPED_SKU
+        type: STRING
+        comment: SCRAPED_SKU
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: PRODUCT_PAGE_URL
+      - name: TITLE
+        type: STRING
+        comment: TITLE
+      - name: DESCRIPTION
+        type: STRING
+        comment: DESCRIPTION
+      - name: CATEGORY_LEVEL1
+        type: STRING
+        comment: CATEGORY_LEVEL1
+      - name: MODEL_NUMBER
+        type: STRING
+        comment: MODEL_NUMBER
+      - name: EAN
+        type: STRING
+        comment: EAN
+      - name: UPC
+        type: STRING
+        comment: UPC
+      - name: ISBN
+        type: STRING
+        comment: ISBN
+      - name: BRAND
+        type: STRING
+        comment: BRAND
+      - name: MANUFACTURER
+        type: STRING
+        comment: MANUFACTURER
+      - name: MPN
+        type: STRING
+        comment: MPN
+      - name: CURRENCY
+        type: STRING
+        comment: CURRENCY
+      - name: IS_ADD_ON
+        type: DECIMAL(38,0)
+        comment: IS_ADD_ON
+      - name: NEW_OFFERS
+        type: DECIMAL(38,0)
+        comment: NEW_OFFERS
+      - name: USED_OFFERS
+        type: DECIMAL(38,0)
+        comment: USED_OFFERS
+      - name: REFURBISHED_OFFERS
+        type: DECIMAL(38,0)
+        comment: REFURBISHED_OFFERS
+      - name: CUSTOMER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: CUSTOMER_REVIEWS_COUNT
+      - name: AVG_PRODUCT_RATING
+        type: DECIMAL(5,2)
+        comment: AVG_PRODUCT_RATING
+      - name: SALES_RANK
+        type: DECIMAL(38,0)
+        comment: SALES_RANK
+      - name: LIST_PRICE
+        type: DECIMAL(12,2)
+        comment: LIST_PRICE
+      - name: MSRP
+        type: DECIMAL(12,2)
+        comment: MSRP
+      - name: IN_STORE_ONLY
+        type: DECIMAL(38,0)
+        comment: IN_STORE_ONLY
+      - name: IS_PRE_ORDER
+        type: DECIMAL(38,0)
+        comment: IS_PRE_ORDER
+      - name: IMAGE_URL
+        type: STRING
+        comment: IMAGE_URL
+      - name: VARIATION_COLOR
+        type: STRING
+        comment: VARIATION_COLOR
+      - name: VARIATION_SIZE
+        type: STRING
+        comment: VARIATION_SIZE
+      - name: VARIATION_STYLE
+        type: STRING
+        comment: VARIATION_STYLE
+      - name: VARIATION_CONDITION
+        type: STRING
+        comment: VARIATION_CONDITION
+      - name: PACK_SIZE
+        type: STRING
+        comment: PACK_SIZE
+      - name: SAS_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: SAS_OFFER_PRICE
+      - name: SAS_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: SAS_PROMO_PRICE
+      - name: SAS_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: SAS_SHIPPING_CHARGE
+      - name: SAS_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: SAS_PRICE_PER_PIECE
+      - name: SAS_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: SAS_PRICE_TOTAL_PACK
+      - name: SAS_CORE_CHARGE
+        type: DECIMAL(12,2)
+        comment: SAS_CORE_CHARGE
+      - name: SAS_SELLER_NAME
+        type: STRING
+        comment: SAS_SELLER_NAME
+      - name: SAS_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: SAS_SELLER_RATING
+      - name: SAS_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: SAS_SELLER_REVIEWS_COUNT
+      - name: SAS_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: SAS_ON_PROMO
+      - name: SAS_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: SAS_ON_CLEARANCE
+      - name: SAS_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: SAS_IN_STOCK
+      - name: SAS_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: SAS_IS_BUYBOX
+      - name: SAS_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: SAS_BELOW_MAP
+      - name: SAS_INVENTORY
+        type: DECIMAL(38,0)
+        comment: SAS_INVENTORY
+      - name: SAS_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: SAS_MARKDOWN_PERCENTAGE
+      - name: SAS_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: SAS_BREAK_POINT_PRICE1
+      - name: SAS_BREAK_POINT_QTY1
+        type: STRING
+        comment: SAS_BREAK_POINT_QTY1
+      - name: SAS_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: SAS_BREAK_POINT_PRICE2
+      - name: SAS_BREAK_POINT_QTY2
+        type: STRING
+        comment: SAS_BREAK_POINT_QTY2
+      - name: SAS_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: SAS_BREAK_POINT_PRICE3
+      - name: SAS_BREAK_POINT_QTY3
+        type: STRING
+        comment: SAS_BREAK_POINT_QTY3
+      - name: SAS_PROMO_CODE
+        type: STRING
+        comment: SAS_PROMO_CODE
+      - name: SAS_PROMO_NAME
+        type: STRING
+        comment: SAS_PROMO_NAME
+      - name: SAS_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: SAS_PROMO_START_DATE
+      - name: SAS_PROMO_DESCRIPTION
+        type: STRING
+        comment: SAS_PROMO_DESCRIPTION
+      - name: SAS_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: SAS_PROMO_END_DATE
+      - name: FBR_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: FBR_OFFER_PRICE
+      - name: FBR_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: FBR_PROMO_PRICE
+      - name: FBR_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: FBR_SHIPPING_CHARGE
+      - name: FBR_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: FBR_PRICE_PER_PIECE
+      - name: FBR_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: FBR_PRICE_TOTAL_PACK
+      - name: FBR_SELLER_NAME
+        type: STRING
+        comment: FBR_SELLER_NAME
+      - name: FBR_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: FBR_SELLER_RATING
+      - name: FBR_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: FBR_SELLER_REVIEWS_COUNT
+      - name: FBR_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: FBR_ON_PROMO
+      - name: FBR_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: FBR_ON_CLEARANCE
+      - name: FBR_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: FBR_IN_STOCK
+      - name: FBR_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: FBR_IS_BUYBOX
+      - name: FBR_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: FBR_BELOW_MAP
+      - name: FBR_INVENTORY
+        type: DECIMAL(38,0)
+        comment: FBR_INVENTORY
+      - name: FBR_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: FBR_MARKDOWN_PERCENTAGE
+      - name: FBR_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: FBR_BREAK_POINT_PRICE1
+      - name: FBR_BREAK_POINT_QTY1
+        type: STRING
+        comment: FBR_BREAK_POINT_QTY1
+      - name: FBR_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: FBR_BREAK_POINT_PRICE2
+      - name: FBR_BREAK_POINT_QTY2
+        type: STRING
+        comment: FBR_BREAK_POINT_QTY2
+      - name: FBR_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: FBR_BREAK_POINT_PRICE3
+      - name: FBR_BREAK_POINT_QTY3
+        type: STRING
+        comment: FBR_BREAK_POINT_QTY3
+      - name: FBR_PROMO_CODE
+        type: STRING
+        comment: FBR_PROMO_CODE
+      - name: FBR_PROMO_NAME
+        type: STRING
+        comment: FBR_PROMO_NAME
+      - name: FBR_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: FBR_PROMO_START_DATE
+      - name: FBR_PROMO_DESCRIPTION
+        type: STRING
+        comment: FBR_PROMO_DESCRIPTION
+      - name: FBR_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: FBR_PROMO_END_DATE
+      - name: THIRD_PARTY_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_OFFER_PRICE
+      - name: THIRD_PARTY_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PROMO_PRICE
+      - name: THIRD_PARTY_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_SHIPPING_CHARGE
+      - name: THIRD_PARTY_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PRICE_PER_PIECE
+      - name: THIRD_PARTY_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_PRICE_TOTAL_PACK
+      - name: THIRD_PARTY_SELLER_NAME
+        type: STRING
+        comment: THIRD_PARTY_SELLER_NAME
+      - name: THIRD_PARTY_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: THIRD_PARTY_SELLER_RATING
+      - name: THIRD_PARTY_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_SELLER_REVIEWS_COUNT
+      - name: THIRD_PARTY_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_ON_PROMO
+      - name: THIRD_PARTY_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_ON_CLEARANCE
+      - name: THIRD_PARTY_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_IN_STOCK
+      - name: THIRD_PARTY_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_IS_BUYBOX
+      - name: THIRD_PARTY_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_BELOW_MAP
+      - name: THIRD_PARTY_INVENTORY
+        type: DECIMAL(38,0)
+        comment: THIRD_PARTY_INVENTORY
+      - name: THIRD_PARTY_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_MARKDOWN_PERCENTAGE
+      - name: THIRD_PARTY_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_BREAK_POINT_PRICE1
+      - name: THIRD_PARTY_BREAK_POINT_QTY1
+        type: STRING
+        comment: THIRD_PARTY_BREAK_POINT_QTY1
+      - name: THIRD_PARTY_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_BREAK_POINT_PRICE2
+      - name: THIRD_PARTY_BREAK_POINT_QTY2
+        type: STRING
+        comment: THIRD_PARTY_BREAK_POINT_QTY2
+      - name: THIRD_PARTY_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: THIRD_PARTY_BREAK_POINT_PRICE3
+      - name: THIRD_PARTY_BREAK_POINT_QTY3
+        type: STRING
+        comment: THIRD_PARTY_BREAK_POINT_QTY3
+      - name: THIRD_PARTY_PROMO_CODE
+        type: STRING
+        comment: THIRD_PARTY_PROMO_CODE
+      - name: THIRD_PARTY_PROMO_NAME
+        type: STRING
+        comment: THIRD_PARTY_PROMO_NAME
+      - name: THIRD_PARTY_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: THIRD_PARTY_PROMO_START_DATE
+      - name: THIRD_PARTY_PROMO_DESCRIPTION
+        type: STRING
+        comment: THIRD_PARTY_PROMO_DESCRIPTION
+      - name: THIRD_PARTY_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: THIRD_PARTY_PROMO_END_DATE
+      - name: UNKN_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: UNKN_OFFER_PRICE
+      - name: UNKN_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: UNKN_PROMO_PRICE
+      - name: UNKN_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: UNKN_SHIPPING_CHARGE
+      - name: UNKN_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: UNKN_PRICE_PER_PIECE
+      - name: UNKN_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: UNKN_PRICE_TOTAL_PACK
+      - name: UNKN_SELLER_NAME
+        type: STRING
+        comment: UNKN_SELLER_NAME
+      - name: UNKN_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: UNKN_SELLER_RATING
+      - name: UNKN_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: UNKN_SELLER_REVIEWS_COUNT
+      - name: UNKN_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: UNKN_ON_PROMO
+      - name: UNKN_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: UNKN_ON_CLEARANCE
+      - name: UNKN_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: UNKN_IN_STOCK
+      - name: UNKN_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: UNKN_IS_BUYBOX
+      - name: UNKN_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: UNKN_BELOW_MAP
+      - name: UNKN_INVENTORY
+        type: DECIMAL(38,0)
+        comment: UNKN_INVENTORY
+      - name: UNKN_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: UNKN_MARKDOWN_PERCENTAGE
+      - name: UNKN_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: UNKN_BREAK_POINT_PRICE1
+      - name: UNKN_BREAK_POINT_QTY1
+        type: STRING
+        comment: UNKN_BREAK_POINT_QTY1
+      - name: UNKN_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: UNKN_BREAK_POINT_PRICE2
+      - name: UNKN_BREAK_POINT_QTY2
+        type: STRING
+        comment: UNKN_BREAK_POINT_QTY2
+      - name: UNKN_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: UNKN_BREAK_POINT_PRICE3
+      - name: UNKN_BREAK_POINT_QTY3
+        type: STRING
+        comment: UNKN_BREAK_POINT_QTY3
+      - name: UNKN_PROMO_CODE
+        type: STRING
+        comment: UNKN_PROMO_CODE
+      - name: UNKN_PROMO_NAME
+        type: STRING
+        comment: UNKN_PROMO_NAME
+      - name: UNKN_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: UNKN_PROMO_START_DATE
+      - name: UNKN_PROMO_DESCRIPTION
+        type: STRING
+        comment: UNKN_PROMO_DESCRIPTION
+      - name: UNKN_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: UNKN_PROMO_END_DATE
+      - name: BUYBOX_OFFER_PRICE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_OFFER_PRICE
+      - name: BUYBOX_PROMO_PRICE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PROMO_PRICE
+      - name: BUYBOX_SHIPPING_CHARGE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_SHIPPING_CHARGE
+      - name: BUYBOX_PRICE_PER_PIECE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PRICE_PER_PIECE
+      - name: BUYBOX_PRICE_TOTAL_PACK
+        type: DECIMAL(12,2)
+        comment: BUYBOX_PRICE_TOTAL_PACK
+      - name: BUYBOX_SELLER_NAME
+        type: STRING
+        comment: BUYBOX_SELLER_NAME
+      - name: BUYBOX_SELLER_RATING
+        type: DECIMAL(5,2)
+        comment: BUYBOX_SELLER_RATING
+      - name: BUYBOX_SELLER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: BUYBOX_SELLER_REVIEWS_COUNT
+      - name: BUYBOX_ON_PROMO
+        type: DECIMAL(38,0)
+        comment: BUYBOX_ON_PROMO
+      - name: BUYBOX_ON_CLEARANCE
+        type: DECIMAL(38,0)
+        comment: BUYBOX_ON_CLEARANCE
+      - name: BUYBOX_IN_STOCK
+        type: DECIMAL(38,0)
+        comment: BUYBOX_IN_STOCK
+      - name: BUYBOX_IS_BUYBOX
+        type: DECIMAL(38,0)
+        comment: BUYBOX_IS_BUYBOX
+      - name: BUYBOX_BELOW_MAP
+        type: DECIMAL(38,0)
+        comment: BUYBOX_BELOW_MAP
+      - name: BUYBOX_INVENTORY
+        type: DECIMAL(38,0)
+        comment: BUYBOX_INVENTORY
+      - name: BUYBOX_MARKDOWN_PERCENTAGE
+        type: DECIMAL(12,2)
+        comment: BUYBOX_MARKDOWN_PERCENTAGE
+      - name: BUYBOX_BREAK_POINT_PRICE1
+        type: DECIMAL(12,2)
+        comment: BUYBOX_BREAK_POINT_PRICE1
+      - name: BUYBOX_BREAK_POINT_QTY1
+        type: STRING
+        comment: BUYBOX_BREAK_POINT_QTY1
+      - name: BUYBOX_BREAK_POINT_PRICE2
+        type: DECIMAL(12,2)
+        comment: BUYBOX_BREAK_POINT_PRICE2
+      - name: BUYBOX_BREAK_POINT_QTY2
+        type: STRING
+        comment: BUYBOX_BREAK_POINT_QTY2
+      - name: BUYBOX_BREAK_POINT_PRICE3
+        type: DECIMAL(12,2)
+        comment: BUYBOX_BREAK_POINT_PRICE3
+      - name: BUYBOX_BREAK_POINT_QTY3
+        type: STRING
+        comment: BUYBOX_BREAK_POINT_QTY3
+      - name: BUYBOX_PROMO_CODE
+        type: STRING
+        comment: BUYBOX_PROMO_CODE
+      - name: BUYBOX_PROMO_NAME
+        type: STRING
+        comment: BUYBOX_PROMO_NAME
+      - name: BUYBOX_PROMO_START_DATE
+        type: TIMESTAMP
+        comment: BUYBOX_PROMO_START_DATE
+      - name: BUYBOX_PROMO_DESCRIPTION
+        type: STRING
+        comment: BUYBOX_PROMO_DESCRIPTION
+      - name: BUYBOX_PROMO_END_DATE
+        type: TIMESTAMP
+        comment: BUYBOX_PROMO_END_DATE
+      - name: COMP_STATUS
+        type: STRING
+        comment: COMP_STATUS
+      - name: HAS_VARIATIONS
+        type: DECIMAL(38,0)
+        comment: HAS_VARIATIONS
+      - name: VARIANT_JSON
+        type: STRING
+        comment: VARIANT_JSON
+      - name: SCRAPER_STATUS
+        type: STRING
+        comment: SCRAPER_STATUS
+      - name: STAR1_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR1_PRODUCT_RATING
+      - name: STAR2_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR2_PRODUCT_RATING
+      - name: STAR3_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR3_PRODUCT_RATING
+      - name: STAR4_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR4_PRODUCT_RATING
+      - name: STAR5_PRODUCT_RATING
+        type: DECIMAL(12,2)
+        comment: STAR5_PRODUCT_RATING
+      - name: FEED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: FEED_DATE
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: CREATION_DATE
+      - name: OPTIONAL_FLAGS
+        type: STRING
+        comment: OPTIONAL_FLAGS
+      - name: OPTIONAL_TEXT_FIELDS
+        type: STRING
+        comment: OPTIONAL_TEXT_FIELDS
+      - name: OPTIONAL_FIELDS
+        type: STRING
+        comment: OPTIONAL_FIELDS
+      - name: IS_TRANSLATED
+        type: BOOLEAN
+        comment: IS_TRANSLATED
+

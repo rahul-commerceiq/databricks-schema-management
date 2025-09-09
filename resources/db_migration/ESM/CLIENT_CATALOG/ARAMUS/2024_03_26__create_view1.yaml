@@ -1,0 +1,48 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.purchase_orders_history_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      parent_client_id as CLIENT_ID,
+      parent_client_id as CLIENTDETAILSID,
+      PO,
+      VENDOR,
+      ORDER_URL,
+      ORDERED_ON,
+      SHIP_TO_LOCATION,
+      SHIP_WINDOW_START,
+      SHIP_WINDOW_END,
+      TOTAL_CASES,
+      TOTAL_COST,
+      CURRENCY,
+      YEAR,
+      creation_date,
+      PO_TYPE,
+      MONTH
+      from
+      (
+      select
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID,
+      ROW_NUMBER() OVER (
+      partition by sdd.po,
+      sdd.po_type,
+      sdd.creation_date
+      order by
+      acpcm.priority
+      ) as row_number
+      from
+      aramus.purchase_orders_history sdd
+      inner join aramus.avc_client_parent_child_mapping acpcm on sdd.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      where
+      row_number = 1
+      )
+      )

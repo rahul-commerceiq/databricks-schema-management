@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.product_metrics_performance_plan_forecast
+    forceDrop: true

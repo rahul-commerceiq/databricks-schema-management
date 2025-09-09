@@ -1,0 +1,29 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.tagged_products
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: client_id
+        type: INTEGER
+        comment: "client id"
+        partitionColumn: true
+      - name: retailer_id
+        type: INTEGER
+        comment: "retailer"
+      - name: product_id
+        type: STRING
+        comment: "Client id from copilot"
+      - name: category
+        type: STRING
+        comment: "category"
+      - name: sub_category
+        type: STRING
+        comment: "sub_category"
+      - name: brand
+        type: STRING
+        comment: "brand"
+      - name: sub_brand
+        type: STRING
+        comment: "sub_brand"

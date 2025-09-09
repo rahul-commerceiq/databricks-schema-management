@@ -1,0 +1,46 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.leaf_nodes_taxonomy
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: NODE_UUID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node uuid"
+      - name: RETAILER_ID
+        type: STRING
+        comment: "retailer id"
+      - name: NODE_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node id for the end node"
+      - name: PARENT_NODE_ID
+        type: STRING
+        comment: "parent node for the node"
+      - name: NODE_PATH
+        type: STRING
+        addNotNullConstraint: true
+        comment: "node path for the node id"
+      - name: URL
+        type: STRING
+        comment: "url of the node"
+      - name: ALIAS_NAME
+        type: STRING
+        addNotNullConstraint: true
+        comment: "alias of the node"
+      - name: LEVEL
+        type: INT
+        addNotNullConstraint: true
+        comment: "depth of the node"
+      - name: PAGE_COUNT
+        type: BIGINT
+        comment: "number of pages"
+      - name: PRODUCT_COUNT_PER_PAGE
+        type: BIGINT
+        comment: "number of products per page"
+      - name: PAGE_LISTING_COUNT
+        type: BIGINT
+        comment: "number of listings"
+

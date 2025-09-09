@@ -1,0 +1,60 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dvt.automation_price_variance_tracker
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "client id"
+      - name: client_name
+        type: string
+        addNotNullConstraint: false
+        comment: "client"
+      - name: invoice_number
+        type: string
+        addNotNullConstraint: false
+        comment: "invoice number"
+      - name: invoice_date
+        type: DATE
+        addNotNullConstraint: false
+        comment: "invoice date"
+      - name: po
+        type: string
+        addNotNullConstraint: false
+        comment: "po"
+      - name: dispute_id
+        type: string
+        addNotNullConstraint: false
+        comment: "dispute id"
+      - name: client_email
+        type: string
+        addNotNullConstraint: false
+        comment: "client email"
+      - name: INITIATOR
+        type: string
+        addNotNullConstraint: false
+        comment: "initiator"
+      - name: dispute_status
+        type: string
+        addNotNullConstraint: false
+        comment: "dispute status"
+      - name: dispute_amount
+        type: decimal(38,0)
+        addNotNullConstraint: false
+        comment: "dispute amount"
+      - name: comment
+        type: string
+        addNotNullConstraint: false
+        comment: "comment"
+      - name: dispute_date
+        type: timestamp
+        addNotNullConstraint: false
+        comment: "dispute date"
+      - name: updated_at
+        type: timestamp
+        addNotNullConstraint: false
+        comment: "updated at"
+

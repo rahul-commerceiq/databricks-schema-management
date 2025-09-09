@@ -1,0 +1,30 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart_ds.campaign_incrementality_report
+    alterationType: add_column
+    column:
+      name: BRAND
+      type: string
+      comment: 'Brand'
+  - id: 2
+    tableName: client_catalog.walmart_ds.campaign_incrementality_report
+    alterationType: add_column
+    column:
+      name: BRAND_IF
+      type: decimal(18, 2)
+      comment: 'Brand Incrementality Fraction'
+  - id: 3
+    tableName: client_catalog.walmart_ds.incrementality_report
+    alterationType: add_column
+    column:
+      name: BRAND
+      type: string
+      comment: 'Brand'
+  - id: 4
+    tableName: client_catalog.walmart_ds.incrementality_report
+    alterationType: add_column
+    column:
+      name: BRAND_IF
+      type: decimal(18, 2)
+      comment: 'Brand Incrementality Fraction'

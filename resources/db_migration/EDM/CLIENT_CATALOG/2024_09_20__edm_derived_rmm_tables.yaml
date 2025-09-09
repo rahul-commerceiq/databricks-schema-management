@@ -1,0 +1,121 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.campaigns_entity_performance_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: campaign_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the marketing entity for retailer. Eg: Campaigns for Amazon"
+      - name: entity_type
+        type: VARCHAR(100)
+        comment: "Type of entity. Eg: campaign for Amazon, line_item for target"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the performance data is applicable"
+      - name: impressions
+        type: DECIMAL(38,0)
+        comment: "Total number of times ads were viewed"
+      - name: clicks
+        type: DECIMAL(38,0)
+        comment: "Total number of clicks on ads"
+      - name: ad_spend
+        type: DECIMAL(20,4)
+        comment: "Total amount spent on the advertising campaign"
+      - name: attributed_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed sales associated with the campaign"
+      - name: attributed_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed orders associated with the campaign"
+      - name: attributed_units14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed units ordered associated with the campaign"
+      - name: incremental_fraction
+        type: DECIMAL(20,4)
+        comment: "incremental fraction for the campaign"
+      - name: attributed_ntb_units14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand units ordered with the campaign"
+      - name: attributed_ntb_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand orders associated with the campaign"
+      - name: attributed_ntb_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand sales associated with the campaign"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"
+  - id: 2
+    tableName: client_catalog.edm_derived.product_ads_performance_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: product_id
+        type: VARCHAR(255)
+        addNotNullConstraint: true
+        comment: "Unique identifier of the product associated with the ad"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for the retailer where the product ad is shown"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "The date on which the report data is applicable"
+      - name: clicks
+        type: DECIMAL(38,0)
+        comment: "Total number of clicks on the product ad"
+      - name: impressions
+        type: DECIMAL(38,0)
+        comment: "Total number of times the product ad was viewed"
+      - name: ad_spend
+        type: DECIMAL(20,4)
+        comment: "Total cost associated with the product ad"
+      - name: attributed_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed sales 14 days associated with the product ad"
+      - name: attributed_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed orders 14 days associated with the product ad"
+      - name: attributed_units14D
+        type: DECIMAL(20,4)
+        comment: "Total attributed units ordered 14 day sassociated with the product ad"
+      - name: incremental_fraction
+        type: DECIMAL(20,4)
+        comment: "Incremental fraction for product ad"
+      - name: attributed_ntb_units14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand units ordered 14 day associated with the product ad"
+      - name: attributed_ntb_orders14D
+        type: DECIMAL(20,4)
+        comment: "Total new to brand orders 14 days associated with the product ad"
+      - name: attributed_ntb_sales14D
+        type: DECIMAL(20,4)
+        comment: "Total new to sales 14 days associated with the product ad"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Timestamp when the record was last modified"

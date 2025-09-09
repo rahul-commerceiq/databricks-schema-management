@@ -1,0 +1,91 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.walmart_search_impression_share_report_weekly
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: WEEK_OF
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Start_date__of the week for which metrics are aggregated"
+      - name: SEARCHED_KEYWORD
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Keyword that was searched"
+      - name: NUM_ADS_SHOWN
+        type: DECIMAL(18, 0)
+        comment: "Number of ads shown for the searched keyword in the week"
+      - name: SEARCHED_KEYWORD_IMPRESSION_SHARE
+        type: DECIMAL(18, 2)
+        comment: "Weekly impression share of the searched keyword"
+      - name: SEARCHED_KEYWORD_IMPRESSION_RANK
+        type: DECIMAL(18, 2)
+        comment: "Weekly impression rank of the searched keyword"
+      - name: TOS_SEARCHED_KEYWORD_IMPRESSION_SHARE
+        type: DECIMAL(18, 2)
+        comment: "Top of search weekly impression share of the searched keyword"
+      - name: TOS_SEARCHED_KEYWORD_IMPRESSION_RANK
+        type: DECIMAL(18, 2)
+        comment: "Top of search weekly impression rank of the searched keyword"
+      - name: NUM_ADS_CLICKS
+        type: DECIMAL(18, 0)
+        comment: "Total number of clicks on ads during the week"
+      - name: AD_SPEND
+        type: DECIMAL(18, 2)
+        comment: "Total ad spend for the week"
+      - name: ATTRIBUTED_ORDERS_3DAYS
+        type: DECIMAL(18, 0)
+        comment: "Number of orders attributed to ads within 3 days during the week"
+      - name: ATTRIBUTED_ORDERS_14DAYS
+        type: DECIMAL(18, 0)
+        comment: "Number of orders attributed to ads within 14 days during the week"
+      - name: ATTRIBUTED_ORDERS_30DAYS
+        type: DECIMAL(18, 0)
+        comment: "Number of orders attributed to ads within 30 days during the week"
+      - name: ADVERTISED_SKU_SALES_3DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of advertised SKUs attributed to ads within 3 days during the week"
+      - name: ADVERTISED_SKU_SALES_14DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of advertised SKUs attributed to ads within 14 days during the week"
+      - name: ADVERTISED_SKU_SALES_30DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of advertised SKUs attributed to ads within 30 days during the week"
+      - name: OTHER_SKU_SALES_3DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of other SKUs attributed to ads within 3 days during the week"
+      - name: OTHER_SKU_SALES_14DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of other SKUs attributed to ads within 14 days during the week"
+      - name: OTHER_SKU_SALES_30DAYS
+        type: DECIMAL(18, 2)
+        comment: "Sales of other SKUs attributed to ads within 30 days during the week"
+      - name: ADVERTISED_SKU_UNITS_3DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of advertised SKUs sold within 3 days during the week"
+      - name: ADVERTISED_SKU_UNITS_14DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of advertised SKUs sold within 14 days during the week"
+      - name: ADVERTISED_SKU_UNITS_30DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of advertised SKUs sold within 30 days during the week"
+      - name: OTHER_SKU_UNITS_3DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of other SKUs sold within 3 days during the week"
+      - name: OTHER_SKU_UNITS_14DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of other SKUs sold within 14 days during the week"
+      - name: OTHER_SKU_UNITS_30DAYS
+        type: DECIMAL(18, 0)
+        comment: "Units of other SKUs sold within 30 days during the week"
+      - name: CLIENT
+        type: STRING
+        comment: "Name of the client"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Unique identifier for the advertiser"

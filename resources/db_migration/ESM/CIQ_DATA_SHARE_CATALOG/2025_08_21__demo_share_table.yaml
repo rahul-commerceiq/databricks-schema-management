@@ -1,0 +1,33 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.esm.demo_share_table
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: AVG_PRODUCT_RATING
+        type: DECIMAL(5,2)
+        comment: "Average Product Rating"
+      - name: CATEGORY_1
+        type: string
+        comment: "Category 1"
+      - name: CATEGORY_1_BEST_SELLER_RANK
+        type: string
+        comment: "Category 1 Best Seller Rank"
+      - name: CATEGORY_2
+        type: string
+        comment: "Category 2"
+      - name: CATEGORY_2_BEST_SELLER_RANK
+        type: string
+        comment: "Category 2 Best Seller Rank"
+      - name: CATEGORY_3
+        type: string
+        comment: "Category 3"
+      - name: CUSTOMER_REVIEWS_COUNT
+        type: DECIMAL(38,0)
+        comment: "Customer Reviews Count"

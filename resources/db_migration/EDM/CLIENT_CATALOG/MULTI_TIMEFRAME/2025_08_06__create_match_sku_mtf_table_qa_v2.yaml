@@ -1,0 +1,220 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.sku_multi_time_frame_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: asin
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Asin value"
+      - name: feed_date
+        type: DATE
+        comment: "Feed date"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for the retailer"
+      - name: duration_type
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Type of duration e.g., Last_Week, Last_2_Weeks etc."
+      - name: time_frame
+        type: VARCHAR(50)
+        addNotNullConstraint: true
+        comment: "Type of time frames, possible values are CURRENT, PRIOR, and LAST_YEAR"
+      - name: accepted_cases
+        type: STRING
+        comment: "Accepted cases"
+      - name: accepted_cases_case_cost
+        type: STRING
+        comment: "Cost of accepted cases"
+      - name: active_subscriptions
+        type: STRING
+        comment: "Active subscriptions"
+      - name: actual_rep_oos_actual_views
+        type: STRING
+        comment: "Actual OOS views"
+      - name: actual_rep_oos_divide_100_actual_views
+        type: STRING
+        comment: "OOS views divided by 100"
+      - name: actual_views
+        type: STRING
+        comment: "Actual views"
+      - name: attributedOrdersNewToBrand14d
+        type: STRING
+        comment: "Attributed orders new to brand within 14 days"
+      - name: attributedSales14dSameSKU
+        type: STRING
+        comment: "Attributed sales for same SKU within 14 days"
+      - name: attributedSalesNewToBrand14d
+        type: STRING
+        comment: "Attributed sales new to brand within 14 days"
+      - name: attributedUnitsOrderedNewToBrand14d
+        type: STRING
+        comment: "Attributed units ordered new to brand within 14 days"
+      - name: attributedconversions14d
+        type: STRING
+        comment: "Attributed conversions within 14 days"
+      - name: attributedsales14d
+        type: STRING
+        comment: "Attributed sales within 14 days"
+      - name: attributedsales14d_with_condition
+        type: STRING
+        comment: "Attributed sales within 14 days with a specific condition"
+      - name: attributedunitsordered14d
+        type: STRING
+        comment: "Attributed units ordered within 14 days"
+      - name: clicks
+        type: STRING
+        comment: "Clicks"
+      - name: cost
+        type: STRING
+        comment: "Cost"
+      - name: cp_customer_orders
+        type: STRING
+        comment: "Customer orders from CP"
+      - name: cp_ds_glance_views
+        type: STRING
+        comment: "Glance views from CP DS"
+      - name: customer_orders
+        type: STRING
+        comment: "Customer orders"
+      - name: customer_orders_unit_cogs
+        type: STRING
+        comment: "Customer orders unit COGS"
+      - name: customer_returns
+        type: STRING
+        comment: "Customer returns"
+      - name: duplicate_listing_impact
+        type: STRING
+        comment: "Impact due to duplicate listing"
+      - name: fulfilled_units
+        type: STRING
+        comment: "Fulfilled units"
+      - name: impressions
+        type: STRING
+        comment: "Impressions"
+      - name: ineligible_days
+        type: STRING
+        comment: "Ineligible days"
+      - name: lostbuybox_divide_100_views
+        type: STRING
+        comment: "Lost buy box views divided by 100"
+      - name: lostbuybox_views
+        type: STRING
+        comment: "Lost buy box views"
+      - name: net_sales
+        type: STRING
+        comment: "Net sales"
+      - name: ordered_cases_case_cost
+        type: STRING
+        comment: "Cost of ordered cases"
+      - name: ordered_cases_minus_accepted_cases
+        type: STRING
+        comment: "Ordered cases minus accepted cases"
+      - name: ordered_cases_minus_accepted_cases_case_cost
+        type: STRING
+        comment: "Cost of ordered cases minus accepted cases"
+      - name: ordered_revenue
+        type: STRING
+        comment: "Ordered revenue"
+      - name: ordered_units
+        type: STRING
+        comment: "Ordered units"
+      - name: quantity
+        type: STRING
+        comment: "Quantity"
+      - name: rebate_price
+        type: STRING
+        comment: "Rebate price"
+      - name: recieved_cases
+        type: STRING
+        comment: "Received cases"
+      - name: revenue_loss_due_to_lbb
+        type: STRING
+        comment: "Revenue loss due to lost buy box"
+      - name: revenue_loss_due_to_oos
+        type: STRING
+        comment: "Revenue loss due to out of stock"
+      - name: revenue_loss_due_to_oos_woc_more_than_2
+        type: STRING
+        comment: "Revenue loss due to OOS with WOC more than 2"
+      - name: revenue_lost_unavailable
+        type: STRING
+        comment: "Revenue lost due to unavailability"
+      - name: revenue_penetration
+        type: STRING
+        comment: "Revenue penetration"
+      - name: shipped_cogs
+        type: STRING
+        comment: "Shipped COGS"
+      - name: shipped_revenue
+        type: STRING
+        comment: "Shipped revenue"
+      - name: shipped_subscription_unity
+        type: STRING
+        comment: "Shipped subscription unity"
+      - name: three_p_variants_impact
+        type: STRING
+        comment: "Impact due to third-party variants"
+      - name: total_asin
+        type: STRING
+        comment: "Total ASINs"
+      - name: total_subscriptions_revenue
+        type: STRING
+        comment: "Total subscriptions revenue"
+      - name: unavailability_divide_100_views
+        type: STRING
+        comment: "Unavailability views divided by 100"
+      - name: unavailability_views
+        type: STRING
+        comment: "Unavailability views"
+      - name: unavailable_skus_impact
+        type: STRING
+        comment: "Impact of unavailable SKUs"
+      - name: unit_cogs_customer_orders
+        type: STRING
+        comment: "Unit COGS for customer orders"
+      - name: units_shipped
+        type: STRING
+        comment: "Units shipped"
+      - name: views
+        type: STRING
+        comment: "Views"
+      - name: content_authority_impact
+        type: STRING
+        comment: "Impact of content authority"
+      - name: glanceviews
+        type: STRING
+        comment: "Number of glance views"
+      - name: glanceviews_fast_track_glance_view
+        type: STRING
+        comment: "Number of fast track glance views"
+      - name: no_of_skus
+        type: STRING
+        comment: "Number of SKUs"
+      - name: successful_resolution
+        type: STRING
+        comment: "Count of successful resolutions"
+      - name: total_cases
+        type: STRING
+        comment: "Total number of cases"
+      - name: variation_authority_impact
+        type: STRING
+        comment: "Impact of variation authority"
+      - name: ordered_ordered_cases_minus_accepted_cases
+        type: STRING
+        comment: "Ordered cases minus accepted cases"
+      - name: METRIC_NAME
+        type: STRING
+        comment: "Metric name"
+
+
+
+

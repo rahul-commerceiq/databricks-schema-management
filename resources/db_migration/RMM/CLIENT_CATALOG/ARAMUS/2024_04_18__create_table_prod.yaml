@@ -1,0 +1,136 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.sales_diagnostic_shipped_cogs_rightshift_stage_area
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0) NOT NULL
+        comment: "Client Id"
+      - name: ASIN
+        type: STRING
+        comment: "Asin"
+      - name: PARENT_ASIN
+        type: STRING
+        comment: "Parent Asin"
+      - name: EAN
+        type: STRING
+        comment: "Ean"
+      - name: ISBN13
+        type: STRING
+        comment: "Isbn13"
+      - name: UPC
+        type: STRING
+        comment: "Upc"
+      - name: PRODUCT_TITLE
+        type: STRING
+        comment: "Product Title"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: SUBCATEGORY
+        type: STRING
+        comment: "Subcategory"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: APPAREL_SIZE
+        type: STRING
+        comment: "Apparel Size"
+      - name: APPAREL_SIZE_WIDTH
+        type: STRING
+        comment: "Apparel Size Width"
+      - name: AUTHOR_OR_ARTIST
+        type: STRING
+        comment: "Author Or Artist"
+      - name: BINDING
+        type: STRING
+        comment: "Binding"
+      - name: COLOR
+        type: STRING
+        comment: "Color"
+      - name: MODEL_OR_STYLE_NUMBER
+        type: STRING
+        comment: "Model Or Style Number"
+      - name: SHIPPED_COGS
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs"
+      - name: SHIPPED_COGS_PERC_OF_TOTAL
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs Perc Of Total"
+      - name: SHIPPED_COGS_PRIOR_PERIOD
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs Prior Period"
+      - name: SHIPPED_COGS_LAST_YEAR
+        type: DECIMAL(38,4)
+        comment: "Shipped Cogs Last Year"
+      - name: SHIPPED_UNITS
+        type: DECIMAL(38, 0)
+        comment: "Shipped Units"
+      - name: SHIPPED_UNITS_PERC_OF_TOTAL
+        type: DECIMAL(38,4)
+        comment: "Shipped Units Perc Of Total"
+      - name: SHIPPED_UNITS_PRIOR_PERIOD
+        type: DECIMAL(38,4)
+        comment: "Shipped Units Prior Period"
+      - name: SHIPPED_UNITS_LAST_YEAR
+        type: DECIMAL(38,4)
+        comment: "Shipped Units Last Year"
+      - name: ORDERED_UNITS
+        type: DECIMAL(38, 0)
+        comment: "Ordered Units"
+      - name: ORDERED_UNITS_PERC_OF_TOTAL
+        type: DECIMAL(38,4)
+        comment: "Ordered Units Perc Of Total"
+      - name: ORDERED_UNITS_PRIOR_PERIOD
+        type: DECIMAL(38,4)
+        comment: "Ordered Units Prior Period"
+      - name: ORDERED_UNITS_LAST_YEAR
+        type: DECIMAL(38,4)
+        comment: "Ordered Units Last Year"
+      - name: CUSTOMER_RETURNS
+        type: DECIMAL(38, 0)
+        comment: "Customer Returns"
+      - name: FREE_REPLACEMENTS
+        type: DECIMAL(38, 0)
+        comment: "Free Replacements"
+      - name: SUBCATEGORY_SALES_RANK
+        type: DECIMAL(38, 0)
+        comment: "Subcategory Sales Rank"
+      - name: SUBCATEGORY_BETTER_OR_WORSE
+        type: DECIMAL(38,4)
+        comment: "Subcategory Better Or Worse"
+      - name: AVERAGE_SALES_PRICE
+        type: DECIMAL(38,4)
+        comment: "Average Sales Price"
+      - name: AVERAGE_SALES_PRICE_PRIOR_PERIOD
+        type: DECIMAL(38,4)
+        comment: "Average Sales Price Prior Period"
+      - name: CHANGE_IN_GV_PRIOR_PERIOD
+        type: DECIMAL(38,4)
+        comment: "Change In Gv Prior Period"
+      - name: CHANGE_IN_GV_LAST_YEAR
+        type: DECIMAL(38,4)
+        comment: "Change In Gv Last Year"
+      - name: REP_OOS
+        type: DECIMAL(38,4)
+        comment: "Rep Oos"
+      - name: REP_OOS_PERC_OF_TOTAL
+        type: DECIMAL(38,4)
+        comment: "Rep Oos Perc Of Total"
+      - name: REP_OOS_PRIOR_PERIOD
+        type: DECIMAL(38,4)
+        comment: "Rep Oos Prior Period"
+      - name: LBB_PRICE
+        type: DECIMAL(38,4)
+        comment: "Lbb Price"
+      - name: FEED_DATE
+        type: DATE
+        comment: "Feed Date"
+      - name: CREATION_DATE
+        type: DATE
+        comment: "Creation Date"
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: "Clientdetailsid"

@@ -1,0 +1,29 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.OMNI_RETAILER_INFO
+    tableMetaData:
+      team: "MI"
+    columns:
+      - name: ID
+        type: LONG
+        comment: "Id"
+        autoIncrement: true
+        enableCustomAutoIncrement: true
+        autoIncrementStartWith: 1
+        autoIncrementBy: 1
+      - name: RETAILER_URL
+        type: string
+        comment: "RETAILER URL"
+      - name: RETAILER_NAME
+        type: string
+        comment: "RETAILER NAME"
+      - name: COUNTRY
+        type: string
+        comment: "COUNTRY"
+      - name: RETAILER
+        type: string
+        comment: "RETAILER"
+      - name: DETAIL
+        type: string
+        comment: "DETAIL"

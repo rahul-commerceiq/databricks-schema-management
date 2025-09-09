@@ -1,0 +1,167 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.media_recommendations_unified(
+          c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+          client_id DECIMAL(38,0),
+          retailer_id DECIMAL(38,0),
+          product_id STRING,
+          plan_id DECIMAL(38,0),
+          plan_kpi STRING,
+          plan DECIMAL(32,4),
+          actuals DECIMAL(32,4),
+          forecast DECIMAL(32,4),
+          projected DECIMAL(32,4),
+          gap_to_plan DECIMAL(32,4),
+          plan_summary_id STRING,
+          redistribution_constraint STRING,
+          planned_budget_ad_spend DECIMAL(32,4),
+          planned_budget_ad_sales DECIMAL(32,4),
+          optimisation_change_ad_spend DECIMAL(32,4),
+          optimisation_change_ad_sales DECIMAL(32,4),
+          post_optimisation_ad_spend DECIMAL(32,4),
+          post_optimisation_ad_sales DECIMAL(32,4),
+          supporting_logic_current_roas DECIMAL(32,4),
+          supporting_logic_projected_changeinsales_10perc DECIMAL(32,4),
+          supporting_logic_projected_roas_10perc DECIMAL(32,4),
+          budget_increase_change_ad_spend DECIMAL(32,4),
+          budget_increase_change_ad_sales DECIMAL(32,4),
+          post_budget_increase_ad_spend DECIMAL(32,4),
+          post_budget_increase_ad_sales DECIMAL(32,4),
+          current_gap DECIMAL(32,4),
+          post_optimisation_gap DECIMAL(32,4),
+          post_budget_increase_gap DECIMAL(32,4),
+          current_projected DECIMAL(32,4),
+          post_optimisation_projected DECIMAL(32,4),
+          post_budget_increase_projected DECIMAL(32,4),
+          current_roas DECIMAL(32,4),
+          roas_post_optimisation DECIMAL(32,4),
+          roas_post_budget_increase DECIMAL(32,4),
+          budget_increase_sales_impact DECIMAL(32,4),
+          optimization_sales_impact DECIMAL(32,4),
+          interval_type STRING,
+          is_recommended BOOLEAN,
+          plan_start_date DATE,
+          plan_end_date DATE,
+          actuals_start_date DATE,
+          actuals_end_date DATE,
+          forecast_start_date DATE,
+          forecast_end_date DATE,
+          created_time TIMESTAMP
+      )
+      RETURN 
+      WITH Filtered_PGS AS (
+          SELECT * FROM client_view_catalog.omni.plan_gap_summary WHERE client_id = c_id
+      ),
+      Filtered_Recommendations AS (
+          SELECT * FROM client_view_catalog.omni.media_optimisation_recommendations WHERE client_id = c_id 
+      ),
+      Retailer_Summary AS (
+          SELECT 
+          retailer_id,
+          plan_summary_id
+          FROM (
+              SELECT 
+              retailer_id,
+              plan_summary_id,
+              max(created_time) AS latest_created_time,
+              ROW_NUMBER() OVER (PARTITION BY retailer_id ORDER BY MAX(created_time) DESC) AS rank
+              FROM Filtered_Recommendations
+              GROUP BY retailer_id, plan_summary_id
+          ) Reco_Lookup
+          WHERE rank = 1
+      ),
+      Latest_Reco AS (
+          SELECT 
+          FR.*
+          FROM Filtered_Recommendations FR
+          INNER JOIN Retailer_Summary RS
+          ON FR.retailer_id = RS.retailer_id AND FR.plan_summary_id = RS.plan_summary_id
+      ),
+      Reco_Updated_Time AS (
+          SELECT
+          client_id,
+          retailer_id,
+          plan_summary_id,
+          time_period,
+          max(created_time) as created_time
+          FROM Latest_Reco
+          GROUP BY client_id, retailer_id, plan_summary_id, time_period
+      ),
+      Distinct_Constraints AS (
+          SELECT DISTINCT client_id, retailer_id, plan_summary_id, time_period, redistribution_constraint FROM Latest_Reco
+      ),
+      Latest_PGS AS (
+          SELECT 
+          PGS.*, 
+          DC.redistribution_constraint
+          FROM 
+              Filtered_PGS PGS
+          INNER JOIN
+              Retailer_Summary RS
+          ON  
+              RS.retailer_id = PGS.retailer_id AND RS.plan_summary_id = PGS.plan_summary_id
+          LEFT JOIN 
+              Distinct_Constraints DC
+          ON
+              DC.client_id = PGS.client_id AND DC.retailer_id = PGS.retailer_id AND DC.time_period = PGS.period AND DC.plan_summary_id = PGS.plan_summary_id
+      )
+      SELECT 
+          PGS.client_id,
+          PGS.retailer_id,
+          PGS.product_id,
+          PGS.plan_id,
+          PGS.plan_kpi,
+          PGS.plan,
+          PGS.actuals,
+          PGS.forecast,
+          PGS.projected,
+          PGS.gap_to_plan,
+          PGS.plan_summary_id,
+          COALESCE(PGS.redistribution_constraint, '') AS redistribution_constraint,
+          MR.planned_budget_ad_spend,
+          MR.planned_budget_ad_sales,
+          MR.optimisation_change_ad_spend,
+          MR.optimisation_change_ad_sales,
+          MR.post_optimisation_ad_spend,
+          MR.post_optimisation_ad_sales,
+          MR.supporting_logic_current_roas,
+          MR.supporting_logic_projected_changeinsales_10perc,
+          MR.supporting_logic_projected_roas_10perc,
+          MR.budget_increase_change_ad_spend,
+          MR.budget_increase_change_ad_sales,
+          MR.post_budget_increase_ad_spend,
+          MR.post_budget_increase_ad_sales,
+          MR.current_gap,
+          COALESCE(MR.post_optimisation_gap, PGS.gap_to_plan) AS post_optimisation_gap,
+          COALESCE(MR.post_budget_increase_gap, MR.post_optimisation_gap, PGS.gap_to_plan) AS post_budget_increase_gap,
+          MR.current_projected,
+          MR.post_optimisation_projected,
+          MR.post_budget_increase_projected,
+          MR.current_roas,
+          MR.roas_post_optimisation,
+          MR.roas_post_budget_increase,
+          MR.budget_increase_change_ad_sales AS budget_increase_sales_impact,
+          MR.optimisation_change_ad_sales AS optimization_sales_impact,
+          PGS.period AS interval_type,
+          CASE WHEN MR.product_id IS NOT NULL THEN TRUE ELSE FALSE END AS is_recommended,
+          PGS.plan_start_date,
+          PGS.plan_end_date,
+          PGS.actuals_start_date,
+          PGS.actuals_end_date,
+          PGS.forecast_start_date,
+          PGS.forecast_end_date,
+          UT.created_time
+          FROM 
+              Latest_PGS PGS
+          LEFT JOIN 
+              Latest_Reco MR
+          ON 
+              MR.client_id = PGS.client_id AND MR.product_id = PGS.product_id AND MR.retailer_id = PGS.retailer_id AND MR.time_period = PGS.period AND MR.plan_summary_id = PGS.plan_summary_id AND (MR.redistribution_constraint = PGS.redistribution_constraint OR (PGS.redistribution_constraint IS NULL AND MR.redistribution_constraint IS NULL))
+          LEFT JOIN 
+              Reco_Updated_Time UT
+          ON 
+              UT.client_id = PGS.client_id AND UT.retailer_id = PGS.retailer_id AND UT.plan_summary_id = PGS.plan_summary_id;

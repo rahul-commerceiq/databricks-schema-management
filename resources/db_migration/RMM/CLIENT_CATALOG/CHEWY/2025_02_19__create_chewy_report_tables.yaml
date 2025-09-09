@@ -1,0 +1,313 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.chewy.campaign_performance
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: ADVERTISER_ID
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: ADVERTISER
+        type: STRING
+        comment: "Advertiser"
+      - name: CAMPAIGN
+        type: STRING
+        comment: "Campaign"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: CAMPAIGN_START_DATE
+        type: STRING
+        comment: "Campaign Start Date"
+      - name: CAMPAIGN_END_DATE
+        type: STRING
+        comment: "Campaign End Date"
+      - name: AD_FORMAT
+        type: STRING
+        comment: "Ad Format"
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: CTR
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: CVR_CLICKS
+        type: DECIMAL(38, 4)
+        comment: "CVR Clicks"
+      - name: CPC
+        type: DECIMAL(38, 4)
+        comment: "CPC"
+      - name: SPEND
+        type: DECIMAL(38, 4)
+        comment: "Spend"
+      - name: DIRECT_SALES
+        type: DECIMAL(38, 4)
+        comment: "Direct Sales"
+      - name: ECPM
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: DIRECT_ROAS
+        type: DECIMAL(38, 4)
+        comment: "Direct ROAS"
+      - name: LTV_SALES
+        type: DECIMAL(38, 4)
+        comment: "LTV Sales"
+      - name: LTV_UNITS_SOLD
+        type: DECIMAL(38, 4)
+        comment: "LTV Units Sold"
+      - name: LTV_ROAS
+        type: DECIMAL(38, 4)
+        comment: "LTV ROAS"
+      - name: DIRECT_UNITS_SOLD
+        type: DECIMAL(38, 0)
+        comment: "Direct Units Sold"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CREATION_TIME
+        type: TIMESTAMP
+        comment: "Creation Time"
+  - id: 2
+    tableName: client_catalog.chewy.promoted_products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: advertiser
+        type: STRING
+        comment: "Advertiser"
+      - name: campaign
+        type: STRING
+        comment: "Campaign"
+      - name: ad_format
+        type: STRING
+        comment: "Ad Format"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: cvr_clicks
+        type: DECIMAL(38, 4)
+        comment: "CVR Clicks"
+      - name: cpc
+        type: DECIMAL(38, 4)
+        comment: "CPC"
+      - name: spend
+        type: DECIMAL(38, 4)
+        comment: "Spend"
+      - name: direct_sales
+        type: DECIMAL(38, 4)
+        comment: "Direct Sales"
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: direct_roas
+        type: DECIMAL(38, 4)
+        comment: "Direct ROAS"
+      - name: ltv_sales
+        type: DECIMAL(38, 4)
+        comment: "LTV Sales"
+      - name: ltv_units_sold
+        type: DECIMAL(38, 4)
+        comment: "LTV Units Sold"
+      - name: ltv_roas
+        type: DECIMAL(38, 4)
+        comment: "LTV ROAS"
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: promoted_product_sku
+        type: DECIMAL(38, 0)
+        comment: "Promoted Product SKU"
+      - name: promoted_product
+        type: STRING
+        comment: "Promoted Product"
+      - name: promoted_category
+        type: STRING
+        comment: "Promoted Category"
+      - name: direct_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Direct Units Sold"
+      - name: report_date
+        type: DATE
+        comment: "Report Date"
+      - name: creation_time
+        type: TIMESTAMP
+        comment: "Creation Time"
+  - id: 3
+    tableName: client_catalog.chewy.keyword_and_premium_position
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: advertiser
+        type: STRING
+        comment: "Advertiser"
+      - name: campaign
+        type: STRING
+        comment: "Campaign"
+      - name: ad_format
+        type: STRING
+        comment: "Ad Format"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: cvr_clicks
+        type: DECIMAL(38, 4)
+        comment: "CVR Clicks"
+      - name: cpc
+        type: DECIMAL(38, 4)
+        comment: "CPC"
+      - name: spend
+        type: DECIMAL(38, 4)
+        comment: "Spend"
+      - name: direct_sales
+        type: DECIMAL(38, 4)
+        comment: "Direct Sales"
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: direct_roas
+        type: DECIMAL(38, 4)
+        comment: "Direct ROAS"
+      - name: ltv_sales
+        type: DECIMAL(38, 4)
+        comment: "LTV Sales"
+      - name: ltv_units_sold
+        type: DECIMAL(38, 4)
+        comment: "LTV Units Sold"
+      - name: ltv_roas
+        type: DECIMAL(38, 4)
+        comment: "LTV ROAS"
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: bid_boost_match_keyword_position
+        type: STRING
+        comment: "Bid Boost Match Keyword Position"
+      - name: bid_boost_value
+        type: DECIMAL(38, 4)
+        comment: "Bid Boost Value"
+      - name: direct_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Direct Units Sold"
+      - name: report_date
+        type: DATE
+        comment: "Report Date"
+      - name: creation_time
+        type: TIMESTAMP
+        comment: "Creation Time"
+  - id: 4
+    tableName: client_catalog.chewy.purchased_products
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client ID"
+      - name: advertiser_id
+        type: DECIMAL(38, 0)
+        comment: "Advertiser ID"
+      - name: advertiser_identifier
+        type: STRING
+        comment: "Advertiser Identifier"
+      - name: campaign
+        type: STRING
+        comment: "Campaign"
+      - name: ad_format
+        type: STRING
+        comment: "Ad Format"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "Impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "Clicks"
+      - name: ctr
+        type: DECIMAL(38, 4)
+        comment: "CTR"
+      - name: cvr_clicks
+        type: DECIMAL(38, 4)
+        comment: "CVR Clicks"
+      - name: cpc
+        type: DECIMAL(38, 4)
+        comment: "CPC"
+      - name: spend
+        type: DECIMAL(38, 4)
+        comment: "Spend"
+      - name: direct_sales
+        type: DECIMAL(38, 4)
+        comment: "Direct Sales"
+      - name: ecpm
+        type: DECIMAL(38, 4)
+        comment: "eCPM"
+      - name: direct_roas
+        type: DECIMAL(38, 4)
+        comment: "Direct ROAS"
+      - name: ltv_sales
+        type: DECIMAL(38, 4)
+        comment: "LTV Sales"
+      - name: ltv_units_sold
+        type: DECIMAL(38, 4)
+        comment: "LTV Units Sold"
+      - name: ltv_roas
+        type: DECIMAL(38, 4)
+        comment: "LTV ROAS"
+      - name: campaign_id
+        type: DECIMAL(38, 0)
+        comment: "Campaign ID"
+      - name: ad
+        type: STRING
+        comment: "Ad"
+      - name: purchased_product_sku
+        type: DECIMAL(38, 0)
+        comment: "Purchased Product SKU"
+      - name: purchased_product
+        type: STRING
+        comment: "Purchased Product"
+      - name: purchased_category
+        type: STRING
+        comment: "Purchased Category"
+      - name: direct_units_sold
+        type: DECIMAL(38, 0)
+        comment: "Direct Units Sold"
+      - name: unique_products_sold
+        type: DECIMAL(38, 0)
+        comment: "Unique Products Sold"
+      - name: sold
+        type: DECIMAL(38, 4)
+        comment: "Sold"
+      - name: report_date
+        type: DATE
+        comment: "Report Date"
+      - name: creation_time
+        type: TIMESTAMP
+        comment: "Creation Time"

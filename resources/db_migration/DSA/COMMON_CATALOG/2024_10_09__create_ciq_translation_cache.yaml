@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.product_catalogue.ciq_translation_cache
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: ciq_translation_cache_key
+        type: STRING
+        comment: "CIQ Translation Cache Key"
+      - name: ciq_translation_cache_value
+        type: STRING
+        comment: "CIQ Translation Cache Value"
+      - name: created_at
+        type: TIMESTAMP
+        comment: "Created At"
+      - name: updated_at
+        type: TIMESTAMP
+        comment: "Updated At"

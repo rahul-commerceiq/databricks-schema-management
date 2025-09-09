@@ -1,0 +1,99 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Retailer specific unique product identifier"
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Retailer unique identifier used with in CommerceIQ"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the data as provided by data source"
+      - name: retailer_distribution_type
+        type: STRING
+        comment: "Retailer defined distribution of product Ex: Sourcing/Manufacturing"
+      - name: ordered_revenue 
+        type: DECIMAL(32,4)
+        comment: "Revenue of the ordered units as reported by retailer"
+      - name: ordered_units  
+        type: DECIMAL(38,0)
+        comment: "Units of the product ordered as reported by retailer"
+      - name: return_units  
+        type: DECIMAL(38,0) 
+        comment: "Units of the product returned as reported by retailer"
+      - name: shipped_units  
+        type: DECIMAL(38,0)
+        comment: "Units of the product shipped as reported by retailer"
+      - name: shipped_revenue   
+        type: DECIMAL(32,4)
+        comment: "Revenue of shipped units as reported by retailer"
+      - name: shipped_cogs 
+        type: DECIMAL(32,4)
+        comment: "COGS for shipped units"
+      - name: unit_cogs   
+        type: DECIMAL(32,4)
+        comment: "Unit COGS for this product "
+      - name: on_hand_inventory_cogs  
+        type: DECIMAL(32,4)
+        comment: "on hand inventory units amount"
+      - name: sellable_units 
+        type: DECIMAL(38,0)
+        comment: "Sellable units out of all units available at retailer warehouse"
+      - name: units_at_retailer 
+        type: DECIMAL(38,0)
+        comment: "Latest units available at retailer warehouses."
+      - name: sellable_on_hand_inventory 
+        type: DECIMAL(32,4)
+        comment: "Sellable inventory units"
+      - name: unsellable_units  
+        type: DECIMAL(38,0)
+        comment: "Unsellable units out of all units available at retailer warehouse"
+      - name: unsellable_inventory
+        type: DECIMAL(32,4)
+        comment: "Unsellable inventory units"
+      - name: sell_through_rate
+        type: DECIMAL(10,4)
+        comment: "the amount of inventory that is sold within a given period relative to the amount of inventory received within the same period (expressed as percent)"
+      - name: weeks_of_coverage
+        type: DECIMAL(38,0)
+        comment: "WOC is a metric calculated by dividing sellable on hand inventory with average of mean forecast for next 4 weeks. Incase the forecast isn’t available, average sales velocity of shipped units in last 4 weeks is utilized. For any outliers (example Products with very high WoC) an upper threshold of 52 weeks of cover is considered for them."
+      - name: open_purchase_order_quantity 
+        type: DECIMAL(38,0)
+        comment: "Open purchase order quantity as reported by retailer"
+      - name: glance_views
+        type: DECIMAL(38,0)
+        comment: "Glance views as reported by the retailer"
+      - name: conversion
+        type: DECIMAL(10,4)
+        comment: "The ratio of units sold and glance views expressed as percent"
+      - name: out_of_stock_on_retailer  
+        type: DECIMAL(10,4)
+        comment: "Rep OOS % values as per Retailer. Aggregation for the selected time period is the percentage of glance views where the Products were not available for sale"
+      - name: lbb_on_retailer
+        type: DECIMAL(10,4)
+        comment: "Lost buy box for the selected period is the percentage glance views where the product had lost the buy box"
+      - name: average_selling_price
+        type: DECIMAL(32,4)
+        comment: "Average selling price of Product as per crawling data"
+      - name: weeks_of_supply
+        type: DECIMAL(32,4)
+        comment: "weeks of supply"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was created in table in UTC timezone"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Date time when the entry was modified (updated) in table in UTC timezone"

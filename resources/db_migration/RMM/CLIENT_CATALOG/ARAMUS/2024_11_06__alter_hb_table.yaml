@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.hourly_bidder_exception_handler_audit
+    alterationType: add_column
+    column:
+      name: error_message
+      type: STRING

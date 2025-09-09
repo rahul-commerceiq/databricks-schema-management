@@ -1,0 +1,29 @@
+DDLType: create_table
+changeSets:
+- id: 1
+  tableName: client_catalog.ams_cubes.media_plan_output
+  tableMetaData:
+    team: "RMM"
+  columns:
+    - name: CLIENT_ID
+      type: DECIMAL(38, 0) NOT NULL
+      comment: "Client Id"
+    - name: ID
+      type: BIGINT
+      autoIncrement: true
+      enableCustomAutoIncrement : true
+      autoIncrementStartWith : 1000
+      autoIncrementBy : 1
+      comment: "ID"
+    - name: GENERATE_ON
+      type: DATE DEFAULT CURRENT_DATE
+      comment: "Generate On"
+    - name: MEDIA_PLAN_ID
+      type: DECIMAL(38, 0)
+      comment: "Media Plan Id"
+    - name: EXCEL_S3_PATH
+      type: STRING
+      comment: "Excel S3 Path"
+    - name: JSON_S3_PATH
+      type: STRING
+      comment: "Json S3 Path"

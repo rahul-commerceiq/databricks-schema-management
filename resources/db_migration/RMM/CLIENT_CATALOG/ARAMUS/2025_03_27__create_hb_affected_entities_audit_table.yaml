@@ -1,0 +1,39 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus.hb_affected_entities_audit_table
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "client_id"
+        partitionColumn: true
+      - name: retailer
+        type: VARCHAR(255)
+        comment: "retailer"
+        partitionColumn: true
+      - name: entity_id
+        type: VARCHAR(255)
+        comment: "Unique identifier for the entity"
+      - name: entity_type
+        type: VARCHAR(255)
+        comment: "Type of entity (e.g., campaign, keyword, etc.)"
+      - name: prev_value
+        type: DECIMAL(38,10)
+        comment: "Previous value before change"
+      - name: new_value
+        type: DECIMAL(38,10)
+        comment: "New value after change"
+      - name: action_type
+        type: VARCHAR(255)
+        comment: "Type of action performed"
+      - name: action_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the action was performed"
+      - name: source
+        type: VARCHAR(255)
+        comment: "Source of the change"
+
+
+

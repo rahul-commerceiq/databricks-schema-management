@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.measure_mapping
+    tableMetaData:
+      team: DSA
+    columns:
+      - name: measure
+        type: VARCHAR(255)
+        addNotNullConstraint: false
+        comment: "Unique identifier of the measure"
+      - name: measure_group
+        type: VARCHAR(255)
+        addNotNullConstraint: false
+        comment: "Measure Group the measure belongs to"
+      - name: aggregate_group
+        type: VARCHAR(255)
+        addNotNullConstraint: false
+        comment: "Aggregate Group the measure belongs to"

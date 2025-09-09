@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.walmart.walmart_client_parent_child_mapping
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: CHILD_CLIENT_ID
+        type: decimal(38,0)
+        comment: "child client id"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        comment: "is active"
+      - name: PRIORITY
+        type: decimal(10,0)
+        comment: "priority"
+  - id: 2
+    tableName: client_catalog.target.target_client_parent_child_mapping
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+        addNotNullConstraint: true
+      - name: CHILD_CLIENT_ID
+        type: decimal(38,0)
+        comment: "child client id"
+      - name: IS_ACTIVE
+        type: BOOLEAN
+        comment: "is active"
+      - name: PRIORITY
+        type: decimal(10,0)
+        comment: "priority"

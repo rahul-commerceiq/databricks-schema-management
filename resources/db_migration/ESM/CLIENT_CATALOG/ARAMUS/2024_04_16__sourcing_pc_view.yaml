@@ -1,0 +1,56 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.sourcing_product_catalog_view AS
+      (
+      select * from (
+      SELECT
+      parent_client_id as CLIENT_ID,
+      ASIN,
+      PRODUCT_TITLE,
+      PARENT_ASIN,
+      ISBN13,
+      EAN,
+      UPC,
+      RELEASE_DATE,
+      LIST_PRICE,
+      BINDING,
+      AUTHOR_OR_ARTIST,
+      SITB_ENABLED,
+      APPAREL_SIZE,
+      APPAREL_SIZE_WIDTH,
+      PRODUCT_GROUP,
+      REPLENISHMENT_CODE,
+      REPLENISHMENT_CATEGORY,
+      MODEL_OR_STYLE_NUMBER,
+      COLOR,
+      COLOR_COUNT,
+      BRAND_CODE,
+      BRAND,
+      PUBLISHER_CODE,
+      FEED_DATE,
+      CREATION_DATE,
+      CLIENTDETAILSID,
+      PREP_INSTRUCTIONS_REQUIRED
+      FROM (
+      SELECT
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority,
+      ROW_NUMBER() OVER (
+      PARTITION BY COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID), vdfrv.asin, vdfrv.FEED_DATE
+      ORDER BY acpcm.priority
+      ) as row_number
+      FROM
+      client_catalog.aramus.sourcing_product_catalog vdfrv
+      LEFT JOIN
+      client_catalog.avc.avc_client_parent_child_mapping acpcm
+      ON
+      vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      ) AS subquery
+      WHERE
+      row_number = 1
+      )
+      );

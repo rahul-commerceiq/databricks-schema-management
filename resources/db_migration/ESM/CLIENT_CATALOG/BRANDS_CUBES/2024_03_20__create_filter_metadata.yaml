@@ -1,0 +1,48 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.filter_metadata
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: FILTER_ID
+        type: LONG
+        autoIncrement: true
+        addNotNullConstraint: true
+        comment: "FILTER ID"
+      - name: FILTER_NAME
+        type: VARCHAR(50000)
+        addNotNullConstraint: false
+        comment: "FILTER NAME"
+      - name: FILTER_LABEL
+        type: VARCHAR(50000)
+        addNotNullConstraint: false
+        comment: "FILTER LABEL"
+      - name: DIMENSION_TYPE
+        type: VARCHAR(50000)
+        addNotNullConstraint: false
+        comment: "DIMENSION TYPE"
+      - name: ENABLE_DROPDOWN
+        type: boolean
+        addNotNullConstraint: false
+        comment: "ENABLE_DROPDOWN"
+      - name: ENABLE_HIERARCHY
+        type: boolean
+        addNotNullConstraint: false
+        comment: "ENABLE_HIERARCHY"
+      - name: ENABLE_CLICK_ONLY
+        type: boolean
+        addNotNullConstraint: false
+        comment: "ENABLE_CLICK_ONLY"
+      - name: CLICK_ONLY_METADATA
+        type:  VARCHAR(50000)
+        addNotNullConstraint: false
+        comment: "CLICK_ONLY_METADATA"
+      - name: HIERARCHY_METADATA
+        type:  VARCHAR(50000)
+        addNotNullConstraint: false
+        comment: "HIERARCHY_METADATA"
+      - name: DROP_DOWN_OPTIONS
+        type:  VARCHAR(50000)
+        addNotNullConstraint: false
+        comment: "DROP_DOWN_OPTIONS"

@@ -1,0 +1,90 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_view_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT AS
+        SELECT
+          *
+        FROM
+          client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT
+        WHERE
+          CLIENT_ID IN (
+            SELECT
+              DISTINCT b.child_client_id
+            FROM
+              admin_catalog.ciq.access_control_table a
+              INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id
+              and USER_ID = current_user()
+          )
+  - id: 2
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_QTR AS
+        SELECT *  FROM client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_QTR
+  - id: 3
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_MONTHLY
+  - id: 4
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT AS
+        SELECT *  FROM client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT
+  - id: 5
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_QTR AS
+        SELECT *  FROM client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_UNPIVOT_QTR
+  - id: 6
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_MONTHLY AS
+        SELECT *  FROM client_catalog.brands_cubes.AMS_CAMPAIGNS_ASIN_PY_UNPIVOT_MONTHLY
+  - id: 7
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PY_PIVOT_QTR AS
+         SELECT *  FROM client_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PY_PIVOT_QTR
+         WHERE CLIENT_ID IN (
+         SELECT DISTINCT b.child_client_id
+         FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 8
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PY_PIVOT AS
+         SELECT *  FROM client_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PY_PIVOT
+         WHERE CLIENT_ID IN (
+         SELECT DISTINCT b.child_client_id
+         FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 9
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PY_PIVOT_MONTHLY AS
+         SELECT *  FROM client_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PY_PIVOT_MONTHLY
+         WHERE CLIENT_ID IN (
+         SELECT DISTINCT b.child_client_id
+         FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 10
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT AS
+         SELECT *  FROM client_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT
+         WHERE CLIENT_ID IN (
+         SELECT DISTINCT b.child_client_id
+         FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 11
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT_MONTHLY AS
+         SELECT *  FROM client_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT_MONTHLY
+         WHERE CLIENT_ID IN (
+         SELECT DISTINCT b.child_client_id
+         FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 12
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT_QTR AS
+         SELECT *  FROM client_catalog.BRANDS_CUBES.AMS_CAMPAIGNS_ASIN_PIVOT_QTR
+         WHERE CLIENT_ID IN (
+         SELECT DISTINCT b.child_client_id
+         FROM admin_catalog.ciq.access_control_table a INNER JOIN admin_catalog.ciq.parent_child_mapping b ON a.client_id = b.parent_client_id and USER_ID = current_user())
+  - id: 13
+    viewStatement:
+      create or replace view client_view_catalog.ams_cubes.campaign_data_at_level_config as 
+        select *  from client_catalog.ams_cubes.campaign_data_at_level_config
+        where client_id in (
+        select distinct b.child_client_id 
+        from admin_catalog.ciq.access_control_table a 
+        inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user() 
+        )

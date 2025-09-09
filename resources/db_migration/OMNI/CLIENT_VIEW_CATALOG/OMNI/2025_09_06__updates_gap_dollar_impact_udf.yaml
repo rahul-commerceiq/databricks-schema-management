@@ -1,0 +1,801 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+        CREATE OR REPLACE FUNCTION client_view_catalog.omni.gap_based_impact_attribution_analysis_udf(
+          client_id_param STRING,
+          retailer_id_param STRING,
+          curr_start_date_param STRING,
+          curr_end_date_param STRING,
+          pvp_start_date_param STRING,
+          pvp_end_date_param STRING
+        )
+        RETURNS TABLE(
+          product_id STRING,
+          retailer_id STRING,
+          client_id STRING,
+          dollar_impact_units DOUBLE,
+          dollar_impact_price DOUBLE,
+          gap_to_plan DOUBLE,
+          dollar_impact_gv DOUBLE,
+          dollar_impact_cvr DOUBLE
+        )
+        RETURN
+          WITH config AS (
+            SELECT
+              0.25 AS min_availability_threshold
+          ),
+          -- ================================================================
+          -- STEP 1: Current period metrics from product_metrics
+          -- ================================================================
+          current_metrics AS (
+            SELECT
+              product_id,
+              -- ordered_units_sales (Column N) - online default only
+              CASE
+                WHEN
+                  COUNT(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                        AND ordered_units IS NOT NULL
+                      THEN
+                        1
+                    END
+                  ) = 0
+                THEN
+                  NULL
+                ELSE
+                  SUM(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                      THEN
+                        COALESCE(ordered_units, 0)
+                      ELSE 0
+                    END
+                  )
+              END as ordered_units_sales,
+              -- conversion_percentile (Column P) - as decimal, not percentage
+              
+              SUM(
+                CASE
+                  WHEN
+                    channel_originated = 'online'
+                    AND retailer_distribution_type = 'manufacturing'
+                    AND program = 'default'
+                    AND ordered_units IS NOT NULL
+                  THEN ordered_units
+                END
+              )
+              / NULLIF(
+                SUM(
+                  CASE
+                    WHEN
+                      channel_originated = 'online'
+                      AND retailer_distribution_type = 'manufacturing'
+                      AND program = 'default'
+                      AND glance_views IS NOT NULL
+                    THEN glance_views
+                    ELSE 0
+                  END
+                ),
+                0
+              ) as conversion_rate,
+              -- average_selling_price (Column H) - online default only
+              CASE
+                WHEN
+                  COUNT(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                        AND ordered_revenue IS NOT NULL
+                      THEN
+                        1
+                    END
+                  ) = 0
+                THEN
+                  NULL
+                ELSE
+                  SUM(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                      THEN
+                        COALESCE(ordered_revenue, 0)
+                      ELSE 0
+                    END
+                  )
+                  / NULLIF(
+                    SUM(
+                      CASE
+                        WHEN
+                          channel_originated = 'online'
+                          AND program = 'default'
+                        THEN
+                          COALESCE(ordered_units, 0)
+                        ELSE 0
+                      END
+                    ),
+                    0
+                  )
+              END as avg_selling_price,
+              -- glance_views (Column J) - online default only
+              SUM(
+                CASE
+                  WHEN
+                    channel_originated = 'online'
+                    AND program = 'default'
+                  THEN
+                    COALESCE(glance_views, 0)
+                  ELSE 0
+                END
+              ) as glance_views
+            FROM
+              client_catalog.edm.product_metrics
+            WHERE
+              client_id = client_id_param
+              AND retailer_id = retailer_id_param
+              AND report_date BETWEEN curr_start_date_param AND curr_end_date_param
+            GROUP BY
+              product_id
+          ),
+          -- ================================================================
+          -- STEP 2: PVP period metrics (same formulas, different date range)
+          -- ================================================================
+          pvp_metrics AS (
+            SELECT
+              product_id,
+              -- pvp_data_glance_views (Column K) - online default only
+              SUM(
+                CASE
+                  WHEN
+                    channel_originated = 'online'
+                    AND program = 'default'
+                  THEN
+                    COALESCE(glance_views, 0)
+                  ELSE 0
+                END
+              ) as pvp_glance_views,
+              -- pvp_data_conversion_percentile (Column Q) - as decimal
+              CAST(
+                SUM(
+                  CASE
+                    WHEN
+                      channel_originated = 'online'
+                      AND program = 'default'
+                    THEN
+                      COALESCE(ordered_units, 0)
+                    ELSE 0
+                  END
+                ) AS DOUBLE
+              )
+              / NULLIF(
+                SUM(
+                  CASE
+                    WHEN
+                      channel_originated = 'online'
+                      AND program = 'default'
+                    THEN
+                      COALESCE(glance_views, 0)
+                    ELSE 0
+                  END
+                ),
+                0
+              ) as pvp_conversion_rate,
+              -- pvp_data_ordered_revenue_online (Column M) - online default only
+              SUM(
+                CASE
+                  WHEN
+                    channel_originated = 'online'
+                    AND program = 'default'
+                  THEN
+                    COALESCE(ordered_revenue, 0)
+                  ELSE 0
+                END
+              ) as pvp_ordered_revenue_online,
+              -- pvp_data_ordered_units_sales (Column O) - online default only
+              CASE
+                WHEN
+                  COUNT(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                        AND ordered_units IS NOT NULL
+                      THEN
+                        1
+                    END
+                  ) = 0
+                THEN
+                  NULL
+                ELSE
+                  SUM(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                      THEN
+                        COALESCE(ordered_units, 0)
+                      ELSE 0
+                    END
+                  )
+              END as pvp_ordered_units_sales,
+              -- pvp_data_avg_selling_price (Column I) - online default only
+              CASE
+                WHEN
+                  COUNT(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                        AND ordered_revenue IS NOT NULL
+                      THEN
+                        1
+                    END
+                  ) = 0
+                THEN
+                  NULL
+                ELSE
+                  SUM(
+                    CASE
+                      WHEN
+                        channel_originated = 'online'
+                        AND program = 'default'
+                      THEN
+                        COALESCE(ordered_revenue, 0)
+                      ELSE 0
+                    END
+                  )
+                  / NULLIF(
+                    SUM(
+                      CASE
+                        WHEN
+                          channel_originated = 'online'
+                          AND program = 'default'
+                        THEN
+                          COALESCE(ordered_units, 0)
+                        ELSE 0
+                      END
+                    ),
+                    0
+                  )
+              END as pvp_avg_selling_price
+            FROM
+              client_catalog.edm.product_metrics
+            WHERE
+              client_id = client_id_param
+              AND retailer_id = retailer_id_param
+              AND report_date BETWEEN pvp_start_date_param AND pvp_end_date_param
+            GROUP BY
+              product_id
+          ),
+          -- ================================================================
+          -- STEP 3: Plan and baseline data
+          -- ================================================================
+          plan_baseline AS (
+            SELECT
+              p.product_id,
+              -- ordered_revenue_online (Column L) and plan_value from forecast table
+              SUM(
+                CASE
+                  WHEN
+                    p.metric_name = 'ordered_revenue'
+                    AND p.metric_value IS NOT NULL
+                  THEN
+                    p.metric_value
+                  ELSE 0
+                END
+              ) as ordered_revenue_online,
+              SUM(
+                CASE
+                  WHEN
+                    p.metric_name = 'OPS_PLAN_VALUE'
+                    AND p.metric_value IS NOT NULL
+                  THEN
+                    p.metric_value
+                  ELSE 0
+                END
+              ) as plan_value,
+              -- Baseline data (latest by workflow_date)
+              b.baseline_price,
+              b.baseline_cvr
+            FROM
+              client_catalog.omni.product_metrics_performance_plan_forecast p
+                LEFT JOIN (
+                  SELECT
+                    product_id,
+                    baseline_price,
+                    baseline_cvr,
+                    ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY created_time DESC) as rn
+                  FROM
+                    client_catalog.omni.baseline_data
+                  WHERE
+                    client_id = client_id_param
+                    AND retailer_id = retailer_id_param
+                ) b
+                  ON p.product_id = b.product_id
+                  AND b.rn = 1
+            WHERE
+              p.client_id = client_id_param
+              AND p.retailer_id = retailer_id_param
+              AND retailer_distribution_type = 'manufacturing'
+              AND channel_originated = 'online'
+              AND p.feed_date BETWEEN curr_start_date_param AND curr_end_date_param
+            GROUP BY
+              p.product_id,
+              b.baseline_price,
+              b.baseline_cvr
+          ),
+          -- ================================================================
+          -- STEP 4: Feed date counts for day flags (using report_date)
+          -- ================================================================
+          pre_feed_dates AS (
+            SELECT
+              product_id,
+              COUNT(DISTINCT report_date) AS pre_feed_dates
+            FROM
+              client_catalog.edm.product_metrics
+            WHERE
+              client_id = client_id_param
+              AND retailer_id = retailer_id_param
+              AND report_date BETWEEN pvp_start_date_param AND pvp_end_date_param
+              AND ordered_revenue > 0
+            GROUP BY
+              product_id
+          ),
+          post_feed_dates AS (
+            SELECT
+              product_id,
+              COUNT(DISTINCT report_date) AS post_feed_dates
+            FROM
+              client_catalog.edm.product_metrics
+            WHERE
+              client_id = client_id_param
+              AND retailer_id = retailer_id_param
+              AND report_date BETWEEN curr_start_date_param AND curr_end_date_param
+              AND ordered_revenue > 0
+            GROUP BY
+              product_id
+          ),
+          feed_dates AS (
+            SELECT
+              COALESCE(pre.product_id, post.product_id) as product_id,
+              COALESCE(pre.pre_feed_dates, 0) as pre_feed_dates,
+              COALESCE(post.post_feed_dates, 0) as post_feed_dates
+            FROM
+              pre_feed_dates pre
+                FULL OUTER JOIN post_feed_dates post
+                  ON pre.product_id = post.product_id
+          ),
+          -- ================================================================
+          -- STEP 5: Combined data with basic calculations
+          -- ================================================================
+          combined_data AS (
+            SELECT
+              cm.product_id,
+              client_id_param as client_id,
+              retailer_id_param as retailer_id,
+              -- Current period metrics
+              cm.ordered_units_sales,
+              cm.conversion_rate,
+              cm.avg_selling_price,
+              cm.glance_views,
+              -- PVP period metrics
+              COALESCE(pvm.pvp_glance_views, 0) as pvp_glance_views,
+              COALESCE(pvm.pvp_conversion_rate, 0) as pvp_conversion_rate,
+              COALESCE(pvm.pvp_ordered_revenue_online, 0) as pvp_ordered_revenue_online,
+              COALESCE(pvm.pvp_ordered_units_sales, 0) as pvp_ordered_units_sales,
+              COALESCE(pvm.pvp_avg_selling_price, 0) as pvp_avg_selling_price,
+              -- Plan and baseline metrics
+              COALESCE(pb.ordered_revenue_online, 0) as ordered_revenue_online,
+              COALESCE(pb.plan_value, 0) as plan_value,
+              COALESCE(pb.baseline_price, 0) as baseline_price,
+              COALESCE(pb.baseline_cvr, 0) as baseline_cvr,
+              -- Feed dates
+              COALESCE(fd.pre_feed_dates, 0) as pre_feed_dates,
+              COALESCE(fd.post_feed_dates, 0) as post_feed_dates,
+              -- Basic calculations matching Excel columns
+              -- Gap2Plan (Column AZ): L - AY
+              COALESCE(pb.ordered_revenue_online, 0)
+              - COALESCE(pb.plan_value, 0) as gap_to_plan,
+              -- Q* (Column BB): Plan / Pb (baseline price)
+              CASE
+                WHEN
+                  COALESCE(pb.baseline_price, 0) > 0
+                THEN
+                  COALESCE(pb.plan_value, 0) / pb.baseline_price
+                ELSE 0
+              END as q_star,
+              -- GV* (Column BK): Q* / CVR b (baseline cvr)
+              CASE
+                WHEN
+                  COALESCE(pb.baseline_cvr, 0) > 0
+                THEN
+                  (
+                    CASE
+                      WHEN
+                        COALESCE(pb.baseline_price, 0) > 0
+                      THEN
+                        COALESCE(pb.plan_value, 0) / pb.baseline_price
+                      ELSE 0
+                    END
+                  )
+                  / pb.baseline_cvr
+                ELSE 0
+              END as gv_star,
+              -- GV b (Column BV): (J/L)*AY alternative baseline calculation
+              CASE
+                WHEN
+                  COALESCE(pb.ordered_revenue_online, 0) > 0
+                THEN
+                  (COALESCE(cm.glance_views, 0) / pb.ordered_revenue_online) * COALESCE(pb.plan_value, 0)
+                ELSE 0
+              END as gv_baseline_alt,
+              -- CVR* (Column BU): Q* / GV b alternative calculation
+              CASE
+                WHEN
+                  (
+                    CASE
+                      WHEN
+                        COALESCE(pb.ordered_revenue_online, 0) > 0
+                      THEN
+                        (COALESCE(cm.glance_views, 0) / pb.ordered_revenue_online)
+                        * COALESCE(pb.plan_value, 0)
+                      ELSE 0
+                    END
+                  ) > 0
+                THEN
+                  (
+                    CASE
+                      WHEN
+                        COALESCE(pb.baseline_price, 0) > 0
+                      THEN
+                        COALESCE(pb.plan_value, 0) / pb.baseline_price
+                      ELSE 0
+                    END
+                  )
+                  / (
+                    CASE
+                      WHEN
+                        COALESCE(pb.ordered_revenue_online, 0) > 0
+                      THEN
+                        (COALESCE(cm.glance_views, 0) / pb.ordered_revenue_online)
+                        * COALESCE(pb.plan_value, 0)
+                      ELSE 0
+                    END
+                  )
+                ELSE 0
+              END as cvr_star_alt
+            FROM
+              current_metrics cm
+                LEFT JOIN pvp_metrics pvm
+                  ON cm.product_id = pvm.product_id
+                LEFT JOIN plan_baseline pb
+                  ON cm.product_id = pb.product_id
+                LEFT JOIN feed_dates fd
+                  ON cm.product_id = fd.product_id
+            WHERE
+              cm.product_id IS NOT NULL
+          ),
+          -- ================================================================
+          -- STEP 6: Elasticity and delta calculations
+          -- ================================================================
+          difference_calc AS (
+            SELECT
+              *,
+              -- Excel Column differences
+              -- Units Diff (Column W): N - O
+              COALESCE(ordered_units_sales, 0)
+              - COALESCE(pvp_ordered_units_sales, 0) as units_diff,
+              -- ASP Diff (Column X): H - I
+              COALESCE(avg_selling_price, 0)
+              - COALESCE(pvp_avg_selling_price, 0) as asp_diff,
+              -- GV Diff (Column AK): J - K
+              COALESCE(glance_views, 0)
+              - COALESCE(pvp_glance_views, 0) as gv_diff,
+              -- CVR Diff (Column AL): P - Q
+              COALESCE(conversion_rate, 0)
+              - COALESCE(pvp_conversion_rate, 0) as cvr_diff,
+              -- Percentage differences matching Excel formulas
+              -- Units %Diff (Column Z): W/O = units_diff / pvp_ordered_units_sales
+              CASE
+                WHEN
+                  COALESCE(pvp_ordered_units_sales, 0) != 0
+                THEN
+                  (COALESCE(ordered_units_sales, 0) - COALESCE(pvp_ordered_units_sales, 0))
+                  / CAST(pvp_ordered_units_sales AS DOUBLE)
+                ELSE 0
+              END as units_pct_diff,
+              -- ASP %Diff (Column AA): X/I = asp_diff / pvp_avg_selling_price
+              CASE
+                WHEN
+                  COALESCE(pvp_avg_selling_price, 0) != 0
+                THEN
+                  (COALESCE(avg_selling_price, 0) - COALESCE(pvp_avg_selling_price, 0))
+                  / CAST(pvp_avg_selling_price AS DOUBLE)
+                ELSE 0
+              END as asp_pct_diff,
+              -- GV %Diff (Column AM): AK/K = gv_diff / pvp_glance_views
+              CASE
+                WHEN
+                  COALESCE(pvp_glance_views, 0) != 0
+                THEN
+                  (COALESCE(glance_views, 0) - COALESCE(pvp_glance_views, 0))
+                  / CAST(pvp_glance_views AS DOUBLE)
+                ELSE 0
+              END as gv_pct_diff,
+              -- CVR %Diff (Column AN): AL/Q = cvr_diff / pvp_conversion_rate
+              CASE
+                WHEN
+                  COALESCE(pvp_conversion_rate, 0) != 0
+                THEN
+                  (COALESCE(conversion_rate, 0) - COALESCE(pvp_conversion_rate, 0))
+                  / CAST(pvp_conversion_rate AS DOUBLE)
+                ELSE 0
+              END as cvr_pct_diff,
+              -- Day flags with threshold (using feed dates)
+              GREATEST(pre_feed_dates, post_feed_dates) as max_days,
+              CASE
+                WHEN
+                  GREATEST(pre_feed_dates, post_feed_dates) > 0
+                  AND pre_feed_dates::DOUBLE / GREATEST(pre_feed_dates, post_feed_dates) >= (
+                    SELECT
+                      min_availability_threshold
+                    FROM
+                      config
+                  )
+                THEN
+                  1
+                ELSE 0
+              END as pvp_day_flag,
+              CASE
+                WHEN
+                  GREATEST(pre_feed_dates, post_feed_dates) > 0
+                  AND post_feed_dates::DOUBLE / GREATEST(pre_feed_dates, post_feed_dates) >= (
+                    SELECT
+                      min_availability_threshold
+                    FROM
+                      config
+                  )
+                THEN
+                  1
+                ELSE 0
+              END as day_flag
+            FROM
+              combined_data
+          ),
+          -- ================================================================
+          -- STEP 7: Final elasticity calculations
+          -- ================================================================
+          elasticity_calc AS (
+            SELECT
+              *,
+              -- Elasticity (Column AE): Units %Diff / ASP %Diff
+              CASE
+                WHEN asp_pct_diff != 0 THEN units_pct_diff / asp_pct_diff
+                ELSE NULL
+              END as elasticity_main,
+              -- Elasticity_1 (Column AQ): GV %Diff / CVR %Diff
+              CASE
+                WHEN cvr_pct_diff != 0 THEN gv_pct_diff / cvr_pct_diff
+                ELSE NULL
+              END as elasticity_gvcvr,
+              -- y (Column AF): MAX(MIN(IF(AE="na", 1, IF(SUM(DE:DF)<2, 1, AE/(1+AE))), 1), -1)
+              CASE
+                WHEN
+                  (units_pct_diff / NULLIF(asp_pct_diff, 0)) IS NULL
+                  OR (pvp_day_flag + day_flag) < 2
+                THEN
+                  1.0
+                ELSE
+                  GREATEST(
+                    LEAST((units_pct_diff / asp_pct_diff) / (1 + (units_pct_diff / asp_pct_diff)), 1.0),
+                    - 1.0
+                  )
+              END as y_elasticity_main,
+              -- y_1 (Column AR): MAX(MIN(IF(AQ="na", 1, IF(SUM(DE:DF)<2, 1, AQ/(1+AQ))), 1), -1)
+              CASE
+                WHEN
+                  (gv_pct_diff / NULLIF(cvr_pct_diff, 0)) IS NULL
+                  OR (pvp_day_flag + day_flag) < 2
+                THEN
+                  1.0
+                ELSE
+                  GREATEST(
+                    LEAST((gv_pct_diff / cvr_pct_diff) / (1 + (gv_pct_diff / cvr_pct_diff)), 1.0), - 1.0
+                  )
+              END as y_elasticity_gvcvr
+            FROM
+              difference_calc
+          ),
+          -- ================================================================
+          -- STEP 8: Delta revenue calculations
+          -- ================================================================
+          delta_calc AS (
+            SELECT
+              *,
+              -- Delta calculations matching Excel formulas
+              -- Delta_Revenue (Column AB): W * X = units_diff * asp_diff
+              units_diff
+              * asp_diff as delta_revenue,
+              -- Delta_UnitsOrdered (Column AC): W * I = units_diff * pvp_avg_selling_price
+              units_diff
+              * COALESCE(pvp_avg_selling_price, 0) as delta_units_ordered,
+              -- Delta_ASP (Column AD): X * O = asp_diff * pvp_ordered_units_sales
+              asp_diff
+              * COALESCE(pvp_ordered_units_sales, 0) as delta_asp,
+              -- Delta_GV (Column AO): AK * Q = gv_diff * pvp_conversion_rate
+              gv_diff
+              * COALESCE(pvp_conversion_rate, 0) as delta_gv,
+              -- Delta_CVR (Column AP): AL * K = cvr_diff * pvp_glance_views
+              cvr_diff
+              * COALESCE(pvp_glance_views, 0) as delta_cvr,
+              -- Gap-based delta calculations
+              -- Delta Revenue_Q (Column BC): BA * (BI - BB) = baseline_price * (ordered_units_sales - q_star)
+              baseline_price
+              * (COALESCE(ordered_units_sales, 0) - q_star) as delta_revenue_q_gap,
+              -- Delta Revenue_P (Column BD): BB * (BH - BA) = q_star * (avg_selling_price - baseline_price)
+              q_star
+              * (COALESCE(avg_selling_price, 0) - baseline_price) as delta_revenue_p_gap,
+              -- Delta Revenue Int (Column BE): (BI - BB) * (BH - BA) = (ordered_units_sales - q_star) * (avg_selling_price - baseline_price)
+              (COALESCE(ordered_units_sales, 0) - q_star)
+              * (COALESCE(avg_selling_price, 0) - baseline_price) as delta_revenue_int_gap,
+              -- GV/CVR attribution Set 1 (using baseline_cvr and gv_star)
+              -- Delta Revenue_CVR (Column BL): (P - BJ) * BK = (conversion_rate - baseline_cvr) * gv_star
+              (COALESCE(conversion_rate, 0) - baseline_cvr)
+              * gv_star as delta_revenue_cvr_1,
+              -- Delta Revenue_GV (Column BM): (J - BK) * BJ = (glance_views - gv_star) * baseline_cvr
+              (COALESCE(glance_views, 0) - gv_star)
+              * baseline_cvr as delta_revenue_gv_1,
+              -- Delta Revenue Int (Column BN): (J - BK) * (P - BJ) = (glance_views - gv_star) * (conversion_rate - baseline_cvr)
+              (COALESCE(glance_views, 0) - gv_star)
+              * (COALESCE(conversion_rate, 0) - baseline_cvr) as delta_revenue_int_gvcvr_1,
+              -- GV/CVR attribution Set 2 (using alternative baselines)
+              -- Delta Revenue_CVR (Column BW): (P - BU) * BV = (conversion_rate - cvr_star_alt) * gv_baseline_alt
+              (COALESCE(conversion_rate, 0) - cvr_star_alt)
+              * gv_baseline_alt as delta_revenue_cvr_2,
+              -- Delta Revenue_GV (Column BX): (J - BV) * BU = (glance_views - gv_baseline_alt) * cvr_star_alt
+              (COALESCE(glance_views, 0) - gv_baseline_alt)
+              * cvr_star_alt as delta_revenue_gv_2,
+              -- Delta Revenue Int (Column BY): (P - BU) * (J - BV) = (conversion_rate - cvr_star_alt) * (glance_views - gv_baseline_alt)
+              (COALESCE(conversion_rate, 0) - cvr_star_alt)
+              * (COALESCE(glance_views, 0) - gv_baseline_alt) as delta_revenue_int_gvcvr_2
+            FROM
+              elasticity_calc
+          ),
+          -- ================================================================
+          -- STEP 9: Impact calculations
+          -- ================================================================
+          impact_calc AS (
+            SELECT
+              *,
+              -- Gap-based Unit and Price impacts
+              -- Unit $ Impact_Gap (Column BF): BC + (1-AF) * BE = delta_revenue_q_gap + (1-y_elasticity_main) * delta_revenue_int_gap
+              delta_revenue_q_gap
+              + (1 - y_elasticity_main) * delta_revenue_int_gap as units_dollar_impact_gap,
+              -- Price $ Impact_Gap (Column BG): BD + AF * BE = delta_revenue_p_gap + y_elasticity_main * delta_revenue_int_gap
+              delta_revenue_p_gap
+              + y_elasticity_main * delta_revenue_int_gap as price_dollar_impact_gap,
+              -- GV/CVR attribution Set 1 (using baseline_cvr and gv_star)
+              -- CVR Units Impact_Gap (Column BO): BL + (1-AR) * BN = delta_revenue_cvr_1 + (1-y_elasticity_gvcvr) * delta_revenue_int_gvcvr_1
+              delta_revenue_cvr_1
+              + (1 - y_elasticity_gvcvr) * delta_revenue_int_gvcvr_1 as cvr_impact_gap_1,
+              -- GV Units Impact_Gap (Column BP): BM + AR * BN = delta_revenue_gv_1 + y_elasticity_gvcvr * delta_revenue_int_gvcvr_1
+              delta_revenue_gv_1
+              + y_elasticity_gvcvr * delta_revenue_int_gvcvr_1 as gv_impact_gap_1,
+              -- GV/CVR attribution Set 2 (using alternative baselines)
+              -- CVR Units Impact_Gap (Column BZ): BW + (1-AR) * BY = delta_revenue_cvr_2 + (1-y_elasticity_gvcvr) * delta_revenue_int_gvcvr_2
+              delta_revenue_cvr_2
+              + (1 - y_elasticity_gvcvr) * delta_revenue_int_gvcvr_2 as cvr_impact_gap_2,
+              -- GV Units Impact_Gap (Column CA): BX + AR * BY = delta_revenue_gv_2 + y_elasticity_gvcvr * delta_revenue_int_gvcvr_2
+              delta_revenue_gv_2
+              + y_elasticity_gvcvr * delta_revenue_int_gvcvr_2 as gv_impact_gap_2
+            FROM
+              delta_calc
+          ),
+          -- ================================================================
+          -- STEP 10: Final attribution calculations
+          -- ================================================================
+          final_attribution AS (
+            SELECT
+              *,
+              -- Calculate percentage impacts for final dollar attribution
+              CASE
+                WHEN
+                  (gv_impact_gap_1 + cvr_impact_gap_1) != 0
+                THEN
+                  gv_impact_gap_1 / (gv_impact_gap_1 + cvr_impact_gap_1)
+                ELSE 0
+              END as gv_pct_impact_1,
+              CASE
+                WHEN
+                  (gv_impact_gap_1 + cvr_impact_gap_1) != 0
+                THEN
+                  cvr_impact_gap_1 / (gv_impact_gap_1 + cvr_impact_gap_1)
+                ELSE 0
+              END as cvr_pct_impact_1,
+              CASE
+                WHEN
+                  (gv_impact_gap_2 + cvr_impact_gap_2) != 0
+                THEN
+                  gv_impact_gap_2 / (gv_impact_gap_2 + cvr_impact_gap_2)
+                ELSE 0
+              END as gv_pct_impact_2,
+              CASE
+                WHEN
+                  (gv_impact_gap_2 + cvr_impact_gap_2) != 0
+                THEN
+                  cvr_impact_gap_2 / (gv_impact_gap_2 + cvr_impact_gap_2)
+                ELSE 0
+              END as cvr_pct_impact_2,
+              -- Gap-based GV $ Impact Set 1 (Column BS)
+              units_dollar_impact_gap
+              * (
+                CASE
+                  WHEN
+                    (gv_impact_gap_1 + cvr_impact_gap_1) != 0
+                  THEN
+                    gv_impact_gap_1 / (gv_impact_gap_1 + cvr_impact_gap_1)
+                  ELSE 0
+                END
+              ) as gv_dollar_impact_gap_1,
+              -- Gap-based CVR $ Impact Set 1 (Column BT)
+              units_dollar_impact_gap
+              * (
+                CASE
+                  WHEN
+                    (gv_impact_gap_1 + cvr_impact_gap_1) != 0
+                  THEN
+                    cvr_impact_gap_1 / (gv_impact_gap_1 + cvr_impact_gap_1)
+                  ELSE 0
+                END
+              ) as cvr_dollar_impact_gap_1,
+              -- Gap-based GV $ Impact Set 2 (Column CD)
+              units_dollar_impact_gap
+              * (
+                CASE
+                  WHEN
+                    (gv_impact_gap_2 + cvr_impact_gap_2) != 0
+                  THEN
+                    gv_impact_gap_2 / (gv_impact_gap_2 + cvr_impact_gap_2)
+                  ELSE 0
+                END
+              ) as gv_dollar_impact_gap_2,
+              -- Gap-based CVR $ Impact Set 2 (Column CE)
+              units_dollar_impact_gap
+              * (
+                CASE
+                  WHEN
+                    (gv_impact_gap_2 + cvr_impact_gap_2) != 0
+                  THEN
+                    cvr_impact_gap_2 / (gv_impact_gap_2 + cvr_impact_gap_2)
+                  ELSE 0
+                END
+              ) as cvr_dollar_impact_gap_2
+            FROM
+              impact_calc
+          ) -- ================================================================
+          -- STEP 11: Final output
+          -- ================================================================
+          SELECT
+            product_id,
+            retailer_id,
+            client_id,
+            -- Final impacts using gap-based calculations (matching required output columns)
+            units_dollar_impact_gap as dollar_impact_units,
+            price_dollar_impact_gap as dollar_impact_price,
+            gap_to_plan,
+            -- Final GV and CVR impacts (average of two sets like Excel CF, CG formulas)
+            -- GV $ Impact_Gap_Final (Column CF): (CD + BS)/2
+            (gv_dollar_impact_gap_2 + gv_dollar_impact_gap_1)
+            / 2.0 as dollar_impact_gv,
+            -- CVR $ Impact_Gap_Final (Column CG): (CE + BT)/2
+            (cvr_dollar_impact_gap_2 + cvr_dollar_impact_gap_1)
+            / 2.0 as dollar_impact_cvr
+          FROM
+            final_attribution;

@@ -1,0 +1,286 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.walmart_cubes.historical_constraintsPage_internal_view AS
+      SELECT
+        et.client_id,
+        et.dimension1, et.dimension2, et.dimension3, et.dimension4, et.dimension5,
+        et.dimension6, et.dimension7, et.dimension8, et.dimension9, et.dimension10,
+        et.dimension11, et.dimension12, et.dimension13, et.dimension14, et.dimension15,
+        et.dimension16, et.dimension17, et.dimension18, et.dimension19, et.dimension20,
+        et.dimension21, et.dimension22, et.dimension23, et.dimension24, et.dimension25,
+        et.dimension26, et.dimension27, et.dimension28, et.dimension29, et.dimension30,
+        et.dimension31, et.dimension32, et.dimension33, et.dimension34, et.dimension35,
+        et.dimension36, et.dimension37, et.dimension38, et.dimension39, et.dimension40,
+        et.dimension41, et.dimension42, et.dimension43, et.dimension44, et.dimension45,
+        et.dimension46, et.dimension47, et.dimension48, et.dimension49, et.dimension50,
+        et.dimension51, et.dimension52, et.dimension53, et.dimension54, et.dimension55,
+        et.dimension56, et.dimension57, et.dimension58, et.dimension59, et.dimension60,
+        et.dimension61, et.dimension62, et.dimension63, et.dimension64, et.dimension65,
+        et.dimension66, et.dimension67, et.dimension68, et.dimension69, et.dimension70,
+        et.dimension71, et.dimension72, et.dimension73, et.dimension74, et.dimension75,
+        et.dimension76, et.dimension77, et.dimension78, et.dimension79, et.dimension80,
+        et.dimension81, et.dimension82, et.dimension83, et.dimension84, et.dimension85,
+        et.dimension86, et.dimension87, et.dimension88, et.dimension89, et.dimension90,
+        et.dimension91, et.dimension92, et.dimension93, et.dimension94, et.dimension95,
+        et.dimension96, et.dimension97, et.dimension98, et.dimension99, et.dimension100,
+        SUM(base.sp_campaign) AS sp_campaign,
+        SUM(base.sb_campaign) AS sb_campaign,
+        SUM(base.sv_campaign) AS sv_campaign,
+        SUM(base.generic_keywords) AS generic_keywords,
+        SUM(base.client_branded_keyword) AS client_branded_keyword,
+        SUM(base.competitor_branded_keyword) AS competitor_branded_keyword,
+        SUM(base.auto) AS auto
+      FROM client_catalog.brands_base.entity_taxonomy et
+      LEFT JOIN (
+        SELECT
+          c.campaign_id,
+          c.report_date,
+          c.ad_spend,
+          c.targeting_type,
+          c.campaign_type,
+          k.keyword_type,
+          CASE WHEN c.targeting_type = 'auto' THEN c.ad_spend ELSE 0 END AS auto,
+          CASE WHEN k.keyword_type = 'GENERIC' AND c.targeting_type != 'auto' THEN c.ad_spend ELSE 0 END AS generic_keywords,
+          CASE WHEN k.keyword_type = 'CLIENT_BRANDED' AND c.targeting_type != 'auto' THEN c.ad_spend ELSE 0 END AS client_branded_keyword,
+          CASE WHEN k.keyword_type = 'COMPETITOR_BRANDED' AND c.targeting_type != 'auto' THEN c.ad_spend ELSE 0 END AS competitor_branded_keyword,
+          CASE WHEN c.campaign_type = 'SP' THEN c.ad_spend ELSE 0 END AS sp_campaign,
+          CASE WHEN c.campaign_type = 'SB' THEN c.ad_spend ELSE 0 END AS sb_campaign,
+          CASE WHEN c.campaign_type = 'SV' THEN c.ad_spend ELSE 0 END AS sv_campaign
+        FROM client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench c
+        LEFT JOIN client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench k
+          ON c.campaign_id = k.campaign_id AND c.report_date = k.report_date
+        WHERE c.report_date BETWEEN date_sub(current_date, 30) AND current_date
+      ) base
+        ON et.entity_id = base.campaign_id
+      WHERE
+        et.retailer = 'walmart' AND
+        et.entity_type = 'campaign'
+      GROUP BY
+        et.client_id,
+        et.dimension1, et.dimension2, et.dimension3, et.dimension4, et.dimension5,
+        et.dimension6, et.dimension7, et.dimension8, et.dimension9, et.dimension10,
+        et.dimension11, et.dimension12, et.dimension13, et.dimension14, et.dimension15,
+        et.dimension16, et.dimension17, et.dimension18, et.dimension19, et.dimension20,
+        et.dimension21, et.dimension22, et.dimension23, et.dimension24, et.dimension25,
+        et.dimension26, et.dimension27, et.dimension28, et.dimension29, et.dimension30,
+        et.dimension31, et.dimension32, et.dimension33, et.dimension34, et.dimension35,
+        et.dimension36, et.dimension37, et.dimension38, et.dimension39, et.dimension40,
+        et.dimension41, et.dimension42, et.dimension43, et.dimension44, et.dimension45,
+        et.dimension46, et.dimension47, et.dimension48, et.dimension49, et.dimension50,
+        et.dimension51, et.dimension52, et.dimension53, et.dimension54, et.dimension55,
+        et.dimension56, et.dimension57, et.dimension58, et.dimension59, et.dimension60,
+        et.dimension61, et.dimension62, et.dimension63, et.dimension64, et.dimension65,
+        et.dimension66, et.dimension67, et.dimension68, et.dimension69, et.dimension70,
+        et.dimension71, et.dimension72, et.dimension73, et.dimension74, et.dimension75,
+        et.dimension76, et.dimension77, et.dimension78, et.dimension79, et.dimension80,
+        et.dimension81, et.dimension82, et.dimension83, et.dimension84, et.dimension85,
+        et.dimension86, et.dimension87, et.dimension88, et.dimension89, et.dimension90,
+        et.dimension91, et.dimension92, et.dimension93, et.dimension94, et.dimension95,
+        et.dimension96, et.dimension97, et.dimension98, et.dimension99, et.dimension100;
+
+  - id: 2
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.walmart_cubes.historical_goalsPage_internal_view AS
+      SELECT
+      f.client_id,
+      f.dimension1, f.dimension2, f.dimension3, f.dimension4, f.dimension5,
+      f.dimension6, f.dimension7, f.dimension8, f.dimension9, f.dimension10,
+      f.dimension11, f.dimension12, f.dimension13, f.dimension14, f.dimension15,
+      f.dimension16, f.dimension17, f.dimension18, f.dimension19, f.dimension20,
+      f.dimension21, f.dimension22, f.dimension23, f.dimension24, f.dimension25,
+      f.dimension26, f.dimension27, f.dimension28, f.dimension29, f.dimension30,
+      f.dimension31, f.dimension32, f.dimension33, f.dimension34, f.dimension35,
+      f.dimension36, f.dimension37, f.dimension38, f.dimension39, f.dimension40,
+      f.dimension41, f.dimension42, f.dimension43, f.dimension44, f.dimension45,
+      f.dimension46, f.dimension47, f.dimension48, f.dimension49, f.dimension50,
+      f.dimension51, f.dimension52, f.dimension53, f.dimension54, f.dimension55,
+      f.dimension56, f.dimension57, f.dimension58, f.dimension59, f.dimension60,
+      f.dimension61, f.dimension62, f.dimension63, f.dimension64, f.dimension65,
+      f.dimension66, f.dimension67, f.dimension68, f.dimension69, f.dimension70,
+      f.dimension71, f.dimension72, f.dimension73, f.dimension74, f.dimension75,
+      f.dimension76, f.dimension77, f.dimension78, f.dimension79, f.dimension80,
+      f.dimension81, f.dimension82, f.dimension83, f.dimension84, f.dimension85,
+      f.dimension86, f.dimension87, f.dimension88, f.dimension89, f.dimension90,
+      f.dimension91, f.dimension92, f.dimension93, f.dimension94, f.dimension95,
+      f.dimension96, f.dimension97, f.dimension98, f.dimension99, f.dimension100,
+      SUM(COALESCE(w.total_attributed_sales, 0)) AS total_attributed_sales,
+      SUM(COALESCE(w.instore_attributed_sales, 0)) AS instore_attributed_sales,
+      SUM(w.ad_spend) AS ad_spend,
+      SUM(CASE WHEN w.incremental_fraction IS NULL THEN 0 ELSE w.ad_spend END) AS ad_spend_with_inc_fraction,
+      SUM(CASE WHEN w.incremental_fraction IS NULL THEN 0 ELSE COALESCE(w.total_attributed_sales, 0) + COALESCE(w.instore_attributed_sales, 0) END) AS attributed_sales_with_inc_fraction,
+      SUM(CASE WHEN w.incremental_fraction IS NULL THEN 0 ELSE w.incremental_fraction * (COALESCE(w.total_attributed_sales, 0) + COALESCE(w.instore_attributed_sales, 0)) END) AS inc_fraction_weighted_sales,
+      SUM(CASE WHEN w.incremental_fraction IS NULL THEN 0 ELSE w.incremental_fraction * w.ad_spend END) AS inc_fraction_weighted_spend
+      FROM client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench w
+      JOIN client_catalog.walmart_cubes.campaigns_filter_table f
+      ON f.client_id = w.client_id AND f.campaign_id = w.campaign_id
+      WHERE w.sub_type = '-'
+      AND w.report_date BETWEEN DATE_SUB(CURRENT_DATE, 30) AND CURRENT_DATE
+      GROUP BY f.client_id,
+      f.dimension1, f.dimension2, f.dimension3, f.dimension4, f.dimension5,
+      f.dimension6, f.dimension7, f.dimension8, f.dimension9, f.dimension10,
+      f.dimension11, f.dimension12, f.dimension13, f.dimension14, f.dimension15,
+      f.dimension16, f.dimension17, f.dimension18, f.dimension19, f.dimension20,
+      f.dimension21, f.dimension22, f.dimension23, f.dimension24, f.dimension25,
+      f.dimension26, f.dimension27, f.dimension28, f.dimension29, f.dimension30,
+      f.dimension31, f.dimension32, f.dimension33, f.dimension34, f.dimension35,
+      f.dimension36, f.dimension37, f.dimension38, f.dimension39, f.dimension40,
+      f.dimension41, f.dimension42, f.dimension43, f.dimension44, f.dimension45,
+      f.dimension46, f.dimension47, f.dimension48, f.dimension49, f.dimension50,
+      f.dimension51, f.dimension52, f.dimension53, f.dimension54, f.dimension55,
+      f.dimension56, f.dimension57, f.dimension58, f.dimension59, f.dimension60,
+      f.dimension61, f.dimension62, f.dimension63, f.dimension64, f.dimension65,
+      f.dimension66, f.dimension67, f.dimension68, f.dimension69, f.dimension70,
+      f.dimension71, f.dimension72, f.dimension73, f.dimension74, f.dimension75,
+      f.dimension76, f.dimension77, f.dimension78, f.dimension79, f.dimension80,
+      f.dimension81, f.dimension82, f.dimension83, f.dimension84, f.dimension85,
+      f.dimension86, f.dimension87, f.dimension88, f.dimension89, f.dimension90,
+      f.dimension91, f.dimension92, f.dimension93, f.dimension94, f.dimension95,
+      f.dimension96, f.dimension97, f.dimension98, f.dimension99, f.dimension100;
+
+  - id: 3
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.walmart_cubes.historical_constraintsPage_retailer_view AS
+      SELECT
+          base.client_id,
+          base.advertiser_name,
+          SUM(base.sp_campaign) AS sp_campaign,
+          SUM(base.sb_campaign) AS sb_campaign,
+          SUM(base.sv_campaign) AS sv_campaign,
+          SUM(base.generic_keywords) AS generic_keywords,
+          SUM(base.client_branded_keyword) AS client_branded_keyword,
+          SUM(base.competitor_branded_keyword) AS competitor_branded_keyword,
+          SUM(base.auto) AS auto
+          FROM (
+          SELECT
+          c.client_id,
+          c.advertiser_name,
+          c.ad_spend,
+          c.campaign_type,
+          c.targeting_type,
+          c.report_date,
+          CASE WHEN c.targeting_type = 'auto' THEN c.ad_spend ELSE 0 END AS auto,
+          CASE WHEN k.keyword_type = 'GENERIC' AND c.targeting_type != 'auto' THEN c.ad_spend ELSE 0 END AS generic_keywords,
+          CASE WHEN k.keyword_type = 'CLIENT_BRANDED' AND c.targeting_type != 'auto' THEN c.ad_spend ELSE 0 END AS client_branded_keyword,
+          CASE WHEN k.keyword_type = 'COMPETITOR_BRANDED' AND c.targeting_type != 'auto' THEN c.ad_spend ELSE 0 END AS competitor_branded_keyword,
+          CASE WHEN c.campaign_type = 'SP' THEN c.ad_spend ELSE 0 END AS sp_campaign,
+          CASE WHEN c.campaign_type = 'SB' THEN c.ad_spend ELSE 0 END AS sb_campaign,
+          CASE WHEN c.campaign_type = 'SV' THEN c.ad_spend ELSE 0 END AS sv_campaign
+          FROM client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench c
+          LEFT JOIN client_catalog.walmart_cubes.walmart_campaigns_keyword_workbench k
+          ON c.campaign_id = k.campaign_id
+          AND c.report_date = k.report_date
+          WHERE
+          c.report_date BETWEEN date_sub(current_date, 30) AND current_date
+          ) base
+          GROUP BY
+          base.client_id,
+          base.advertiser_name
+          ORDER BY
+          base.advertiser_name;
+
+  - id: 4
+    viewStatement: |
+      CREATE OR REPLACE VIEW client_catalog.walmart_cubes.historical_goalsPage_retailer_view AS
+      WITH workbench_metrics AS (
+      SELECT
+      client_id,
+      advertiser_name AS level1,
+      CASE
+      WHEN SUM(ad_spend) = 0 THEN NULL
+      ELSE (
+      COALESCE(SUM(total_attributed_sales), 0) +
+      COALESCE(SUM(instore_attributed_sales), 0)
+      ) / SUM(ad_spend)
+      END AS total_roas,
+      ROUND(
+      ROUND(
+      CASE
+      WHEN SUM(CASE WHEN incremental_fraction IS NULL THEN 0 ELSE ad_spend END) = 0 THEN NULL
+      ELSE SUM(
+      CASE
+      WHEN incremental_fraction IS NULL THEN 0
+      ELSE COALESCE(total_attributed_sales, 0) +
+      COALESCE(instore_attributed_sales, 0)
+      END
+      ) / SUM(CASE WHEN incremental_fraction IS NULL THEN 0 ELSE ad_spend END)
+      END,
+      2
+      ) * (
+      CASE
+      WHEN SUM(
+      CASE
+      WHEN incremental_fraction IS NOT NULL THEN
+      COALESCE(total_attributed_sales, 0) +
+      COALESCE(instore_attributed_sales, 0)
+      ELSE 0
+      END
+      ) > 0 THEN SUM(
+      incremental_fraction * (
+      COALESCE(total_attributed_sales, 0) +
+      COALESCE(instore_attributed_sales, 0)
+      )
+      ) / SUM(
+      CASE
+      WHEN incremental_fraction IS NULL THEN 0
+      ELSE COALESCE(total_attributed_sales, 0) +
+      COALESCE(instore_attributed_sales, 0)
+      END
+      )
+      WHEN SUM(CASE WHEN incremental_fraction IS NOT NULL THEN ad_spend ELSE 0 END) > 0 THEN
+      SUM(incremental_fraction * ad_spend) /
+      SUM(CASE WHEN incremental_fraction IS NULL THEN 0 ELSE ad_spend END)
+      ELSE NULL
+      END
+      ),
+      2
+      ) AS total_iroas
+      FROM (
+      SELECT DISTINCT
+      client_id,
+      advertiser_name,
+      ad_spend,
+      total_attributed_sales,
+      instore_attributed_sales,
+      incremental_fraction
+      FROM client_catalog.walmart_cubes.walmart_campaigns_campaigns_workbench
+      WHERE report_date BETWEEN date_sub(current_date, 30) AND current_date
+      AND sub_type = '-'
+      ) base_data
+      GROUP BY client_id, advertiser_name
+      ),
+      sov_fact AS (
+      WITH joined_data AS (
+      SELECT DISTINCT
+      f.client_id,
+      f.advertiser_name AS level1,
+      k.keyword_text,
+      k.report_date,
+      k.ALL_PAGE_1_COUNT,
+      k.TOTAL_ALL_PAGE_1_COUNT
+      FROM client_catalog.walmart_cubes.walmart_keywords_fact_table_strategy_builder k
+      JOIN client_catalog.walmart_cubes.campaigns_filter_table f
+      ON k.campaign_id = f.campaign_id
+      WHERE k.report_date BETWEEN date_sub(current_date, 30) AND current_date
+      )
+      SELECT
+      client_id,
+      level1,
+      ROUND(SUM(ALL_PAGE_1_COUNT) * 100.0 / NULLIF(SUM(TOTAL_ALL_PAGE_1_COUNT), 0), 2) AS sov
+      FROM (
+      SELECT DISTINCT client_id, level1, keyword_text, report_date, ALL_PAGE_1_COUNT, TOTAL_ALL_PAGE_1_COUNT
+      FROM joined_data
+      ) deduped
+      GROUP BY client_id, level1
+      )
+      SELECT
+      w.client_id,
+      w.level1 AS advertiser_name,
+      w.total_iroas,
+      w.total_roas,
+      s.sov
+      FROM workbench_metrics w
+      LEFT JOIN sov_fact s
+      ON w.client_id = s.client_id AND w.level1 = s.level1
+      ORDER BY w.client_id, w.level1;

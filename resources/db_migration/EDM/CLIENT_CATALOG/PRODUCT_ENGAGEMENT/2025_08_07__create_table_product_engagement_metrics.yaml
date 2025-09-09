@@ -1,0 +1,59 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm.product_engagement_metrics
+    tableMetaData:
+      team: "EDM"
+    columns:
+      - name: retailer_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Retailer website unique identifier used with in CommerceIQ"
+      - name: client_id
+        type: decimal(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for a customer account"
+      - name: report_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Date of the data as provided by data source"
+      - name: product_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Retailer specific unique product identifier"
+      - name: user_agent_type
+        type: STRING
+        comment: "Type of user agent (e.g., web/app)"      
+      - name: marketing_channel
+        type: STRING
+        comment: "Marketing channel through which the user arrived"
+      - name: created_time
+        type: TIMESTAMP
+        comment: "Record creation timestamp"
+      - name: modified_time
+        type: TIMESTAMP
+        comment: "Record last modified timestamp"
+      - name: pdp_visits_count
+        type: decimal(38,0)
+        comment: "Number of product detail page visits"
+      - name: add_to_cart_count
+        type: decimal(38,0)
+        comment: "Number of times product was added to cart"
+      - name: pdp_checkout_visits_count
+        type: decimal(38,0)
+        comment: "Number of checkout visits from product detail page"
+      - name: orders_count
+        type: decimal(38,0)
+        comment: "Number of orders placed"
+      - name: ordered_value
+        type: DECIMAL(32,4)
+        comment: "Total value of ordered units"
+      - name: ordered_units
+        type: decimal(38,0)
+        comment: "Number of units ordered"
+      - name: pdp_exits_count
+        type: decimal(38,0)
+        comment: "Number of exits from product detail page"
+
+
+

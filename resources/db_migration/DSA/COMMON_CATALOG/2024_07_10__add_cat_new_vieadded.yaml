@@ -1,0 +1,65 @@
+
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view common_catalog.efundamentals.products_pdb_client_view AS
+      WITH pdb_client_products AS (
+      SELECT
+        c.id AS client_id,
+        p.id AS id,
+        p.retailer_id,
+        p.retailer,
+        p.retailer_iso_code,
+        p.gtin,
+        p.product_name,
+        p.product_image,
+        p.product_id,
+        p.group_id,
+        p.weight,
+        p.weight_value,
+        p.weight_unit,
+        p.department_id,
+        p.department,
+        p.sub_department_id,
+        p.sub_department,
+        p.category_id,
+        p.category,
+        p.sub_category_id,
+        p.sub_category,
+        p.categorisation,
+        p.manufacturer_id,
+        p.manufacturer,
+        p.brand_id,
+        p.brand,
+        p.sub_brand_id,
+        p.sub_brand,
+        p.zrep,
+        p.imap,
+        p.distributor,
+        p.pack_size,
+        p.value_type,
+        p.last_change,
+        p.username,
+        p.listed_status
+      FROM 
+        common_catalog.efundamentals.products_pdb p 
+      JOIN 
+        common_catalog.efundamentals.client c
+      ON
+       array_contains(c.config.retailers, p.retailer)
+        AND array_contains(c.config.taxonomy.filters.department, p.department)
+        AND array_contains(c.config.taxonomy.filters.category, p.category)
+        AND NOT array_contains(c.config.taxonomy.limits.department, p.department)
+        AND NOT array_contains(c.config.taxonomy.limits.subDepartment, p.sub_department)
+        AND NOT array_contains(c.config.taxonomy.limits.category, p.category)
+        AND NOT array_contains(c.config.taxonomy.limits.subCategory, p.sub_category)
+        AND NOT array_contains(c.config.taxonomy.limits.brand, p.brand)
+        AND NOT array_contains(c.config.taxonomy.limits.subBrand, p.sub_brand)
+        AND c.config.useGraph = false
+      )
+      SELECT f.* FROM pdb_client_products f
+      INNER JOIN 
+        common_catalog.product_catalogue.pdb_client_list cl
+      ON 
+        f.client_id = cl.client_id;

@@ -1,0 +1,348 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_adv.ad_groups_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: AD_GROUP_ID
+        type: string
+        comment: "null"
+      - name: CAMPAIGN_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: AD_GROUP_NAME
+        type: string
+        comment: "null"
+      - name: ENABLED
+        type: boolean
+        comment: "null"
+      - name: AD_GROUP_STATUS
+        type: string
+        comment: "null"
+      - name: DEFAULT_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: IMPRESSIONS
+        type: decimal(38,0)
+        comment: "null"
+      - name: CLICKS
+        type: decimal(38,0)
+        comment: "null"
+      - name: SPEND
+        type: decimal(38,4)
+        comment: "null"
+      - name: CTR
+        type: decimal(38,4)
+        comment: "null"
+      - name: CPC
+        type: decimal(38,4)
+        comment: "null"
+      - name: ATTRIBUTED_QUANTITIES
+        type: decimal(38,4)
+        comment: "null"
+      - name: ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: ROAS
+        type: decimal(38,4)
+        comment: "null"
+      - name: DEFAULT_KEYWORD_COUNT
+        type: decimal(38,0)
+        comment: "null"
+      - name: SUGGESTED_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: BID_STRENGTH
+        type: string
+        comment: "null"
+      - name: MIN_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: IS_CONFIDENT_BID
+        type: boolean
+        comment: "null"
+      - name: BID_REC_TYPE
+        type: string
+        comment: "null"
+      - name: UNCOMPETITIVE_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: REPORT_DATE
+        type: date
+        comment: "null"
+      - name: ACCOUNT_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        partitionColumn: true
+        comment: "null"
+      - name: CREATION_TIME
+        type: timestamp
+        comment: "null"
+      - name: VERSION_ID
+        type: string
+        comment: "null"
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_ROAS
+        type: decimal(38,4)
+        comment: "null"
+      - name: NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+  - id: 2
+    tableName: client_catalog.instacart_adv.products_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: AD_GROUP_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CAMPAIGN_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: PRODUCT_ID
+        type: string
+        comment: "null"
+      - name: ENABLED
+        type: boolean
+        comment: "null"
+      - name: PRODUCT_NAME
+        type: string
+        comment: "null"
+      - name: PRODUCT_SIZE
+        type: string
+        comment: "null"
+      - name: PRODUCT_IMAGE_URL
+        type: string
+        comment: "null"
+      - name: UPC
+        type: string
+        comment: "null"
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: string
+        comment: "null"
+      - name: IMPRESSIONS
+        type: decimal(38,0)
+        comment: "null"
+      - name: CLICKS
+        type: decimal(38,0)
+        comment: "null"
+      - name: SPEND
+        type: decimal(38,4)
+        comment: "null"
+      - name: CTR
+        type: decimal(38,4)
+        comment: "null"
+      - name: CPC
+        type: decimal(38,4)
+        comment: "null"
+      - name: ATTRIBUTED_QUANTITIES
+        type: decimal(38,4)
+        comment: "null"
+      - name: ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: ROAS
+        type: decimal(38,4)
+        comment: "null"
+      - name: REPORT_DATE
+        type: date
+        comment: "null"
+      - name: ACCOUNT_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        partitionColumn: true
+        comment: "null"
+      - name: CREATION_TIME
+        type: timestamp
+        comment: "null"
+      - name: VERSION_ID
+        type: string
+        comment: "null"
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_ROAS
+        type: decimal(38,4)
+        comment: "null"
+      - name: NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+  - id: 3
+    tableName: client_catalog.instacart_adv.keywords_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: KEYWORD_ID
+        type: string
+        comment: "null"
+      - name: AD_GROUP_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CAMPAIGN_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: KEYWORD
+        type: string
+        comment: "null"
+      - name: CPC_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: MATCHING_TYPE
+        type: string
+        comment: "null"
+      - name: AD_GROUP_KEYWORD_STATUS
+        type: string
+        comment: "null"
+      - name: IMPRESSIONS
+        type: decimal(38,0)
+        comment: "null"
+      - name: CLICKS
+        type: decimal(38,0)
+        comment: "null"
+      - name: SPEND
+        type: decimal(38,4)
+        comment: "null"
+      - name: CTR
+        type: decimal(38,4)
+        comment: "null"
+      - name: CPC
+        type: decimal(38,4)
+        comment: "null"
+      - name: ATTRIBUTED_QUANTITIES
+        type: decimal(38,4)
+        comment: "null"
+      - name: ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: ROAS
+        type: decimal(38,4)
+        comment: "null"
+      - name: SUGGESTED_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: BID_STRENGTH
+        type: string
+        comment: "null"
+      - name: MIN_BID
+        type: decimal(38,4)
+        comment: "null"
+      - name: REPORT_DATE
+        type: date
+        comment: "null"
+      - name: ACCOUNT_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        partitionColumn: true
+        comment: "null"
+      - name: CREATION_TIME
+        type: timestamp
+        comment: "null"
+      - name: VERSION_ID
+        type: string
+        comment: "null"
+      - name: BID_TYPE
+        type: string
+        comment: "null"
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_ROAS
+        type: decimal(38,4)
+        comment: "null"
+      - name: NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: decimal(38,4)
+        comment: "null"
+  - id: 4
+    tableName: client_catalog.instacart_adv.campaigns_budget_insights
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CAMPAIGN_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CAMPAIGN_DATE
+        type: string
+        comment: "null"
+      - name: MISSED_AUCTION_PARTICIPATION_RATE
+        type: string
+        comment: "null"
+      - name: ESTIMATED_MISSED_IMPRESSIONS
+        type: string
+        comment: "null"
+      - name: ESTIMATED_MISSED_SALES
+        type: string
+        comment: "null"
+      - name: REPORT_DATE
+        type: date
+        comment: "null"
+      - name: ACCOUNT_ID
+        type: string
+        partitionColumn: true
+        comment: "null"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        partitionColumn: true
+        comment: "null"
+      - name: CREATION_TIME
+        type: timestamp
+        comment: "null"
+      - name: START_DATE_FILTER
+        type: date
+        comment: "null"
+      - name: END_DATE_FILTER
+        type: date
+        comment: "null"

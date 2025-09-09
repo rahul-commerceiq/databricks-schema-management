@@ -1,0 +1,9 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.dspProductsLineItemReport_v3
+    alterationType: add_column
+    column:
+      name: new_subscribe_and_save_brand_halo
+      type:  DECIMAL(38, 0)
+      comment: "New to Brand Purchases Brand Halo"

@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 2
+    tableName: common_catalog.sku_tagging.ms_sku_inference_master
+    alterationType: add_column
+    column:
+      name: CLIENT_NAME
+      type: STRING      

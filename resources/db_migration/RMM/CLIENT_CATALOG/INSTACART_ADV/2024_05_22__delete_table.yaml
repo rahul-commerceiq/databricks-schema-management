@@ -1,0 +1,23 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.INSTACART_ADV.LINEAR_PRODUCTS_BACKUP
+    forceDrop: true
+  - id: 2
+    tableName: client_catalog.INSTACART_ADV.PRODUCTS_BACKUP
+    forceDrop: true
+  - id: 3
+    tableName: client_catalog.INSTACART_ADV.CAMPAIGNS_BACKUP
+    forceDrop: true
+  - id: 4
+    tableName: client_catalog.INSTACART_ADV.AD_GROUPS_BACKUP
+    forceDrop: true
+  - id: 5
+    tableName: client_catalog.INSTACART_ADV.LINEAR_AD_GROUPS_BACKUP
+    forceDrop: true
+  - id: 6
+    tableName: client_catalog.INSTACART_ADV.LINEAR_CAMPAIGNS_BACKUP
+    forceDrop: true
+  - id: 7
+    tableName: client_catalog.BRANDS_CUBES.REMCC_ALL_BASE_TABLE
+    forceDrop: true

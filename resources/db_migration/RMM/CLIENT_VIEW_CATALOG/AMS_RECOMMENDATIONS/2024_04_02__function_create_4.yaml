@@ -1,0 +1,18 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.AMS_RECOMMENDATIONS.CAMPAIGN_BUDGET_CHANGE_MESSAGE(daily_budget FLOAT, new_daily_budget FLOAT)
+      RETURNS string
+      LANGUAGE PYTHON
+      AS $$
+      
+      if daily_budget is None or new_daily_budget is None:
+        return None
+      if new_daily_budget > daily_budget:
+        return "Increase daily budget to $" + str(new_daily_budget)
+      elif new_daily_budget < daily_budget:
+        return "Decrease daily budget to $" + str(new_daily_budget)
+      else:
+        return "No change required"
+      $$

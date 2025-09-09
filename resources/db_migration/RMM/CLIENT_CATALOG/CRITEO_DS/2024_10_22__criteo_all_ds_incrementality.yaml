@@ -1,0 +1,2606 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 2
+    tableName: client_catalog.target_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 3
+    tableName: client_catalog.meijer_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 4
+    tableName: client_catalog.meijer_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 5
+    tableName: client_catalog.costco_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 6
+    tableName: client_catalog.costco_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 7
+    tableName: client_catalog.shipt_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 8
+    tableName: client_catalog.shipt_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 9
+    tableName: client_catalog.walmart_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 10
+    tableName: client_catalog.walmart_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 11
+    tableName: client_catalog.cvs_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 12
+    tableName: client_catalog.cvs_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 13
+    tableName: client_catalog.asda_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 14
+    tableName: client_catalog.asda_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 15
+    tableName: client_catalog.walgreen_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 16
+    tableName: client_catalog.walgreen_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 17
+    tableName: client_catalog.ulta_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 18
+    tableName: client_catalog.ulta_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 19
+    tableName: client_catalog.fresh_direct_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 20
+    tableName: client_catalog.fresh_direct_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 21
+    tableName: client_catalog.ubereats_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 22
+    tableName: client_catalog.ubereats_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 23
+    tableName: client_catalog.albertsons_criteo_ds.search_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: SEARCH
+        type: STRING
+        comment: 'Search'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: TOTAL_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Positions'
+      - name: TOTAL_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Total Sponsored Weight'
+      - name: CLIENT_SPONSORED_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Positions'
+      - name: CLIENT_SPONSORED_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Sponsored Weight'
+      - name: CLIENT_ORGANIC_POSITIONS
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Positions'
+      - name: CLIENT_ORGANIC_WEIGHT
+        type: DECIMAL(18, 0)
+        comment: 'Client Organic Weight'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: CAMPAIGN_NAME_TOP_1
+        type: STRING
+        comment: 'Campaign Name Top 1'
+      - name: CAMPAIGN_NAME_TOP_2
+        type: STRING
+        comment: 'Campaign Name Top 2'
+      - name: CAMPAIGN_NAME_TOP_3
+        type: STRING
+        comment: 'Campaign Name Top 3'
+      - name: CAMPAIGN_ID_TOP_1
+        type: STRING
+        comment: 'Campaign Id Top 1'
+      - name: CAMPAIGN_ID_TOP_2
+        type: STRING
+        comment: 'Campaign Id Top 2'
+      - name: CAMPAIGN_ID_TOP_3
+        type: STRING
+        comment: 'Campaign Id Top 3'
+      - name: PORTFOLIO_NAME_TOP_1
+        type: STRING
+        comment: 'Portfolio Name Top 1'
+      - name: PORTFOLIO_NAME_TOP_2
+        type: STRING
+        comment: 'Portfolio Name Top 2'
+      - name: PORTFOLIO_NAME_TOP_3
+        type: STRING
+        comment: 'Portfolio Name Top 3'
+      - name: PORTFOLIO_ID_TOP_1
+        type: STRING
+        comment: 'Portfolio Id Top 1'
+      - name: PORTFOLIO_ID_TOP_2
+        type: STRING
+        comment: 'Portfolio Id Top 2'
+      - name: PORTFOLIO_ID_TOP_3
+        type: STRING
+        comment: 'Portfolio Id Top 3'
+      - name: PROFILE_NAME_TOP_1
+        type: STRING
+        comment: 'Profile Name Top 1'
+      - name: PROFILE_NAME_TOP_2
+        type: STRING
+        comment: 'Profile Name Top 2'
+      - name: PROFILE_NAME_TOP_3
+        type: STRING
+        comment: 'Profile Name Top 3'
+      - name: PROFILE_ID_TOP_1
+        type: STRING
+        comment: 'Profile Id Top 1'
+      - name: PROFILE_ID_TOP_2
+        type: STRING
+        comment: 'Profile Id Top 2'
+      - name: PROFILE_ID_TOP_3
+        type: STRING
+        comment: 'Profile Id Top 3'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'
+  - id: 24
+    tableName: client_catalog.albertsons_criteo_ds.campaign_incrementality_report
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(18, 0) NOT NULL
+        comment: 'Client Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: CREATION_DATE
+        type: TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+        comment: 'Creation Date'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: PORTFOLIO_ID
+        type: DECIMAL(18, 0)
+        comment: 'Portfolio Id'
+      - name: PORTFOLIO_NAME
+        type: STRING
+        comment: 'Portfolio Name'
+      - name: PROFILE_ID
+        type: DECIMAL(18, 0)
+        comment: 'Profile Id'
+      - name: PROFILE_NAME
+        type: STRING
+        comment: 'Profile Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGETING_TYPE
+        type: STRING
+        comment: 'Targeting Type'
+      - name: REPORT_TYPE
+        type: STRING
+        comment: 'Report Type'
+      - name: REPORT_CALCULATION_TYPE
+        type: STRING
+        comment: 'Report Calculation Type'
+      - name: CLICKS
+        type: DECIMAL(18, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(18, 0)
+        comment: 'Impressions'
+      - name: COST
+        type: DECIMAL(18, 2)
+        comment: 'Cost'
+      - name: ATTRIBUTEDSALES14D
+        type: DECIMAL(18, 2)
+        comment: 'Attributedsales14D'
+      - name: ROAS
+        type: DECIMAL(18, 2)
+        comment: 'Roas'
+      - name: INCREMENTAL_FRACTION
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Fraction'
+      - name: INCREMENTAL_FRACTION_BAND
+        type: STRING
+        comment: 'Incremental Fraction Band'
+      - name: INCREMENTAL_SALES
+        type: DECIMAL(18, 2)
+        comment: 'Incremental Sales'
+      - name: IROAS
+        type: DECIMAL(18, 2)
+        comment: 'Iroas'
+      - name: COVERAGE
+        type: DECIMAL(18, 2)
+        comment: 'Coverage'
+      - name: COVERAGE_TYPE
+        type: STRING
+        comment: 'Coverage Type'
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: 'Additional Info'

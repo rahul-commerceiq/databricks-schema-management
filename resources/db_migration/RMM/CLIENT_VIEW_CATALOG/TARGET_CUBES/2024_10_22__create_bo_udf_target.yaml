@@ -1,0 +1,615 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+        CREATE
+        OR REPLACE FUNCTION client_view_catalog.TARGET_CUBES.BUDGET_PLANNER_DASHBOARD_UDF(c_id DECIMAL(38, 0)) RETURNS TABLE (
+        CLIENT_ID INT,
+        FEED_DATE DATE,
+        BRAND_ID INT,
+        BRAND_NAME VARCHAR,
+        PLANNED_BUDGET DECIMAL(38, 10),
+        ACTUAL_SPEND DECIMAL(38, 10),
+        MONTH VARCHAR,
+        MONTH_NUMBER INT,
+        YEAR INT,
+        WEEK_NUMBER INT,
+        WEEK VARCHAR,
+        MAX_REPORT_DATE DATE,
+        PLANNED_BUDGET_TILL_DATE DECIMAL(38, 10)
+        ) RETURN (
+        SELECT
+        *
+        FROM
+        (
+        SELECT
+        T1.CLIENT_ID,
+        FEED_DATE,
+        T1.BRAND_ID,
+        D.BRAND_NAME,
+        PLANNED_BUDGET,
+        CASE
+        WHEN FEED_DATE > MAX_REPORT_DATE THEN NULL
+        ELSE ACTUAL_SPEND
+        END AS ACTUAL_SPEND,
+        MONTH,
+        MONTH_NUMBER,
+        YEAR,
+        WEEK_NUMBER,
+        WEEK,
+        MAX_REPORT_DATE,
+        PLANNED_BUDGET_TILL_DATE
+        FROM
+        (
+        SELECT
+        DISTINCT COALESCE(A.CLIENT_ID, B.CLIENT_ID) AS CLIENT_ID,
+        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) AS FEED_DATE,
+        COALESCE(A.ENTITY_ID, B.BRAND_ID) :: INT AS BRAND_ID,
+        A.DAILY_BUDGET AS PLANNED_BUDGET,
+        B.ACTUAL_SPEND,
+        TO_CHAR(
+        DATEADD(
+        DAY,
+        -(
+        DAYOFMONTH(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) - 1
+        ),
+        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+        ) :: DATE,
+        'MM/DD/YYYY'
+        ) AS MONTH,
+        MONTH(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) AS MONTH_NUMBER,
+        YEAR(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) AS YEAR,
+        NULL AS PCOGS,
+        WEEKOFYEAR(
+        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+        ) AS WEEK_NUMBER,
+        date_format(
+        MIN(
+        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+        ) OVER (
+        PARTITION BY WEEKOFYEAR(
+        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+        ),
+        YEAR(
+        TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+        )
+        ),
+        'MM/dd/yyyy'
+        ) :: string AS WEEK,
+        C.MAX_REPORT_DATE,
+        CASE
+        WHEN TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) > C.MAX_REPORT_DATE THEN NULL
+        ELSE A.DAILY_BUDGET
+        END AS PLANNED_BUDGET_TILL_DATE
+        FROM
+        (
+        SELECT
+        CLIENT_ID,
+        ENTITY_ID,
+        ENTITY_NAME,
+        FEED_DATE,
+        SUM(PLANNED_BUDGET) AS DAILY_BUDGET
+        FROM
+        TARGET_DS.BUDGET_PLAN
+        WHERE
+        ENTITY_TYPE = 'PROFILE'
+        and client_id = c_id
+        GROUP BY
+        CLIENT_ID,
+        ENTITY_ID,
+        ENTITY_NAME,
+        FEED_DATE
+        UNION
+        ALL
+        SELECT
+        CLIENT_ID,
+        ENTITY_ID,
+        ENTITY_NAME,
+        FEED_DATE,
+        SUM(PLANNED_BUDGET) AS DAILY_BUDGET
+        FROM
+        TARGET_DS.BUDGET_PLAN_ARCHIVE
+        WHERE
+        TO_DATE(CREATION_TIME) LIKE '%-12-31'
+        AND YEAR(CREATION_TIME) != YEAR(CURRENT_DATE())
+        AND ENTITY_TYPE = 'PROFILE'
+        and client_id = c_id
+        GROUP BY
+        CLIENT_ID,
+        ENTITY_ID,
+        ENTITY_NAME,
+        FEED_DATE
+        ) A FULL
+        OUTER JOIN (
+        SELECT
+        *
+        FROM
+        TARGET_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+        WHERE
+        BRAND_ID IN (
+        SELECT
+        DISTINCT ENTITY_ID
+        FROM
+        TARGET_DS.BUDGET_PLAN
+        WHERE
+        ENTITY_TYPE = 'PROFILE'
+        and client_id = c_id
+        UNION
+        SELECT
+        DISTINCT ENTITY_ID
+        FROM
+        TARGET_DS.BUDGET_PLAN_ARCHIVE
+        WHERE
+        TO_DATE(CREATION_TIME) LIKE '%-12-31'
+        AND YEAR(CREATION_TIME) != YEAR(CURRENT_DATE())
+        AND ENTITY_TYPE = 'PROFILE'
+        and client_id = c_id
+        )
+        and client_id = c_id
+        ) B ON A.ENTITY_ID = B.BRAND_ID
+        AND TO_DATE(A.FEED_DATE) = TO_DATE(B.REPORT_DATE)
+        AND A.CLIENT_ID = B.CLIENT_ID
+        CROSS JOIN (
+        SELECT
+        DISTINCT CLIENT_ID,
+        MAX_REPORT_DATE
+        FROM
+        TARGET_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+        where
+        client_id = c_id
+        ) C
+        ORDER BY
+        CLIENT_ID,
+        FEED_DATE
+        ) T1
+        LEFT JOIN (
+        SELECT
+        DISTINCT BRAND_ID,
+        BRAND_NAME
+        FROM
+        TARGET_CUBES.BRANDS_CATALOG
+        where
+        client_id = c_id
+        ) D ON T1.BRAND_ID = D.BRAND_ID
+        UNION
+        ALL
+        SELECT
+        CLIENT_ID :: INT AS CLIENT_ID,
+        TO_DATE(REPORT_DATE) AS FEED_DATE,
+        NULL AS BRAND_ID,
+        'Uncategorized' AS BRAND_NAME,
+        NULL AS PLANNED_BUDGET,
+        ACTUAL_SPEND,
+        TO_CHAR(
+        DATEADD(
+        DAY,
+        -(DAYOFMONTH(TO_DATE(REPORT_DATE) :: DATE) - 1),
+        TO_DATE(REPORT_DATE)
+        ) :: DATE,
+        'MM/DD/YYYY'
+        ) AS MONTH,
+        MONTH(TO_DATE(REPORT_DATE)) AS MONTH_NUMBER,
+        YEAR(TO_DATE(REPORT_DATE)) AS YEAR,
+        WEEKOFYEAR(TO_DATE(REPORT_DATE)) AS WEEK_NUMBER,
+        date_format(
+        MIN(TO_DATE(REPORT_DATE)) OVER (
+        PARTITION BY WEEKOFYEAR(TO_DATE(REPORT_DATE)),
+        YEAR(TO_DATE(REPORT_DATE))
+        ),
+        'MM/dd/yyyy'
+        ) :: string AS WEEK,
+        MAX_REPORT_DATE,
+        NULL AS PLANNED_BUDGET_TILL_DATE
+        FROM
+        TARGET_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+        WHERE
+        BRAND_ID IS NULL
+        and client_id = c_id
+        )
+        ORDER BY
+        BRAND_ID,
+        FEED_DATE DESC
+        );
+
+  - id: 2
+    functionDefinition: >
+        CREATE
+        OR REPLACE FUNCTION client_view_catalog.TARGET_CUBES.BUDGET_PLANNER_SUMMARY_CONSOLIDATION_udf(c_id DECIMAL(38, 0)) RETURNS TABLE(
+            CLIENT_ID int,
+            ENTITY_ID String,
+            ENTITY_NAME String,
+            PLANNED_BUDGET_YEAR_TO_DATE decimal(38, 10),
+            ACTUAL_SPEND_YEAR_TO_DATE decimal(38, 10),
+            PLANNED_BUDGET_QUARTER_TO_DATE decimal(38, 10),
+            ACTUAL_SPEND_QUARTER_TO_DATE decimal(38, 10),
+            PLANNED_BUDGET_MONTH_TO_DATE decimal(38, 10),
+            ACTUAL_SPEND_MONTH_TO_DATE decimal(38, 10),
+            ACTUAL_SPEND decimal(38, 10),
+            PLANNED_BUDGET decimal(38, 10),
+            FEED_DATE Date,
+            RELATED_ENTITY_ID String,
+            ENTITY_TYPE String
+        ) RETURN (
+            WITH BUDGET_DASHBOARD AS (
+                SELECT
+                    *
+                FROM
+                    (
+                        SELECT
+                            *
+                        FROM
+                            (
+                                SELECT
+                                    T1.CLIENT_ID,
+                                    FEED_DATE,
+                                    T1.BRAND_ID,
+                                    D.BRAND_NAME,
+                                    PLANNED_BUDGET,
+                                    CASE
+                                        WHEN FEED_DATE > MAX_REPORT_DATE THEN NULL
+                                        ELSE ACTUAL_SPEND
+                                    END AS ACTUAL_SPEND,
+                                    MONTH,
+                                    MONTH_NUMBER,
+                                    YEAR,
+                                    WEEK_NUMBER,
+                                    WEEK,
+                                    MAX_REPORT_DATE,
+                                    PLANNED_BUDGET_TILL_DATE
+                                FROM
+                                    (
+                                        SELECT
+                                            DISTINCT COALESCE(A.CLIENT_ID, B.CLIENT_ID) AS CLIENT_ID,
+                                            TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) AS FEED_DATE,
+                                            COALESCE(A.ENTITY_ID, B.BRAND_ID) :: INT AS BRAND_ID,
+                                            A.DAILY_BUDGET AS PLANNED_BUDGET,
+                                            B.ACTUAL_SPEND,
+                                            TO_CHAR(
+                                                DATEADD(
+                                                    DAY,
+                                                    -(
+                                                        DAYOFMONTH(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) - 1
+                                                    ),
+                                                    TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))
+                                                ) :: DATE,
+                                                'MM/DD/YYYY'
+                                            ) AS MONTH,
+                                            MONTH(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) AS MONTH_NUMBER,
+                                            YEAR(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) AS YEAR,
+                                            NULL AS PCOGS,
+                                            WEEKOFYEAR(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) AS WEEK_NUMBER,
+                                            date_format(
+                                                MIN(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))) OVER (
+                                                    PARTITION BY WEEKOFYEAR(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE))),
+                                                    YEAR(TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)))
+                                                ),
+                                                'MM/dd/yyyy'
+                                            ) :: string AS WEEK,
+                                            C.MAX_REPORT_DATE,
+                                            CASE
+                                                WHEN TO_DATE(COALESCE(A.FEED_DATE, B.REPORT_DATE)) > C.MAX_REPORT_DATE THEN NULL
+                                                ELSE A.DAILY_BUDGET
+                                            END AS PLANNED_BUDGET_TILL_DATE
+                                        FROM
+                                            (
+                                                SELECT
+                                                    CLIENT_ID,
+                                                    ENTITY_ID,
+                                                    ENTITY_NAME,
+                                                    FEED_DATE,
+                                                    SUM(PLANNED_BUDGET) AS DAILY_BUDGET
+                                                FROM
+                                                    TARGET_DS.BUDGET_PLAN
+                                                WHERE
+                                                    ENTITY_TYPE = 'PROFILE'
+                                                    and client_id = c_id
+                                                GROUP BY
+                                                    CLIENT_ID,
+                                                    ENTITY_ID,
+                                                    ENTITY_NAME,
+                                                    FEED_DATE
+                                                UNION
+                                                ALL
+                                                SELECT
+                                                    CLIENT_ID,
+                                                    ENTITY_ID,
+                                                    ENTITY_NAME,
+                                                    FEED_DATE,
+                                                    SUM(PLANNED_BUDGET) AS DAILY_BUDGET
+                                                FROM
+                                                    TARGET_DS.BUDGET_PLAN_ARCHIVE
+                                                WHERE
+                                                    TO_DATE(CREATION_TIME) LIKE '%-12-31'
+                                                    AND YEAR(CREATION_TIME) != YEAR(CURRENT_DATE())
+                                                    AND ENTITY_TYPE = 'PROFILE'
+                                                    and client_id = c_id
+                                                GROUP BY
+                                                    CLIENT_ID,
+                                                    ENTITY_ID,
+                                                    ENTITY_NAME,
+                                                    FEED_DATE
+                                            ) A FULL
+                                            OUTER JOIN (
+                                                SELECT
+                                                    *
+                                                FROM
+                                                    TARGET_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+                                                WHERE
+                                                    BRAND_ID IN (
+                                                        SELECT
+                                                            DISTINCT ENTITY_ID
+                                                        FROM
+                                                            TARGET_DS.BUDGET_PLAN
+                                                        WHERE
+                                                            ENTITY_TYPE = 'PROFILE'
+                                                            and client_id = c_id
+                                                        UNION
+                                                        SELECT
+                                                            DISTINCT ENTITY_ID
+                                                        FROM
+                                                            TARGET_DS.BUDGET_PLAN_ARCHIVE
+                                                        WHERE
+                                                            TO_DATE(CREATION_TIME) LIKE '%-12-31'
+                                                            AND YEAR(CREATION_TIME) != YEAR(CURRENT_DATE())
+                                                            AND ENTITY_TYPE = 'PROFILE'
+                                                            and client_id = c_id
+                                                    )
+                                                    and client_id = c_id
+                                            ) B ON A.ENTITY_ID = B.BRAND_ID
+                                            AND TO_DATE(A.FEED_DATE) = TO_DATE(B.REPORT_DATE)
+                                            AND A.CLIENT_ID = B.CLIENT_ID
+                                            CROSS JOIN (
+                                                SELECT
+                                                    DISTINCT CLIENT_ID,
+                                                    MAX_REPORT_DATE
+                                                FROM
+                                                    TARGET_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+                                                where
+                                                    client_id = c_id
+                                            ) C
+                                        ORDER BY
+                                            CLIENT_ID,
+                                            FEED_DATE
+                                    ) T1
+                                    LEFT JOIN (
+                                        SELECT
+                                            DISTINCT BRAND_ID,
+                                            BRAND_NAME
+                                        FROM
+                                            TARGET_CUBES.BRANDS_CATALOG
+                                        where
+                                            client_id = c_id
+                                    ) D ON T1.BRAND_ID = D.BRAND_ID
+                                UNION
+                                ALL
+                                SELECT
+                                    CLIENT_ID :: INT AS CLIENT_ID,
+                                    TO_DATE(REPORT_DATE) AS FEED_DATE,
+                                    NULL AS BRAND_ID,
+                                    'Uncategorized' AS BRAND_NAME,
+                                    NULL AS PLANNED_BUDGET,
+                                    ACTUAL_SPEND,
+                                    TO_CHAR(
+                                        DATEADD(
+                                            DAY,
+                                            -(DAYOFMONTH(TO_DATE(REPORT_DATE) :: DATE) - 1),
+                                            TO_DATE(REPORT_DATE)
+                                        ) :: DATE,
+                                        'MM/DD/YYYY'
+                                    ) AS MONTH,
+                                    MONTH(TO_DATE(REPORT_DATE)) AS MONTH_NUMBER,
+                                    YEAR(TO_DATE(REPORT_DATE)) AS YEAR,
+                                    WEEKOFYEAR(TO_DATE(REPORT_DATE)) AS WEEK_NUMBER,
+                                    date_format(
+                                        MIN(TO_DATE(REPORT_DATE)) OVER (
+                                            PARTITION BY WEEKOFYEAR(TO_DATE(REPORT_DATE)),
+                                            YEAR(TO_DATE(REPORT_DATE))
+                                        ),
+                                        'MM/dd/yyyy'
+                                    ) :: string AS WEEK,
+                                    MAX_REPORT_DATE,
+                                    NULL AS PLANNED_BUDGET_TILL_DATE
+                                FROM
+                                    TARGET_CUBES.ACTUAL_SPEND_DETAILS_FOR_A_YEAR
+                                WHERE
+                                    BRAND_ID IS NULL
+                                    and client_id = c_id
+                            )
+                        ORDER BY
+                            BRAND_ID,
+                            FEED_DATE DESC
+                    )
+                ORDER BY
+                    CLIENT_ID,
+                    FEED_DATE,
+                    BRAND_ID
+            ),
+            BUDGET_PLANNER_SUMMARY AS (
+                SELECT
+                    DISTINCT A.CLIENT_ID,
+                    A.BRAND_ID,
+                    A.BRAND_NAME,
+                    B.PLANNED_BUDGET AS PLANNED_BUDGET_YEAR_TO_DATE,
+                    B.ACTUAL_SPEND AS ACTUAL_SPEND_YEAR_TO_DATE,
+                    D.PLANNED_BUDGET AS PLANNED_BUDGET_QUARTER_TO_DATE,
+                    D.ACTUAL_SPEND AS ACTUAL_SPEND_QUARTER_TO_DATE,
+                    C.PLANNED_BUDGET AS PLANNED_BUDGET_MONTH_TO_DATE,
+                    C.ACTUAL_SPEND AS ACTUAL_SPEND_MONTH_TO_DATE
+                FROM
+                    (
+                        SELECT
+                            DISTINCT CLIENT_ID,
+                            BRAND_ID,
+                            BRAND_NAME
+                        FROM
+                            BUDGET_DASHBOARD L
+                        GROUP BY
+                            CLIENT_ID,
+                            BRAND_ID,
+                            BRAND_NAME
+                    ) A
+                    LEFT JOIN (
+                        SELECT
+                            DISTINCT CLIENT_ID,
+                            BRAND_ID,
+                            BRAND_NAME,
+                            SUM(PLANNED_BUDGET) AS PLANNED_BUDGET,
+                            SUM(ACTUAL_SPEND) AS ACTUAL_SPEND
+                        FROM
+                            BUDGET_DASHBOARD
+                        WHERE
+                            FEED_DATE BETWEEN DATEADD(
+                                DAY,
+                                - DAYOFYEAR(MAX_REPORT_DATE :: DATE) + 1,
+                                MAX_REPORT_DATE :: DATE
+                            )
+                            AND MAX_REPORT_DATE
+                        GROUP BY
+                            CLIENT_ID,
+                            BRAND_ID,
+                            BRAND_NAME
+                    ) B ON A.CLIENT_ID = B.CLIENT_ID
+                    AND A.BRAND_ID = B.BRAND_ID
+                    LEFT JOIN (
+                        SELECT
+                            DISTINCT CLIENT_ID,
+                            BRAND_ID,
+                            SUM(PLANNED_BUDGET) AS PLANNED_BUDGET,
+                            SUM(ACTUAL_SPEND) AS ACTUAL_SPEND
+                        FROM
+                            BUDGET_DASHBOARD
+                        WHERE
+                            FEED_DATE BETWEEN DATEADD(
+                                DAY,
+                                - DAYOFMONTH(MAX_REPORT_DATE :: DATE) + 1,
+                                MAX_REPORT_DATE :: DATE
+                            )
+                            AND MAX_REPORT_DATE
+                        GROUP BY
+                            CLIENT_ID,
+                            BRAND_ID
+                    ) C ON A.CLIENT_ID = C.CLIENT_ID
+                    AND A.BRAND_ID = C.BRAND_ID
+                    LEFT JOIN (
+                        SELECT
+                            DISTINCT CLIENT_ID,
+                            BRAND_ID,
+                            SUM(PLANNED_BUDGET) AS PLANNED_BUDGET,
+                            SUM(ACTUAL_SPEND) AS ACTUAL_SPEND
+                        FROM
+                            BUDGET_DASHBOARD
+                        WHERE
+                            FEED_DATE BETWEEN DATEADD(
+                                DAY,
+                                - DATEDIFF(
+                                    DAY,
+                                    DATE_TRUNC('QUARTER', MAX_REPORT_DATE :: DATE),
+                                    MAX_REPORT_DATE :: DATE
+                                ),
+                                MAX_REPORT_DATE :: DATE
+                            )
+                            AND MAX_REPORT_DATE
+                        GROUP BY
+                            CLIENT_ID,
+                            BRAND_ID
+                    ) D ON A.CLIENT_ID = D.CLIENT_ID
+                    AND A.BRAND_ID = D.BRAND_ID
+            ),
+            BUDGET_SUMMARY_CONSOLIDATION AS (
+                SELECT
+                    A.CLIENT_ID,
+                    A.CLIENT_ID AS ENTITY_ID,
+                    'ENTIRE BUSINESS' AS ENTITY_NAME,
+                    A.PLANNED_BUDGET_YEAR_TO_DATE,
+                    A.ACTUAL_SPEND_YEAR_TO_DATE,
+                    A.PLANNED_BUDGET_QUARTER_TO_DATE,
+                    A.ACTUAL_SPEND_QUARTER_TO_DATE,
+                    A.PLANNED_BUDGET_MONTH_TO_DATE,
+                    A.ACTUAL_SPEND_MONTH_TO_DATE,
+                    B.ACTUAL_SPEND,
+                    B.PLANNED_BUDGET,
+                    B.FEED_DATE,
+                    NULL AS RELATED_ENTITY_ID,
+                    'ENTIRE_BUSINESS' AS ENTITY_TYPE
+                FROM
+                    (
+                        SELECT
+                            CLIENT_ID,
+                            SUM(PLANNED_BUDGET_YEAR_TO_DATE) AS PLANNED_BUDGET_YEAR_TO_DATE,
+                            SUM(ACTUAL_SPEND_YEAR_TO_DATE) AS ACTUAL_SPEND_YEAR_TO_DATE,
+                            SUM(PLANNED_BUDGET_QUARTER_TO_DATE) AS PLANNED_BUDGET_QUARTER_TO_DATE,
+                            SUM(ACTUAL_SPEND_QUARTER_TO_DATE) AS ACTUAL_SPEND_QUARTER_TO_DATE,
+                            SUM(PLANNED_BUDGET_MONTH_TO_DATE) AS PLANNED_BUDGET_MONTH_TO_DATE,
+                            SUM(ACTUAL_SPEND_MONTH_TO_DATE) AS ACTUAL_SPEND_MONTH_TO_DATE
+                        FROM
+                            BUDGET_PLANNER_SUMMARY
+                        GROUP BY
+                            CLIENT_ID
+                    ) A
+                    LEFT JOIN (
+                        SELECT
+                            CLIENT_ID,
+                            FEED_DATE,
+                            SUM(ACTUAL_SPEND) AS ACTUAL_SPEND,
+                            SUM(PLANNED_BUDGET) AS PLANNED_BUDGET
+                        FROM
+                            BUDGET_DASHBOARD
+                        GROUP BY
+                            CLIENT_ID,
+                            FEED_DATE
+                    ) B ON A.CLIENT_ID = B.CLIENT_ID
+                UNION
+                SELECT
+                    A.CLIENT_ID,
+                    A.BRAND_ID AS ENTITY_ID,
+                    A.BRAND_NAME AS ENTITY_NAME,
+                    A.PLANNED_BUDGET_YEAR_TO_DATE,
+                    A.ACTUAL_SPEND_YEAR_TO_DATE,
+                    A.PLANNED_BUDGET_QUARTER_TO_DATE,
+                    A.ACTUAL_SPEND_QUARTER_TO_DATE,
+                    A.PLANNED_BUDGET_MONTH_TO_DATE,
+                    A.ACTUAL_SPEND_MONTH_TO_DATE,
+                    B.ACTUAL_SPEND,
+                    B.PLANNED_BUDGET,
+                    B.FEED_DATE,
+                    A.CLIENT_ID AS RELATED_ENTITY_ID,
+                    'BRAND' AS ENTITY_TYPE
+                FROM
+                    (
+                        SELECT
+                            CLIENT_ID,
+                            BRAND_ID,
+                            ANY_VALUE(BRAND_NAME) AS BRAND_NAME,
+                            SUM(PLANNED_BUDGET_YEAR_TO_DATE) AS PLANNED_BUDGET_YEAR_TO_DATE,
+                            SUM(ACTUAL_SPEND_YEAR_TO_DATE) AS ACTUAL_SPEND_YEAR_TO_DATE,
+                            SUM(PLANNED_BUDGET_QUARTER_TO_DATE) AS PLANNED_BUDGET_QUARTER_TO_DATE,
+                            SUM(ACTUAL_SPEND_QUARTER_TO_DATE) AS ACTUAL_SPEND_QUARTER_TO_DATE,
+                            SUM(PLANNED_BUDGET_MONTH_TO_DATE) AS PLANNED_BUDGET_MONTH_TO_DATE,
+                            SUM(ACTUAL_SPEND_MONTH_TO_DATE) AS ACTUAL_SPEND_MONTH_TO_DATE
+                        FROM
+                            BUDGET_PLANNER_SUMMARY
+                        GROUP BY
+                            CLIENT_ID,
+                            BRAND_ID
+                    ) A
+                    LEFT JOIN (
+                        SELECT
+                            CLIENT_ID,
+                            BRAND_ID,
+                            FEED_DATE,
+                            SUM(ACTUAL_SPEND) AS ACTUAL_SPEND,
+                            SUM(PLANNED_BUDGET) AS PLANNED_BUDGET
+                        FROM
+                            BUDGET_DASHBOARD
+                        GROUP BY
+                            CLIENT_ID,
+                            BRAND_ID,
+                            FEED_DATE
+                    ) B ON A.BRAND_ID = B.BRAND_ID
+                    AND A.CLIENT_ID = B.CLIENT_ID
+            )
+            SELECT
+                *
+            FROM
+                BUDGET_SUMMARY_CONSOLIDATION
+        );

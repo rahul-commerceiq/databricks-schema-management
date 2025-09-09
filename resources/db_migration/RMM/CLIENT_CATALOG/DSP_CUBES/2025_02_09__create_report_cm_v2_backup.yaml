@@ -1,0 +1,1127 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp_cubes.dsp_line_items_with_order_workbench_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: "Advertiser Id"
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: "Advertiser Name"
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: "Ad Spend"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: BRAND_CAMPAIGN_MAPPING
+        type: STRING
+        comment: "Brand Campaign Mapping"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,10)
+        comment: "Brand Searches"
+      - name: CAMPAIGN_GOAL
+        type: STRING
+        comment: "Campaign Goal"
+      - name: CAMPAIGN_GOAL_KPI
+        type: STRING
+        comment: "Campaign Goal Kpi"
+      - name: CATEGORY_ORDER_MAPPING
+        type: STRING
+        comment: "Category Order Mapping"
+      - name: CLICK_THROUGHS
+        type: DECIMAL(38,0)
+        comment: "Click Throughs"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        comment: "Creation Date"
+      - name: DAILY_EXPECTED_BUDGET
+        type: DECIMAL(38,4)
+        comment: "Daily Expected Budget"
+      - name: DELIVERY_ACTIVATION_STATUS
+        type: STRING
+        comment: "Delivery Activation Status"
+      - name: DELIVERY_RATE
+        type: DECIMAL(38,10)
+        comment: "Delivery Rate"
+      - name: DELIVERY_STATUS
+        type: STRING
+        comment: "Delivery Status"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: FREQUENCY_CAP
+        type: STRING
+        comment: "Frequency Cap"
+      - name: FREQUENCY_CAP_MAX_IMPRESSIONS
+        type: STRING
+        comment: "Frequency Cap Max Impressions"
+      - name: FREQUENCY_CAP_TIME_UNIT
+        type: STRING
+        comment: "Frequency Cap Time Unit"
+      - name: FREQUENCY_CAP_TIME_UNIT_COUNT
+        type: STRING
+        comment: "Frequency Cap Time Unit Count"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Impressions"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: LINE_ITEM_TYPE
+        type: STRING
+        comment: "Line Item Type"
+      - name: MEASURABLE_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Measurable Impressions"
+      - name: NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "New to Brand Product Sales"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "New to Brand Purchases"
+      - name: ORDER_FREQUENCY_CAP
+        type: STRING
+        comment: "Order Frequency Cap"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Product Sales"
+      - name: PROFILE_ID
+        type: STRING
+        comment: "Profile Id"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: PURCHASE_ROE
+        type: DECIMAL(38,4)
+        comment: "Purchase Roe"
+      - name: RECOMMENDATION_DATA
+        type: STRING
+        comment: "Recommendation Data"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SNSS
+        type: DECIMAL(38,10)
+        comment: "Snss"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: TACTIC_ORDER_MAPPING
+        type: STRING
+        comment: "Tactic Order Mapping"
+      - name: TOTAL_BUDGET
+        type: DECIMAL(38,4)
+        comment: "Total Budget"
+      - name: TOTAL_DPV
+        type: DECIMAL(38,0)
+        comment: "Total Dpv"
+      - name: TOTAL_NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total New to Brand Product Sales"
+      - name: TOTAL_NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total New to Brand Purchases"
+      - name: TOTAL_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Product Sales"
+      - name: TOTAL_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total Purchases"
+      - name: TOTAL_SNSS
+        type: DECIMAL(38,10)
+        comment: "Total Snss"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,10)
+        comment: "Video Complete"
+      - name: VIDEO_START
+        type: DECIMAL(38,10)
+        comment: "Video Start"
+      - name: VIEWABLE_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Viewable Impressions"
+  - id: 2
+    tableName: client_catalog.dsp_cubes.dsp_products_workbench_v4_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ASIN_TYPE
+        type: STRING
+        comment: "Asin Type"
+      - name: ASIN_CONVERSION_TYPE
+        type: STRING
+        comment: "Asin Conversion Type"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,10)
+        comment: "Brand Searches"
+      - name: CATEGORY
+        type: STRING
+        comment: "Category"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: FEATURED_ASIN
+        type: STRING
+        comment: "Featured Asin"
+      - name: IMAGE
+        type: STRING
+        comment: "Image"
+      - name: NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "New to Brand Product Sales"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "New to Brand Purchases"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: "Product Name"
+      - name: PRODUCT_PAGE_URL
+        type: STRING
+        comment: "Product Page Url"
+      - name: PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Product Sales"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: ASIN
+        type: STRING
+        comment: "Asin"
+      - name: SKU_ID
+        type: STRING
+        comment: "Sku Id"
+      - name: SNSS
+        type: DECIMAL(38,10)
+        comment: "Snss"
+      - name: TOTAL_DPV
+        type: DECIMAL(38,0)
+        comment: "Total Dpv"
+      - name: TOTAL_NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total New to Brand Purchases"
+      - name: TOTAL_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Product Sales"
+      - name: TOTAL_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total Purchases"
+      - name: TOTAL_SNSS
+        type: DECIMAL(38,10)
+        comment: "Total Snss"
+      - name: UNITS_SOLD
+        type: DECIMAL(38,0)
+        comment: "Units Sold"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,10)
+        comment: "Video Complete"
+      - name: VIDEO_START
+        type: DECIMAL(38,10)
+        comment: "Video Start"
+      - name: BRAND_CAMPAIGN_MAPPING
+        type: STRING
+        comment: "Brand Campaign Mapping"
+      - name: TACTIC_ORDER_MAPPING
+        type: STRING
+        comment: "Tactic Order Mapping"
+      - name: BRAND_INTERNAL_CATEGORIZATION
+        type: STRING
+        comment: "Brand Internal Categorization"
+      - name: CATEGORY_INTERNAL_CATEGORIZATION
+        type: STRING
+        comment: "Category Internal Categorization"
+      - name: SUBCATEGORY_INTERNAL_CATEGORIZATION
+        type: STRING
+        comment: "Subcategory Internal Categorization"
+      - name: DIMENSION1
+        type: STRING
+        comment: "Dimension1"
+      - name: DIMENSION2
+        type: STRING
+        comment: "Dimension2"
+      - name: DIMENSION3
+        type: STRING
+        comment: "Dimension3"
+      - name: DIMENSION4
+        type: STRING
+        comment: "Dimension4"
+      - name: DIMENSION5
+        type: STRING
+        comment: "Dimension5"
+      - name: DIMENSION6
+        type: STRING
+        comment: "Dimension6"
+      - name: DIMENSION7
+        type: STRING
+        comment: "Dimension7"
+      - name: DIMENSION8
+        type: STRING
+        comment: "Dimension8"
+      - name: DIMENSION9
+        type: STRING
+        comment: "Dimension9"
+      - name: DIMENSION10
+        type: STRING
+        comment: "Dimension10"
+      - name: DIMENSION11
+        type: STRING
+        comment: "Dimension11"
+      - name: DIMENSION12
+        type: STRING
+        comment: "Dimension12"
+      - name: DIMENSION13
+        type: STRING
+        comment: "Dimension13"
+      - name: DIMENSION14
+        type: STRING
+        comment: "Dimension14"
+      - name: DIMENSION15
+        type: STRING
+        comment: "Dimension15"
+      - name: DIMENSION16
+        type: STRING
+        comment: "Dimension16"
+      - name: DIMENSION17
+        type: STRING
+        comment: "Dimension17"
+      - name: DIMENSION18
+        type: STRING
+        comment: "Dimension18"
+      - name: DIMENSION19
+        type: STRING
+        comment: "Dimension19"
+      - name: DIMENSION20
+        type: STRING
+        comment: "Dimension20"
+      - name: DIMENSION21
+        type: STRING
+        comment: "Dimension21"
+      - name: DIMENSION22
+        type: STRING
+        comment: "Dimension22"
+      - name: DIMENSION23
+        type: STRING
+        comment: "Dimension23"
+      - name: DIMENSION24
+        type: STRING
+        comment: "Dimension24"
+      - name: DIMENSION25
+        type: STRING
+        comment: "Dimension25"
+      - name: DIMENSION26
+        type: STRING
+        comment: "Dimension26"
+      - name: DIMENSION27
+        type: STRING
+        comment: "Dimension27"
+      - name: DIMENSION28
+        type: STRING
+        comment: "Dimension28"
+      - name: DIMENSION29
+        type: STRING
+        comment: "Dimension29"
+      - name: DIMENSION30
+        type: STRING
+        comment: "Dimension30"
+      - name: DIMENSION31
+        type: STRING
+        comment: "Dimension31"
+      - name: DIMENSION32
+        type: STRING
+        comment: "Dimension32"
+      - name: DIMENSION33
+        type: STRING
+        comment: "Dimension33"
+      - name: DIMENSION34
+        type: STRING
+        comment: "Dimension34"
+      - name: DIMENSION35
+        type: STRING
+        comment: "Dimension35"
+      - name: DIMENSION36
+        type: STRING
+        comment: "Dimension36"
+      - name: DIMENSION37
+        type: STRING
+        comment: "Dimension37"
+      - name: DIMENSION38
+        type: STRING
+        comment: "Dimension38"
+      - name: DIMENSION39
+        type: STRING
+        comment: "Dimension39"
+      - name: DIMENSION40
+        type: STRING
+        comment: "Dimension40"
+      - name: DIMENSION41
+        type: STRING
+        comment: "Dimension41"
+      - name: DIMENSION42
+        type: STRING
+        comment: "Dimension42"
+      - name: DIMENSION43
+        type: STRING
+        comment: "Dimension43"
+      - name: DIMENSION44
+        type: STRING
+        comment: "Dimension44"
+      - name: DIMENSION45
+        type: STRING
+        comment: "Dimension45"
+      - name: DIMENSION46
+        type: STRING
+        comment: "Dimension46"
+      - name: DIMENSION47
+        type: STRING
+        comment: "Dimension47"
+      - name: DIMENSION48
+        type: STRING
+        comment: "Dimension48"
+      - name: DIMENSION49
+        type: STRING
+        comment: "Dimension49"
+      - name: DIMENSION50
+        type: STRING
+        comment: "Dimension50"
+      - name: DIMENSION51
+        type: STRING
+        comment: "Dimension51"
+      - name: DIMENSION52
+        type: STRING
+        comment: "Dimension52"
+      - name: DIMENSION53
+        type: STRING
+        comment: "Dimension53"
+      - name: DIMENSION54
+        type: STRING
+        comment: "Dimension54"
+      - name: DIMENSION55
+        type: STRING
+        comment: "Dimension55"
+      - name: DIMENSION56
+        type: STRING
+        comment: "Dimension56"
+      - name: DIMENSION57
+        type: STRING
+        comment: "Dimension57"
+      - name: DIMENSION58
+        type: STRING
+        comment: "Dimension58"
+      - name: DIMENSION59
+        type: STRING
+        comment: "Dimension59"
+      - name: DIMENSION60
+        type: STRING
+        comment: "Dimension60"
+      - name: DIMENSION61
+        type: STRING
+        comment: "Dimension61"
+      - name: DIMENSION62
+        type: STRING
+        comment: "Dimension62"
+      - name: DIMENSION63
+        type: STRING
+        comment: "Dimension63"
+      - name: DIMENSION64
+        type: STRING
+        comment: "Dimension64"
+      - name: DIMENSION65
+        type: STRING
+        comment: "Dimension65"
+      - name: DIMENSION66
+        type: STRING
+        comment: "Dimension66"
+      - name: DIMENSION67
+        type: STRING
+        comment: "Dimension67"
+      - name: DIMENSION68
+        type: STRING
+        comment: "Dimension68"
+      - name: DIMENSION69
+        type: STRING
+        comment: "Dimension69"
+      - name: DIMENSION70
+        type: STRING
+        comment: "Dimension70"
+      - name: DIMENSION71
+        type: STRING
+        comment: "Dimension71"
+      - name: DIMENSION72
+        type: STRING
+        comment: "Dimension72"
+      - name: DIMENSION73
+        type: STRING
+        comment: "Dimension73"
+      - name: DIMENSION74
+        type: STRING
+        comment: "Dimension74"
+      - name: DIMENSION75
+        type: STRING
+        comment: "Dimension75"
+      - name: DIMENSION76
+        type: STRING
+        comment: "Dimension76"
+      - name: DIMENSION77
+        type: STRING
+        comment: "Dimension77"
+      - name: DIMENSION78
+        type: STRING
+        comment: "Dimension78"
+      - name: DIMENSION79
+        type: STRING
+        comment: "Dimension79"
+      - name: DIMENSION80
+        type: STRING
+        comment: "Dimension80"
+      - name: DIMENSION81
+        type: STRING
+        comment: "Dimension81"
+      - name: DIMENSION82
+        type: STRING
+        comment: "Dimension82"
+      - name: DIMENSION83
+        type: STRING
+        comment: "Dimension83"
+      - name: DIMENSION84
+        type: STRING
+        comment: "Dimension84"
+      - name: DIMENSION85
+        type: STRING
+        comment: "Dimension85"
+      - name: DIMENSION86
+        type: STRING
+        comment: "Dimension86"
+      - name: DIMENSION87
+        type: STRING
+        comment: "Dimension87"
+      - name: DIMENSION88
+        type: STRING
+        comment: "Dimension88"
+      - name: DIMENSION89
+        type: STRING
+        comment: "Dimension89"
+      - name: DIMENSION90
+        type: STRING
+        comment: "Dimension90"
+      - name: DIMENSION91
+        type: STRING
+        comment: "Dimension91"
+      - name: DIMENSION92
+        type: STRING
+        comment: "Dimension92"
+      - name: DIMENSION93
+        type: STRING
+        comment: "Dimension93"
+      - name: DIMENSION94
+        type: STRING
+        comment: "Dimension94"
+      - name: DIMENSION95
+        type: STRING
+        comment: "Dimension95"
+      - name: DIMENSION96
+        type: STRING
+        comment: "Dimension96"
+      - name: DIMENSION97
+        type: STRING
+        comment: "Dimension97"
+      - name: DIMENSION98
+        type: STRING
+        comment: "Dimension98"
+      - name: DIMENSION99
+        type: STRING
+        comment: "Dimension99"
+      - name: DIMENSION100
+        type: STRING
+        comment: "Dimension100"
+  - id: 3
+    tableName: client_catalog.dsp_cubes.dsp_audience_workbench_v4_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: "Ad Spend"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,10)
+        comment: "Brand Searches"
+      - name: CLICK_THROUGHS
+        type: DECIMAL(38,0)
+        comment: "Click Throughs"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: ECPM
+        type: DECIMAL(38,4)
+        comment: "Ecpm"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Impressions"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,10)
+        comment: "New to Brand Purchases"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: PROFILE_ID
+        type: STRING
+        comment: "Profile Id"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SEGMENT
+        type: STRING
+        comment: "Segment"
+      - name: SEGMENT_ID
+        type: STRING
+        comment: "Segment Id"
+      - name: SNSS
+        type: DECIMAL(38,0)
+        comment: "Snss"
+      - name: TARGETTING_METHOD
+        type: STRING
+        comment: "Targetting Method"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,10)
+        comment: "Video Complete"
+      - name: VIDEO_START
+        type: DECIMAL(38,10)
+        comment: "Video Start"
+      - name: BRAND_CAMPAIGN_MAPPING
+        type: STRING
+        comment: "Brand Campaign Mapping"
+      - name: TACTIC_ORDER_MAPPING
+        type: STRING
+        comment: "Tactic Order Mapping"
+      - name: RECOMMENDATION_DATA
+        type: STRING
+        comment: "Recommendation Data"
+  - id: 4
+    tableName: client_catalog.dsp_cubes.dsp_devices_workbench_v4_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: "Ad Spend"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,0)
+        comment: "Brand Searches"
+      - name: CLICK_THROUGHS
+        type: DECIMAL(38,0)
+        comment: "Click Throughs"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: DEVICE
+        type: STRING
+        comment: "Device"
+      - name: DEVICE_TYPE
+        type: STRING
+        comment: "Device Type"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Impressions"
+      - name: NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "New to Brand Product Sales"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "New to Brand Purchases"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Product Sales"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SNSS
+        type: DECIMAL(38,0)
+        comment: "Snss"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,0)
+        comment: "Video Complete"
+      - name: VIDEO_START
+        type: DECIMAL(38,0)
+        comment: "Video Start"
+      - name: BRAND_CAMPAIGN_MAPPING
+        type: STRING
+        comment: "Brand Campaign Mapping"
+      - name: TACTIC_ORDER_MAPPING
+        type: STRING
+        comment: "Tactic Order Mapping"
+  - id: 5
+    tableName: client_catalog.dsp_cubes.dsp_inventory_workbench_v4_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: "Ad Spend"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,0)
+        comment: "Brand Searches"
+      - name: CLICKS
+        type: DECIMAL(38,0)
+        comment: "Clicks"
+      - name: CLICK_THROUGHS
+        type: DECIMAL(38,0)
+        comment: "Click Throughs"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Impressions"
+      - name: MEASURABLE_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Measurable Impressions"
+      - name: NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "New to Brand Product Sales"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "New to Brand Purchases"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Product Sales"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SNSS
+        type: DECIMAL(38,0)
+        comment: "Snss"
+      - name: SUPPLY_SOURCE
+        type: STRING
+        comment: "Supply Source"
+      - name: TOTAL_COST
+        type: DECIMAL(38,4)
+        comment: "Total Cost"
+      - name: TOTAL_DPV
+        type: DECIMAL(38,0)
+        comment: "Total Dpv"
+      - name: TOTAL_NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total New to Brand Product Sales"
+      - name: TOTAL_NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total New to Brand Purchases"
+      - name: TOTAL_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Product Sales"
+      - name: TOTAL_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total Purchases"
+      - name: TOTAL_SNSS
+        type: DECIMAL(38,0)
+        comment: "Total Snss"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,0)
+        comment: "Video Complete"
+      - name: VIDEO_START
+        type: DECIMAL(38,0)
+        comment: "Video Start"
+      - name: VIEWABLE_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Viewable Impressions"
+      - name: BRAND_CAMPAIGN_MAPPING
+        type: STRING
+        comment: "Brand Campaign Mapping"
+      - name: TACTIC_ORDER_MAPPING
+        type: STRING
+        comment: "Tactic Order Mapping"
+  - id: 6
+    tableName: client_catalog.dsp_cubes.dsp_orders_workbench_v4_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: "Advertiser Id"
+      - name: ADVERTISER_NAME
+        type: STRING
+        comment: "Advertiser Name"
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: "Ad Spend"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,10)
+        comment: "Brand Searches"
+      - name: CAMPAIGN_GOAL
+        type: STRING
+        comment: "Campaign Goal"
+      - name: CAMPAIGN_GOAL_KPI
+        type: STRING
+        comment: "Campaign Goal Kpi"
+      - name: CLICK_THROUGHS
+        type: DECIMAL(38,0)
+        comment: "Click Throughs"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        comment: "Creation Date"
+      - name: DAILY_EXPECTED_BUDGET
+        type: DECIMAL(38,4)
+        comment: "Daily Expected Budget"
+      - name: DELIVERY_ACTIVATION_STATUS
+        type: STRING
+        comment: "Delivery Activation Status"
+      - name: DELIVERY_RATE
+        type: STRING
+        comment: "Delivery Rate"
+      - name: DELIVERY_STATUS
+        type: STRING
+        comment: "Delivery Status"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: FREQUENCY_CAP
+        type: STRING
+        comment: "Frequency Cap"
+      - name: FREQUENCY_CAP_MAX_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Frequency Cap Max Impressions"
+      - name: FREQUENCY_CAP_TIME_UNIT
+        type: STRING
+        comment: "Frequency Cap Time Unit"
+      - name: FREQUENCY_CAP_TIME_UNIT_COUNT
+        type: DECIMAL(38,0)
+        comment: "Frequency Cap Time Unit Count"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Impressions"
+      - name: MEASURABLE_IMPRESSIONS
+        type: DECIMAL(38,10)
+        comment: "Measurable Impressions"
+      - name: NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "New to Brand Product Sales"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "New to Brand Purchases"
+      - name: ORDER_FREQUENCY_CAP
+        type: STRING
+        comment: "Order Frequency Cap"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Product Sales"
+      - name: PROFILE_ID
+        type: STRING
+        comment: "Profile Id"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: PURCHASE_ROE
+        type: DECIMAL(38,4)
+        comment: "Purchase Roe"
+      - name: RECOMMENDATION_DATA
+        type: STRING
+        comment: "Recommendation Data"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SNSS
+        type: DECIMAL(38,10)
+        comment: "Snss"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: TOTAL_BUDGET
+        type: DECIMAL(38,4)
+        comment: "Total Budget"
+      - name: TOTAL_DPV
+        type: DECIMAL(38,0)
+        comment: "Total Dpv"
+      - name: TOTAL_NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total New to Brand Product Sales"
+      - name: TOTAL_NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total New to Brand Purchases"
+      - name: TOTAL_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Product Sales"
+      - name: TOTAL_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total Purchases"
+      - name: TOTAL_SNSS
+        type: DECIMAL(38,10)
+        comment: "Total Snss"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,10)
+        comment: "Video Complete"
+      - name: VIDEO_START
+        type: DECIMAL(38,10)
+        comment: "Video Start"
+      - name: VIEWABLE_IMPRESSIONS
+        type: DECIMAL(38,10)
+        comment: "Viewable Impressions"
+      - name: BRAND_CAMPAIGN_MAPPING
+        type: STRING
+        comment: "Brand Campaign Mapping"
+      - name: CATEGORY_ORDER_MAPPING
+        type: STRING
+        comment: "Category Order Mapping"
+      - name: TACTIC_ORDER_MAPPING
+        type: STRING
+        comment: "Tactic Order Mapping"
+  - id: 7
+    tableName: client_catalog.dsp_cubes.line_items_workbench_backup_v2
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: LINE_ITEM_NAME
+        type: STRING
+        comment: "Line Item Name"
+      - name: LINE_ITEM_TYPE
+        type: STRING
+        comment: "Line Item Type"
+      - name: DELIVERY_STATUS
+        type: STRING
+        comment: "Delivery Status"
+      - name: TOTAL_BUDGET
+        type: DECIMAL(38,4)
+        comment: "Total Budget"
+      - name: BASE_BID
+        type: DECIMAL(38,4)
+        comment: "Base Bid"
+      - name: MAX_BID
+        type: DECIMAL(38,4)
+        comment: "Max Bid"
+      - name: LINE_FREQUENCY_CAP
+        type: STRING
+        comment: "Line Frequency Cap"
+      - name: VIEWABILITY_TIER
+        type: STRING
+        comment: "Viewability Tier"
+      - name: DEVICE_TYPE_TARGETING
+        type: STRING
+        comment: "Device Type Targeting"
+      - name: BUDGET_OPTIMIZATION
+        type: BOOLEAN
+        comment: "Budget Optimization"
+      - name: PACING_DELIVERY_PROFILE
+        type: STRING
+        comment: "Pacing Delivery Profile"
+      - name: CATCH_UP_BOOST
+        type: STRING
+        comment: "Catch Up Boost"
+      - name: CREATION_DATE
+        type: TIMESTAMP
+        comment: "Creation Date"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: ORDER_ID
+        type: STRING
+        comment: "Order Id"
+      - name: LINE_ITEM_ID
+        type: STRING
+        comment: "Line Item Id"
+      - name: PROFILE_ID
+        type: STRING
+        comment: "Profile Id"
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: "Ad Spend"
+      - name: PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Purchases"
+      - name: PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Product Sales"
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: "Roas"
+      - name: PURCHASE_RATE
+        type: DECIMAL(38,4)
+        comment: "Purchase Rate"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Impressions"
+      - name: DPV
+        type: DECIMAL(38,0)
+        comment: "Dpv"
+      - name: DPV_RATE
+        type: DECIMAL(38,4)
+        comment: "Dpv Rate"
+      - name: ECPDPV
+        type: DECIMAL(38,4)
+        comment: "Ecpdpv"
+      - name: CLICK_THROUGHS
+        type: DECIMAL(38,0)
+        comment: "Click Throughs"
+      - name: ECPM
+        type: DECIMAL(38,4)
+        comment: "Ecpm"
+      - name: BRAND_SEARCHES
+        type: DECIMAL(38,10)
+        comment: "Brand Searches"
+      - name: NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "New to Brand Purchases"
+      - name: NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "New to Brand Product Sales"
+      - name: SNSS
+        type: DECIMAL(38,10)
+        comment: "Snss"
+      - name: SNSS_RATE
+        type: DECIMAL(38,4)
+        comment: "Snss Rate"
+      - name: TOTAL_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total Purchases"
+      - name: TOTAL_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total Product Sales"
+      - name: TOTAL_DPV
+        type: DECIMAL(38,0)
+        comment: "Total Dpv"
+      - name: TOTAL_NEW_TO_BRAND_PURCHASES
+        type: DECIMAL(38,0)
+        comment: "Total New to Brand Purchases"
+      - name: TOTAL_NEW_TO_BRAND_PRODUCT_SALES
+        type: DECIMAL(38,4)
+        comment: "Total New to Brand Product Sales"
+      - name: TOTAL_SNSS
+        type: DECIMAL(38,10)
+        comment: "Total Snss"
+      - name: VIDEO_COMPLETE
+        type: DECIMAL(38,10)
+        comment: "Video Complete"
+      - name: VIDEO_COMPLETION_RATE
+        type: DECIMAL(38,4)
+        comment: "Video Completion Rate"
+      - name: SUPPLY_COST
+        type: DECIMAL(38,4)
+        comment: "Supply Cost"
+      - name: VIEWABLE_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Viewable Impressions"
+      - name: MEASURABLE_IMPRESSIONS
+        type: DECIMAL(38,0)
+        comment: "Measurable Impressions"
+      - name: VIDEO_START
+        type: DECIMAL(38,10)
+        comment: "Video Start"
+      - name: ORDER_NAME
+        type: STRING
+        comment: "Order Name"
+      - name: ORDER_GOAL
+        type: STRING
+        comment: "Order Goal"
+      - name: FREQUENCY_CAP_MAX_IMPRESSIONS
+        type: STRING
+        comment: "Frequency Cap Max Impressions"
+      - name: FREQUENCY_CAP_TIME_UNIT_COUNT
+        type: STRING
+        comment: "Frequency Cap Time Unit Count"
+      - name: FREQUENCY_CAP_TIME_UNIT
+        type: STRING
+        comment: "Frequency Cap Time Unit"
+      - name: FREQUENCY_CAP
+        type: STRING
+        comment: "Frequency Cap"
+      - name: RECOMMENDATION_DATA
+        type: STRING
+        comment: "Recommendation Data"
+      - name: DELIVERY_ACTIVATION_STATUS
+        type: STRING
+        comment: "Delivery Activation Status"
+      - name: DELIVERY_RATE
+        type: DECIMAL(38,10)
+        comment: "Delivery Rate"

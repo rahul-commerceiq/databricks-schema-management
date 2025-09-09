@@ -1,0 +1,58 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.gather_aws_temp.task_audit
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: timestamp_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "This column is used for partitioning the table"
+        partitionColumn: true
+      - name: timestamp
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "gather timestamp"
+      - name: type
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Operation type"
+      - name: success
+        type: BOOLEAN
+        addNotNullConstraint: true
+        comment: "Operation success"
+      - name: error
+        type: STRUCT<message STRING, type STRING>
+        comment: "Operation error"
+      - name: service
+        type: STRING
+        comment: "Service/component which generated the operation"
+      - name: traceId
+        type: STRING
+        comment: "trace id"
+      - name: task
+        type: STRUCT<operation STRING NOT NULL, id STRING NOT NULL, seedId STRING, job STRING, user STRING, queue STRING, crawler STRING NOT NULL, params STRUCT<productNo STRING, storeNo STRING, postCode STRING, fulfillmentMethod STRING, journey STRING, categoryId STRING, country STRING, page STRUCT<pageNumber INT, offset INT, size INT, maxDepth INT>, city STRING, state STRING, location STRUCT<latitude DOUBLE, longitude DOUBLE>, shop STRUCT<id STRING, name STRING>, breadcrumb ARRAY<STRUCT<name STRING>>, url STRING>, bypassFlags STRUCT<isStore STRING, retailer STRING, disableProductDiscovery BOOLEAN>, clients ARRAY<STRUCT<id STRING, universe STRING, account STRING>>, metadata STRING>
+        addNotNullConstraint: true
+        comment: "task"
+      - name: stage
+        type: STRING
+        comment: "Last execution stage within operation"
+      - name: took
+        type: INT
+        comment: "Operation execution time in millis"
+      - name: state
+        type: STRING
+        comment: "State of the operation"
+      - name: source
+        type: STRING
+        comment: "Source of the operation"
+      - name: providerMetadata
+        type: STRUCT<provider STRING, jobId STRING>
+        comment: "Provider metadata"
+      - name: descriptorUrl
+        type: STRING
+        comment: "Descriptor URL for the operation"
+      - name: client_id
+        type: STRING
+        comment: "Dummy - Added to enable partition timestamp_date partition column as mentioned by DBX team"

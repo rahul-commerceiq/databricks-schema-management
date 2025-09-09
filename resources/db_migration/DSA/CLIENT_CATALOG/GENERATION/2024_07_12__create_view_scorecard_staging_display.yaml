@@ -1,0 +1,105 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW CLIENT_CATALOG.GENERATION.SCORECARD_STAGING_DISPLAY AS
+      WITH display_view AS (
+      SELECT
+      s.dedupeKey AS dedupe_key,
+      s.scorecardTimestamp AS scorecard_timestamp,
+      s.`date`,
+      s.organisationId AS organisation_id,
+      s.regionName AS region_name,
+      s.clientId AS client_id,
+      s.clientName AS client_name,
+      s.retailerIsoCode AS retailer_iso_code,
+      retailerGroupName AS retailer_group_name,
+      s.retailer,
+      s.measureGroup AS measure_group,
+      s.measureGroupOrder AS measure_group_order,
+      s.measure,
+      s.measureType as measure_type,
+      s.measureDisplay AS measure_display,
+      ROUND(s.measureTarget, 5) AS measure_target,
+      ROUND(s.measureWeighting, 5) AS measure_weighting,
+      ROUND(s.score, 3) as score,
+      ROUND(s.scorePct, 3) AS score_pct,
+      ROUND(s.maximumScore, 3) AS maximum_score,
+      s.gtin,
+      s.productId AS product_id,
+      s.productName AS product_name,
+      s.pdbName AS pdb_name,
+      s.productImage AS product_image,
+      s.productURL AS product_url,
+      ROUND(marketWeight, 5) as market_weight,
+      s.manufacturer,
+      brandGroupName as brand_group_name,
+      s.brand,
+      s.subBrand AS sub_brand,
+      ROUND(s.brandMeasureTarget, 5) AS brand_measure_target,
+      s.weight,
+      s.id,
+      s.`order`,
+      s.sponsored,
+      s.journey,
+      s.skuGroup AS sku_group,
+      s.department,
+      s.subDepartment AS sub_department,
+      s.category,
+      s.subCategory AS sub_category,
+      s.categoryPage AS category_page,
+      s.searchTerm AS search_term,
+      ROUND(s.searchTermWeight, 5) AS search_term_weight,
+      s.useSearchTermWeight AS use_search_term_weight,
+      s.retailerProductId AS retailer_product_id,
+      ROUND(s.retailerWeighting, 5) AS retailer_weighting,
+      ROUND(s.retailerBrandWeight, 5) AS retailer_brand_weight,
+      ROUND(s.retailerTarget, 5) AS retailer_target,
+      ROUND(s.retailerMeasureTarget, 5) AS retailer_measure_target,
+      ROUND(s.retailerMeasureWeight, 5) AS retailer_measure_weight,
+      s.useRetailerMeasureWeight AS use_retailer_measure_weight,
+      s.aggregation,
+      s.dataResolution AS data_resolution,
+      s.source,
+      s.assortment,
+      s.scorecardId AS scorecard_id,
+      s.scorecardType AS scorecard_type,
+
+      (SELECT
+      ARRAY_AGG(ldq.data_quality_score)
+      FROM common_catalog.lugh_data_model.lugh_data_quality AS ldq
+      WHERE ldq.retailer_capability IN ('all', s.measureType)
+      AND ldq.run_date = s.date
+      AND ldq.retailer = s.retailer
+      AND (
+      CASE
+      WHEN s.date >= "2024-03-21"
+      THEN
+      CASE
+      WHEN s.date >= "2024-05-01"
+      THEN s.measureType NOT IN ("manual", "store_availability", "banners")
+      ELSE s.measureType NOT IN ("manual", "store_availability")
+      END
+      ELSE s.measureType NOT IN ("manual")
+      END
+      )
+      ) AS data_quality_score,
+
+      (SELECT
+      ARRAY_AGG(ldqai.data_quality_inclusion_score)
+      FROM common_catalog.lugh_data_model.lugh_data_quality_auto_inclusion AS ldqai
+      WHERE ldqai.retailer_capability IN ('all', s.measureType)
+      AND ldqai.run_date = s.date
+      AND ldqai.retailer = s.retailer
+      ) AS data_quality_inclusion_score
+
+      FROM client_catalog.generation.scorecard_staging AS s
+      )
+      SELECT * EXCEPT (data_quality_score, data_quality_inclusion_score)
+      FROM display_view
+      WHERE array_size(data_quality_score) = 0
+      AND (array_size(data_quality_inclusion_score) != 0
+      OR date <= '2024-01-27'
+      OR measure_type IN ('manual')
+      OR (date >= '2024-04-01' AND measure_type IN ('banners'))
+      OR (date >= '2024-03-21' AND measure_type IN ('store_availability')));

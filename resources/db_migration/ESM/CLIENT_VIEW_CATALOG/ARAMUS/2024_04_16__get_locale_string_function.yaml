@@ -1,0 +1,14 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.aramus.get_locale_string(locale String, alert_name String, string_name String) 
+      RETURNS String 
+      RETURN ( SELECT 
+        DISTINCT STRING_LITERAL_VALUE 
+        FROM CLIENT_CATALOG.ARAMUS.STRING_LITERAL_CONFIG 
+        WHERE ( 
+          get_locale_string.locale = CLIENT_CATALOG.ARAMUS.STRING_LITERAL_CONFIG.CLIENT_LOCALE AND 
+          get_locale_string.alert_name = CLIENT_CATALOG.ARAMUS.STRING_LITERAL_CONFIG.ALERT_NAME AND 
+          get_locale_string.string_name = CLIENT_CATALOG.ARAMUS.STRING_LITERAL_CONFIG.STRING_LITERAL_NAME 
+        ));

@@ -1,0 +1,302 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: ciq_data_share_catalog.external.kroger_campaigns
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: ACCOUNT_NAME
+        type: STRING
+        comment: "Account Name"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: "Spend"
+      - name: CLICK_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Click Attributed Sales"
+      - name: VIEW_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "View Attributed Sales"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,4)
+        comment: "Impressions"
+      - name: CLICKS
+        type: DECIMAL(38,4)
+        comment: "Clicks"
+      - name: CLICK_ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: "Click Attributed Unit Sold"
+      - name: VIEW_ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: "View Attributed Unit Sold"
+      - name: CLICKED_ORDER_VALUE_AVG
+        type: DECIMAL(38,4)
+        comment: "Clicked Order Value Avg"
+      - name: CLICKED_CONVERSIONS
+        type: DECIMAL(38,4)
+        comment: "Clicked Conversions"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: BUDGET
+        type: DECIMAL(12,2)
+        comment: "Budget"
+      - name: BUDGET_INTERVAL
+        type: STRING
+        comment: "Budget Interval"
+      - name: PACING
+        type: STRING
+        comment: "Pacing"
+      - name: START_DATE
+        type: TIMESTAMP
+        comment: "Start Date"
+      - name: END_DATE
+        type: TIMESTAMP
+        comment: "End Date"
+      - name: CAMPAIGN_SOURCE
+        type: STRING
+        comment: "Campaign Source"
+  - id: 2
+    tableName: ciq_data_share_catalog.external.kroger_ad_groups
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: ACCOUNT_NAME
+        type: STRING
+        comment: "Account Name"
+      - name: ADVERTISER_ID
+        type: STRING
+        comment: "Advertiser Id"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: "Campaign Id"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: ADGROUP_ID
+        type: STRING
+        comment: "Adgroup Id"
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: "Adgroup Name"
+      - name: ADGROUP_STATUS
+        type: STRING
+        comment: "Adgroup Status"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: ADGROUP_BUDGET
+        type: DECIMAL(12,2)
+        comment: "Adgroup Budget"
+      - name: CAMPAIGN_BUDGET
+        type: DECIMAL(12,2)
+        comment: "Campaign Budget"
+      - name: ADGROUP_START_DATE
+        type: TIMESTAMP
+        comment: "Adgroup Start Date"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: PLACEMENT
+        type: STRING
+        comment: "Placement"
+      - name: ADGROUP_END_DATE
+        type: TIMESTAMP
+        comment: "Adgroup End Date"
+      - name: BASE_BID
+        type: DECIMAL(38,4)
+        comment: "Base Bid"
+      - name: ADGROUP_BUDGET_INTERVAL
+        type: STRING
+        comment: "Adgroup Budget Interval"
+      - name: CAMPAIGN_BUDGET_INTERVAL
+        type: STRING
+        comment: "Campaign Budget Interval"
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: "Spend"
+      - name: CLICK_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Click Attributed Sales"
+      - name: VIEW_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "View Attributed Sales"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,4)
+        comment: "Impressions"
+      - name: CLICKS
+        type: DECIMAL(38,4)
+        comment: "Clicks"
+      - name: CLICK_ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: "Click Attributed Unit Sold"
+      - name: VIEW_ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: "View Attributed Unit Sold"
+      - name: CLICKED_ORDER_VALUE_AVG
+        type: DECIMAL(38,4)
+        comment: "Clicked Order Value Avg"
+      - name: CLICKED_CONVERSIONS
+        type: DECIMAL(38,4)
+        comment: "Clicked Conversions"
+      - name: CAMPAIGN_PACING
+        type: STRING
+        comment: "Campaign Pacing"
+      - name: CAMPAIGN_START_DATE
+        type: TIMESTAMP
+        comment: "Campaign Start Date"
+      - name: CAMPAIGN_END_DATE
+        type: TIMESTAMP
+        comment: "Campaign End Date"
+      - name: ADGROUP_PLACEMENT_MAX_FLOOR_BID
+        type: DECIMAL(38,4)
+        comment: "Adgroup Placement Max Floor Bid"
+  - id: 3
+    tableName: ciq_data_share_catalog.external.kroger_ad_skus
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        partitionColumn: true
+        addNotNullConstraint: true
+        comment: "Client Id"
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: "Account Id"
+      - name: ACCOUNT_NAME
+        type: STRING
+        comment: "Account Name"
+      - name: SKU_ID
+        type: STRING
+        comment: "Sku Id"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Report Date"
+      - name: CAMPAIGN_ID
+        type: DECIMAL(38,4)
+        comment: "Campaign Id"
+      - name: PRODUCT_ID
+        type: STRING
+        comment: "Product Id"
+      - name: SKU
+        type: STRING
+        comment: "Sku"
+      - name: ADGROUP_ID
+        type: DECIMAL(38,4)
+        comment: "Adgroup Id"
+      - name: BASE_BID
+        type: DECIMAL(38,4)
+        comment: "Base Bid"
+      - name: BID_AMOUNT
+        type: STRING
+        comment: "Bid Amount"
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: "Campaign Name"
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: "Campaign Status"
+      - name: BRAND
+        type: STRING
+        comment: "Brand"
+      - name: ADGROUP_NAME
+        type: STRING
+        comment: "Adgroup Name"
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: "Product Name"
+      - name: PRODUCT_URL
+        type: STRING
+        comment: "Product Url"
+      - name: SKU_STATUS
+        type: STRING
+        comment: "Sku Status"
+      - name: AVAILABILITY
+        type: STRING
+        comment: "Availability"
+      - name: ADGROUP_BASE_BID
+        type: DECIMAL(38,4)
+        comment: "Adgroup Base Bid"
+      - name: USES_BASE_BID
+        type: STRING
+        comment: "Uses Base Bid"
+      - name: MINIMUM_BID
+        type: STRING
+        comment: "Minimum Bid"
+      - name: MAX_SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: "Max Suggested Bid"
+      - name: MIN_SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: "Min Suggested Bid"
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: "Spend"
+      - name: CLICK_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "Click Attributed Sales"
+      - name: VIEW_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: "View Attributed Sales"
+      - name: IMPRESSIONS
+        type: DECIMAL(38,4)
+        comment: "Impressions"
+      - name: CLICKS
+        type: DECIMAL(38,4)
+        comment: "Clicks"
+      - name: CLICK_ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: "Click Attributed Unit Sold"
+      - name: VIEW_ATTRIBUTED_UNIT_SOLD
+        type: DECIMAL(38,4)
+        comment: "View Attributed Unit Sold"
+      - name: CLICKED_ORDER_VALUE_AVG
+        type: DECIMAL(38,4)
+        comment: "Clicked Order Value Avg"
+      - name: CLICKED_CONVERSIONS
+        type: DECIMAL(38,4)
+        comment: "Clicked Conversions"
+      - name: CONVERSION_SOURCE
+        type: STRING
+        comment: "Conversion Source"
+      - name: PLACEMENT
+        type: STRING
+        comment: "Placement"
+      - name: PURCHASED_ENTITY_ID
+        type: STRING
+        comment: "Purchased Entity Id"
+      - name: ADGROUP_PLACEMENT_MAX_FLOOR_BID
+        type: DECIMAL(38,4)
+        comment: "Adgroup Placement Max Floor Bid"

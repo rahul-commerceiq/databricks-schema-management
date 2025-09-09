@@ -1,0 +1,89 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp.adGroups_list
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Client Id"
+        partitionColumn: true
+      - name: advertiser_id
+        type: STRING
+        comment: "Advertiser id for client"
+      - name: profile_id
+        type: STRING
+        comment: "Profile Id of client"
+      - name: adGroupId
+        type: STRING
+        comment: "ad Group Id"
+      - name: advertisedProductCategoryIds
+        type: ARRAY<STRING>
+        comment: "List of product category IDs associated with the ad"
+      - name: bid
+        type: STRUCT<baseBid DECIMAL(38,4),currencyCode STRING,maxAverageCPM DECIMAL(38,4)>
+        comment: "bid for the ad group"
+      - name: budgetAmount
+        type: DECIMAL(38,4)
+        comment: "Total budget amount for the ad group"
+      - name: budgetCaps
+        type: ARRAY<STRUCT<amount DECIMAL(38,4),recurrenceTimePeriod STRING,currencyCode STRING>>
+        comment: "Budget caps amount"
+      - name: campaignId
+        type: String
+        comment: "campaign id related to adgroup"
+      - name: adGroupCreationDateTime
+        type: TIMESTAMP
+        comment: "creation date time stamp"
+      - name: creativeRotationType
+        type: STRING
+        comment: "Type of creative rotation used (e.g., random, sequential)"
+      - name: comments
+        type: STRING
+        comment: "Comments for the line item"
+      - name: deliveryStatus
+        type: STRING
+        comment: "Current delivery status of the ad group"
+      - name: adGroupEndDateTime
+        type: timestamp
+        comment: "Timestamp when the ad group ends"
+      - name: fees
+        type: ARRAY<STRUCT<thirdPartyProvider STRING, addToBudgetSpentAmount BOOLEAN, feeType STRING, feeValue STRING, feeValueType STRING, currencyCode STRING>>
+        comment: "details of fees"
+      - name: frequencies
+        type: ARRAY<STRUCT<frequencyType STRING, maxImpressions DECIMAL(38, 0), levelType STRING, timeUnitCount DECIMAL(38, 0), timeUnit STRING>>
+        comment: "details of frequencies"
+      - name: inventoryType
+        type: STRING
+        comment: "Type of inventory (e.g., display, video)"
+      - name: adGroupLastUpdatedDateTime
+        type: TIMESTAMP
+        comment: "Timestamp of the last update to the ad group"
+      - name: name
+        type: STRING
+        comment: "Name of the ad group"
+      - name: optimization
+        type: STRUCT<automateBudgetAllocation BOOLEAN, bidStrategy STRING>
+        comment: "details of optimization"
+      - name: pacing
+        type: STRUCT<catchUpBoostPercentage INT, deliveryProfile STRING>
+        comment: "details of pacing"
+      - name: purchaseOrderNumber
+        type: STRING
+        comment: "Purchase order number associated with the ad group"
+      - name: adGroupStartDateTime
+        type: TIMESTAMP
+        comment: "Timestamp when the ad group starts"
+      - name: state
+        type: STRING
+        comment: "State of the ad group (e.g., active, paused)"
+      - name: targetingSettings
+        type: STRUCT<siteLanguage STRING,videoCompletionTier STRING,amazonViewability STRUCT < includeUnmeasurableImpressions BOOLEAN,viewabilityTier STRING >,enableLanguageTargeting BOOLEAN,timeZoneType STRING,userLocation STRING,userLocationSignal STRING,defaultAudienceTargetingMatchType STRING,targetedPGDealId STRING>
+        comment: "Details of targetting settings with amazon viewability"
+      - name: report_date
+        type: DATE
+        comment: "Date of the report"
+      - name: creation_timestamp
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created."

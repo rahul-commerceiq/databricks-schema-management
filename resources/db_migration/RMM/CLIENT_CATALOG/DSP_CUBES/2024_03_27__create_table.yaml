@@ -1,0 +1,19 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.dsp_cubes.multiplication_factor_config
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: SS_COUNT_MIN
+        type: DECIMAL(38,4)
+        comment: "Ss Count Min"
+      - name: SS_COUNT_MAX
+        type: DECIMAL(38,4)
+        comment: "Ss Count Max"
+      - name: MULTI_FACTOR
+        type: DECIMAL(38,4)
+        comment: "Multi Factor"
+      - name: KPI_TYPE
+        type: STRING
+        comment: "Kpi Type"

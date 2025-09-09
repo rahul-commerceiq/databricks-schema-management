@@ -1,0 +1,222 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.ams_cubes.gbo_v1_ams_actions_campaign_budget_change
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: primary_key
+        type: STRING
+        comment: "primary key"
+      - name: client_id
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: feed_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "feed date"
+      - name: profile_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "profile id"
+      - name: profile_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "profile name"
+      - name: portfolio_id
+        type: STRING
+        comment: "portfolio id"
+      - name: portfolio_name
+        type: STRING
+        comment: "portfolio name"
+      - name: campaign_id
+        type: STRING
+        comment: "id of campaign"
+      - name: campaign_name
+        type: STRING
+        comment: "name of campaign"
+      - name: campaign_type
+        type: STRING
+        comment: "campaign type"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "BudgetChange Action"
+      - name: action_reason
+        type: STRING
+        comment: "action reason"
+      - name: entity_type
+        type: STRING
+        comment: "entity type"
+      - name: previous_budget
+        type: DECIMAL(38, 2)
+        comment: "Previous Budget"
+      - name: new_budget
+        type: DECIMAL(38, 2)
+        comment: "New Budget"
+      - name: status
+        type: STRING
+        comment: "status"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "Additional info"
+      - name: suggested_action
+        type: STRING
+        comment: "suggested action"
+      - name: start_date
+        type: DATE
+        comment: "start date"
+      - name: end_date
+        type: DATE
+        comment: "end date"
+      - name: state
+        type: STRING
+        comment: "state"
+      - name: cost
+        type: DECIMAL(38, 2)
+        comment: "cost"
+      - name: impressions
+        type: DECIMAL(38, 0)
+        comment: "impressions"
+      - name: clicks
+        type: DECIMAL(38, 0)
+        comment: "clicks"
+      - name: attributedsales14d
+        type: DECIMAL(38, 2)
+        comment: "attributedsales14d"
+      - name: attributedSales14dSameSKU
+        type: DECIMAL(38, 2)
+        comment: "attributedSales14dSameSKU"
+      - name: attributedconversions14d
+        type: DECIMAL(38, 2)
+        comment: "attributedconversions14d"
+      - name: attributedunitsordered14d
+        type: DECIMAL(38, 2)
+        comment: "attributedunitsordered14d"
+      - name: daily_count
+        type: DECIMAL(38, 0)
+        comment: "daily_count"
+      - name: creation_time
+        type: TIMESTAMP
+        comment: "creation_time"
+      - name: avg_cost
+        type: DECIMAL(38, 2)
+        comment: "avg_cost"
+      - name: action_payload
+        type: STRING
+        comment: "action_payload"
+
+  - id: 2
+    tableName: client_catalog.ams_cubes.gbo_v1_ams_actions_keywords_bid_change
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: primary_key
+        type: STRING
+        comment: "primary key"
+      - name: client_id
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client ID of the client"
+      - name: feed_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "feed date"
+      - name: profile_id
+        type: STRING
+        addNotNullConstraint: true
+        comment: "profile id"
+      - name: profile_name
+        type: STRING
+        addNotNullConstraint: true
+        comment: "profile name"
+      - name: portfolio_id
+        type: STRING
+        comment: "portfolio id"
+      - name: portfolio_name
+        type: STRING
+        comment: "portfolio name"
+      - name: campaign_id
+        type: STRING
+        comment: "id of campaign"
+      - name: campaign_name
+        type: STRING
+        comment: "name of campaign"
+      - name: campaign_type
+        type: STRING
+        comment: "campaign type"
+      - name: adgroup_id
+        type: STRING
+        comment: "adgroup id"
+      - name: adgroup_name
+        type: STRING
+        comment: "adgroup name"
+      - name: keyword_id
+        type: STRING
+        comment: "keyword id"
+      - name: keyword_text
+        type: STRING
+        comment: "keyword text"
+      - name: ACTION_TYPE
+        type: STRING
+        comment: "BudgetChange Action"
+      - name: action_reason
+        type: STRING
+        comment: "action reason"
+      - name: entity_type
+        type: STRING
+        comment: "entity type"
+      - name: previous_bid
+        type: DECIMAL(38, 2)
+        comment: "previous bid"
+      - name: new_bid
+        type: DECIMAL(38, 2)
+        comment: "new bid"
+      - name: status
+        type: STRING
+        comment: "status"
+      - name: ADDITIONAL_INFO
+        type: STRING
+        comment: "Additional info"
+      - name: suggested_action
+        type: STRING
+        comment: "suggested action"
+      - name: state
+        type: STRING
+        comment: "state"
+      - name: spend
+        type: DECIMAL(38, 2)
+        comment: "spend"
+      - name: total_impressions
+        type: DECIMAL(38, 0)
+        comment: "total_impressions"
+      - name: avg_impressions
+        type: DECIMAL(38, 0)
+        comment: "avg impressions"
+      - name: total_clicks
+        type: DECIMAL(38, 0)
+        comment: "total clicks"
+      - name: match_type
+        type: STRING
+        comment: "match_type"
+      - name: last_bid_change_date
+        type: TIMESTAMP
+        comment: "last bid change date"
+      - name: attributedsales14d
+        type: DECIMAL(38, 2)
+        comment: "attributedsales14d"
+      - name: attributedorders14d
+        type: DECIMAL(38, 2)
+        comment: "attributedorders14d"
+      - name: attributedunitsordered14d_keyword
+        type: DECIMAL(38, 2)
+        comment: "attributedunitsordered14d_keyword"
+      - name: daily_count
+        type: DECIMAL(38, 0)
+        comment: "daily_count"
+      - name: action_payload
+        type: STRING
+        comment: "action_payload"
+      - name: creation_time
+        type: TIMESTAMP
+        comment: "creation_time"

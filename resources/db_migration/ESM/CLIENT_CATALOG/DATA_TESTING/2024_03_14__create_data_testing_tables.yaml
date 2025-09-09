@@ -1,0 +1,268 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.data_testing.client_daily_data_lag_report
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT
+        type: string
+        comment: "client"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: AVC_DATE
+        type: string
+        comment: "avc data"
+      - name: CIQ_DATE
+        type: string
+        comment: "ciq date"
+      - name: RUN_DATE
+        type: string
+        comment: "run date"
+      - name: REMARKS
+        type: string
+        comment: "remarks"
+      - name: PAGE
+        type: string
+        comment: "page"
+      - name: STATUS
+        type: string
+        comment: "status"
+      - name: INSTANCE_URL
+        type: string
+        comment: "instance url"
+      - name: TEAM
+        type: string
+        comment: "team"
+      - name: RETAILER
+        type: string
+        comment: "retailer"
+  - id: 2
+    tableName: client_catalog.data_testing.esm_data_parity
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: PARENT_NAME
+        type: string
+        comment: "parent name"
+      - name: PARENT_ID
+        type: string
+        comment: "parent id"
+      - name: CHILD_NAME
+        type: string
+        comment: "child name"
+      - name: CHILD_ID
+        type: string
+        comment: "child id"
+      - name: RUN_DATE
+        type: string
+        comment: "run date"
+      - name: START_DATE
+        type: string
+        comment: "start date"
+      - name: END_DATE
+        type: string
+        comment: "end date"
+      - name: DISTRIBUTOR
+        type: string
+        comment: "distributor"
+      - name: RETAILER
+        type: string
+        comment: "retailer"
+      - name: AVC_UI_OPS
+        type: string
+        comment: "avc ui ops"
+      - name: AVC_SCHEMA_OPS
+        type: string
+        comment: "avc schema ops"
+      - name: AVC_UI_SCHEMA_OPS_DIFF
+        type: string
+        comment: "avc ui and schema ops diff"
+      - name: AVC_UI_ORDERED_UNITS
+        type: string
+        comment: "avc ui ordered units"
+      - name: AVC_SCHEMA_ORDERED_UNITS
+        type: string
+        comment: "avc schema ordered units"
+      - name: AVC_UI_SCHEMA_ORDERED_UNITS_DIFF
+        type: string
+        comment: "avc ui and schema ordered units diff"
+      - name: AVC_UI_SHIPPED_REV
+        type: string
+        comment: "avc ui shipped revenue"
+      - name: AVC_SCHEMA_SHIPPED_REV
+        type: string
+        comment: "avc schema shipped revenue"
+      - name: AVC_UI_SCHEMA_SHIPPED_REV_DIFF
+        type: string
+        comment: "avc ui and schema shipped revenue diff"
+      - name: AVC_UI_SHIPPED_COGS
+        type: string
+        comment: "avc ui shipped cogs"
+      - name: AVC_SCHEMA_SHIPPED_COGS
+        type: string
+        comment: "avc schema shipped cogs"
+      - name: AVC_UI_SCHEMA_SHIPPED_COGS_DIFF
+        type: string
+        comment: "avc ui and schema shipped cogs diff"
+      - name: AVC_UI_SHIPPED_UNITS
+        type: string
+        comment: "avc ui shipped units"
+      - name: AVC_SCHEMA_SHIPPED_UNITS
+        type: string
+        comment: "avc schema shipped units"
+      - name: AVC_UI_SCHEMA_SHIPPED_UNITS_DIFF
+        type: string
+        comment: "avc ui and schema shipped units diff"
+      - name: AVC_UI_ON_HAND_INV_ON_MAX_DATE
+        type: string
+        comment: "avc ui on_hand_inventory on max date"
+      - name: AVC_SCHEMA_ON_HAND_INV_ON_MAX_DATE
+        type: string
+        comment: "avc schema on_hand_inventory on max date"
+      - name: AVC_UI_SCHEMA_ON_HAND_INV_DIFF
+        type: string
+        comment: "avc ui and schema on_hand_inventory diff"
+      - name: AVC_UI_ON_HAND_INV_COGS_ON_MAX_DATE
+        type: string
+        comment: "avc ui on_hand_inventory_cogs on max date"
+      - name: AVC_SCHEMA_ON_HAND_INV_COGS_ON_MAX_DATE
+        type: string
+        comment: "avc schema on_hand_inventory_cogs on max date"
+      - name: AVC_UI_SCHEMA_ON_HAND_INV_COGS_DIFF
+        type: string
+        comment: "avc ui and schema on_hand_inventory_cogs diff"
+      - name: AVC_MERGED_OPS
+        type: string
+        comment: "avc merged ops"
+      - name: BRANDS_CUBES_OPS
+        type: string
+        comment: "brands cubes ops"
+      - name: AVC_MERGED_BC_OPS_DIFF
+        type: string
+        comment: "avc merged and brands cubes ops diff"
+      - name: AVC_MERGED_ORDERED_UNITS
+        type: string
+        comment: "avc merged ordered units"
+      - name: BRANDS_CUBES_ORDERED_UNITS
+        type: string
+        comment: "brands cubes ordered units"
+      - name: AVC_MERGED_BC_ORDERED_UNITS_DIFF
+        type: string
+        comment: "avc merged and brands cubes ordered units diff"
+      - name: AVC_MERGED_SHIPPED_REV
+        type: string
+        comment: "avc merged shipped revenue"
+      - name: BRANDS_CUBES_SHIPPED_REV
+        type: string
+        comment: "brands cubes shipped revenue"
+      - name: AVC_MERGED_BC_SHIPPED_REV_DIFF
+        type: string
+        comment: "avc merged and brands cubes shipped revenue diff"
+      - name: AVC_MERGED_SHIPPED_COGS
+        type: string
+        comment: "avc merged shipped cogs"
+      - name: BRANDS_CUBES_SHIPPED_COGS
+        type: string
+        comment: "brands cubes shipped cogs"
+      - name: AVC_MERGED_BC_SHIPPED_COGS_DIFF
+        type: string
+        comment: "avc merged and brands cubes shipped cogs diff"
+      - name: AVC_MERGED_SHIPPED_UNITS
+        type: string
+        comment: "avc merged shipped units"
+      - name: BRANDS_CUBES_SHIPPED_UNITS
+        type: string
+        comment: "brands cubes shipped units"
+      - name: AVC_MERGED_BC_SHIPPED_UNITS_DIFF
+        type: string
+        comment: "avc merged and brands cubes shipped units diff"
+      - name: AVC_MERGED_ON_HAND_INV_ON_MAX_DATE
+        type: string
+        comment: "avc merged on_hand_inventory on mmax date"
+      - name: BRANDS_CUBES_ON_HAND_INV_ON_MAX_DATE
+        type: string
+        comment: "brands cubes on_hand_inventory on max date"
+      - name: AVC_MERGED_BC_ON_HAND_INV_DIFF
+        type: string
+        comment: "avc merged and brands cubes on_hand_inventory diff"
+      - name: AVC_MERGED_ON_HAND_INV_COGS_ON_MAX_DATE
+        type: string
+        comment: "avc merged on_hand_inventory_cogs on max date"
+      - name: BRANDS_CUBES_ON_HAND_INV_COGS_ON_MAX_DATE
+        type: string
+        comment: "brands cubes on_hand_inventory_cogs on max date"
+      - name: AVC_MERGED_BC_ON_HAND_INV_COGS_DIFF
+        type: string
+        comment: "avc merged and brands cubes on_hand_inventory_cogs diff"
+      - name: AVC_UI_GLANCE_VIEWS
+        type: string
+        comment: "avc ui glance views"
+      - name: AVC_SCHEMA_GLANCE_VIEWS
+        type: string
+        comment: "avc schema glance views"
+      - name: AVC_SCHEMA_GLANCE_VIEWS_DIFF
+        type: string
+        comment: "avc ui and schema glance views diff"
+      - name: PROGRAM_VIEW
+        type: string
+        comment: "program view"
+      - name: AVC_UI_CUSTOMER_RETURNS
+        type: string
+        comment: "avc ui customer returns"
+      - name: AVC_SCHEMA_CUSTOMER_RETURNS
+        type: string
+        comment: "avc schema customr returns"
+      - name: AVC_SCHEMA_CUSTOMER_RETURNS_DIFF
+        type: string
+        comment: "avc ui and schema customer returns diff"
+  - id: 3
+    tableName: client_catalog.data_testing.client_daily_health_check_report
+    tableMetaData:
+      team: ESM
+    columns:
+      - name: CLIENT
+        type: string
+        comment: "client"
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: METRIC
+        type: string
+        comment: "metric"
+      - name: RUN_DATE
+        type: string
+        comment: "run date"
+      - name: LAST_3_MONTHS
+        type: string
+        comment: "holes in last 3 months"
+      - name: LAST_6_MONTHS
+        type: string
+        comment: "holes in last 6 months"
+      - name: LAST_1_YEAR
+        type: string
+        comment: "holes in last 1 year"
+      - name: UNTIL_DATE
+        type: string
+        comment: "until date"
+      - name: REMARKS
+        type: string
+        comment: "remarks"
+      - name: STATUS
+        type: string
+        comment: "status"
+      - name: ENTITY_TYPE
+        type: string
+        comment: "entity type"
+      - name: TEAM
+        type: string
+        comment: "team"
+      - name: RETAILER
+        type: string
+        comment: "retailer"
+      
+      

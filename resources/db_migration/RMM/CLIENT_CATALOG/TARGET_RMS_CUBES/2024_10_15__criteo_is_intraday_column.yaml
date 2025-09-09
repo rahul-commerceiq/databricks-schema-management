@@ -1,0 +1,122 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target_rms_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 2
+    tableName: client_catalog.target_rms_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 3
+    tableName: client_catalog.fresh_direct_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 4
+    tableName: client_catalog.fresh_direct_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 5
+    tableName: client_catalog.ubereats_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 6
+    tableName: client_catalog.ubereats_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 7
+    tableName: client_catalog.albertsons_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 8
+    tableName: client_catalog.albertsons_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 9
+    tableName: client_catalog.ulta_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 10
+    tableName: client_catalog.ulta_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 11
+    tableName: client_catalog.walgreen_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 12
+    tableName: client_catalog.walgreen_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 13
+    tableName: client_catalog.asda_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 14
+    tableName: client_catalog.asda_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 15
+    tableName: client_catalog.cvs_criteo_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 16
+    tableName: client_catalog.cvs_criteo_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 17
+    tableName: client_catalog.costco_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 18
+    tableName: client_catalog.costco_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 19
+    tableName: client_catalog.meijer_cubes.sov_search_term_metadata_pre_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)
+  - id: 20
+    tableName: client_catalog.meijer_cubes.sov_search_term_metadata_post_output
+    alterationType: add_column
+    column:
+      name: IS_INTRADAY
+      type: DECIMAL(38, 0)

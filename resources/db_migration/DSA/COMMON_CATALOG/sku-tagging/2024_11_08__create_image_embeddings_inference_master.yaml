@@ -1,0 +1,35 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.image_embeddings_inference_master
+    tableMetaData:
+      team: "ds-sales"
+    columns:
+      - name: RETAILER_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "retailer id of product"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "product id"
+      - name: TITLE
+        type: STRING
+        addNotNullConstraint: true
+        comment: "title of the product"
+      - name: IMAGE_URL
+        type: STRING
+        comment: "image url of the product"
+      - name: IMAGE_PATH
+        type: STRING
+        addNotNullConstraint: true
+        comment: "path of downloaded image"      
+      - name: IMAGE_VECTOR
+        type: ARRAY<FLOAT>
+        comment: "Image vector"
+      - name: LAST_UPDATED_DATE
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: " run date"
+
+     

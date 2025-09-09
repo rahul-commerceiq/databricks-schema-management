@@ -1,0 +1,38 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.target.benchmarking
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: client_id
+        type: DECIMAL(38, 0)
+        comment: "Dummy Client Id"
+        partitionColumn: true
+      - name: EXPERIENCE_N
+        type: STRING
+        comment: "Experience name or code"
+      - name: PYRAMID_N
+        type: STRING
+        comment: "Pyramid name or code "
+      - name: DEPARTMENT_N
+        type: STRING
+        comment: "department name or code"
+      - name: CLASS_N
+        type: STRING
+        comment: "Class name or code"
+      - name: PDP_VISIT_PERCENT
+        type: DECIMAL(38,10)
+        comment: "Percentage of PDP visits"
+      - name: PDP_CONVERSION_PERCENT
+        type: DECIMAL(38,10)
+        comment: "Percentage of pdp conversion"
+      - name: DEMAND_BREAKOUT_PERCENT
+        type: DECIMAL(38,10)
+        comment: "percentage of demand breakout"
+      - name: REPORT_DATE
+        type: DATE
+        comment: "Partition date marked as report date"
+      - name: CREATION_TIMESTAMP
+        type: TIMESTAMP
+        comment: "Timestamp when the record was created"

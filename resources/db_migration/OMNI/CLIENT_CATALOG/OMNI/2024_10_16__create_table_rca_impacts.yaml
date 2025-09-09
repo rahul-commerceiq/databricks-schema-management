@@ -1,0 +1,44 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.rca_impacts
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: client_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: retailer_id
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "Unique identifier for retailer"
+      - name: kpi
+        type: STRING
+        comment: "KPI for which the impact was calculated"
+      - name: start_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Starting date for which the data is processed"
+      - name: end_date
+        type: DATE
+        addNotNullConstraint: true
+        comment: "End date for which the data is processed"
+      - name: pvp_start_date
+        type: DATE
+        comment: "PVP starting date for which the data is processed"
+      - name: pvp_end_date
+        type: DATE
+        comment: "PVP end date for which the data is processed"
+      - name: filter_hash
+        type: STRING
+        comment: "Unique hash for set of filters applied during the impact calculation"
+      - name: impacts
+        type: STRING
+        addNotNullConstraint: true
+        comment: "JSON string containing the impact data"
+      - name: created_time
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"

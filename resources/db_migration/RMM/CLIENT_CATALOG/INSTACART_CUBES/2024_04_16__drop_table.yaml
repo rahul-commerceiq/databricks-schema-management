@@ -1,0 +1,5 @@
+DDLType: drop_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_sku_workbench
+    forceDrop: true

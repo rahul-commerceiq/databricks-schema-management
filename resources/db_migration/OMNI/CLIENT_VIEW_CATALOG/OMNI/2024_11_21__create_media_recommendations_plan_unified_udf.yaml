@@ -1,0 +1,80 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.media_recommendations_unified(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+        client_id DECIMAL(38,0),
+        retailer_id DECIMAL(38,0),
+        product_id STRING,
+        plan_id DECIMAL(38,0),
+        average_roas DECIMAL(32,4),
+        redistributed_g2p DECIMAL(32,4),
+        recommended_budget DECIMAL(32,4),
+        interval_type STRING,
+        start_date DATE,
+        end_date DATE,
+        created_time TIMESTAMP,
+        plan_kpi STRING,
+        plan DECIMAL(32,4),
+        actuals DECIMAL(32,4),
+        forecast DECIMAL(32,4),
+        projected DECIMAL(32,4),
+        gap_to_plan DECIMAL(32,4),
+        retailer_gap_to_plan_contribution DECIMAL(32,4),
+        plan_start_date DATE,
+        plan_end_date DATE,
+        actuals_start_date DATE,
+        actuals_end_date DATE,
+        forecast_start_date DATE,
+        forecast_end_date DATE,
+        retailer_total_plan DECIMAL(32,4),
+        retailer_total_actuals DECIMAL(32,4),
+        retailer_total_forecast DECIMAL(32,4),
+        retailer_total_projected DECIMAL(32,4),
+        retailer_total_gap_to_plan  DECIMAL(32,4)
+      )
+      RETURN 
+      SELECT 
+        MR.client_id,
+        MR.retailer_id,
+        MR.product_id,
+        MR.plan_id,
+        MR.average_roas,
+        MR.redistributed_g2p,
+        MR.recommended_budget,
+        MR.interval_type,
+        MR.start_date,
+        MR.end_date,
+        MR.created_time,
+        PGS.plan_kpi,
+        PGS.plan,
+        PGS.actuals,
+        PGS.forecast,
+        PGS.projected,
+        PGS.gap_to_plan,
+        PGS.retailer_gap_to_plan_contribution,
+        PGS.plan_start_date,
+        PGS.plan_end_date,
+        PGS.actuals_start_date,
+        PGS.actuals_end_date,
+        PGS.forecast_start_date,
+        PGS.forecast_end_date,
+        PGS.retailer_total_plan,
+        PGS.retailer_total_actuals,
+        PGS.retailer_total_forecast,
+        PGS.retailer_total_projected,
+        PGS.retailer_total_gap_to_plan
+      FROM 
+          client_catalog.omni.media_recommendations MR
+      INNER JOIN 
+          client_catalog.omni.plan_gap_summary PGS
+      ON 
+          MR.client_id = PGS.client_id AND MR.product_id = PGS.product_id AND MR.retailer_id = PGS.retailer_id AND MR.interval_type = PGS.period AND MR.plan_id = PGS.plan_id
+      WHERE 
+          MR.client_id = c_id;
+      
+      
+      

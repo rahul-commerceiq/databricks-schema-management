@@ -1,0 +1,74 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.target.pol_purchase_plan_udf(
+          c_id INT
+      ) RETURNS TABLE (
+          client_id INT,
+          plan_creation_date DATE,
+          report_date DATE,
+          creation_time TIMESTAMP,
+          vendor_number STRING,
+          vendor_order_point STRING,
+          avg_lead_time STRING,
+          dpci STRING,
+          item_description STRING,
+          upc STRING,
+          uom_type STRING,
+          order_week STRING,
+          order_week_end_date STRING,
+          uom STRING,
+          vendor_case_pack INT,
+          selected_forecast DECIMAL(32,4),
+          projected_order_units INT,
+          projected_order_cost DECIMAL(32,4),
+          total_receipt_units INT,
+          total_receipt_cost DECIMAL(32,4),
+          planned_receipt_units INT,
+          planned_receipt_cost DECIMAL(32,4),
+          total_open_receipts_units INT,
+          total_open_receipts_cost DECIMAL(32,4),
+          total_dc_on_hand_units INT,
+          total_dc_on_hand_cost DECIMAL(32,4),
+          initial_store_on_hand_units INT,
+          initial_store_on_hand_cost DECIMAL(32,4)
+      )
+      RETURN
+      SELECT
+          tgt_pcm.client_id AS client_id,
+          plan_creation_date AS plan_creation_date,
+          report_date AS report_date,
+          creation_time AS creation_time,
+          vendor_number AS vendor_number,
+          vendor_order_point AS vendor_order_point,
+          avg_lead_time AS avg_lead_time,
+          dpci AS dpci,
+          item_description AS item_description,
+          upc AS upc,
+          uom_type AS uom_type,
+          order_week AS order_week,
+          order_week_end_date AS order_week_end_date,
+          uom AS uom,
+          vendor_case_pack AS vendor_case_pack,
+          selected_forecast AS selected_forecast,
+          projected_order_units AS projected_order_units,
+          projected_order_cost AS projected_order_cost,
+          total_receipt_units AS total_receipt_units,
+          total_receipt_cost AS total_receipt_cost,
+          planned_receipt_units AS planned_receipt_units,
+          planned_receipt_cost AS planned_receipt_cost,
+          total_open_receipts_units AS total_open_receipts_units,
+          total_open_receipts_cost AS total_open_receipts_cost,
+          total_dc_on_hand_units AS total_dc_on_hand_units,
+          total_dc_on_hand_cost AS total_dc_on_hand_cost,
+          initial_store_on_hand_units AS initial_store_on_hand_units,
+          initial_store_on_hand_cost AS initial_store_on_hand_cost
+      FROM
+          client_view_catalog.target.pol_purchase_plan tgt_purchase_plan
+      LEFT JOIN
+          client_view_catalog.target.target_client_parent_child_mapping tgt_pcm
+      ON
+          tgt_purchase_plan.client_id = tgt_pcm.child_client_id
+      WHERE
+          tgt_pcm.client_id = c_id;    

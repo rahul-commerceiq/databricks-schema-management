@@ -1,0 +1,8 @@
+DDLType: alter_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.walmart_search_impression_share_report_daily
+    alterationType: rename_column
+    column:
+        name: DATE
+        newName: REPORT_DATE

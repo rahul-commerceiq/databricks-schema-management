@@ -1,0 +1,26 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.dam_tool.grants
+    tableMetaData:
+      team: PLATFORM
+    columns:
+      - name: id
+        type: string
+        comment: "uuid string"
+        addNotNullConstraint: true
+      - name: env
+        type: string
+        comment: "environment name"
+      - name: table_name
+        type: string
+        comment: "table name"
+      - name: dbxUserId
+        type: string
+        comment: "Databricks user ID"
+      - name: isActive
+        type: boolean default true
+        comment: "active status"
+      - name: granted_at
+        type: timestamp default current_timestamp()
+        comment: "grant timestamp"

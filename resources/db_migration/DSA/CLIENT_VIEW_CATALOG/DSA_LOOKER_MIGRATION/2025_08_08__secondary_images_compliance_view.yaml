@@ -1,0 +1,15 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE OR REPLACE VIEW client_view_catalog.efundamentals.secondary_images_compliance_view AS
+      SELECT
+        cm.COPILOT_CLIENT_ID AS client_id,
+        sic.client_id AS client_dsa,
+        sic.client_name AS client_dsa_name,
+        sic.* EXCEPT (sic.client_id, sic.client_name)
+      FROM
+        common_catalog.intermediate_tables.secondary_images_compliance sic
+      JOIN
+        client_catalog.udap.client_mapping cm
+          ON sic.client_id = cm.DSA_CLIENT_ID

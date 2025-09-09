@@ -1,0 +1,3082 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.instacart_cubes.es_campaign_filter_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ROW_NUMBER
+        type: DECIMAL(18, 0)
+        comment: 'Row Number'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_BID_TYPE
+        type: STRING
+        comment: 'Campaign Bid Type'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: SUB_TYPE
+        type: STRING
+        comment: 'Sub Type'
+      - name: AD_GROUP_KEYWORD_STATUS
+        type: STRING
+        comment: 'Ad Group Keyword Status'
+      - name: BID_STRENGTH
+        type: STRING
+        comment: 'Bid Strength'
+      - name: BID_TYPE
+        type: STRING
+        comment: 'Bid Type'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: AD_GROUP_SUB_TYPE
+        type: STRING
+        comment: 'Ad Group Sub Type'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+      - name: ES_DATA_SET_NAME
+        type: STRING
+        comment: 'Es Data Set Name'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+  - id: 3
+    tableName: client_catalog.instacart_cubes.campaigns_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: OBJECTIVE
+        type: STRING
+        comment: 'Objective'
+      - name: OBJECTIVE_CUSTOM
+        type: STRING
+        comment: 'Objective Custom'
+      - name: ENABLED
+        type: STRING
+        comment: 'Enabled'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38, 0)
+        comment: 'Daily Budget'
+      - name: SCHEDULED_START_AT_DATE
+        type: TIMESTAMP
+        comment: 'Scheduled Start At Date'
+      - name: SCHEDULED_END_AT_DATE
+        type: TIMESTAMP
+        comment: 'Scheduled End At Date'
+  - id: 4
+    tableName: 
+      client_catalog.instacart_cubes.audit_logs_cubes_data_instacart_custom_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: MODULE
+        type: STRING
+        comment: 'Module'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: RUN_ID
+        type: STRING
+        comment: 'Run Id'
+      - name: IS_SIMULATION
+        type: BOOLEAN
+        comment: 'Is Simulation'
+      - name: RUN_DATE
+        type: TIMESTAMP
+        comment: 'Run Date'
+      - name: ENTITY
+        type: STRING
+        comment: 'Entity'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: ACTION
+        type: STRING
+        comment: 'Action'
+      - name: CONDITION
+        type: STRING
+        comment: 'Condition'
+      - name: STRATEGY
+        type: STRING
+        comment: 'Strategy'
+      - name: USER_NAME
+        type: STRING
+        comment: 'User Name'
+      - name: ACTION_TYPE
+        type: STRING
+        comment: 'Action Type'
+      - name: PREVIOUS_VALUE
+        type: STRING
+        comment: 'Previous Value'
+      - name: CURRENT_VALUE
+        type: STRING
+        comment: 'Current Value'
+      - name: SCOPE
+        type: STRING
+        comment: 'Scope'
+      - name: SOURCE
+        type: STRING
+        comment: 'Source'
+      - name: SUGGESTED_ACTION
+        type: STRING
+        comment: 'Suggested Action'
+      - name: STATUS
+        type: STRING
+        comment: 'Status'
+      - name: ACTION_GROUP
+        type: STRING
+        comment: 'Action Group'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: MATCH_TYPE
+        type: STRING
+        comment: 'Match Type'
+      - name: SYSTEM
+        type: STRING
+        comment: 'System'
+      - name: RETAILER
+        type: STRING
+        comment: 'Retailer'
+  - id: 5
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_adgroup_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: AD_GROUP_SUB_TYPE
+        type: STRING
+        comment: 'Ad Group Sub Type'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: DEFAULT_BID
+        type: DECIMAL(38,4)
+        comment: 'Default Bid'
+      - name: SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Suggested Bid'
+      - name: BID_STRENGTH
+        type: STRING
+        comment: 'Bid Strength'
+      - name: AD_GROUP_TOTAL_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Group Total Spend'
+      - name: AD_GROUP_TOTAL_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Ad Group Total Attributed Quantities'
+      - name: AD_GROUP_TOTAL_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ad Group Total Attributed Sales'
+  - id: 6
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: ENABLED
+        type: BOOLEAN
+        comment: 'Enabled'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: TARGET_DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Target Daily Budget'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: OPTIMIZED_BIDDING_ENABLED
+        type: BOOLEAN
+        comment: 'Optimized Bidding Enabled'
+      - name: ROAS_CONSTRAINT
+        type: DECIMAL(38,4)
+        comment: 'Roas Constraint'
+      - name: SCHEDULED_START_AT_DATE
+        type: DATE
+        comment: 'Scheduled Start At Date'
+      - name: SCHEDULED_END_AT_DATE
+        type: DATE
+        comment: 'Scheduled End At Date'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: MISSED_AUCTION_PARTICIPATION_RATE
+        type: STRING
+        comment: 'Missed Auction Participation Rate'
+      - name: ESTIMATED_MISSED_IMPRESSIONS
+        type: STRING
+        comment: 'Estimated Missed Impressions'
+      - name: ESTIMATED_MISSED_SALES
+        type: STRING
+        comment: 'Estimated Missed Sales'
+      - name: LAST_BUDGET_CHANGE
+        type: DATE
+        comment: 'Last Budget Change'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 7
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_keyword_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_KEYWORD_STATUS
+        type: STRING
+        comment: 'Ad Group Keyword Status'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: CURRENT_CPC_BID
+        type: DECIMAL(38,4)
+        comment: 'Current Cpc Bid'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: LATEST_CPC_BID
+        type: DECIMAL(38,4)
+        comment: 'Latest Cpc Bid'
+      - name: SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Suggested Bid'
+      - name: BID_TYPE
+        type: STRING
+        comment: 'Bid Type'
+      - name: BID_STRENGTH
+        type: STRING
+        comment: 'Bid Strength'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: START_DATE
+        type: DATE
+        comment: 'Start Date'
+      - name: END_DATE
+        type: DATE
+        comment: 'End Date'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+  - id: 8
+    tableName: client_catalog.instacart_cubes.instacart_ad_groups_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: MIN_BID
+        type: DECIMAL(38,4)
+        comment: 'Min Bid'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: DEFAULT_BID
+        type: DECIMAL(38,4)
+        comment: 'Default Bid'
+      - name: SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Suggested Bid'
+      - name: BID_STRENGTH
+        type: STRING
+        comment: 'Bid Strength'
+      - name: LAST_BID_CHANGE_DATE
+        type: DATE
+        comment: 'Last Bid Change Date'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 9
+    tableName: client_catalog.instacart_cubes.instacart_products_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: OPTIMIZED_BIDDING_ENABLED
+        type: BOOLEAN
+        comment: 'Optimized Bidding Enabled'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: CPC
+        type: DECIMAL(38,4)
+        comment: 'Cpc'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: PRODUCT_NAME
+        type: STRING
+        comment: 'Product Name'
+      - name: LAST_BID_CHANGE_DATE
+        type: DATE
+        comment: 'Last Bid Change Date'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 10
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_sku_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: SKU_ID
+        type: STRING
+        comment: 'Sku Id'
+      - name: SKU_TITLE
+        type: STRING
+        comment: 'Sku Title'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: AD_GROUP_STATUS
+        type: STRING
+        comment: 'Ad Group Status'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: AVERAGE_CPC
+        type: DECIMAL(38,4)
+        comment: 'Average Cpc'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: SKU_IMAGE_URL
+        type: STRING
+        comment: 'Sku Image Url'
+      - name: SKU_URL
+        type: STRING
+        comment: 'Sku Url'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+  - id: 11
+    tableName: client_catalog.instacart_cubes.instacart_keywords_fact_table_strategy_builder
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: AD_GROUP_NAME
+        type: STRING
+        comment: 'Ad Group Name'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CURRENT_CPC_BID
+        type: DECIMAL(38,4)
+        comment: 'Current Cpc Bid'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: CTR
+        type: DECIMAL(38,4)
+        comment: 'Ctr'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: AD_GROUP_KEYWORD_STATUS
+        type: STRING
+        comment: 'Ad Group Keyword Status'
+      - name: MATCHING_TYPE
+        type: STRING
+        comment: 'Matching Type'
+      - name: KEYWORD_TYPE
+        type: STRING
+        comment: 'Keyword Type'
+      - name: CPC_BID
+        type: DECIMAL(38,4)
+        comment: 'Cpc Bid'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: LATEST_CPC_BID
+        type: DECIMAL(38,4)
+        comment: 'Latest Cpc Bid'
+      - name: SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Suggested Bid'
+      - name: BID_STRENGTH
+        type: STRING
+        comment: 'Bid Strength'
+      - name: MIN_BID
+        type: DECIMAL(38,4)
+        comment: 'Min Bid'
+      - name: BID_TYPE
+        type: STRING
+        comment: 'Bid Type'
+      - name: LAST_BID_CHANGE_DATE
+        type: DATE
+        comment: 'Last Bid Change Date'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+      - name: IS_DAY_PARTING_ENTITY
+        type: BOOLEAN
+        comment: 'Is Day Parting Entity'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: PERFORMANCE_METRICS
+        type: STRING
+        comment: 'Performance Metrics'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+  - id: 12
+    tableName: client_catalog.instacart_cubes.instacart_page_wise_min_max_feed_dates
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: PAGE
+        type: STRING
+        comment: 'Page'
+      - name: MAX_FEED_DATE
+        type: DATE
+        comment: 'Max Feed Date'
+      - name: MIN_FEED_DATE
+        type: DATE
+        comment: 'Min Feed Date'
+      - name: CLIENTDETAILSID
+        type: DECIMAL(38, 0)
+        comment: 'Clientdetailsid'
+  - id: 13
+    tableName: client_catalog.instacart_cubes.instacart_campaigns_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: ACCOUNT_ID
+        type: STRING
+        comment: 'Account Id'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+      - name: BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Budget'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: ENABLED
+        type: BOOLEAN
+        comment: 'Enabled'
+      - name: CAMPAIGN_TYPE
+        type: STRING
+        comment: 'Campaign Type'
+      - name: DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Daily Budget'
+      - name: PACING_METHOD
+        type: STRING
+        comment: 'Pacing Method'
+      - name: SPEND
+        type: DECIMAL(38,4)
+        comment: 'Spend'
+      - name: ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Sales'
+      - name: IMPRESSIONS
+        type: DECIMAL(38, 0)
+        comment: 'Impressions'
+      - name: CLICKS
+        type: DECIMAL(38, 0)
+        comment: 'Clicks'
+      - name: ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Attributed Quantities'
+      - name: NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Ntb Attributed Sales'
+      - name: PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Percent Ntb Attributed Sales'
+      - name: TARGET_DAILY_BUDGET
+        type: DECIMAL(38,4)
+        comment: 'Target Daily Budget'
+      - name: BUDGET_TYPE
+        type: STRING
+        comment: 'Budget Type'
+      - name: SCHEDULED_START_AT_DATE
+        type: DATE
+        comment: 'Scheduled Start At Date'
+      - name: SCHEDULED_END_AT_DATE
+        type: DATE
+        comment: 'Scheduled End At Date'
+      - name: OPTIMIZED_BIDDING_ENABLED
+        type: BOOLEAN
+        comment: 'Optimized Bidding Enabled'
+      - name: OPTIMIZED_BIDDING_GOAL
+        type: STRING
+        comment: 'Optimized Bidding Goal'
+      - name: ROAS_CONSTRAINT
+        type: DECIMAL(38,4)
+        comment: 'Roas Constraint'
+      - name: ROAS
+        type: DECIMAL(38,4)
+        comment: 'Roas'
+      - name: LINEAR_ATTRIBUTED_QUANTITIES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Quantities'
+      - name: LINEAR_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Attributed Sales'
+      - name: LINEAR_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Ntb Attributed Sales'
+      - name: LINEAR_PERCENT_NTB_ATTRIBUTED_SALES
+        type: DECIMAL(38,4)
+        comment: 'Linear Percent Ntb Attributed Sales'
+      - name: MISSED_AUCTION_PARTICIPATION_RATE
+        type: STRING
+        comment: 'Missed Auction Participation Rate'
+      - name: ESTIMATED_MISSED_IMPRESSIONS
+        type: STRING
+        comment: 'Estimated Missed Impressions'
+      - name: ESTIMATED_MISSED_SALES
+        type: STRING
+        comment: 'Estimated Missed Sales'
+  - id: 14
+    tableName: client_catalog.instacart_cubes.instacart_uncategorized_ad_skus_workbench
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: PRODUCT
+        type: STRING
+        comment: 'Product'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: PORTFOLIO
+        type: STRING
+        comment: 'Portfolio'
+      - name: AD_SPEND
+        type: DECIMAL(38,4)
+        comment: 'Ad Spend'
+      - name: REPORT_DATE
+        type: DATE
+        comment: 'Report Date'
+  - id: 15
+    tableName: client_catalog.instacart_cubes.instacart_sku_catalog
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(10, 0)
+        comment: 'Client Id'
+      - name: UPC
+        type: STRING
+        comment: 'Upc'
+      - name: PRODUCT_ID
+        type: STRING
+        comment: 'Product Id'
+      - name: BRAND_NAME
+        type: STRING
+        comment: 'Brand Name'
+      - name: PRODUCT_TITLE
+        type: STRING
+        comment: 'Product Title'
+      - name: PRODUCT_SIZE
+        type: STRING
+        comment: 'Product Size'
+      - name: IMAGE_URL
+        type: STRING
+        comment: 'Image Url'
+      - name: PRODUCT_URL
+        type: STRING
+        comment: 'Product Url'
+      - name: SEARCH_TEXT
+        type: STRING
+        comment: 'Search Text'
+  - id: 16
+    tableName: client_catalog.instacart_cubes.keywords_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: KEYWORD_ID
+        type: STRING
+        comment: 'Keyword Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: LATEST_CPC_BID
+        type: DECIMAL(38, 10)
+        comment: 'Latest Cpc Bid'
+      - name: AD_GROUP_KEYWORD_STATUS
+        type: STRING
+        comment: 'Ad Group Keyword Status'
+      - name: KEYWORD
+        type: STRING
+        comment: 'Keyword'
+  - id: 17
+    tableName: client_catalog.instacart_cubes.products_realtime_metadata
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: CAMPAIGN_ID
+        type: STRING
+        comment: 'Campaign Id'
+      - name: AD_GROUP_ID
+        type: STRING
+        comment: 'Ad Group Id'
+      - name: SKU_ID
+        type: STRING
+        comment: 'Sku Id'
+      - name: AD_GROUP_PRODUCT_STATUS
+        type: STRING
+        comment: 'Ad Group Product Status'
+  - id: 18
+    tableName: 
+      client_catalog.kroger_promoteiq_cubes.promoteiq_campaign_placement_contents_meta_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: AVAILABLE
+        type: STRING
+        comment: 'Available'
+      - name: DESCRIPTION
+        type: STRING
+        comment: 'Description'
+      - name: FIRST_COST
+        type: DECIMAL(38,4)
+        comment: 'First Cost'
+      - name: PUBLISHER_REFERENCE
+        type: STRING
+        comment: 'Publisher Reference'
+      - name: IMAGE_SMALL
+        type: STRING
+        comment: 'Image Small'
+      - name: MAX_SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Max Suggested Bid'
+      - name: MINIMUM_BID
+        type: DECIMAL(38,4)
+        comment: 'Minimum Bid'
+      - name: MIN_SUGGESTED_BID
+        type: DECIMAL(38,4)
+        comment: 'Min Suggested Bid'
+      - name: NAME
+        type: STRING
+        comment: 'Name'
+      - name: PARTNER_ID
+        type: STRING
+        comment: 'Partner Id'
+      - name: PRICE_CURRENT
+        type: DECIMAL(38,4)
+        comment: 'Price Current'
+      - name: SKU
+        type: STRING
+        comment: 'Sku'
+      - name: STATUS_FILTER
+        type: STRING
+        comment: 'Status Filter'
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        comment: 'Retailer Id'
+      - name: RETAINER_NAME
+        type: STRING
+        comment: 'Retainer Name'
+      - name: VENDOR_ID
+        type: STRING
+        comment: 'Vendor Id'
+  - id: 19
+    tableName: client_catalog.kroger_promoteiq_cubes.es_campaign_filter_data
+    tableMetaData:
+      team: 'RMM'
+    columns:
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        comment: 'Client Id'
+      - name: ROW_NUMBER
+        type: DECIMAL(18, 0)
+        comment: 'Row Number'
+      - name: CAMPAIGN_NAME
+        type: STRING
+        comment: 'Campaign Name'
+      - name: CAMPAIGN_STATE
+        type: STRING
+        comment: 'Campaign State'
+      - name: ACTIVE
+        type: STRING
+        comment: 'Active'
+      - name: PIQ_VENDOR_NAME
+        type: STRING
+        comment: 'Piq Vendor Name'
+      - name: PLACEMENT_NAME
+        type: STRING
+        comment: 'Placement Name'
+      - name: PLACEMENT_TYPE
+        type: STRING
+        comment: 'Placement Type'
+      - name: BUDGET_INTERVAL
+        type: STRING
+        comment: 'Budget Interval'
+      - name: PACING
+        type: STRING
+        comment: 'Pacing'
+      - name: CAMPAIGN_STATUS
+        type: STRING
+        comment: 'Campaign Status'
+      - name: BRAND
+        type: STRING
+        comment: 'Brand'
+      - name: SKU_STATUS
+        type: STRING
+        comment: 'Sku Status'
+      - name: AVAILABILITY
+        type: STRING
+        comment: 'Availability'
+      - name: CATEGORY
+        type: STRING
+        comment: 'Category'
+      - name: SUBCATEGORY
+        type: STRING
+        comment: 'Subcategory'
+      - name: DEPARTMENT
+        type: STRING
+        comment: 'Department'
+      - name: CATEGORY_TAXONOMY
+        type: STRING
+        comment: 'Category Taxonomy'
+      - name: CAMPAIGN_DELIVERED_TARGET_NAME
+        type: STRING
+        comment: 'Campaign Delivered Target Name'
+      - name: CAMPAIGN_DELIVERED_TARGET_FULL_TAXONOMY
+        type: STRING
+        comment: 'Campaign Delivered Target Full Taxonomy'
+      - name: DELIVERED_TARGET
+        type: STRING
+        comment: 'Delivered Target'
+      - name: DELIVERED_TARGET_FULL_TAXONOMY
+        type: STRING
+        comment: 'Delivered Target Full Taxonomy'
+      - name: DELIVERED_TARGET_TAXONOMY
+        type: STRING
+        comment: 'Delivered Target Taxonomy'
+      - name: REGION
+        type: STRING
+        comment: 'Region'
+      - name: REGION_NAME
+        type: STRING
+        comment: 'Region Name'
+      - name: REGION_STATUS
+        type: STRING
+        comment: 'Region Status'
+      - name: DIMENSION1
+        type: STRING
+        comment: 'Dimension1'
+      - name: DIMENSION2
+        type: STRING
+        comment: 'Dimension2'
+      - name: DIMENSION3
+        type: STRING
+        comment: 'Dimension3'
+      - name: DIMENSION4
+        type: STRING
+        comment: 'Dimension4'
+      - name: DIMENSION5
+        type: STRING
+        comment: 'Dimension5'
+      - name: DIMENSION6
+        type: STRING
+        comment: 'Dimension6'
+      - name: DIMENSION7
+        type: STRING
+        comment: 'Dimension7'
+      - name: DIMENSION8
+        type: STRING
+        comment: 'Dimension8'
+      - name: DIMENSION9
+        type: STRING
+        comment: 'Dimension9'
+      - name: DIMENSION10
+        type: STRING
+        comment: 'Dimension10'
+      - name: DIMENSION11
+        type: STRING
+        comment: 'Dimension11'
+      - name: DIMENSION12
+        type: STRING
+        comment: 'Dimension12'
+      - name: DIMENSION13
+        type: STRING
+        comment: 'Dimension13'
+      - name: DIMENSION14
+        type: STRING
+        comment: 'Dimension14'
+      - name: DIMENSION15
+        type: STRING
+        comment: 'Dimension15'
+      - name: DIMENSION16
+        type: STRING
+        comment: 'Dimension16'
+      - name: DIMENSION17
+        type: STRING
+        comment: 'Dimension17'
+      - name: DIMENSION18
+        type: STRING
+        comment: 'Dimension18'
+      - name: DIMENSION19
+        type: STRING
+        comment: 'Dimension19'
+      - name: DIMENSION20
+        type: STRING
+        comment: 'Dimension20'
+      - name: DIMENSION21
+        type: STRING
+        comment: 'Dimension21'
+      - name: DIMENSION22
+        type: STRING
+        comment: 'Dimension22'
+      - name: DIMENSION23
+        type: STRING
+        comment: 'Dimension23'
+      - name: DIMENSION24
+        type: STRING
+        comment: 'Dimension24'
+      - name: DIMENSION25
+        type: STRING
+        comment: 'Dimension25'
+      - name: DIMENSION26
+        type: STRING
+        comment: 'Dimension26'
+      - name: DIMENSION27
+        type: STRING
+        comment: 'Dimension27'
+      - name: DIMENSION28
+        type: STRING
+        comment: 'Dimension28'
+      - name: DIMENSION29
+        type: STRING
+        comment: 'Dimension29'
+      - name: DIMENSION30
+        type: STRING
+        comment: 'Dimension30'
+      - name: DIMENSION31
+        type: STRING
+        comment: 'Dimension31'
+      - name: DIMENSION32
+        type: STRING
+        comment: 'Dimension32'
+      - name: DIMENSION33
+        type: STRING
+        comment: 'Dimension33'
+      - name: DIMENSION34
+        type: STRING
+        comment: 'Dimension34'
+      - name: DIMENSION35
+        type: STRING
+        comment: 'Dimension35'
+      - name: DIMENSION36
+        type: STRING
+        comment: 'Dimension36'
+      - name: DIMENSION37
+        type: STRING
+        comment: 'Dimension37'
+      - name: DIMENSION38
+        type: STRING
+        comment: 'Dimension38'
+      - name: DIMENSION39
+        type: STRING
+        comment: 'Dimension39'
+      - name: DIMENSION40
+        type: STRING
+        comment: 'Dimension40'
+      - name: DIMENSION41
+        type: STRING
+        comment: 'Dimension41'
+      - name: DIMENSION42
+        type: STRING
+        comment: 'Dimension42'
+      - name: DIMENSION43
+        type: STRING
+        comment: 'Dimension43'
+      - name: DIMENSION44
+        type: STRING
+        comment: 'Dimension44'
+      - name: DIMENSION45
+        type: STRING
+        comment: 'Dimension45'
+      - name: DIMENSION46
+        type: STRING
+        comment: 'Dimension46'
+      - name: DIMENSION47
+        type: STRING
+        comment: 'Dimension47'
+      - name: DIMENSION48
+        type: STRING
+        comment: 'Dimension48'
+      - name: DIMENSION49
+        type: STRING
+        comment: 'Dimension49'
+      - name: DIMENSION50
+        type: STRING
+        comment: 'Dimension50'
+      - name: DIMENSION51
+        type: STRING
+        comment: 'Dimension51'
+      - name: DIMENSION52
+        type: STRING
+        comment: 'Dimension52'
+      - name: DIMENSION53
+        type: STRING
+        comment: 'Dimension53'
+      - name: DIMENSION54
+        type: STRING
+        comment: 'Dimension54'
+      - name: DIMENSION55
+        type: STRING
+        comment: 'Dimension55'
+      - name: DIMENSION56
+        type: STRING
+        comment: 'Dimension56'
+      - name: DIMENSION57
+        type: STRING
+        comment: 'Dimension57'
+      - name: DIMENSION58
+        type: STRING
+        comment: 'Dimension58'
+      - name: DIMENSION59
+        type: STRING
+        comment: 'Dimension59'
+      - name: DIMENSION60
+        type: STRING
+        comment: 'Dimension60'
+      - name: DIMENSION61
+        type: STRING
+        comment: 'Dimension61'
+      - name: DIMENSION62
+        type: STRING
+        comment: 'Dimension62'
+      - name: DIMENSION63
+        type: STRING
+        comment: 'Dimension63'
+      - name: DIMENSION64
+        type: STRING
+        comment: 'Dimension64'
+      - name: DIMENSION65
+        type: STRING
+        comment: 'Dimension65'
+      - name: DIMENSION66
+        type: STRING
+        comment: 'Dimension66'
+      - name: DIMENSION67
+        type: STRING
+        comment: 'Dimension67'
+      - name: DIMENSION68
+        type: STRING
+        comment: 'Dimension68'
+      - name: DIMENSION69
+        type: STRING
+        comment: 'Dimension69'
+      - name: DIMENSION70
+        type: STRING
+        comment: 'Dimension70'
+      - name: DIMENSION71
+        type: STRING
+        comment: 'Dimension71'
+      - name: DIMENSION72
+        type: STRING
+        comment: 'Dimension72'
+      - name: DIMENSION73
+        type: STRING
+        comment: 'Dimension73'
+      - name: DIMENSION74
+        type: STRING
+        comment: 'Dimension74'
+      - name: DIMENSION75
+        type: STRING
+        comment: 'Dimension75'
+      - name: DIMENSION76
+        type: STRING
+        comment: 'Dimension76'
+      - name: DIMENSION77
+        type: STRING
+        comment: 'Dimension77'
+      - name: DIMENSION78
+        type: STRING
+        comment: 'Dimension78'
+      - name: DIMENSION79
+        type: STRING
+        comment: 'Dimension79'
+      - name: DIMENSION80
+        type: STRING
+        comment: 'Dimension80'
+      - name: DIMENSION81
+        type: STRING
+        comment: 'Dimension81'
+      - name: DIMENSION82
+        type: STRING
+        comment: 'Dimension82'
+      - name: DIMENSION83
+        type: STRING
+        comment: 'Dimension83'
+      - name: DIMENSION84
+        type: STRING
+        comment: 'Dimension84'
+      - name: DIMENSION85
+        type: STRING
+        comment: 'Dimension85'
+      - name: DIMENSION86
+        type: STRING
+        comment: 'Dimension86'
+      - name: DIMENSION87
+        type: STRING
+        comment: 'Dimension87'
+      - name: DIMENSION88
+        type: STRING
+        comment: 'Dimension88'
+      - name: DIMENSION89
+        type: STRING
+        comment: 'Dimension89'
+      - name: DIMENSION90
+        type: STRING
+        comment: 'Dimension90'
+      - name: DIMENSION91
+        type: STRING
+        comment: 'Dimension91'
+      - name: DIMENSION92
+        type: STRING
+        comment: 'Dimension92'
+      - name: DIMENSION93
+        type: STRING
+        comment: 'Dimension93'
+      - name: DIMENSION94
+        type: STRING
+        comment: 'Dimension94'
+      - name: DIMENSION95
+        type: STRING
+        comment: 'Dimension95'
+      - name: DIMENSION96
+        type: STRING
+        comment: 'Dimension96'
+      - name: DIMENSION97
+        type: STRING
+        comment: 'Dimension97'
+      - name: DIMENSION98
+        type: STRING
+        comment: 'Dimension98'
+      - name: DIMENSION99
+        type: STRING
+        comment: 'Dimension99'
+      - name: DIMENSION100
+        type: STRING
+        comment: 'Dimension100'
+      - name: ES_DATA_SET_NAME
+        type: STRING
+        comment: 'Es Data Set Name'
+      - name: ENTITY_TYPE
+        type: STRING
+        comment: 'Entity Type'

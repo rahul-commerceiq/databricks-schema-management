@@ -1,0 +1,47 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.aramus_ds.gbo_v1_bid_set_entity_metadata
+    tableMetaData:
+      team: "RMM"
+    columns:
+      - name: RETAILER_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Retailer id"
+      - name: CLIENT_ID
+        type: DECIMAL(38, 0)
+        addNotNullConstraint: true
+        comment: "Client id"
+      - name: FEED_DATE
+        type: DATE
+        addNotNullConstraint: true
+        comment: "Daily run date"
+      - name: BID_SET_ENTITY_ID
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Unique key for the bid"
+      - name: BID_SET_ENTITY_NAME
+        type: STRING
+        comment: "Name of the bid"
+      - name: BID_SET_ENTITY_TYPE
+        type: STRING
+        comment: "keyword"
+      - name: BID_SET_ENTITY_DETAILS
+        type: STRING
+        comment: "content of the entity, for keyword it is keyword else product details or audience details"
+      - name: PARENT_BUDGET_DISTRIBUTION_ENTITY_ID
+        type: STRING
+        comment: "parent budget distribution entity id"
+      - name: BID_LATEST
+        type: DECIMAL(18, 2)
+        comment: "Bid"
+      - name: TARGETING_MATCH_TYPE
+        type: STRING
+        comment: "Targeting match type"
+      - name: TARGETING_KEYWORD_TYPE
+        type: STRING
+        comment: "Targeting keyword type"
+      - name: ADDITIONAL_INFO
+        type: MAP<STRING, STRING>
+        comment: "Additional info"

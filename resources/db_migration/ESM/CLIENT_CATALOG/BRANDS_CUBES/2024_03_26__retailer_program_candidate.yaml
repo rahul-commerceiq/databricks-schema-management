@@ -1,0 +1,139 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.retailer_program_candidate
+    tableMetaData:
+      team: "ESM"
+    columns:
+      - name: CLIENT_ID
+        type: decimal(38,0)
+        comment: "client id"
+      - name: ASIN
+        type: string
+        comment: "asin"
+      - name: TITLE
+        type: string
+        comment: "title"
+      - name: BRAND
+        type: string
+        comment: "brand"
+      - name: CATEGORY
+        type: string
+        comment: "category"
+      - name: SUB_CATEGORY
+        type: string
+        comment: "sub category"
+      - name: ORDERED_REVENUE
+        type: decimal(38,4)
+        comment: "ordered revenue"
+      - name: OREDERED_COGS
+        type: decimal(38,4)
+        comment: "ordered cogs"
+      - name: SHIPPED_COGS
+        type: decimal(38,4)
+        comment: "shipped cogs"
+      - name: SHIPPED_UNITS
+        type: decimal(38,0)
+        comment: "shipped units"
+      - name: DISPLAYED_IN_STOCK
+        type: decimal(38,4)
+        comment: "displayed in stock"
+      - name: SHIPPED_REVENUE
+        type: decimal(38,4)
+        comment: "shipped revenue"
+      - name: UNIT_COGS
+        type: decimal(38,4)
+        comment: "unit cogs"
+      - name: UNIT_COGS_DAILY
+        type: decimal(38,4)
+        comment: "unit cogs daily"
+      - name: ORDERED_UNITS
+        type: decimal(38,0)
+        comment: "ordered units"
+      - name: ASP
+        type: decimal(38,4)
+        comment: "asp"
+      - name: SELLABLE_ON_HAND_UNITS
+        type: decimal(38,0)
+        comment: "sellable on hand units"
+      - name: SELLABLE_ON_HAND_UNITS_DAILY
+        type: decimal(38,0)
+        comment: "sellable on hand units daily"
+      - name: SELLABLE_ON_HAND_INVENTORY
+        type: decimal(38,4)
+        comment: "sellable on hand inventory"
+      - name: SELLABLE_ON_HAND_INVENTORY_DAILY
+        type: decimal(38,4)
+        comment: "sellable on hand inventory daily"
+      - name: PO_REQUESTED_QUANTITY
+        type: decimal(38,0)
+        comment: "po requested quantity"
+      - name: ACCEPTED_CASES
+        type: decimal(38,0)
+        comment: "accepted cases"
+      - name: RECIEVED_CASES
+        type: decimal(38,0)
+        comment: "recieved cases"
+      - name: OPEN_PO_QUANTITY
+        type: decimal(38,0)
+        comment: "open po quantity"
+      - name: OPEN_PO_QUANTITY_DAILY
+        type: decimal(38,0)
+        comment: "open po quantity daily"
+      - name: GLANCE_VIEWS
+        type: decimal(38,0)
+        comment: "glance views"
+      - name: IN_STOCK_RATE
+        type: decimal(38,4)
+        comment: "in stock rate"
+      - name: UNIT_CONVERSION
+        type: decimal(38,4)
+        comment: "unit conversion"
+      - name: DAYS_OF_COVER
+        type: decimal(38,4)
+        comment: "days of cover"
+      - name: DAYS_OF_COVER_DAILY
+        type: decimal(38,4)
+        comment: "days of cover daily"
+      - name: AVAILABLE_INVENTORY
+        type: decimal(38,0)
+        comment: "available inventory"
+      - name: AVAILABLE_INVENTORY_DAILY
+        type: decimal(38,0)
+        comment: "available inventory daily"
+      - name: FEED_DATE
+        type: date
+        comment: "feed date"
+      - name: CLIENTDETAILSID
+        type: decimal(38,0)
+        comment: "client details id"
+      - name: RETAILER_NAME
+        type: string
+        comment: "retailer name"
+      - name: RETAILER_PROGRAM
+        type: string
+        comment: "retailer program"
+      - name: REQUESTED_QUANTITY_CASES
+        type: decimal(38,0)
+        comment: "requested quantity cases"
+      - name: OPEN_PO_VALUE
+        type: decimal(38,4)
+        comment: "open po value"
+      - name: SELLABLE_ON_HAND_UNITS_ASIN_LATEST
+        type: decimal(38,0)
+        comment: "sellable on hand units asin latest"
+      - name: SELLABLE_ON_HAND_INVENTORY_ASIN_LATEST
+        type: decimal(38,4)
+        comment: "sellable on hand inventory asin latest"
+      - name: OPEN_PO_VALUE_ASIN_LATEST
+        type: decimal(38,4)
+        comment: "open po value asin latest"
+      - name: OPEN_PO_QUANTITY_ASIN_LATEST
+        type: decimal(38,0)
+        comment: "open po quantity asin latest"
+      - name: DAYS_OF_COVER_ASIN_LATEST
+        type: decimal(38,4)
+        comment: "days of cover asin latest"
+      - name: AVAILABLE_INVENTORY_ASIN_LATEST
+        type: decimal(38,0)
+        comment: "available inventory asin latest"

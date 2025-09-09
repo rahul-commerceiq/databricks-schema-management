@@ -1,0 +1,111 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.purchase_orders_history_view AS (
+      SELECT 
+      DISTINCT
+      sdd.PARENT_CLIENT_ID as CLIENT_ID,
+      sdd.PARENT_CLIENT_ID as CLIENTDETAILSID,
+      sdd.PO,
+      sdd.VENDOR,
+      sdd.ORDER_URL,
+      sdd.ORDERED_ON,
+      sdd.SHIP_TO_LOCATION,
+      sdd.SHIP_WINDOW_START,
+      sdd.SHIP_WINDOW_END,
+      sdd.TOTAL_CASES,
+      sdd.TOTAL_COST,
+      sdd.CURRENCY,
+      sdd.YEAR,
+      sdd.creation_date,
+      sdd.PO_TYPE,
+      sdd.MONTH
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) AS PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.purchase_orders_history sdd
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      ) AS sdd
+      LEFT JOIN (
+      SELECT
+      sdd_inner.PO,
+      sdd_inner.PO_TYPE,
+      sdd_inner.creation_date,
+      sdd_inner.CLIENT_ID,
+      MIN(acpcm.priority) AS min_priority
+      FROM
+      client_catalog.aramus.purchase_orders_history sdd_inner
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd_inner.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      GROUP BY
+      sdd_inner.PO, sdd_inner.PO_TYPE, sdd_inner.creation_date, sdd_inner.CLIENT_ID
+      ) AS sdd_min_priority ON sdd.PO = sdd_min_priority.PO
+      AND sdd.PO_TYPE = sdd_min_priority.PO_TYPE
+      AND sdd.creation_date = sdd_min_priority.creation_date
+      AND sdd.CLIENT_ID = sdd_min_priority.CLIENT_ID
+      AND sdd.priority = sdd_min_priority.min_priority
+      );
+  - id: 2
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.purchase_orders_sku_level_details_view AS (
+      SELECT
+      DISTINCT
+      sdd.PARENT_CLIENT_ID as CLIENT_ID,
+      sdd.PARENT_CLIENT_ID as CLIENTDETAILSID,
+      sdd.PO,
+      sdd.MODEL_NUMBER,
+      sdd.ASIN,
+      sdd.VENDOR_EXTERNAL_ID,
+      sdd.TITLE,
+      sdd.EXPECTED_SHIP_DATE,
+      sdd.SHIP_DATE,
+      sdd.CASE_SIZE,
+      sdd.SUBMITTED_CASES,
+      sdd.ACCEPTED_CASES,
+      sdd.EXPECTED_CASES,
+      sdd.RECIEVED_CASES,
+      sdd.OUTSTANDING_CASES,
+      sdd.CASE_COST,
+      sdd.TOTAL_COST,
+      sdd.CASE_COST_CURRENCY,
+      sdd.TOTAL_COST_CURRENCY,
+      sdd.EXTERNAL_ID,
+      sdd.IS_BACKORDERED,
+      sdd.CREATION_DATE,
+      sdd.PO_TYPE
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) AS PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.purchase_orders_sku_level_details sdd
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      ) AS sdd
+      LEFT JOIN (
+      SELECT
+      sdd_inner.ASIN,
+      sdd_inner.PO,
+      sdd_inner.PO_TYPE,
+      sdd_inner.creation_date,
+      sdd_inner.CLIENT_ID,
+      MIN(acpcm.priority) AS min_priority
+      FROM
+      client_catalog.aramus.purchase_orders_sku_level_details sdd_inner
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd_inner.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      GROUP BY
+      sdd_inner.ASIN, sdd_inner.PO, sdd_inner.PO_TYPE, sdd_inner.creation_date, sdd_inner.CLIENT_ID
+      ) AS sdd_min_priority ON sdd.ASIN = sdd_min_priority.ASIN
+      AND sdd.PO = sdd_min_priority.PO
+      AND sdd.PO_TYPE = sdd_min_priority.PO_TYPE
+      AND sdd.creation_date = sdd_min_priority.creation_date
+      AND sdd.CLIENT_ID = sdd_min_priority.CLIENT_ID
+      AND sdd.priority = sdd_min_priority.min_priority
+      )

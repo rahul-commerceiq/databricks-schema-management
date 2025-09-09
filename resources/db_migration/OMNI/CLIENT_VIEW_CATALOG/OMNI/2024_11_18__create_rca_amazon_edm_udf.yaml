@@ -1,0 +1,73 @@
+DDLType: create_function
+changeSets:
+  - id: 1
+    functionDefinition: >
+      CREATE OR REPLACE FUNCTION client_view_catalog.omni.rca_amazon_edm_product_metrics_with_retailer_dimensions_udf(
+        c_id DECIMAL(38,0)
+      )
+      RETURNS TABLE (
+          product_id STRING,
+          client_id DECIMAL(38,0),
+          retailer_id DECIMAL(38,0),
+          report_date DATE,
+          ordered_revenue DECIMAL(32,4),
+          ordered_units DECIMAL(38,0),
+          return_units DECIMAL(38,0),
+          shipped_units DECIMAL(38,0),
+          shipped_revenue DECIMAL(32,4),
+          shipped_cogs DECIMAL(32,4),
+          unit_cogs DECIMAL(32,4),
+          on_hand_inventory_cogs DECIMAL(32,4),
+          sellable_units DECIMAL(38,0),
+          weeks_of_coverage DECIMAL(38,0),
+          glance_views DECIMAL(38,0),
+          average_selling_price DECIMAL(32,4),
+          weeks_of_supply DECIMAL(32,4),
+          created_time TIMESTAMP,
+          modified_time TIMESTAMP,
+          ordered_cogs DECIMAL(32,4),
+          units_ordered_from_po DECIMAL(38,0),
+          channel_originated STRING,
+          retailer_distribution_type STRING,
+          brand STRING,
+          category STRING,
+          subcategory STRING,
+          asin STRING
+      )
+      RETURN 
+      SELECT 
+          EDM.product_id,
+          EDM.client_id,
+          EDM.retailer_id,
+          EDM.report_date,
+          EDM.ordered_revenue,
+          EDM.ordered_units,
+          EDM.return_units,
+          EDM.shipped_units,
+          EDM.shipped_revenue,
+          EDM.shipped_cogs,
+          EDM.unit_cogs,
+          EDM.on_hand_inventory_cogs,
+          EDM.sellable_units,
+          EDM.weeks_of_coverage,
+          EDM.glance_views,
+          EDM.average_selling_price,
+          EDM.weeks_of_supply,
+          EDM.created_time,
+          EDM.modified_time,
+          EDM.ordered_cogs,
+          EDM.units_ordered_from_po,
+          EDM.channel_originated,
+          EDM.retailer_distribution_type,
+          CFV.brand,
+          CFV.category,
+          CFV.subcategory,
+          CFV.asin
+      FROM 
+          client_catalog.edm.product_metrics EDM
+      LEFT JOIN 
+          client_catalog.brands_cubes.common_filter_view CFV 
+      ON 
+          EDM.product_id = CFV.asin
+      WHERE 
+          EDM.client_id = c_id;

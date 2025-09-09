@@ -1,0 +1,130 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.edm_derived.dsa_intermediate_detail_spark
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp of the record"
+      - name: date
+        type: DATE
+        comment: "Date of the record"
+        partitionColumn: true
+      - name: client_dsa
+        type: STRING
+        comment: "Client dsa"
+      - name: client_id
+        type: decimal(38,0)
+        comment: "Client id from copilot"
+        partitionColumn: true
+      - name: extract_name
+        type: STRING
+        comment: "Extract name"
+      - name: extract_description
+        type: STRING
+        comment: "Extract description"
+      - name: extract_product_no
+        type: STRING
+        comment: "Extract product number"
+      - name: gather_product_url
+        type: STRING
+        comment: "Gather product URL"
+      - name: extract_group_id
+        type: STRING
+        comment: "Extract group ID"
+      - name: extract_image_url
+        type: ARRAY<STRING>
+        comment: "Extract image URLs"
+      - name: extract_bullet_points
+        type: ARRAY<STRING>
+        comment: "Extract bullet points"
+      - name: extract_video
+        type: STRING
+        comment: "Extract video"
+      - name: extract_out_of_stock
+        type: STRING
+        comment: "Extract out of stock status"
+      - name: extract_has_rich_content
+        type: BOOLEAN
+        comment: "Indicates if extract has rich content"
+      - name: extract_subscription
+        type: STRING
+        comment: "Extract subscription"
+      - name: metadata_journey
+        type: STRING
+        comment: "Metadata journey"
+      - name: metadata_retailer
+        type: STRING
+        comment: "Metadata retailer"
+      - name: compliance_score
+        type: INTEGER
+        comment: "Compliance score"
+      - name: image_test
+        type: INTEGER
+        comment: "Image test"
+      - name: description_test
+        type: INTEGER
+        comment: "Description test"
+      - name: bullet_point_score
+        type: ARRAY<STRUCT<score DECIMAL(38,2), position INTEGER, gold_bullet_point STRING>>
+        comment: "Bullet point scores"
+      - name: image_match_percentage
+        type: DECIMAL(38,2)
+        comment: "Image match percentage"
+      - name: compliance_preferred_product_image
+        type: INTEGER
+        comment: "Compliance preferred product image"
+      - name: compliance_preferred_product_name
+        type: INTEGER
+        comment: "Compliance preferred product name"
+      - name: compliance_instructions_not_empty
+        type: INTEGER
+        comment: "Compliance instructions not empty"
+      - name: compliance_ingredients_not_empty
+        type: INTEGER
+        comment: "Compliance ingredients not empty"
+      - name: preferred_secondary_images
+        type: ARRAY<STRUCT<mismatch_percentage DECIMAL(38,2), retailer_image STRING, retailer_image_position INTEGER, gold_image STRING, gold_image_position INTEGER>>
+        comment: "Preferred secondary images"
+      - name: feedback_comment_count
+        type: INTEGER
+        comment: "Feedback comment count"
+      - name: feedback_avg_rating
+        type: DECIMAL(38,2)
+        comment: "Feedback average rating"
+      - name: id
+        type: INTEGER
+        comment: "Identifier"
+      - name: product_name
+        type: STRING
+        comment: "Product name"
+      - name: sku_group
+        type: STRING
+        comment: "SKU group"
+      - name: manufacturer
+        type: STRING
+        comment: "Manufacturer"
+      - name: brand
+        type: STRING
+        comment: "Brand"
+      - name: category
+        type: STRING
+        comment: "Category"
+      - name: retailer_dsa
+        type: STRING
+        comment: "Retailer"
+      - name: retailer_id
+        type: decimal(38,0)
+        comment: "Retailer id from copilot"
+        partitionColumn: true
+      - name: gtin
+        type: STRING
+        comment: "GTIN"
+      - name: keywords_percentage_in_title_score
+        type: DECIMAL(38,2)
+        comment: "Keywords percentage in title score"
+      - name: gsn_keywords_in_title_score
+        type: DECIMAL(38,2)
+        comment: "GSN keywords in title score"

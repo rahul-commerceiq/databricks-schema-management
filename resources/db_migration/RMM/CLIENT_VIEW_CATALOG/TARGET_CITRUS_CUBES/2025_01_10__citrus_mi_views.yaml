@@ -1,0 +1,956 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_cm_search_term_metadata_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_cm_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 2
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_metadata_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 3
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_level_performance_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_level_performance_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 4
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_metadata_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 5
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_cm_search_term_metadata_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_cm_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 6
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_sku_mapping_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_sku_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 7
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_level_performance_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_level_performance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 8
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_keyword_importance_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_keyword_importance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 9
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_client_skus_list_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_client_skus_list_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 10
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_keyword_importance_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_keyword_importance_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 11
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_adv_data_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_adv_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 12
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_adv_data_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_adv_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 13
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_sku_mapping_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_sku_mapping_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 14
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_data_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_data_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 15
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_data_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 16
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_data_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 17
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_latest_metadata_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_latest_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 18
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.entity_tagging as
+      select * from client_catalog.target_citrus_cubes.entity_tagging
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 19
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.product_catalog as
+      select * from client_catalog.target_citrus_cubes.product_catalog
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 20
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.entity_metadata_upload_history as
+      select * from client_catalog.target_citrus_cubes.entity_metadata_upload_history
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 21
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_crawls_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_crawls_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 22
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_brand_mapping_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_brand_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 23
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_latest_metadata_combined_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_latest_metadata_combined_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 24
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_cm_search_term_metadata_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_cm_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 25
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_metadata_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 26
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_level_performance_core_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_level_performance_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 27
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_metadata_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 28
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_cm_search_term_metadata_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_cm_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 29
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_sku_mapping_core_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_sku_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 30
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_level_performance_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_level_performance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 31
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_keyword_importance_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_keyword_importance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 32
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_client_skus_list_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_client_skus_list_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 33
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_keyword_importance_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_keyword_importance_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 34
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_adv_data_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_adv_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 35
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_adv_data_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_adv_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 36
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_sku_mapping_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_sku_mapping_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 37
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_sku_data_core_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_sku_data_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 38
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_sku_data_post_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_sku_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 39
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_sku_data_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_sku_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 40
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_sku_latest_metadata_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_sku_latest_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 41
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.entity_tagging as
+      select * from client_catalog.albertsons_citrus_cubes.entity_tagging
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 42
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.product_catalog as
+      select * from client_catalog.albertsons_citrus_cubes.product_catalog
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 43
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.entity_metadata_upload_history as
+      select * from client_catalog.albertsons_citrus_cubes.entity_metadata_upload_history
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 44
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_crawls_pre_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_crawls_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 45
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_search_term_brand_mapping_core_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_search_term_brand_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 46
+    viewStatement:
+      create or replace view client_view_catalog.albertsons_citrus_cubes.sov_sku_latest_metadata_combined_core_output as
+      select * from client_catalog.albertsons_citrus_cubes.sov_sku_latest_metadata_combined_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 47
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_cm_search_term_metadata_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_cm_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 48
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_metadata_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 49
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_level_performance_core_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_level_performance_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 50
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_metadata_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 51
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_cm_search_term_metadata_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_cm_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 52
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_sku_mapping_core_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_sku_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 53
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_level_performance_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_level_performance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 54
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_keyword_importance_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_keyword_importance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 55
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_client_skus_list_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_client_skus_list_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 56
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_keyword_importance_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_keyword_importance_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 57
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_adv_data_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_adv_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 58
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_adv_data_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_adv_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 59
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_sku_mapping_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_sku_mapping_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 60
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_sku_data_core_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_sku_data_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 61
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_sku_data_post_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_sku_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 62
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_sku_data_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_sku_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 63
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_sku_latest_metadata_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_sku_latest_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 64
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.entity_tagging as
+      select * from client_catalog.shoprite_citrus_cubes.entity_tagging
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 65
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.product_catalog as
+      select * from client_catalog.shoprite_citrus_cubes.product_catalog
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 66
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.entity_metadata_upload_history as
+      select * from client_catalog.shoprite_citrus_cubes.entity_metadata_upload_history
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 67
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_crawls_pre_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_crawls_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 68
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_search_term_brand_mapping_core_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_search_term_brand_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 69
+    viewStatement:
+      create or replace view client_view_catalog.shoprite_citrus_cubes.sov_sku_latest_metadata_combined_core_output as
+      select * from client_catalog.shoprite_citrus_cubes.sov_sku_latest_metadata_combined_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 70
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_cm_search_term_metadata_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_cm_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 71
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_metadata_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 72
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_level_performance_core_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_level_performance_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 73
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_metadata_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_metadata_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 74
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_cm_search_term_metadata_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_cm_search_term_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 75
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_sku_mapping_core_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_sku_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 76
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_level_performance_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_level_performance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 77
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_keyword_importance_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_keyword_importance_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 78
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_client_skus_list_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_client_skus_list_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 79
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_keyword_importance_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_keyword_importance_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 80
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_adv_data_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_adv_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 81
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_adv_data_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_adv_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 82
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_sku_mapping_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_sku_mapping_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 83
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_sku_data_core_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_sku_data_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 84
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_sku_data_post_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_sku_data_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 85
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_sku_data_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_sku_data_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 86
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_sku_latest_metadata_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_sku_latest_metadata_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 87
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.entity_tagging as
+      select * from client_catalog.hyvee_citrus_cubes.entity_tagging
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 88
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.product_catalog as
+      select * from client_catalog.hyvee_citrus_cubes.product_catalog
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 89
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.entity_metadata_upload_history as
+      select * from client_catalog.hyvee_citrus_cubes.entity_metadata_upload_history
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 90
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_crawls_pre_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_crawls_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 91
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_search_term_brand_mapping_core_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_search_term_brand_mapping_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 92
+    viewStatement:
+      create or replace view client_view_catalog.hyvee_citrus_cubes.sov_sku_latest_metadata_combined_core_output as
+      select * from client_catalog.hyvee_citrus_cubes.sov_sku_latest_metadata_combined_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 93
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_cm_search_term_metadata_intraday_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_cm_search_term_metadata_intraday_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 94
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_cm_search_term_metadata_intraday_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_cm_search_term_metadata_intraday_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 95
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_keyword_importance_intraday_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_keyword_importance_intraday_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 96
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_keyword_importance_intraday_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_keyword_importance_intraday_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 97
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_brand_mapping_intraday_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_brand_mapping_intraday_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 98
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_level_performance_intraday_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_level_performance_intraday_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 99
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_level_performance_intraday_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_level_performance_intraday_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 100
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_metadata_intraday_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_metadata_intraday_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 101
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_metadata_intraday_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_metadata_intraday_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 102
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_sku_mapping_intraday_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_sku_mapping_intraday_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 103
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_search_term_sku_mapping_intraday_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_search_term_sku_mapping_intraday_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 104
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_data_intraday_core_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_data_intraday_core_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 105
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_data_intraday_post_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_data_intraday_post_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )
+  - id: 106
+    viewStatement:
+      create or replace view client_view_catalog.target_citrus_cubes.sov_sku_data_intraday_pre_output as
+      select * from client_catalog.target_citrus_cubes.sov_sku_data_intraday_pre_output
+      where client_id in (
+      select distinct b.child_client_id
+      from admin_catalog.ciq.access_control_table a
+      inner join admin_catalog.ciq.parent_child_mapping b on a.client_id = b.parent_client_id and user_id = current_user()
+      )

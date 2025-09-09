@@ -1,0 +1,310 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.brands_cubes.v2_client_workbench_full_catalogue_latest_comp_data_pit
+    tableMetaData:
+      team: "data"
+    columns:
+      - name: asin
+        type: STRING
+        comment: "asin" 
+      - name: region
+        type: STRING
+        comment: "region" 
+      - name: feed_date
+        type: DATE
+        comment: "feed_date" 
+      - name: comp_sku5_title
+        type: STRING
+        comment: "comp_sku5_title" 
+      - name: next_week_forecast_units
+        type: DECIMAL(38,0)
+        comment: "next_week_forecast_units" 
+      - name: bsr_category_obj_size
+        type: DECIMAL(9,0)
+        comment: "bsr_category_obj_size" 
+      - name: net_ppm_month_label
+        type: STRING
+        comment: "net_ppm_month_label" 
+      - name: productdetailsbulletcount
+        type: DECIMAL(38,0)
+        comment: "productdetailsbulletcount" 
+      - name: keywords_with_top_3_apps
+        type: STRING
+        comment: "keywords_with_top_3_apps" 
+      - name: brand
+        type: STRING
+        comment: "brand" 
+      - name: released
+        type: DATE
+        comment: "released" 
+      - name: keywords_with_top_10_apps
+        type: STRING
+        comment: "keywords_with_top_10_apps" 
+      - name: promotion_types
+        type: STRING
+        comment: "promotion_types" 
+      - name: contribution_profit
+        type: DECIMAL(38,4)
+        comment: "contribution_profit" 
+      - name: image_url
+        type: STRING
+        comment: "image_url" 
+      - name: color_count
+        type: DECIMAL(38,0)
+        comment: "color_count" 
+      - name: units_at_amazon
+        type: DECIMAL(38,0)
+        comment: "units_at_amazon" 
+      - name: replenishment_category
+        type: STRING
+        comment: "replenishment_category" 
+      - name: offer_price_change
+        type: DECIMAL(13,2)
+        comment: "offer_price_change" 
+      - name: sell_through_rate
+        type: DECIMAL(38,4)
+        comment: "sell_through_rate" 
+      - name: comp_sku2_product_url
+        type: STRING
+        comment: "comp_sku2_product_url" 
+      - name: comp_sku3_product_url
+        type: STRING
+        comment: "comp_sku3_product_url" 
+      - name: scrape_date
+        type: TIMESTAMP
+        comment: "scrape_date" 
+      - name: style_number
+        type: STRING
+        comment: "style_number" 
+      - name: comp_sku5_product_url
+        type: STRING
+        comment: "comp_sku5_product_url" 
+      - name: comp_sku1_product_url
+        type: STRING
+        comment: "comp_sku1_product_url" 
+      - name: parent_asin
+        type: STRING
+        comment: "parent_asin" 
+      - name: total_question_count
+        type: DECIMAL(18,0)
+        comment: "total_question_count" 
+      - name: weekly_net_ppm
+        type: DECIMAL(38,4)
+        comment: "weekly_net_ppm" 
+      - name: comp_sku4_product_url
+        type: STRING
+        comment: "comp_sku4_product_url" 
+      - name: ds_elasticity_bucket
+        type: STRING
+        comment: "ds_elasticity_bucket" 
+      - name: brand_code
+        type: STRING
+        comment: "brand_code" 
+      - name: parent_manufacturer_code
+        type: STRING
+        comment: "parent_manufacturer_code" 
+      - name: external_id
+        type: STRING
+        comment: "external_id" 
+      - name: avg_shipped_units
+        type: DECIMAL(38,4)
+        comment: "avg_shipped_units" 
+      - name: comp_sku1
+        type: STRING
+        comment: "comp_sku1" 
+      - name: asin_name
+        type: STRING
+        comment: "asin_name" 
+      - name: comp_sku2
+        type: STRING
+        comment: "comp_sku2" 
+      - name: manufacturer_code
+        type: STRING
+        comment: "manufacturer_code" 
+      - name: comp_sku3
+        type: STRING
+        comment: "comp_sku3" 
+      - name: comp_sku4
+        type: STRING
+        comment: "comp_sku4" 
+      - name: comp_sku5
+        type: STRING
+        comment: "comp_sku5" 
+      - name: id_type
+        type: STRING
+        comment: "id_type" 
+      - name: comp_sku4_title
+        type: STRING
+        comment: "comp_sku4_title" 
+      - name: model_number
+        type: STRING
+        comment: "model_number" 
+      - name: product_page_url
+        type: STRING
+        comment: "product_page_url" 
+      - name: avg_p70_forecast
+        type: DECIMAL(38,4)
+        comment: "avg_p70_forecast" 
+      - name: contribution_margin_percentage
+        type: DECIMAL(38,4)
+        comment: "contribution_margin_percentage" 
+      - name: category_2_best_seller_rank
+        type: DECIMAL(38,0)
+        comment: "category_2_best_seller_rank" 
+      - name: woh_mean
+        type: DECIMAL(38,4)
+        comment: "woh_mean" 
+      - name: promotion_messages
+        type: STRING
+        comment: "promotion_messages" 
+      - name: category_4
+        type: STRING
+        comment: "category_4" 
+      - name: category_3
+        type: STRING
+        comment: "category_3" 
+      - name: category_2
+        type: STRING
+        comment: "category_2" 
+      - name: category_1
+        type: STRING
+        comment: "category_1" 
+      - name: sellable_on_hand_cost
+        type: DECIMAL(38,4)
+        comment: "sellable_on_hand_cost" 
+      - name: weeks_of_coverage
+        type: DECIMAL(38,6)
+        comment: "weeks_of_coverage" 
+      - name: avc_list_price
+        type: DECIMAL(38,4)
+        comment: "avc_list_price" 
+      - name: length_of_description
+        type: DECIMAL(18,0)
+        comment: "length_of_description" 
+      - name: daily_sales_trailing_30_day_average
+        type: DECIMAL(38,6)
+        comment: "daily_sales_trailing_30_day_average" 
+      - name: woh_t4w_shipped_units
+        type: DECIMAL(38,4)
+        comment: "woh_t4w_shipped_units" 
+      - name: new_review_count
+        type: DECIMAL(38,0)
+        comment: "new_review_count" 
+      - name: unhealthy_inventory
+        type: DECIMAL(38,4)
+        comment: "unhealthy_inventory" 
+      - name: total_review_count
+        type: DECIMAL(38,0)
+        comment: "total_review_count" 
+      - name: client_id
+        type: DECIMAL(38,0)
+        comment: "client_id" 
+      - name: ds_elasticity_value
+        type: DECIMAL(38,4)
+        comment: "ds_elasticity_value" 
+      - name: comp_sku1_title
+        type: STRING
+        comment: "comp_sku1_title" 
+      - name: monthly_net_ppm
+        type: DECIMAL(38,4)
+        comment: "monthly_net_ppm" 
+      - name: net_pppu
+        type: DECIMAL(38,4)
+        comment: "net_pppu" 
+      - name: productdetailsbulletpoints
+        type: STRING
+        comment: "productdetailsbulletpoints" 
+      - name: weeks_on_hand
+        type: DECIMAL(38,4)
+        comment: "weeks_on_hand" 
+      - name: important_information
+        type: STRING
+        comment: "important_information" 
+      - name: premium_apluscontent
+        type: STRING
+        comment: "premium_apluscontent" 
+      - name: weeks_of_cover_dfi
+        type: DECIMAL(38,4)
+        comment: "weeks_of_cover_dfi" 
+      - name: unsellable_units_at_amazon
+        type: DECIMAL(38,0)
+        comment: "unsellable_units_at_amazon" 
+      - name: category_3_best_seller_rank
+        type: DECIMAL(38,0)
+        comment: "category_3_best_seller_rank" 
+      - name: subcategory
+        type: STRING
+        comment: "subcategory" 
+      - name: new_question_count
+        type: DECIMAL(19,0)
+        comment: "new_question_count" 
+      - name: unhealthy_units
+        type: DECIMAL(38,0)
+        comment: "unhealthy_units" 
+      - name: color
+        type: STRING
+        comment: "color" 
+      - name: imagescount
+        type: DECIMAL(38,0)
+        comment: "imagescount" 
+      - name: category_4_best_seller_rank
+        type: DECIMAL(38,0)
+        comment: "category_4_best_seller_rank" 
+      - name: description
+        type: STRING
+        comment: "description" 
+      - name: comp_sku3_title
+        type: STRING
+        comment: "comp_sku3_title" 
+      - name: product_group
+        type: STRING
+        comment: "product_group" 
+      - name: apluscontent
+        type: STRING
+        comment: "apluscontent" 
+      - name: net_ppm_week_end_date
+        type: DATE
+        comment: "net_ppm_week_end_date" 
+      - name: avg_p90_forecast
+        type: DECIMAL(38,4)
+        comment: "avg_p90_forecast" 
+      - name: category_1_best_seller_rank
+        type: DECIMAL(38,0)
+        comment: "category_1_best_seller_rank" 
+      - name: net_ppm_week_start_date
+        type: DATE
+        comment: "net_ppm_week_start_date" 
+      - name: latest_offer_price
+        type: DECIMAL(12,2)
+        comment: "latest_offer_price" 
+      - name: open_po_qty
+        type: DECIMAL(38,0)
+        comment: "open_po_qty" 
+      - name: videopresent
+        type: STRING
+        comment: "videopresent" 
+      - name: length_of_title
+        type: DECIMAL(18,0)
+        comment: "length_of_title" 
+      - name: comp_sku2_title
+        type: STRING
+        comment: "comp_sku2_title" 
+      - name: keywords_with_top_5_apps
+        type: STRING
+        comment: "keywords_with_top_5_apps" 
+      - name: avg_mean_forecast
+        type: DECIMAL(38,4)
+        comment: "avg_mean_forecast" 
+      - name: avg_product_rating
+        type: DECIMAL(5,2)
+        comment: "avg_product_rating" 
+      - name: optional_fields
+        type: STRING
+        comment: "optional_fields" 
+      - name: category
+        type: STRING
+        comment: "category" 
+      - name: search
+        type: STRING
+        comment: "search" 

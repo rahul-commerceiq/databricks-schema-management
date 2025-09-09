@@ -1,0 +1,44 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: client_catalog.omni.plan_sku_level_decomposition_transposed
+    tableMetaData:
+      team: OMNI
+    columns:
+      - name: PLAN_ID
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the plan"
+      - name: PLAN_UPLOAD_ID
+        type: BIGINT
+        addNotNullConstraint: true
+        comment: "Unique identifier for the plan ingestion record"
+      - name: CLIENT_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        partitionColumn: true
+        comment: "Unique identifier for Client"
+      - name: RETAILER_ID
+        type: DECIMAL(38,0)
+        addNotNullConstraint: true
+        comment: "ID of the retailer"
+      - name: SKU
+        type: STRING
+        addNotNullConstraint: true
+        comment: "Stock Keeping Unit identifier"
+      - name: OPS_PLAN_VALUE
+        type: DECIMAL(32,4)
+        comment: "OPS Plan Value for the sku"
+      - name: SCOGS_PLAN_VALUE
+        type: DECIMAL(32,4)
+        comment: "SCOGS Plan Value for the sku"
+      - name: PLAN_DATE
+        type: DATE
+        comment: "Date for which the plan is applicable"
+      - name: IS_PLAN_ACTIVE
+        type: BOOLEAN
+        comment: "Indicates whether the plan is currently active"
+      - name: CREATED_TIME
+        type: TIMESTAMP
+        addNotNullConstraint: true
+        comment: "Timestamp when the data was ingested"

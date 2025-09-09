@@ -1,0 +1,101 @@
+DDLType: create_table
+changeSets:
+  - id: 1
+    tableName: common_catalog.sku_tagging.sku_taxonomy_base_table
+    tableMetaData:
+      team: "DSA"
+    columns:
+      - name: account_id
+        type: STRING
+        comment: "Account ID"
+        partitionColumn: true
+      - name: client_id
+        type: STRING
+        comment: "Client ID"
+      - name: retailer_id
+        type: STRING
+        comment: "Retailer ID"
+      - name: region
+        type: STRING
+        comment: "Region"
+      - name: language
+        type: STRING
+        comment: "Language"
+      - name: product_id
+        type: STRING
+        comment: "Product ID"
+      - name: group_id
+        type: STRING
+        comment: "Group ID"
+      - name: title
+        type: STRING
+        comment: "Title"
+      - name: universe
+        type: STRING
+        comment: "Universe"
+      - name: image_url
+        type: ARRAY<STRING>
+        comment: "Image URL"
+      - name: bullet_points
+        type: ARRAY<STRING>
+        comment: "Bullet Points"
+      - name: description
+        type: STRING
+        comment: "Description"
+      - name: seed_id
+        type: STRING
+        comment: "Seed ID"
+      - name: min_rank_search
+        type: INTEGER
+        comment: "Minimum Rank Search"
+      - name: avg_rank_search
+        type: INTEGER
+        comment: "Average Rank Search"
+      - name: min_rank_category
+        type: INTEGER
+        comment: "Minimum Rank Category"
+      - name: avg_rank_category
+        type: INTEGER
+        comment: "Average Rank Category"
+      - name: retailer_category_node
+        type: STRING
+        comment: "Retailer Category Node"
+      - name: retailer_brand_name
+        type: STRING
+        comment: "Retailer Brand Name"
+      - name: translated_raw_brand
+        type: STRING
+        comment: "Translated Raw Brand"
+      - name: top_search_terms
+        type: STRING
+        comment: "Top Search Terms"
+      - name: translated_top_search_terms
+        type: STRING
+        comment: "Translated Top Search Terms"
+      - name: creation_date
+        type: TIMESTAMP
+        comment: "Creation Date"
+      - name: last_date_observed
+        type: TIMESTAMP
+        comment: "Last Date Observed"
+      - name: age_of_sku
+        type: INTEGER
+        comment: "Age of SKU"
+      - name: translated_title
+        type: STRING
+        comment: "Translated Title"
+      - name: ocr_extraction
+        type: STRING
+        comment: "OCR Extraction"
+      - name: translated_ocr_extraction
+        type: STRING
+        comment: "Translated OCR Extraction"
+      - name: resnet_image_embedding
+        type: STRING
+        comment: "ResNet Image Embedding"
+      - name: jina_title_embedding
+        type: STRING
+        comment: "Jina Title Embedding"
+      - name: timestamp
+        type: TIMESTAMP
+        comment: "Timestamp"

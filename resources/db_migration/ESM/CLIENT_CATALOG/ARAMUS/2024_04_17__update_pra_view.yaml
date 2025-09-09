@@ -1,0 +1,621 @@
+DDLType: create_view
+changeSets:
+  - id: 1
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.payments_report_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      PARENT_CLIENT_ID as CLIENT_ID,
+      PAYMENT_NUMBER,
+      PAYMENT_DATE,
+      INVOICE_NUMBER,
+      INVOICE_DATE,
+      INVOICE_DESCRIPTION,
+      INVOICE_AMOUNT,
+      INVOICE_CURRENCY,
+      TERM_DISCOUNT_TAKEN,
+      AMOUNT_PAID,
+      REMAINING_AMOUNT,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME
+      from
+      (
+      select
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID
+      from
+      client_catalog.aramus.payments_report vdfrv
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+      )
+
+  - id: 2
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.all_invoice_summary_view AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      LEGAL_ENTITY,
+      INVOICE_DATE,
+      DUE_DATE,
+      INVOICE_STATUS,
+      PAID_AMOUNT,
+      PAYEE_CODE,
+      INVOICE_CREATION_DATE,
+      INVOICE_NUMBER,
+      INVOICE_AMOUNT,
+      HAS_DEDUCTIONS,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.ALL_INVOICE_SUMMARY sdd
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 3
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.DISPUTE_MANAGEMENT_INVOICE_SUMMARY_VIEW AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      DISPUTE_ID,
+      DISPUTE_MARKETPLACE,
+      DISPUTE_TYPE,
+      DISPUTE_REASON,
+      DISPUTE_TITLE,
+      DISPUTE_CREATION_DATE,
+      DISPUTE_STATUS,
+      DISPUTE_AMOUNT,
+      APPROVED_AMOUNT,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.DISPUTE_MANAGEMENT_INVOICE_SUMMARY sdd
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 4
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.SHORTAGE_INVOICE_SUMMARY_VIEW AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      DUE_DATE,
+      INVOICE_STATUS,
+      PAID_AMOUNT,
+      QUANTITY_VARIANCE,
+      PAYEE_CODE,
+      INVOICE_CREATION_DATE,
+      INVOICE_NUMBER,
+      LEGAL_ENTITY,
+      INVOICE_DATE,
+      INVOICE_AMOUNT,
+      HAS_DEDUCTIONS,
+      SHORTAGE_DISPUTE_STATUS,
+      ALREADY_DISPUTED,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.SHORTAGE_INVOICE_SUMMARY sdd
+      LEFT JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 5
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.CHARGEBACK_REPORT_ALL_VIEW AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      ISSUE_ID,
+      FINANCIAL_CHARGE,
+      QUANTITY,
+      VENDOR_CODE,
+      ISSUE_TYPE,
+      ISSUE_CREATION_DATE,
+      ISSUE_DISPUTE_BY,
+      CHARGE_INVOICE,
+      REVERSAL_INVOICE,
+      NOTES,
+      ISSUE_STATUS,
+      ISSUE_EARLY_DAYS,
+      DELIVERY_WINDOW_END,
+      WINDOW_LENGTH,
+      DAYS_BETWEEN_CONFIRMATION_AND_WINDOW_START,
+      DAYS_LATE,
+      ORDER_TYPE,
+      PURCHASE_ORDER,
+      FREIGHT_TERMS,
+      DELIVERY_WINDOW_START,
+      ROUTING_REQUEST_CREATION_DATE,
+      CARRIER_PRO,
+      NON_COMPLIANCE_SUB_TYPE,
+      INBOUND_SHIPMENT_DELIVERY_ID,
+      DEFECT_RATE,
+      PO_QUANTITY_CONFIRMED_BEFORE_CUTOFF,
+      STANDARD_CARRIER_ALPHA_CODE,
+      EAN,
+      ACTUAL_DATE,
+      FULFILLMENT_CENTER,
+      PRODUCT_GROUP,
+      DATE_CARRIER_ENTERED_FIRST_REQUESTED_DELIVERY_DATE,
+      CARRIER,
+      SHIPMENT_ID_AMAZON_REFERENCE_NUMBER,
+      CONFIRMED_PO_QUANTITY,
+      ORDER_DATE,
+      ASIN,
+      UNIT_QUANTITY,
+      SUBMITTED_QUANTITY,
+      WITHIN_THRESHOLD,
+      PO_ACKNOWLEDGMENT_ID,
+      PRODUCT_WIDTH,
+      FFP_OR_SIOC_COMPLIANCE,
+      PRODUCT_HEIGHT,
+      PRODUCT_WEIGHT,
+      FFP_OR_SIOC_COMPLIANCE_EXCLUDED,
+      PRODUCT_NAME,
+      PRODUCT_LENGTH,
+      UPC,
+      READY_TO_SHIP_ELIGIBLE,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.CHARGEBACK_REPORT_ALL sdd
+      left JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 6
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.coop_invoice_summary_VIEW AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      INVOICE_NUMBER,
+      INVOICE_DATE,
+      AGREEMENT_ID,
+      AGREEMENT_TITLE,
+      FUNDING_TYPE,
+      ORIGINAL_BALANCE,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.coop_invoice_summary sdd
+      left JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 7
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.price_variance_invoice_summary_view AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      MARKETPLACE,
+      INVOICE_DATE,
+      PAYMENT_DUE_DATE,
+      INVOICE_STATUS,
+      ACTUAL_PAID_AMOUNT,
+      PAYEE_CODE,
+      INVOICE_CREATION_DATE,
+      INVOICE_NUMBER,
+      INVOICE_AMOUNT,
+      ANY_DEDUCTIONS,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.PRICE_VARIANCE_INVOICE_SUMMARY sdd
+      left JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 8
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.case_log_details_view AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      CASE_CREATION_DATE,
+      CASE_ID,
+      CASE_STATUS,
+      EMAIL,
+      SHORT_DESCRIPTION,
+      DISPUTE_ID,
+      LATEST_MESSAGE_DATE,
+      LATEST_MESSAGE,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME,
+      START_DATE,
+      END_DATE
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.case_log_details sdd
+      left JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 9
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.view_invoice_details_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      PARENT_CLIENT_ID as CLIENT_ID,
+      VENDOR_INVOICE_NUMBER,
+      SHORTAGE_DISPUTE_STATUS,
+      LAST_RECEIVED_DATE,
+      UNIT_COST,
+      QUANTITY,
+      SHORTAGE_AMOUNT,
+      ASIN,
+      RECEIVED_AMOUNT,
+      RECEIVED_ASIN,
+      PO,
+      MODEL_NUMBER,
+      EXTERNAL_ID,
+      FREIGHT_TERM,
+      SHORTAGE_QUANTITY,
+      RECEIVED_QUANTITY,
+      TOTAL_AMOUNT,
+      RECEIVED_COST_PRICE,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME
+      from
+      (
+      select
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority
+      from
+      client_catalog.aramus.view_invoice_details vdfrv
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      )
+      )
+
+  - id: 10
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.vsd_from_dispute_management_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      PARENT_CLIENT_ID as CLIENT_ID,
+      DISPUTE_ID,
+      VENDOR_INVOICE_NUMBER,
+      SHORTAGE_DISPUTE_STATUS,
+      INVOICE_DATE,
+      PAYEE_CODE,
+      RESOLVED_AMOUNT,
+      DUE_DATE,
+      INVOICE_QUANTITY,
+      INVOICE_AMOUNT,
+      DISPUTE_AMOUNT,
+      DISPUTE_QUANTITY,
+      EXTERNAL_ID,
+      ASIN,
+      Shipped_UPC_EAN_SKU_GTIN,
+      SHORTAGE_QUANTITY,
+      UNIT_PRICE,
+      PO,
+      DISPUTE_DECISION,
+      SHIPPED_DATE,
+      APPROVED_QUANTITY,
+      SHORTAGE_AMOUNT,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID
+      from
+      (
+      select
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority
+      from
+      client_catalog.aramus.VSD_FROM_DISPUTE_MANAGEMENT vdfrv
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      )
+      )
+
+  - id: 11
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.price_claim_vsd_from_dispute_management_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      PARENT_CLIENT_ID as CLIENT_ID,
+      DISPUTE_ID,
+      VENDOR_INVOICE_NUMBER,
+      SHORTAGE_DISPUTE_STATUS,
+      PAYEE_CODE,
+      INVOICE_DATE,
+      DUE_DATE,
+      PO,
+      EXTERNAL_ID,
+      ASIN,
+      DISPUTE_QUANTITY,
+      INVOICE_COST,
+      AMAZON_PAID_COST,
+      DISPUTE_RESOLUTION_COST,
+      DISPUTE_AMOUNT,
+      RESOLVED_AMOUNT,
+      DISPUTE_COMMENTS,
+      DISPUTE_DECISION,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME
+      from
+      (
+      select
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority
+      from
+      client_catalog.aramus.price_claim_vsd_from_dispute_management vdfrv
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.client_id = acpcm.CHILD_CLIENT_ID
+      )
+      )
+      )
+
+  - id: 12
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.disputeid_date_detail_view AS (
+      select
+      DISTINCT *
+      from
+      (
+      select
+      PARENT_CLIENT_ID as CLIENT_ID,
+      DISPUTE_ID,
+      RESOLUTION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_DATE,
+      START_DATE,
+      END_DATE
+      from
+      (
+      select
+      vdfrv.*,
+      COALESCE(acpcm.PARENT_CLIENT_ID, vdfrv.CLIENT_ID) as PARENT_CLIENT_ID,
+      acpcm.priority
+      from
+      client_catalog.aramus.disputeid_date_detail vdfrv
+      left join client_catalog.aramus.avc_client_parent_child_mapping acpcm on vdfrv.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+      )
+
+  - id: 13
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.price_variance_line_items_view AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      VENDOR_INVOICE_NUMBER,
+      INVOICE_STATUS,
+      PO,
+      ASIN,
+      ISBN_EAN_UPC,
+      TITLE,
+      QUANTITY,
+      INVOICE_COST,
+      PO_COST,
+      AMAZON_PAID_COST,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      client_catalog.aramus.PRICE_VARIANCE_LINE_ITEMS sdd
+      left JOIN client_catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 14
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.ALL_INVOICE_VIEW_INVOICE_DETAILS_VIEW AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      VENDOR_INVOICE_NUMBER,
+      INVOICE_STATUS,
+      LAST_RECEIVED_DATE,
+      UNIT_COST,
+      QUANTITY,
+      SHORTAGE_AMOUNT,
+      ASIN,
+      RECEIVED_AMOUNT,
+      RECEIVED_ASIN,
+      PO,
+      MODEL_NUMBER,
+      EXTERNAL_ID,
+      FREIGHT_TERM,
+      SHORTAGE_QUANTITY,
+      RECEIVED_QUANTITY,
+      TOTAL_AMOUNT,
+      RECEIVED_COST_PRICE,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      Client_Catalog.aramus.ALL_INVOICE_VIEW_INVOICE_DETAILS sdd
+      LEFT JOIN Client_Catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 15
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.coop_backup_details_view AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      AGREEMENT_ID,
+      RECEIVE_DATE,
+      RETURN_DATE,
+      INVOICE_DAY,
+      TRANSACTION_TYPE,
+      QUANTITY,
+      NET_RECEIPT,
+      RECEIPT_CURRENCY,
+      LIST_PRICE,
+      LIST_PRICE_CURRENCY,
+      REBATE_IN_AGREEMENT,
+      AGREEMENT_CURRENCY,
+      REBATE_IN_PURCHASE_ORDER,
+      PURCHASE_ORDER_CURRENCY,
+      PURCHASE_ORDER,
+      ASIN,
+      UPC,
+      EAN,
+      MANUFACTURER,
+      DISTRIBUTOR,
+      PRODUCT_GROUP,
+      CATEGORY,
+      SUB_CATEGORY,
+      TITLE,
+      PRODUCT_DESCRIPTION,
+      BINDING,
+      COST_CURRENCY,
+      OLD_COST,
+      NEW_COST,
+      PRICE_PROTECTION_AGREEMENT,
+      PRICE_PROTECTION_DAY,
+      COST_VARIANCE
+      INVOICE,
+      MULTI_COUNTRY_PARENT_AGREEMENT_ID,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      START_DATE,
+      END_DATE,
+      CREATION_TIME,
+      INVOICE_NUMBER
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      Client_Catalog.aramus.coop_backup_details sdd
+      LEFT JOIN Client_Catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
+
+  - id: 16
+    viewStatement:
+      CREATE
+      OR REPLACE VIEW client_catalog.aramus.coops_from_dispute_management_view AS (
+      SELECT
+      PARENT_CLIENT_ID as CLIENT_ID,
+      DISPUTE_ID,
+      INVOICE_NUMBER,
+      AGREEMENT_ID,
+      VENDOR_CODE,
+      INVOICE_DATE,
+      ORIGINAL_BALANCE,
+      PAYMENT_TYPE,
+      DISPUTE_REASON,
+      DISPUTE_AMOUNT,
+      CREATION_DATE,
+      PARENT_CLIENT_ID as CLIENTDETAILSID,
+      CREATION_TIME
+      FROM
+      (
+      SELECT
+      sdd.*,
+      acpcm.priority,
+      COALESCE(acpcm.PARENT_CLIENT_ID, sdd.CLIENT_ID) as PARENT_CLIENT_ID
+      FROM
+      Client_Catalog.aramus.coops_from_dispute_management sdd
+      LEFT JOIN Client_Catalog.aramus.avc_client_parent_child_mapping acpcm ON sdd.CLIENT_ID = acpcm.CHILD_CLIENT_ID
+      )
+      )
